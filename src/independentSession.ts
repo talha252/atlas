@@ -36,6 +36,14 @@ export function available(s: Session, now: number) {
   const due = dueAt(s)
   return !!(s.rounds[1].draft || s.rounds[1].first) || (due !== null && now >= due)
 }
+// Keep in-progress retries reachable even when both initial readings are complete.
+export function studyTarget(s: Session, now: number) {
+  const draft = s.rounds[s.active].draft
+  if (draft) return s.active
+  const other = 1 - s.active
+  if (s.rounds[other].draft) return other
+  return !s.rounds[1].first && available(s, now) ? 1 : s.active
+}
 export type Event =
   | { type: 'open'; index: number; now: number }
   | { type: 'start'; index: number }

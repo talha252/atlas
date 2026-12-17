@@ -13,7 +13,7 @@ Keep this label until both checks pass. Record the build, date, result and any c
 1. **Physical Android · P02.** On a phone open `#/check` from Notebook. With the last sign of *teŋri* selected, switch to plate XVII, change language and reload. Confirm the same plate, fourth sign and U+10C03 remain. Copy the sign and return to paste it in the first field. Repeat with the Birmingham word **كِتَابِ** and all vowel marks in the second field. Verify two exact matches. Record phone, Android version and browser. The page never records a pass.
 2. **Human reading review.** Check the [22 close-up selections](research/FOCUS.md) against the source plates and manuscript, including repeated letters. Verify the [six-word D3 passage](research/KT-E3.md) at `#/line/orkhon-e3/wise` alongside `#/practice/orkhon-e3`, particularly the supplied *g* in *bil⟨g⟩e* and the uncertain final verb. Record any frame or reading that needs correction.
 
-The public and owner builds passed 92 and 87 local tests respectively. Two public builds matched across 89 files and the portable export verified all 26 images. [Browser tests](tests/reader_browser.py) cover both directions on two plates, 76 sign links and clipboard round trips. Browser results cannot establish touch behavior on a physical device or the accuracy of the reading.
+The public and owner builds passed 94 and 89 local tests respectively. Two public builds matched across 89 files and the portable export verified all 26 images. [Browser tests](tests/reader_browser.py) cover both directions on two plates, 76 sign links and clipboard round trips. Browser results cannot establish touch behavior on a physical device or the accuracy of the reading.
 
 ## v0.3.1 decision · 17 December 2026
 
@@ -25,7 +25,7 @@ Changing the application version and root lock metadata to 0.3.1 left all 81 pub
 
 | Task | State | Reproducible result or gap |
 | --- | --- | --- |
-| Continuous reading | Ungraded | [Checks](tests/inscription.test.mjs) preserve the four passages, 26 words and 180 word or sign links across all available plates. Each line shows the transcription and translation on entry. Existing edition, notebook and media unchanged. |
+| Continuous reading | Ungraded | [Checks](tests/inscription.test.mjs) preserve the four passages, 26 words and 180 word or sign links across all available plates. Each line shows the transcription and translation on entry. The geometry tests check ten widths for word fit, sign magnification and unmapped positions. [Browser checks](tests/reader_browser.py) include 320, 360 and 390 pixel touch layouts. Existing edition, notebook and media unchanged. |
 | Browsing by period | Reader navigation | [Tests](tests/library.test.mjs) check all 32 dated readings, installation-specific counts, search links and mixed filters. The timeline uses source dates, with separate access to the book catalogue and text archive. No new assets or notebook changes. |
 | Old Turkic close-ups | Ungraded preview | [Readings and geometry](research/FOCUS.md) for 76 positions across 22 groups. Includes all 32 positions on the manuscript and a comparison for 16 signs shared by both sources. |
 | Reading home | Passed in Chrome | [A rotating home and 20 collection entries](https://github.com/talha252/atlas/pull/13), including five new readings. [Checks at 360 and 1366 px](https://github.com/talha252/atlas/actions/runs/50055154514). |

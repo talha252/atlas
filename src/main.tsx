@@ -100,7 +100,7 @@ function App() {
   const activeNav =
     page === 'notes' || page === 'check'
       ? 'notes'
-      : ['course', 'independent', 'practice'].includes(page) ||
+      : ['course', 'independent', 'practice', 'line'].includes(page) ||
           (page === 'read' && !id) ||
           (page === 'discover' && id === 'signs')
         ? 'read'
@@ -290,7 +290,7 @@ function App() {
             <Explore lang={lang} section={id} focus={focus} position={position[0]} />
           </Suspense>
         ) : page === 'independent' ? (
-          <Independent lang={lang} />
+          <Independent lang={lang} resume={id === 'resume'} />
         ) : page === 'course' ? (
           <Course key={id} lang={lang} second={id === 'continuation'} />
         ) : page === 'practice' ? (

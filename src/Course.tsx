@@ -12,6 +12,8 @@ import {
   revisit,
   skillReport,
   witness,
+  startCourse,
+  type Action,
   type Response,
   type Session,
 } from './courseSession'
@@ -78,7 +80,14 @@ function Fragment({
   lang,
   attempt,
   pick,
-}: { path: string; step: Step; attempt?: Response; pick: (i: number) => void } & Local) {
+  standalone,
+}: {
+  path: string
+  standalone: boolean
+  step: Step
+  attempt?: Response
+  pick: (i: number) => void
+} & Local) {
   const { o, r } = witness(path),
     t = tr(lang)
   const page = o.pages[0]
@@ -178,7 +187,9 @@ function Fragment({
             {r.glyph}
           </bdi>
         )}
-        {attempt ? (
+        {standalone && attempt ? (
+          <span>{r.latin}</span>
+        ) : attempt ? (
           <a className="course-deep" href={readingUrl(o, r, 0, question ? step.correct : -1)}>
             <ScanText size={17} />
             {r.latin}
@@ -202,7 +213,9 @@ function Summary({
   restart,
 }: { s: Session; retry: () => void; restart: () => void } & Local) {
   const t = tr(lang)
+  const [original, toggle] = useState(false)
   const pending = s.answers.filter(revisit)
+  const showFirst = !!s.first.length && original
   const second = continuation.includes(byId(s.queue[0]))
   return (
     <div className="course-end">
@@ -246,14 +259,29 @@ function Summary({
           {t('Yeni tur', 'New round')}
         </button>
       </div>
-      <h3>
-        {s.first.length ? t('Son tekrar', 'Latest review') : t('Ders özeti', 'Lesson review')}
-      </h3>
-      {s.answers.map((a) => {
+      <div className="review-switch">
+        <h3>
+          {showFirst
+            ? t('İlk tur', 'First round')
+            : s.first.length
+              ? t('Son tekrar', 'Latest review')
+              : t('Ders özeti', 'Lesson review')}
+        </h3>
+        {s.first.length > 0 && (
+          <button className="course-deep" onClick={() => toggle(!original)}>
+            {showFirst
+              ? t('Son tekrarı gör', 'View latest review')
+              : t('İlk turu gör', 'View first round')}
+          </button>
+        )}
+      </div>
+      {(showFirst ? s.first : s.answers).map((a) => {
         const item = byId(a.id)
+        const response = answerText(item, lang, a.input)
+        const target = answerText(item, lang)
         const detail = item.cite === 'pair' ? null : witness(item.target)
         return (
-          <details key={item.id}>
+          <details key={item.id + showFirst}>
             <summary>
               {item.title[lang]}{' '}
               <span>
@@ -264,6 +292,15 @@ function Summary({
                     : t('Eşleşti', 'Matched')}
               </span>
             </summary>
+            <p className="review-answer">
+              {t('Yanıtın', 'Your answer')} · <bdi>{response}</bdi>
+              {response !== target && (
+                <>
+                  <br />
+                  {t('Beklenen', 'Expected')} · <bdi>{target}</bdi>
+                </>
+              )}
+            </p>
             <p>{item.reason[lang]}</p>
             {detail ? (
               <a className="course-deep" href={readingUrl(detail.o, detail.r)}>
@@ -291,9 +328,7 @@ export default function Course({ lang, second = false }: Local & { second?: bool
   const [s, send] = useReducer(courseReducer, second, resume)
   const [saved, setSaved] = useState(true)
   const heading = useRef<HTMLHeadingElement>(null)
-  const step = byId(s.queue[s.cursor]),
-    attempt = s.answers[s.cursor]
-  const index = s.cursor + 1
+  const step = byId(s.queue[s.cursor])
   useEffect(() => {
     try {
       localStorage.setItem(second ? continuationKey : courseKey, JSON.stringify(s))
@@ -308,24 +343,6 @@ export default function Course({ lang, second = false }: Local & { second?: bool
     heading.current?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
   }
-  const edit = (value: string) => send({ type: 'edit', value })
-  const submit = (value: string) => send({ type: 'answer', value })
-  const pick = (i: number) => submit(String(i))
-  const correct = attempt && match(step, attempt.input)
-  const assembly = step?.kind === 'assemble' ? step : null
-  const assembled = assembly
-    ? Array.from(attempt?.input ?? s.draft, (i) => assembly.blocks[+i]).join(' · ')
-    : ''
-  const submitted = step?.kind === 'type' ? attempt?.input : assembled
-  const expected = !step
-    ? ''
-    : step.kind === 'choice'
-      ? step.options[step.correct][lang]
-      : step.kind === 'sign'
-        ? Array.from(witness(step.target).r.glyph)[step.correct]
-        : step.kind === 'assemble'
-          ? step.order.map((i) => step.blocks[i]).join(' · ')
-          : witness(step.target).r.latin
   return (
     <article className="course">
       <header className="course-header">
@@ -392,164 +409,239 @@ export default function Course({ lang, second = false }: Local & { second?: bool
               </div>
             ))}
           </div>
-          <div className="course-board" key={step.id}>
-            <div className="course-originals">
-              {step.cite === 'pair'
-                ? spellings.map((x) => (
-                    <figure className="course-fragment" key={x.after}>
-                      <figcaption>
-                        <strong>Kül Tigin · {t('D14', 'E14')}</strong>
-                        <span>{t('Dizgi', 'Typeset')}</span>
-                      </figcaption>
-                      <div className="course-strip">
-                        <bdi lang="otk" dir="rtl">
-                          {x.glyph}
-                        </bdi>
-                        <span>
-                          {attempt ? x.reading : t(x.after + ' sonrası', 'After ' + x.after)}
-                        </span>
-                      </div>
-                    </figure>
-                  ))
-                : [step.target, ...(step.pair ? [step.pair] : [])].map((path) => (
-                    <Fragment key={path} {...{ path, lang, step, pick, attempt }} />
-                  ))}
-            </div>
-            <section className="course-challenge">
-              <div className="course-kicker">
-                <span>
-                  {t('Adım', 'Step')} {index} / {s.queue.length}
-                </span>
-                <span>{t('Puansız çalışma', 'Ungraded')}</span>
-              </div>
-              <h2>{step.title[lang]}</h2>
-              <p>{step.question[lang]}</p>
-              {step.kind === 'choice' && (
-                <div className="course-choices">
-                  {step.options.map((option, i) => (
-                    <button
-                      key={i}
-                      disabled={!!attempt}
-                      className={
-                        attempt
-                          ? step.correct === i
-                            ? 'hit'
-                            : i === Number(attempt.input)
-                              ? 'miss'
-                              : ''
-                          : ''
-                      }
-                      onClick={() => pick(i)}
-                    >
-                      {option[lang]}
-                      {attempt && step.correct === i && <Check size={18} />}
-                    </button>
-                  ))}
-                </div>
-              )}
-              {assembly && !attempt && (
-                <>
-                  <div className="course-assembly" aria-live="polite">
-                    <span>{assembled || t('İlk parçayı seç', 'Choose the first piece')}</span>
-                    <button
-                      aria-label={t('Son parçayı sil', 'Undo last piece')}
-                      disabled={!s.draft}
-                      onClick={() => edit(s.draft.slice(0, -1))}
-                    >
-                      <Undo2 size={18} />
-                    </button>
-                  </div>
-                  <div className="course-blocks">
-                    {assembly.blocks.map((b, i) => (
-                      <button
-                        key={i}
-                        disabled={s.draft.includes(String(i))}
-                        onClick={() => edit(s.draft + i)}
-                      >
-                        {b}
-                      </button>
-                    ))}
-                  </div>
-                  <button
-                    className="btn primary course-action"
-                    disabled={s.draft.length !== assembly.blocks.length}
-                    onClick={() => submit(s.draft)}
-                  >
-                    {t('Kontrol et', 'Check')}
-                  </button>
-                </>
-              )}
-              {step.kind === 'type' && !attempt && (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault()
-                    submit(s.draft)
-                  }}
-                >
-                  <input
-                    aria-label={t('Okuma', 'Reading')}
-                    placeholder={t('Latin harfleriyle yaz', 'Type in Latin letters')}
-                    autoCapitalize="none"
-                    spellCheck={false}
-                    autoCorrect="off"
-                    maxLength={48}
-                    autoComplete="off"
-                    value={s.draft}
-                    onChange={(e) => edit(e.target.value)}
-                  />
-                  <small>
-                    {second
-                      ? t('ğ için g yazabilirsin.', 'Type g for ğ if needed.')
-                      : t('ŋ için ng yazabilirsin.', 'Type ng for ŋ if needed.')}
-                  </small>
-                  <button className="btn primary course-action" disabled={!s.draft.trim()}>
-                    {t('Kontrol et', 'Check')}
-                  </button>
-                </form>
-              )}
-              {!attempt &&
-                (s.hint ? (
-                  <p className="course-hint">
-                    <b>{t('İpucu', 'Hint')} · </b>
-                    {step.hint[lang]}
-                  </p>
-                ) : (
-                  <button className="course-hint-btn" onClick={() => send({ type: 'help' })}>
-                    <Lightbulb size={17} />
-                    {t('İpucu al', 'Show hint')}
-                  </button>
-                ))}
-              {attempt && (
-                <>
-                  <div className="course-feedback" role="status">
-                    <b>
-                      {correct
-                        ? t('Eşleşti', 'Matched')
-                        : t('Birlikte inceleyelim', 'Let’s compare')}
-                      {attempt.hint ? ' · ' + t('İpucuyla', 'With a hint') : ''}
-                    </b>
-                    {submitted && submitted !== expected && (
-                      <div>
-                        {t('Yanıtın', 'Your answer')} · <bdi>{submitted}</bdi>
-                      </div>
-                    )}
-                    <div>
-                      <strong>{expected}</strong>
-                    </div>
-                    <p>{step.reason[lang]}</p>
-                  </div>
-                  <button className="btn primary course-action" onClick={() => change('next')}>
-                    {index === s.queue.length
-                      ? t('Özeti gör', 'View summary')
-                      : t('Devam et', 'Continue')}
-                  </button>
-                </>
-              )}
-            </section>
-          </div>
+          <Question {...{ step, s, lang, send }} advance={() => change('next')} />
           <Sources step={step} lang={lang} />
         </>
       )}
     </article>
+  )
+}
+
+function answerText(step: Step, lang: Lang, input?: string) {
+  switch (step.kind) {
+    case 'type':
+      return input ?? witness(step.target).r.latin
+    case 'assemble':
+      return (input ? Array.from(input, Number) : step.order).map((i) => step.blocks[i]).join(' · ')
+    case 'choice':
+      return step.options[input === undefined ? step.correct : Number(input)][lang]
+    case 'sign':
+      return Array.from(witness(step.target).r.glyph)[
+        input === undefined ? step.correct : Number(input)
+      ]
+  }
+}
+
+function Question({
+  s,
+  step,
+  lang,
+  send,
+  advance,
+  standalone = false,
+}: Local & {
+  s: Session
+  step: Step
+  send: (action: Action) => void
+  advance: () => void
+  standalone?: boolean
+}) {
+  const t = tr(lang)
+  const attempt = s.answers[s.cursor],
+    index = s.cursor + 1
+  const second = continuation.includes(step)
+  const edit = (value: string) => send({ type: 'edit', value })
+  const submit = (value: string) => send({ type: 'answer', value })
+  const pick = (i: number) => submit(String(i))
+  const correct = attempt && match(step, attempt.input)
+  const assembly = step?.kind === 'assemble' ? step : null
+  const assembled = assembly
+    ? Array.from(attempt?.input ?? s.draft, (i) => assembly.blocks[+i]).join(' · ')
+    : ''
+  const submitted = step?.kind === 'type' ? attempt?.input : assembled
+
+  const expected = answerText(step, lang)
+  return (
+    <div className="course-board" key={step.id}>
+      <div className="course-originals">
+        {step.cite === 'pair'
+          ? spellings.map((x) => (
+              <figure className="course-fragment" key={x.after}>
+                <figcaption>
+                  <strong>Kül Tigin · {t('D14', 'E14')}</strong>
+                  <span>{t('Dizgi', 'Typeset')}</span>
+                </figcaption>
+                <div className="course-strip">
+                  <bdi lang="otk" dir="rtl">
+                    {x.glyph}
+                  </bdi>
+                  <span>{attempt ? x.reading : t(x.after + ' sonrası', 'After ' + x.after)}</span>
+                </div>
+              </figure>
+            ))
+          : [step.target, ...(step.pair ? [step.pair] : [])].map((path) => (
+              <Fragment key={path} {...{ path, lang, step, pick, attempt, standalone }} />
+            ))}
+      </div>
+      <section className="course-challenge">
+        <div className="course-kicker">
+          <span>
+            {standalone
+              ? skills[step.skill][lang]
+              : t('Adım', 'Step') + ' ' + index + ' / ' + s.queue.length}
+          </span>
+          <span>{t('Puansız çalışma', 'Ungraded')}</span>
+        </div>
+        <h2>{step.title[lang]}</h2>
+        <p>{step.question[lang]}</p>
+        {step.kind === 'choice' && (
+          <div className="course-choices">
+            {step.options.map((option, i) => (
+              <button
+                key={i}
+                disabled={!!attempt}
+                className={
+                  attempt
+                    ? step.correct === i
+                      ? 'hit'
+                      : i === Number(attempt.input)
+                        ? 'miss'
+                        : ''
+                    : ''
+                }
+                onClick={() => pick(i)}
+              >
+                {option[lang]}
+                {attempt && step.correct === i && <Check size={18} />}
+              </button>
+            ))}
+          </div>
+        )}
+        {assembly && !attempt && (
+          <>
+            <div className="course-assembly" aria-live="polite">
+              <span>{assembled || t('İlk parçayı seç', 'Choose the first piece')}</span>
+              <button
+                aria-label={t('Son parçayı sil', 'Undo last piece')}
+                disabled={!s.draft}
+                onClick={() => edit(s.draft.slice(0, -1))}
+              >
+                <Undo2 size={18} />
+              </button>
+            </div>
+            <div className="course-blocks">
+              {assembly.blocks.map((b, i) => (
+                <button
+                  key={i}
+                  disabled={s.draft.includes(String(i))}
+                  onClick={() => edit(s.draft + i)}
+                >
+                  {b}
+                </button>
+              ))}
+            </div>
+            <button
+              className="btn primary course-action"
+              disabled={s.draft.length !== assembly.blocks.length}
+              onClick={() => submit(s.draft)}
+            >
+              {t('Kontrol et', 'Check')}
+            </button>
+          </>
+        )}
+        {step.kind === 'type' && !attempt && (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault()
+              submit(s.draft)
+            }}
+          >
+            <input
+              aria-label={t('Okuma', 'Reading')}
+              placeholder={t('Latin harfleriyle yaz', 'Type in Latin letters')}
+              autoCapitalize="none"
+              spellCheck={false}
+              autoCorrect="off"
+              maxLength={48}
+              autoComplete="off"
+              value={s.draft}
+              onChange={(e) => edit(e.target.value)}
+            />
+            <small>
+              {second
+                ? t('ğ için g yazabilirsin.', 'Type g for ğ if needed.')
+                : t('ŋ için ng yazabilirsin.', 'Type ng for ŋ if needed.')}
+            </small>
+            <button className="btn primary course-action" disabled={!s.draft.trim()}>
+              {t('Kontrol et', 'Check')}
+            </button>
+          </form>
+        )}
+        {!attempt &&
+          (s.hint ? (
+            <p className="course-hint">
+              <b>{t('İpucu', 'Hint')} · </b>
+              {step.hint[lang]}
+            </p>
+          ) : (
+            <button className="course-hint-btn" onClick={() => send({ type: 'help' })}>
+              <Lightbulb size={17} />
+              {t('İpucu al', 'Show hint')}
+            </button>
+          ))}
+        {attempt && (
+          <>
+            <div className="course-feedback" role="status">
+              <b>
+                {correct ? t('Eşleşti', 'Matched') : t('Birlikte inceleyelim', 'Let’s compare')}
+                {attempt.hint ? ' · ' + t('İpucuyla', 'With a hint') : ''}
+              </b>
+              {submitted && submitted !== expected && (
+                <div>
+                  {t('Yanıtın', 'Your answer')} · <bdi>{submitted}</bdi>
+                </div>
+              )}
+              <div>
+                <strong>{expected}</strong>
+              </div>
+              <p>{step.reason[lang]}</p>
+            </div>
+            <button className="btn primary course-action" onClick={advance}>
+              {standalone
+                ? t('Sonuçlara dön', 'Back to results')
+                : index === s.queue.length
+                  ? t('Özeti gör', 'View summary')
+                  : t('Devam et', 'Continue')}
+            </button>
+          </>
+        )}
+      </section>
+    </div>
+  )
+}
+
+export type DrillId = 'start' | 'ruler' | 'supply' | 'phrase'
+// Standalone review borrows the same question and feedback, with no storage effects.
+export function SkillReview({ lang, id, onClose }: Local & { id: DrillId; onClose: () => void }) {
+  const step = byId(id),
+    dialog = useRef<HTMLDialogElement>(null)
+  const [s, send] = useReducer(courseReducer, step, (x) => startCourse([x]))
+  useEffect(() => {
+    dialog.current?.showModal()
+  }, [])
+  const close = () => dialog.current?.close()
+  return (
+    <dialog
+      aria-label={step.title[lang]}
+      className="course skill-review"
+      ref={dialog}
+      onClose={onClose}
+    >
+      <button className="course-deep return-report" onClick={close}>
+        {tr(lang)('Sonuçlara dön', 'Back to results')}
+      </button>
+      <Question {...{ s, lang, step, send }} standalone advance={close} />
+      <Sources step={step} lang={lang} />
+    </dialog>
   )
 }

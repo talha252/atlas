@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { samples, verdict } from '../src/independentData.ts'
 import {
   evidence,
+  studyTarget,
   update,
   begin,
   restore,
@@ -173,4 +174,18 @@ test('skill export includes only submitted occurrences and never promotes retrie
   assert.equal(evidence(second).passages[1].first.skills.meaning.matched, true)
   const seen = finish(submit(start(update(begin(), { type: 'familiar' }))))
   assert.equal(evidence(seen).passages[0].first.unaidedFirst, false)
+})
+
+test('Practice resumes a draft ahead of the delayed passage and opens it only when due', () => {
+  const first = finish(submit(start(begin())))
+  assert.equal(studyTarget(first, at + week - 1), 0)
+  assert.equal(studyTarget(first, at + week), 1)
+  const retry = update(first, { type: 'retry' })
+  assert.equal(studyTarget(retry, at + week), 0)
+  const second = open(first, at + week)
+  assert.equal(studyTarget(open(second, at + week, 0), at + week), 1)
+  const both = finish(submit(start(second)), at + week)
+  const retry2 = update(both, { type: 'retry' })
+  assert.equal(studyTarget(open(retry2, at + week, 0), at + week), 1)
+  assert.equal(studyTarget(open(both, at + week, 0), at + week), 0)
 })

@@ -5,6 +5,7 @@ import { readingUrl } from '../src/facsimiles.ts'
 import {
   plateStrip,
   stripPlace,
+  stripViewport,
   stripUrl,
   parallels,
   transcription,
@@ -99,4 +100,32 @@ test('repeated words keep separate occurrences and never match a partial spellin
   assert.deepEqual(matches(third.words[5]), ['orkhon-e3/were-1'])
   assert.deepEqual(matches(fourth.words[1]), ['orkhon-e5/became'])
   assert.deepEqual(matches(fifth.words[2]), ['orkhon-e4/became'])
+})
+
+test('narrow and wide viewports fit every word and zoom to each attested sign boundary', () => {
+  for (const line of lines)
+    for (const layer of line.plates.keys()) {
+      const strip = plateStrip(line, layer)
+      for (const available of [252, 280, 294, 317, 331, 359, 510, 740, 921, 1080])
+        for (const [index, b] of strip.boxes.entries()) {
+          const fit = stripViewport(strip, index, -1, available, false)
+          assert.ok((b.x - strip.x) * fit.scale >= fit.left - 0.01)
+          assert.ok((b.x - strip.x + b.width) * fit.scale <= fit.left + available + 0.01)
+          for (const part of b.signs) {
+            const v = stripViewport(strip, index, part.index, available, true)
+            assert.ok(v.scale > fit.scale && v.left >= 0 && v.left + available <= v.width + 0.01)
+            const relative = (b.x - strip.x) * v.scale - v.left
+            assert.ok((b.y - strip.y) * v.scale >= v.top - 0.01)
+            assert.ok((b.y - strip.y + b.height) * v.scale <= v.top + v.height + 0.01)
+            assert.ok(v.anchor - v.left >= 0 && v.anchor - v.left <= available)
+            if (!part.bounds) {
+              assert.equal(v.left, stripViewport(strip, index, -1, available, true).left)
+            } else {
+              const a = relative + ((b.width * parseFloat(part.bounds.left)) / 100) * v.scale
+              const z = a + ((b.width * parseFloat(part.bounds.width)) / 100) * v.scale
+              assert.ok(a >= -0.01 && z <= available + 0.01)
+            }
+          }
+        }
+    }
 })

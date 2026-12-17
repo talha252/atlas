@@ -93,3 +93,39 @@ export function plateStrip(line: Line, layer: number) {
     })),
   }
 }
+
+// One scale for the entire impression. Crop only unused margins on narrow screens.
+// A missing sign boundary falls back to the word, never an invented division.
+export function stripViewport(
+  strip: ReturnType<typeof plateStrip>,
+  index: number,
+  sign: number,
+  available: number,
+  close: boolean,
+) {
+  const { boxes, width, height, x, y } = strip
+  const active = boxes[index]
+  const widest = Math.max(...boxes.map((b) => b.width))
+  const base = Math.max(
+    available / width,
+    Math.min(Math.max(1, available - 26) / widest, (150 + available * 0.085) / height),
+  )
+  const scale = base * (close ? 1.75 : 1)
+  const bounds = active.signs[sign]?.bounds
+  const offset = bounds ? (parseFloat(bounds.left) + parseFloat(bounds.width) / 2) / 100 : 0.5
+  const anchor = (active.x - x + active.width * offset) * scale
+  const focus = close ? anchor : (active.x - x + active.width / 2) * scale
+  const left = Math.max(0, Math.min(width * scale - available, focus - available / 2))
+  const topEdge = Math.min(...boxes.map((b) => b.y)) - y
+  const bottomEdge = Math.max(...boxes.map((b) => b.y + b.height)) - y
+  const crop =
+    available <= 760 ? Math.max(0, Math.min(topEdge, height - bottomEdge) - 10 / scale) : 0
+  return {
+    width: width * scale,
+    height: (height - crop * 2) * scale,
+    top: crop * scale,
+    left,
+    anchor,
+    scale,
+  }
+}
