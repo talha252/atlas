@@ -16,6 +16,7 @@ coverage/
 # Study materials kept outside the source repository
 /public/birmingham*.webp
 /public/taha*.webp
+/public/irk.webp
 *.bundle
 *.zip
 *.tar.gz

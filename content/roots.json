@@ -1,0 +1,576 @@
+{
+  "version": "0.2.0",
+  "sources": {
+    "habash": {
+      "label": "Nizar Habash · AMTA 2012",
+      "locator": "Derivational morphology · 37–38",
+      "family": "HABASH",
+      "url": "https://aclanthology.org/www.mt-archive.info/10/AMTA-2012-Habash-ppt.pdf#page=21"
+    },
+    "tdkKitap": {
+      "label": "Türk Dil Kurumu",
+      "locator": "Güncel Türkçe Sözlük · kitap",
+      "family": "TDK",
+      "url": "https://sozluk.gov.tr/gts?ara=kitap"
+    },
+    "tdkKatip": {
+      "label": "Türk Dil Kurumu",
+      "locator": "Güncel Türkçe Sözlük · kâtip",
+      "family": "TDK",
+      "url": "https://sozluk.gov.tr/?ara=katip"
+    },
+    "tdkMektup": {
+      "label": "Türk Dil Kurumu",
+      "locator": "Güncel Türkçe Sözlük · mektup",
+      "family": "TDK",
+      "url": "https://sozluk.gov.tr/kelime/mektup"
+    },
+    "orthography": {
+      "label": "Türk Dil Kurumu",
+      "locator": "Ünsüzlerin Nitelikleri · kitap / kitabı",
+      "family": "TDK",
+      "url": "https://tdk.gov.tr/icerik/yazim-kurallari/unsuzlerin-nitelikleri/"
+    },
+    "esther": {
+      "label": "Mechon Mamre",
+      "locator": "Esther 4:8 · כְּתָב",
+      "family": "MECHON",
+      "url": "https://mechon-mamre.org/p/pt/pt3304.htm#8"
+    },
+    "daniel": {
+      "label": "Mechon Mamre",
+      "locator": "Daniel 5:8 · כְּתָבָא",
+      "family": "MECHON",
+      "url": "https://mechon-mamre.org/p/pt/pt3405.htm#8"
+    },
+    "kogan": {
+      "label": "Leonid Kogan · 2015",
+      "locator": "Genealogical Classification of Semitic · §17, p. 176",
+      "family": "KOGAN",
+      "url": "https://iocs.hse.ru/mirror/pubs/share/373094015.pdf#page=176"
+    },
+    "bdb": {
+      "label": "Brown–Driver–Briggs",
+      "locator": "Biblical Aramaic · 3792 · כְּתָב",
+      "family": "BDB",
+      "url": "https://biblehub.com/bdb/3792.htm"
+    },
+    "tdvLetter": {
+      "label": "TDV İslâm Ansiklopedisi",
+      "locator": "Mektup · I",
+      "family": "TDV",
+      "url": "https://islamansiklopedisi.org.tr/mektup"
+    },
+    "tdvBook": {
+      "label": "TDV İslâm Ansiklopedisi",
+      "locator": "Kitap · I",
+      "family": "TDV",
+      "url": "https://islamansiklopedisi.org.tr/kitap"
+    }
+  },
+  "words": [
+    {
+      "id": "root",
+      "latin": "K–T–B",
+      "glyph": "ك ت ب",
+      "lang": "root",
+      "gloss": {
+        "tr": "yazı, yazmak",
+        "en": "writing, to write"
+      },
+      "aliases": [
+        "ktb",
+        "كتب",
+        "kök",
+        "root"
+      ],
+      "suffix": ""
+    },
+    {
+      "id": "maktab",
+      "latin": "maktab",
+      "glyph": "مَكْتَب",
+      "lang": "ar",
+      "gloss": {
+        "tr": "büro, tarihî anlamıyla okul",
+        "en": "office, historically also school"
+      },
+      "aliases": [
+        "مكتب",
+        "mafʿal"
+      ],
+      "suffix": ""
+    },
+    {
+      "id": "kitab",
+      "latin": "kitāb",
+      "glyph": "كِتَاب",
+      "lang": "ar",
+      "gloss": {
+        "tr": "kitap",
+        "en": "book"
+      },
+      "aliases": [
+        "كتاب",
+        "fiʿāl"
+      ],
+      "suffix": ""
+    },
+    {
+      "id": "katib",
+      "latin": "kātib",
+      "glyph": "كَاتِب",
+      "lang": "ar",
+      "gloss": {
+        "tr": "yazan kişi",
+        "en": "writer, scribe"
+      },
+      "aliases": [
+        "كاتب",
+        "fāʿil"
+      ],
+      "suffix": ""
+    },
+    {
+      "id": "maktub",
+      "latin": "maktūb",
+      "glyph": "مَكْتُوب",
+      "lang": "ar",
+      "gloss": {
+        "tr": "yazılmış, mektup",
+        "en": "written, letter"
+      },
+      "aliases": [
+        "مكتوب",
+        "mafʿūl"
+      ],
+      "suffix": ""
+    },
+    {
+      "id": "mektep",
+      "latin": "mektep",
+      "glyph": "",
+      "lang": "tr",
+      "gloss": {
+        "tr": "okul",
+        "en": "school"
+      },
+      "aliases": [],
+      "suffix": "mektebi"
+    },
+    {
+      "id": "kitap",
+      "latin": "kitap",
+      "glyph": "",
+      "lang": "tr",
+      "gloss": {
+        "tr": "kitap",
+        "en": "book"
+      },
+      "aliases": [],
+      "suffix": "kitabı"
+    },
+    {
+      "id": "katip",
+      "latin": "kâtip",
+      "glyph": "",
+      "lang": "tr",
+      "gloss": {
+        "tr": "yazman",
+        "en": "clerk"
+      },
+      "aliases": [],
+      "suffix": "kâtibi"
+    },
+    {
+      "id": "mektup",
+      "latin": "mektup",
+      "glyph": "",
+      "lang": "tr",
+      "gloss": {
+        "tr": "mektup",
+        "en": "letter"
+      },
+      "aliases": [],
+      "suffix": "mektubu"
+    },
+    {
+      "id": "letters",
+      "latin": "K–T–B",
+      "glyph": "",
+      "lang": "compare",
+      "gloss": {
+        "tr": "üç ortak ünsüz",
+        "en": "three shared consonants"
+      },
+      "aliases": [
+        "Semitic",
+        "Sami"
+      ],
+      "suffix": ""
+    },
+    {
+      "id": "arabic",
+      "latin": "kitāb",
+      "glyph": "كِتَاب",
+      "lang": "ar",
+      "gloss": {
+        "tr": "kitap",
+        "en": "book"
+      },
+      "aliases": [],
+      "suffix": ""
+    },
+    {
+      "id": "ketav",
+      "latin": "kəṯāḇ",
+      "glyph": "כְּתָב",
+      "lang": "he",
+      "gloss": {
+        "tr": "fermanın metni",
+        "en": "text of the decree"
+      },
+      "aliases": [
+        "ketav",
+        "ktav",
+        "Esther 4:8",
+        "Ester 4:8",
+        "כתב",
+        "İbranice",
+        "Hebrew"
+      ],
+      "suffix": ""
+    },
+    {
+      "id": "ktaba",
+      "latin": "kəṯāḇā",
+      "glyph": "כְּתָבָא",
+      "lang": "arc",
+      "gloss": {
+        "tr": "duvardaki yazı",
+        "en": "writing on the wall"
+      },
+      "aliases": [
+        "ktābā",
+        "ketava",
+        "ktaba",
+        "Daniel 5:8",
+        "Danyal 5:8",
+        "כתבא",
+        "Aramice",
+        "Aramaic"
+      ],
+      "suffix": ""
+    },
+    {
+      "id": "lemma",
+      "latin": "kitāb",
+      "glyph": "كِتَاب",
+      "lang": "ar",
+      "gloss": {
+        "tr": "sözlük biçimi",
+        "en": "dictionary form"
+      },
+      "aliases": [],
+      "suffix": ""
+    },
+    {
+      "id": "kitabi",
+      "latin": "kitābi",
+      "glyph": "كِتَابِ",
+      "lang": "ar",
+      "gloss": {
+        "tr": "kitap, mecrur",
+        "en": "book, genitive"
+      },
+      "aliases": [
+        "kitabi",
+        "18:27:6"
+      ],
+      "suffix": ""
+    },
+    {
+      "id": "kahf",
+      "latin": "18:27",
+      "glyph": "",
+      "lang": "verse",
+      "gloss": {
+        "tr": "Kehf, 6. sözcük",
+        "en": "Al-Kahf, word 6"
+      },
+      "aliases": [
+        "Kehf",
+        "Al-Kahf"
+      ],
+      "suffix": ""
+    },
+    {
+      "id": "mekteb",
+      "latin": "mekteb",
+      "glyph": "مكتب",
+      "lang": "ota",
+      "gloss": {
+        "tr": "okul",
+        "en": "school"
+      },
+      "aliases": [
+        "Ottoman",
+        "Osmanlı"
+      ],
+      "suffix": ""
+    },
+    {
+      "id": "redhouse",
+      "latin": "Redhouse",
+      "glyph": "",
+      "lang": "book",
+      "gloss": {
+        "tr": "1890 sözlüğü",
+        "en": "1890 lexicon"
+      },
+      "aliases": [
+        "1890"
+      ],
+      "suffix": ""
+    },
+    {
+      "id": "istanbul",
+      "latin": "İstanbul",
+      "glyph": "",
+      "lang": "city",
+      "gloss": {
+        "tr": "yayım yeri",
+        "en": "publication city"
+      },
+      "aliases": [
+        "Istanbul"
+      ],
+      "suffix": ""
+    }
+  ],
+  "links": [
+    {
+      "id": "C-011",
+      "view": "loans",
+      "from": "root",
+      "to": "maktab",
+      "type": "formation",
+      "refs": [
+        "habash",
+        "tdv"
+      ],
+      "explanation": {
+        "tr": "K, T ve B’yi ma– ile başlayan bir yer kalıbına yerleştir. Maktab, yazı yazılan yerle ilgilidir. Bugün büro anlamında da kullanılır.",
+        "en": "Fit K, T and B into a place pattern beginning with ma–. Maktab names a place associated with writing. It can mean an office today."
+      }
+    },
+    {
+      "id": "C-012",
+      "view": "loans",
+      "from": "root",
+      "to": "kitab",
+      "type": "formation",
+      "refs": [
+        "tdvBook",
+        "ktb"
+      ],
+      "explanation": {
+        "tr": "Kitāb içindeki uzun ā sesine dikkat et. Üç kök ünsüzünün sırası aynı kalır. Buradaki isim bir kitabı ifade eder.",
+        "en": "Notice the long ā in kitāb. The three consonants keep their order. Here the noun refers to a book."
+      }
+    },
+    {
+      "id": "C-013",
+      "view": "loans",
+      "from": "root",
+      "to": "katib",
+      "type": "formation",
+      "refs": [
+        "ktb",
+        "habash"
+      ],
+      "explanation": {
+        "tr": "Kātib, yazma işini yapan kişidir. Bu kalıba ism-i fâil denir. İlk ünsüzden sonraki uzun ā sesini kitāb ile karşılaştır.",
+        "en": "Kātib is the person doing the writing. This is an active participle. Compare the position of the long ā with kitāb."
+      }
+    },
+    {
+      "id": "C-014",
+      "view": "loans",
+      "from": "root",
+      "to": "maktub",
+      "type": "formation",
+      "refs": [
+        "ktb",
+        "tdvLetter",
+        "habash"
+      ],
+      "explanation": {
+        "tr": "Maktūb, yazılmış olanı anlatan bir ism-i mef‘uldür. İsim olarak birine gönderilen yazıyı, yani mektubu da anlatır.",
+        "en": "Maktūb is a passive participle meaning “written”. As a noun, it can also refer to a letter sent to someone."
+      }
+    },
+    {
+      "id": "C-026",
+      "view": "loans",
+      "from": "maktab",
+      "to": "mektep",
+      "type": "loan",
+      "refs": [
+        "tdk",
+        "tdv"
+      ],
+      "explanation": {
+        "tr": "Türkçe mektep, Arapça maktab sözcüğünün okul anlamını taşır. Sözlük kökeni destekler. Sözcüğün ne zaman ve hangi yoldan geçtiğini bu kayıttan öğrenemeyiz.",
+        "en": "Turkish mektep preserves the school sense of Arabic maktab. The dictionary supports the origin. The date and route of transmission remain open."
+      }
+    },
+    {
+      "id": "C-027",
+      "view": "loans",
+      "from": "kitab",
+      "to": "kitap",
+      "type": "loan",
+      "refs": [
+        "tdkKitap"
+      ],
+      "explanation": {
+        "tr": "Türkçe, Arapçadan kitāb sözcüğünü aldı. Sondaki b, Türkçe yalın biçimde p olur. Kitap ile mektep arasındaki bağ Arapça köke uzanır.",
+        "en": "Turkish borrowed the Arabic word kitāb. The final b appears as p in kitap. The connection between kitap and mektep goes back to the Arabic root."
+      }
+    },
+    {
+      "id": "C-028",
+      "view": "loans",
+      "from": "katib",
+      "to": "katip",
+      "type": "loan",
+      "refs": [
+        "tdkKatip"
+      ],
+      "explanation": {
+        "tr": "Türkçede kâtip, yazı işleriyle uğraşan kişidir. Arapça kātib sözcüğündeki uzun ilk ünlünün Türkçe yazımdaki izine bak.",
+        "en": "In Turkish a kâtip is a clerk. Notice how the spelling of the first vowel reflects the long vowel in Arabic kātib."
+      }
+    },
+    {
+      "id": "C-029",
+      "view": "loans",
+      "from": "maktub",
+      "to": "mektup",
+      "type": "loan",
+      "refs": [
+        "tdkMektup",
+        "tdvLetter"
+      ],
+      "explanation": {
+        "tr": "Arapça maktūb, “yazılmış” anlamının yanında mektup anlamında da kullanılır. Türkçe mektup bu ikinci anlamı taşır.",
+        "en": "Arabic maktūb can mean both “written” and “a letter”. Turkish mektup carries the second sense."
+      }
+    },
+    {
+      "id": "C-030",
+      "view": "compare",
+      "from": "letters",
+      "to": "arabic",
+      "type": "comparison",
+      "refs": [
+        "kogan",
+        "ktb"
+      ],
+      "explanation": {
+        "tr": "Arapça kitāb sözcüğünde kök ünsüzleri ك، ت، ب biçiminde yazılır. Harfleri sağdan sola izle. Uzun ā sözcüğün kalıbına aittir.",
+        "en": "In Arabic kitāb, follow ك, ت, ب from right to left. The long ā belongs to the word pattern."
+      }
+    },
+    {
+      "id": "C-031",
+      "view": "compare",
+      "from": "letters",
+      "to": "ketav",
+      "type": "comparison",
+      "refs": [
+        "esther",
+        "kogan"
+      ],
+      "explanation": {
+        "tr": "Ester 4:8’de bu sözcük bir fermanın metnini anlatır. Kök harfleri כ, ת, ב. Çevriyazıdaki ṯ ve ḇ bu örnekteki ses değerlerini ayırt eder.",
+        "en": "In Esther 4:8 this word refers to the text of a decree. Its root letters are כ, ת, ב. The signs ṯ and ḇ distinguish their sound values here."
+      }
+    },
+    {
+      "id": "C-032",
+      "view": "compare",
+      "from": "letters",
+      "to": "ktaba",
+      "type": "comparison",
+      "refs": [
+        "daniel",
+        "bdb",
+        "kogan"
+      ],
+      "explanation": {
+        "tr": "Danyal 5:8’de bilginler duvardaki yazıyı okuyamaz. Kök harfleri כ, ת, ב. Sondaki א, Aramicedeki -ā ekinin yazımında yer alır.",
+        "en": "In Daniel 5:8 the wise men cannot read the writing on the wall. Find כ, ת, ב. The final א belongs to the spelling of the Aramaic ending -ā."
+      }
+    },
+    {
+      "id": "C-033",
+      "view": "records",
+      "from": "lemma",
+      "to": "kitabi",
+      "type": "inflection",
+      "refs": [
+        "corpus",
+        "ktb"
+      ],
+      "explanation": {
+        "tr": "Kitāb, bu ayette min edatından sonra kitābi biçiminde okunur. Sondaki kısa i bir hâl işaretidir. Kök ünsüzleri değişmez.",
+        "en": "After the preposition min in this verse, kitāb is read kitābi. The short final i marks the genitive. The root consonants stay the same."
+      }
+    },
+    {
+      "id": "C-034",
+      "view": "records",
+      "from": "kitabi",
+      "to": "kahf",
+      "type": "attestation",
+      "refs": [
+        "corpus",
+        "parchment"
+      ],
+      "explanation": {
+        "tr": "Kehf 18:27’nin altıncı sözcüğünü dilbilgisi derleminden okuyoruz. Birmingham kataloğu bu pasajı kapsar. Yazmadaki harfler burada tek tek karşılaştırılmadı.",
+        "en": "The corpus gives word six of Al-Kahf 18:27. The Birmingham catalogue covers this passage. The manuscript lettering has yet to be checked sign by sign."
+      }
+    },
+    {
+      "id": "C-025",
+      "view": "records",
+      "from": "mekteb",
+      "to": "redhouse",
+      "type": "attestation",
+      "refs": [
+        "redhouse"
+      ],
+      "explanation": {
+        "tr": "Redhouse sözlüğünün çevrimiçi aktarımında Osmanlı Türkçesi mekteb maddesi yer alır. Basılı sözlük ve bu aktarım tek bir kaynak ailesidir.",
+        "en": "The online reproduction of Redhouse records Ottoman Turkish mekteb. The book and its reproduction count as one source family."
+      }
+    },
+    {
+      "id": "C-035",
+      "view": "records",
+      "from": "redhouse",
+      "to": "istanbul",
+      "type": "publication",
+      "refs": [
+        "redhouse"
+      ],
+      "explanation": {
+        "tr": "İstanbul, sözlüğün 1890’da yayımlandığı şehirdir. Bu bilgi, sözcüğün ilk kez nerede veya ne zaman kullanıldığını göstermez.",
+        "en": "İstanbul is where the lexicon was published in 1890. Its imprint cannot establish the word’s first use in time or place."
+      }
+    }
+  ]
+}

@@ -1,0 +1,797 @@
+{
+  "version": "0.1.0",
+  "sources": {
+    "oxford": {
+      "url": "https://etcsl.orinst.ox.ac.uk/section1/c1811.htm",
+      "label": "Oxford · ETCSL",
+      "locator": "Gilgamesh and Aga · 1.8.1.1 · 2, 8",
+      "family": "ETCSL"
+    },
+    "english": {
+      "url": "https://etcsl.orinst.ox.ac.uk/section1/tr1811.htm",
+      "label": "Oxford · ETCSL",
+      "locator": "Gilgamesh and Aga · English, 1–8",
+      "family": "ETCSL"
+    },
+    "grammar": {
+      "url": "https://etcsl.orinst.ox.ac.uk/edition2/language.php",
+      "label": "Oxford · ETCSL",
+      "locator": "Sumerian language · cases",
+      "family": "ETCSL"
+    },
+    "date": {
+      "url": "https://cdli.earth/search?all_composite_no=Q000361&limit=25",
+      "label": "CDLI · Q000361",
+      "locator": "Old Babylonian · Gilgamesh and Aga",
+      "family": "CDLI"
+    },
+    "places": {
+      "url": "https://pleiades.stoa.org/news/blog/the-ancient-near-east-in-pleiades",
+      "label": "Pleiades",
+      "locator": "The Ancient Near East · Kish, Uruk",
+      "family": "PLEIADES"
+    },
+    "royal": {
+      "url": "https://orkhonvalley.gov.mn/Immovable/4",
+      "label": "Orkhon Valley",
+      "locator": "Khöshöö Tsaidam · Kül Tigin",
+      "family": "ORHON",
+      "year": 732
+    },
+    "runes": {
+      "url": "https://www.turkbitig.com/kultigin.html",
+      "label": "Türk Bitig",
+      "locator": "Kültiğin Anıtı · D1 / E1",
+      "family": "BITIG"
+    },
+    "uni": {
+      "url": "https://www.unicode.org/charts/PDF/U10C00.pdf",
+      "label": "Unicode",
+      "locator": "U+10C00 · Old Turkic",
+      "family": "UNICODE"
+    },
+    "ktb": {
+      "url": "https://corpus.quran.com/qurandictionary.jsp?q=ktb",
+      "label": "Quranic Arabic Corpus",
+      "locator": "K–T–B · ك ت ب",
+      "family": "LEEDS"
+    },
+    "corpus": {
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=%2818%3A27%3A6%29",
+      "label": "Quranic Arabic Corpus",
+      "locator": "18:27 · token 6 · kitābi",
+      "family": "LEEDS"
+    },
+    "parchment": {
+      "url": "https://www.birmingham.ac.uk/facilities/cadbury/birmingham-quran-mingana-collection/birmingham-quran/faqs",
+      "label": "University of Birmingham",
+      "locator": "Mingana Islamic Arabic 1572a · FAQ",
+      "family": "BIRMINGHAM"
+    },
+    "redhouse": {
+      "url": "https://kelime.com/kelime/mekteb/6333548f101dea5b8e1005ab-000000000000000000000000/os/tumu/red",
+      "label": "J. W. Redhouse · 1890",
+      "locator": "Mekteb · İstanbul · Kelime.com",
+      "family": "REDHOUSE-1890",
+      "year": 1890
+    },
+    "tdk": {
+      "url": "https://sozluk.gov.tr/gts?ara=mektep",
+      "label": "Türk Dil Kurumu",
+      "locator": "Güncel Türkçe Sözlük · mektep",
+      "family": "TDK"
+    },
+    "tdv": {
+      "url": "https://islamansiklopedisi.org.tr/mektep",
+      "label": "TDV İslâm Ansiklopedisi",
+      "locator": "Mektep · Nebi Bozkurt",
+      "family": "TDV"
+    },
+    "uniKi": {
+      "url": "https://www.unicode.org/charts/PDF/Unicode-16.0/U160-12000.pdf#page=9",
+      "label": "Unicode · Cuneiform",
+      "locator": "U+121A0 · CUNEIFORM SIGN KI",
+      "family": "UNICODE"
+    }
+  },
+  "cases": [
+    {
+      "id": "aga",
+      "language": {
+        "tr": "Sümerce",
+        "en": "Sumerian"
+      },
+      "title": {
+        "tr": "Gılgamış ve Aga",
+        "en": "Gilgamesh and Aga"
+      },
+      "date": {
+        "tr": "MÖ 1900–1600",
+        "en": "1900–1600 BCE"
+      },
+      "description": {
+        "tr": "Bir Sümer şiirinin izinde, Kiş’ten Uruk’a giden elçilerin yolunu iki ekle çöz.",
+        "en": "Follow the messengers from Kish to Uruk through two endings in a Sumerian poem."
+      },
+      "keywords": [
+        "Kiş",
+        "Kish",
+        "Uruk",
+        "Unug",
+        "kiš",
+        "gılgamış",
+        "gilgamesh",
+        "sümer",
+        "sumerian",
+        "çivi yazısı",
+        "cuneiform",
+        "aga",
+        "𒆠",
+        "KI",
+        "CUNEIFORM SIGN KI"
+      ],
+      "art": "clay",
+      "minutes": 5,
+      "kind": "text",
+      "year": null,
+      "places": [
+        "kish",
+        "uruk"
+      ],
+      "refs": [
+        "oxford",
+        "english",
+        "grammar",
+        "date",
+        "places",
+        "uniKi"
+      ],
+      "locator": {
+        "tr": "ETCSL 1.8.1.1 · 2. satırdan seçmeler",
+        "en": "ETCSL 1.8.1.1 · Selections from line 2"
+      },
+      "context": {
+        "tr": "Aga’nın elçileri Gılgamış’a gider. Şiirin iki yer adını incele. Tarih aralığı Eski Babil dönemine ait kopyalarla ilgilidir. Anlatıdaki yolculuğu tarihlemez.",
+        "en": "Aga’s messengers go to Gilgamesh. Inspect the two place names. The displayed range describes Old Babylonian copies. The journey in the poem has no date here."
+      },
+      "label": {
+        "tr": "Nereden, nereye?",
+        "en": "From where to where?"
+      },
+      "translation": {
+        "tr": "Elçiler Kiş’ten Uruk’a, Gılgamış’ın yanına geldiler.",
+        "en": "The messengers came from Kish to Uruk to see Gilgamesh."
+      },
+      "caution": {
+        "tr": "Editörlerin birleştirdiği metinden iki ifade. Oxford’daki c harfi burada š ile gösteriliyor. Üstteki ki bir yer adını işaretler.",
+        "en": "Two expressions from a composite edition. Oxford’s c appears here as š. The raised ki marks a place name."
+      },
+      "tokens": [
+        {
+          "glyph": "kišᵏⁱ-ta",
+          "reading": "kiš + ta",
+          "name": "kicᵏⁱ-ta",
+          "gloss": {
+            "tr": "Kiş’ten",
+            "en": "From Kish"
+          },
+          "info": {
+            "tr": "-ta ayrılma bildirir. Türkçede “Kiş’ten” derken kullandığımız -ten aynı işlevi görür.",
+            "en": "The ending -ta marks departure. Compare Turkish -ten in Kiş’ten."
+          },
+          "ref": "oxford"
+        },
+        {
+          "glyph": "unugᵏⁱ-še₃",
+          "reading": "unug + še₃",
+          "name": "unugᵏⁱ-ce₃",
+          "gloss": {
+            "tr": "Uruk’a",
+            "en": "To Uruk"
+          },
+          "info": {
+            "tr": "Unug, Uruk kentinin Sümerce adıdır. -še₃ yönelme bildirir. Alttaki 3 sesin parçası değildir.",
+            "en": "Unug is the Sumerian name of Uruk. The ending -še₃ indicates direction. The subscript 3 is an editorial index."
+          },
+          "ref": "oxford"
+        }
+      ],
+      "checks": [
+        {
+          "question": {
+            "tr": "Elçilerin yola çıktığı yeri hangi ifade gösteriyor?",
+            "en": "Which phrase shows the point of departure?"
+          },
+          "choices": [
+            {
+              "tr": "unugᵏⁱ-še₃",
+              "en": "unugᵏⁱ-še₃"
+            },
+            {
+              "tr": "kišᵏⁱ-ta",
+              "en": "kišᵏⁱ-ta"
+            }
+          ],
+          "correct": 1,
+          "explanation": {
+            "tr": "Burada -ta elçilerin Kiş’ten çıktığını gösterir.",
+            "en": "Here -ta signals that they left Kish."
+          },
+          "ref": "oxford",
+          "hint": {
+            "tr": "Yer adından sonraki eke bak. Türkçede “nereden?” sorusuna hangi ekle yanıt verirsin?",
+            "en": "Look past the city name. Which ending answers “from where?”"
+          }
+        },
+        {
+          "question": {
+            "tr": "8. satırdaki kišᵏⁱ-še₃ ifadesinde ne değişti?",
+            "en": "What changed in kišᵏⁱ-še₃ on line 8?"
+          },
+          "choices": [
+            {
+              "tr": "Kiş artık yönelme eki alıyor.",
+              "en": "Kish now takes the directional ending."
+            },
+            {
+              "tr": "Yer adı Uruk oldu.",
+              "en": "The name changed to Uruk."
+            },
+            {
+              "tr": "Elçilerin döndüğü kanıtlandı.",
+              "en": "It proves the envoys returned."
+            }
+          ],
+          "correct": 0,
+          "explanation": {
+            "tr": "Yer aynı, ek farklı. -še₃ yönelme bildirir. Tek başına bir dönüş yolculuğunu kanıtlamaz.",
+            "en": "Same place, different ending. The directional ending alone cannot establish a return trip."
+          },
+          "ref": "oxford",
+          "hint": {
+            "tr": "İkinci satırdaki Kiş ile karşılaştır. Adı ve eki ayrı ayrı kontrol et.",
+            "en": "Compare it with Kish in line 2. Check the name and the ending separately."
+          }
+        }
+      ],
+      "sign": {
+        "glyph": "𒆠",
+        "name": "CUNEIFORM SIGN KI",
+        "ref": "uniKi",
+        "info": {
+          "tr": "İki şehir adındaki küçük ᵏⁱ işaretini bul. Çivi yazısında KI burada bir yer adını belirtir. Üst simge, editörün bu işlevi gösterme yoludur.",
+          "en": "Find the raised ᵏⁱ after both city names. The cuneiform sign KI marks a place name here. Editors use superscript to show that function."
+        }
+      },
+      "guided": false
+    },
+    {
+      "id": "kitabi",
+      "language": {
+        "tr": "Arapça",
+        "en": "Arabic"
+      },
+      "title": {
+        "tr": "Kitaptan parşömene",
+        "en": "From word to parchment"
+      },
+      "date": {
+        "tr": "MS 568–645",
+        "en": "568–645 CE"
+      },
+      "description": {
+        "tr": "Kehf suresindeki bir sözcüğü Birmingham yazmasıyla karşılaştır.",
+        "en": "Connect a word in Sūrat al-Kahf with the Birmingham manuscript."
+      },
+      "keywords": [
+        "kitap",
+        "kitab",
+        "kitāb",
+        "kitabi",
+        "كِتَابِ",
+        "كتب",
+        "maktab",
+        "K-T-B",
+        "Kehf",
+        "parşömen",
+        "Arabic",
+        "Arapça",
+        "Kur’an",
+        "Quran",
+        "18:27",
+        "Birmingham",
+        "Mingana"
+      ],
+      "art": "folio",
+      "kind": "manuscript",
+      "minutes": 4,
+      "year": null,
+      "places": [
+        "birmingham"
+      ],
+      "refs": [
+        "corpus",
+        "ktb",
+        "parchment"
+      ],
+      "locator": {
+        "tr": "Kehf · 18:27 · 6. sözcük",
+        "en": "Al-Kahf · 18:27 · Word 6"
+      },
+      "context": {
+        "tr": "Birmingham’daki Mingana 1572a yazması Kehf 17–31’i içerir. Aşağıdaki okuma, dilbilgisi incelemesi için harekelenmiş bir örnektir.",
+        "en": "Birmingham’s Mingana 1572a includes verses 17–31 of Al-Kahf. The word below is vocalized for grammatical study."
+      },
+      "label": {
+        "tr": "Kökü nasıl buluruz?",
+        "en": "How do we find the root?"
+      },
+      "translation": {
+        "tr": "Bu bağlamda “Rabbinin kitabından” ifadesindeki kitap sözcüğü.",
+        "en": "Here the word means “book” in the phrase “from the Book of your Lord”."
+      },
+      "caution": {
+        "tr": "568–645 aralığı %95,4 düzeyinde parşömenin radyokarbon tarihidir. Mürekkebin yaşını veya vahiy tarihini belirlemez. Yazma üzerinde sözcüğün yeri henüz eşleştirilmedi.",
+        "en": "568–645 CE is the reported 95.4% radiocarbon interval for the parchment. The ink and revelation are separate questions. The word has yet to be aligned to the manuscript image."
+      },
+      "tokens": [
+        {
+          "glyph": "كِتَابِ",
+          "reading": "kitābi",
+          "name": "18:27:6",
+          "gloss": {
+            "tr": "kitap",
+            "en": "book"
+          },
+          "info": {
+            "tr": "Son -i, bu bağlamda ismin mecrur olduğunu gösterir. Sözlük biçimi kitāb’dır.",
+            "en": "The final -i marks genitive case in this context. The dictionary form is kitāb."
+          },
+          "ref": "corpus"
+        },
+        {
+          "glyph": "ك ت ب",
+          "reading": "k · t · b",
+          "name": "K–T–B",
+          "gloss": {
+            "tr": "yazmak",
+            "en": "to write"
+          },
+          "info": {
+            "tr": "Kâf, tâ ve bâ yazma kavramıyla ilişkili kök ünsüzleridir. Kitāb ve maktab aynı kökten türemiş farklı sözcüklerdir.",
+            "en": "Kāf, tā and bā are root consonants associated with writing. Kitāb and maktab are different formations from this root."
+          },
+          "ref": "ktb"
+        }
+      ],
+      "checks": [
+        {
+          "question": {
+            "tr": "Kitābi sözcüğünün kök ünsüzleri hangileri?",
+            "en": "Which consonants form the root of kitābi?"
+          },
+          "choices": [
+            {
+              "tr": "K–T–B",
+              "en": "K–T–B"
+            },
+            {
+              "tr": "K–B–R",
+              "en": "K–B–R"
+            },
+            {
+              "tr": "M–K–T",
+              "en": "M–K–T"
+            }
+          ],
+          "correct": 0,
+          "explanation": {
+            "tr": "Üç kök ünsüzü k, t ve b. Sondaki -i bir hâl ekidir.",
+            "en": "The root consists of k, t and b. The final -i marks case."
+          },
+          "ref": "corpus",
+          "hint": {
+            "tr": "Kısa ünlüleri kaldır. Kātib ile kitāb hangi ünsüzleri paylaşır?",
+            "en": "Set the short vowels aside. Which consonants do kātib and kitāb share?"
+          }
+        },
+        {
+          "question": {
+            "tr": "568–645 tarih aralığı neyi tarihlendiriyor?",
+            "en": "What does the 568–645 interval date?"
+          },
+          "choices": [
+            {
+              "tr": "Vahyi",
+              "en": "Revelation"
+            },
+            {
+              "tr": "Mürekkebi",
+              "en": "Ink"
+            },
+            {
+              "tr": "Parşömeni",
+              "en": "Parchment"
+            }
+          ],
+          "correct": 2,
+          "explanation": {
+            "tr": "Radyokarbon testi yazı malzemesine uygulandı.",
+            "en": "The radiocarbon measurement was made on the parchment."
+          },
+          "ref": "parchment",
+          "hint": {
+            "tr": "Araştırmacıların hangi malzemeden örnek aldığını düşün.",
+            "en": "What material could the researchers have sampled?"
+          }
+        }
+      ],
+      "guided": false
+    },
+    {
+      "id": "tengri",
+      "language": {
+        "tr": "Eski Türkçe",
+        "en": "Old Turkic"
+      },
+      "title": {
+        "tr": "Kül Tigin Yazıtı",
+        "en": "Kül Tigin inscription"
+      },
+      "date": {
+        "tr": "MS 732",
+        "en": "732 CE"
+      },
+      "description": {
+        "tr": "Orhon yazısında täŋri sözcüğünü sağdan sola, işaret işaret oku.",
+        "en": "Decode täŋri from right to left in the Orkhon script."
+      },
+      "keywords": [
+        "Orhon",
+        "Orkhon",
+        "runik",
+        "Göktürk",
+        "Kül Tigin",
+        "Köl Tegin",
+        "D1",
+        "KT E1",
+        "teŋri",
+        "tengri",
+        "täŋri",
+        "tanrı",
+        "Türkçe",
+        "𐱅𐰭𐰼𐰃",
+        "Mongolia"
+      ],
+      "art": "stone",
+      "kind": "inscription",
+      "minutes": 5,
+      "year": 732,
+      "places": [
+        "orkhon"
+      ],
+      "refs": [
+        "runes",
+        "uni",
+        "royal"
+      ],
+      "locator": {
+        "tr": "Kül Tigin · Doğu yüzü · 1. satır",
+        "en": "Kül Tigin · East face · Line 1"
+      },
+      "context": {
+        "tr": "Anıt bugünkü Moğolistan’da, Orhon Vadisi’ndedir. İlk satırdaki kök täŋri ifadesinden bir sözcüğü incele. Sağdaki işaretle başla.",
+        "en": "The memorial stands in the Orkhon Valley in present-day Mongolia. Inspect one word in kök täŋri from the first line. Begin on the right."
+      },
+      "label": {
+        "tr": "Hangi ünlü yazılı?",
+        "en": "Which vowel is written?"
+      },
+      "translation": {
+        "tr": "kök täŋri · mavi gök. Günümüz Türkçesindeki tanrı ile bağlamdaki gök anlamını ayır.",
+        "en": "kök täŋri · blue sky. Compare the contextual sense “sky” with modern Turkish tanrı."
+      },
+      "caution": {
+        "tr": "t(ä)ŋri öğretim amaçlı okuyuştur. Parantez eklenen ünlüyü gösterir. Bağlantıdaki çevriyazı teŋri biçimini kullanır. Unicode görünümü taşın birebir kopyası değildir.",
+        "en": "t(ä)ŋri is a teaching notation. Parentheses mark the supplied vowel. The linked transcription uses teŋri. Unicode glyphs are typeset representations."
+      },
+      "tokens": [
+        {
+          "glyph": "𐱅",
+          "reading": "t²",
+          "name": "OLD TURKIC LETTER ORKHON AET",
+          "gloss": {
+            "tr": "İnce sıradan t",
+            "en": "Front-series t"
+          },
+          "info": {
+            "tr": "Sağdaki ilk işaret. Üstteki 2, ince ünlülü sözcüklerdeki ünsüz dizisini belirtir. İlk ünlü ayrı bir işaretle yazılmamış.",
+            "en": "First sign on the right. The 2 identifies the front-vowel series. The first vowel is supplied in reading."
+          },
+          "ref": "uni"
+        },
+        {
+          "glyph": "𐰭",
+          "reading": "ŋ",
+          "name": "OLD TURKIC LETTER ORKHON ENG",
+          "gloss": {
+            "tr": "Geniz ünsüzü",
+            "en": "Velar nasal"
+          },
+          "info": {
+            "tr": "Tek işaret /ŋ/ sesini verir. İngilizce sing sözcüğünün sonundaki sese benzer.",
+            "en": "One sign for /ŋ/, like the final sound in English sing."
+          },
+          "ref": "uni"
+        },
+        {
+          "glyph": "𐰼",
+          "reading": "r²",
+          "name": "OLD TURKIC LETTER ORKHON AER",
+          "gloss": {
+            "tr": "İnce sıradan r",
+            "en": "Front-series r"
+          },
+          "info": {
+            "tr": "Bu işaret de ince ünlülü dizidendir. Çevriyazıdaki 2 bir okuma işaretidir.",
+            "en": "This consonant also belongs to the front-vowel series. The 2 is a transcription convention."
+          },
+          "ref": "uni"
+        },
+        {
+          "glyph": "𐰃",
+          "reading": "i",
+          "name": "OLD TURKIC LETTER ORKHON I",
+          "gloss": {
+            "tr": "Yazılı ünlü",
+            "en": "Written vowel"
+          },
+          "info": {
+            "tr": "En soldaki son işaret. Bu sözcükte i okunur. İlk ünlünün aksine bu ünlü yazılıdır.",
+            "en": "The final sign sits on the left. Here it is read as i, the vowel explicitly written in this word."
+          },
+          "ref": "uni"
+        }
+      ],
+      "checks": [
+        {
+          "question": {
+            "tr": "Bu sözcüğün ilk işareti hangisi?",
+            "en": "Which sign comes first in this word?"
+          },
+          "choices": [
+            {
+              "tr": "𐰃",
+              "en": "𐰃"
+            },
+            {
+              "tr": "𐰭",
+              "en": "𐰭"
+            },
+            {
+              "tr": "𐱅",
+              "en": "𐱅"
+            }
+          ],
+          "correct": 2,
+          "explanation": {
+            "tr": "Sağdan başla. İlk işaret t².",
+            "en": "Start at the right. The first sign is t²."
+          },
+          "ref": "runes",
+          "hint": {
+            "tr": "Okumaya hangi kenardan başladığını hatırla.",
+            "en": "Remember which edge you start reading from."
+          }
+        },
+        {
+          "question": {
+            "tr": "t(ä)ŋri okumasında hangi ünlü kendi işaretiyle yazılı?",
+            "en": "Which vowel has a sign in t(ä)ŋri?"
+          },
+          "choices": [
+            {
+              "tr": "ä",
+              "en": "ä"
+            },
+            {
+              "tr": "i",
+              "en": "i"
+            },
+            {
+              "tr": "İkisi de",
+              "en": "Both"
+            }
+          ],
+          "correct": 1,
+          "explanation": {
+            "tr": "Son i, 𐰃 işaretiyle gösterilir. Parantezdeki ä okurken tamamlanır.",
+            "en": "The final i is written 𐰃. The ä in parentheses is supplied."
+          },
+          "ref": "runes",
+          "hint": {
+            "tr": "Okunuşta parantez içine alınan sesin işlevini hatırla.",
+            "en": "What do the parentheses in the reading tell you?"
+          }
+        }
+      ],
+      "guided": true
+    },
+    {
+      "id": "mektep",
+      "language": {
+        "tr": "Osmanlı Türkçesi",
+        "en": "Ottoman Turkish"
+      },
+      "title": {
+        "tr": "Mektebin izinde",
+        "en": "Tracing mektep"
+      },
+      "date": {
+        "tr": "1890",
+        "en": "1890"
+      },
+      "description": {
+        "tr": "Mektep sözcüğünün kökünü ve bir İstanbul sözlüğündeki kaydını araştır.",
+        "en": "Explore the Arabic root and a dictionary record published in İstanbul."
+      },
+      "keywords": [
+        "istanbul",
+        "İstanbul",
+        "mekteb",
+        "mektep",
+        "kitap",
+        "katip",
+        "kitāb",
+        "maktab",
+        "okul",
+        "school",
+        "مكتب",
+        "كتب",
+        "k-t-b",
+        "Redhouse",
+        "Ottoman"
+      ],
+      "art": "book",
+      "kind": "lexicon",
+      "minutes": 4,
+      "year": 1890,
+      "places": [
+        "istanbul"
+      ],
+      "refs": [
+        "redhouse",
+        "tdk",
+        "tdv",
+        "ktb"
+      ],
+      "locator": {
+        "tr": "Redhouse · İstanbul · mekteb maddesi",
+        "en": "Redhouse · İstanbul · mekteb entry"
+      },
+      "context": {
+        "tr": "Arapça maktab, Osmanlı Türkçesinde mekteb, günümüz Türkçesinde mektep. Aynı yazımın nasıl farklı okunabildiğini ve bir sözlük tarihinin neyi gösterdiğini incele.",
+        "en": "Arabic maktab, Ottoman mekteb and Turkish mektep. Explore how a spelling can have different readings and what the date of a dictionary tells us."
+      },
+      "label": {
+        "tr": "Bir sözcük, üç biçim",
+        "en": "One word, three forms"
+      },
+      "translation": {
+        "tr": "Mektep, okul anlamında kullanılır. Arapçada da eğitimle ilgili bu anlam belgelenmiştir.",
+        "en": "Mektep means school. This educational sense is also recorded in Arabic."
+      },
+      "caution": {
+        "tr": "Redhouse maddesinin çevrimiçi aktarımı ile basılı sözlük aynı kaynak ailesindedir. İlk kullanımı ve aktarım güzergâhını bu kayıttan çıkaramayız.",
+        "en": "The online reproduction and the printed lexicon belong to one source family. This entry cannot establish the first use or a route between cities."
+      },
+      "tokens": [
+        {
+          "glyph": "مَكْتَب",
+          "reading": "maktab",
+          "name": "K–T–B",
+          "gloss": {
+            "tr": "Arapça",
+            "en": "Arabic"
+          },
+          "info": {
+            "tr": "Yazı yazılan yer anlamıyla ilişkili bir ad. Kitāb ve kātib de aynı kökten ayrı türetimlerdir.",
+            "en": "A noun connected to a place for writing. Kitāb and kātib are separate formations from the same root."
+          },
+          "ref": "tdv"
+        },
+        {
+          "glyph": "مكتب",
+          "reading": "mekteb",
+          "name": "Redhouse · 1890",
+          "gloss": {
+            "tr": "Osmanlı Türkçesi",
+            "en": "Ottoman Turkish"
+          },
+          "info": {
+            "tr": "Redhouse’un İstanbul’da yayımlanan sözlüğündeki madde başı. 1890 yayım yılıdır.",
+            "en": "A headword in the Redhouse lexicon printed in İstanbul. 1890 is the publication year."
+          },
+          "ref": "redhouse"
+        },
+        {
+          "glyph": "mektep",
+          "reading": "mektep",
+          "name": "TDK",
+          "gloss": {
+            "tr": "Türkiye Türkçesi",
+            "en": "Modern Turkish"
+          },
+          "info": {
+            "tr": "Türk Dil Kurumu sözcüğün Arapça kökenini ve okul anlamını kaydeder.",
+            "en": "The Turkish Language Association records Arabic origin and the meaning school."
+          },
+          "ref": "tdk"
+        }
+      ],
+      "checks": [
+        {
+          "question": {
+            "tr": "Bu bağlantılardan hangisi diller arası ödünçlemeyi gösteriyor?",
+            "en": "Which link shows borrowing across languages?"
+          },
+          "choices": [
+            {
+              "tr": "K–T–B / kitāb",
+              "en": "K–T–B / kitāb"
+            },
+            {
+              "tr": "maktab / mektep",
+              "en": "maktab / mektep"
+            },
+            {
+              "tr": "K–T–B / kātib",
+              "en": "K–T–B / kātib"
+            }
+          ],
+          "correct": 1,
+          "explanation": {
+            "tr": "Diğer iki örnek Arapça içindeki türetimlerdir.",
+            "en": "The other two examples are formations within Arabic."
+          },
+          "ref": "tdk",
+          "hint": {
+            "tr": "İki taraftaki dil adlarını karşılaştır.",
+            "en": "Compare the language names on either side."
+          }
+        },
+        {
+          "question": {
+            "tr": "1890 yılı burada neyi gösterir?",
+            "en": "What does 1890 date here?"
+          },
+          "choices": [
+            {
+              "tr": "Sözlüğün basımını",
+              "en": "The publication of the lexicon"
+            },
+            {
+              "tr": "Sözcüğün ilk kullanımını",
+              "en": "The first use of the word"
+            },
+            {
+              "tr": "İstanbul’a gelişini",
+              "en": "Its arrival in İstanbul"
+            }
+          ],
+          "correct": 0,
+          "explanation": {
+            "tr": "Belgeyi tarihleyebiliriz. Ödünçleme tarihi bu kayıtta açık değil.",
+            "en": "We can date the document. The borrowing date remains unknown."
+          },
+          "ref": "redhouse",
+          "hint": {
+            "tr": "Haritadaki İstanbul işaretinin hangi tür kayda dayandığını hatırla.",
+            "en": "What kind of record supports the İstanbul pin?"
+          }
+        }
+      ],
+      "guided": false
+    }
+  ]
+}

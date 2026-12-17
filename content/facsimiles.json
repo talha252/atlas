@@ -1,0 +1,2867 @@
+{
+  "edition": "0.3.0",
+  "names": {
+    "𐱅": "OLD TURKIC LETTER ORKHON AET",
+    "𐰤": "OLD TURKIC LETTER ORKHON AEN",
+    "𐰾": "OLD TURKIC LETTER ORKHON AES",
+    "𐰃": "OLD TURKIC LETTER ORKHON I",
+    "𐰢": "OLD TURKIC LETTER ORKHON EM",
+    "𐰖": "OLD TURKIC LETTER ORKHON AY",
+    "𐰺": "OLD TURKIC LETTER ORKHON AR",
+    "𐰣": "OLD TURKIC LETTER ORKHON AN",
+    "𐰚": "OLD TURKIC LETTER ORKHON AEK",
+    "𐰲": "OLD TURKIC LETTER ORKHON EC",
+    "𐰀": "OLD TURKIC LETTER ORKHON A",
+    "𐰞": "OLD TURKIC LETTER ORKHON AL",
+    "𐱃": "OLD TURKIC LETTER ORKHON AT",
+    "𐰆": "OLD TURKIC LETTER ORKHON O",
+    "𐰓": "OLD TURKIC LETTER ORKHON AED",
+    "𐰏": "OLD TURKIC LETTER ORKHON AEG",
+    "𐰇": "OLD TURKIC LETTER ORKHON OE",
+    "𐰍": "OLD TURKIC LETTER ORKHON AG",
+    "𐰭": "OLD TURKIC LETTER ORKHON ENG",
+    "𐰼": "OLD TURKIC LETTER ORKHON AER",
+    "𒌨": "CUNEIFORM SIGN UR",
+    "𒀭": "CUNEIFORM SIGN AN",
+    "𒈗": "CUNEIFORM SIGN LUGAL",
+    "و": "ARABIC LETTER WAW",
+    "َ": "ARABIC FATHA",
+    "ا": "ARABIC LETTER ALEF",
+    "ت": "ARABIC LETTER TEH",
+    "ْ": "ARABIC SUKUN",
+    "ل": "ARABIC LETTER LAM",
+    "ُ": "ARABIC DAMMA",
+    "م": "ARABIC LETTER MEEM",
+    "أ": "ARABIC LETTER ALEF WITH HAMZA ABOVE",
+    "ح": "ARABIC LETTER HAH",
+    "ِ": "ARABIC KASRA",
+    "ي": "ARABIC LETTER YEH",
+    "إ": "ARABIC LETTER ALEF WITH HAMZA BELOW",
+    "ك": "ARABIC LETTER KAF",
+    "ن": "ARABIC LETTER NOON",
+    "ب": "ARABIC LETTER BEH",
+    "ر": "ARABIC LETTER REH",
+    "ّ": "ARABIC SHADDA",
+    "د": "ARABIC LETTER DAL",
+    "ه": "ARABIC LETTER HEH",
+    "س": "ARABIC LETTER SEEN",
+    "ط": "ARABIC LETTER TAH",
+    "ز": "ARABIC LETTER ZAIN",
+    "ع": "ARABIC LETTER AIN",
+    "ق": "ARABIC LETTER QAF",
+    "آ": "ARABIC LETTER ALEF WITH MADDA ABOVE",
+    "ش": "ARABIC LETTER SHEEN",
+    "ى": "ARABIC LETTER ALEF MAKSURA",
+    "ص": "ARABIC LETTER SAD",
+    "𐰔": "OLD TURKIC LETTER ORKHON EZ",
+    "𐰽": "OLD TURKIC LETTER ORKHON AS",
+    "𐰘": "OLD TURKIC LETTER ORKHON AEY",
+    "𐰴": "OLD TURKIC LETTER ORKHON AQ",
+    "𐰦": "OLD TURKIC LETTER ORKHON ENT",
+    "𐰸": "OLD TURKIC LETTER ORKHON OQ",
+    "𐰑": "OLD TURKIC LETTER ORKHON AD"
+  },
+  "objects": [
+    {
+      "id": "irk",
+      "title": {
+        "tr": "Irk Bitig",
+        "en": "Irk Bitig"
+      },
+      "language": {
+        "tr": "Eski Türkçe",
+        "en": "Old Turkic"
+      },
+      "period": {
+        "tr": "10. yüzyıl",
+        "en": "10th century"
+      },
+      "place": {
+        "tr": "Dunhuang",
+        "en": "Dunhuang"
+      },
+      "ref": "Or.8212/161 · 06",
+      "medium": {
+        "tr": "Kâğıt üzerine mürekkep",
+        "en": "Ink on paper"
+      },
+      "credit": "British Library · Or.8212/161",
+      "rights": {
+        "tr": "Kamu malı · Wikimedia Commons",
+        "en": "Public domain · Wikimedia Commons"
+      },
+      "overview": {
+        "tr": "Mogao Mağaraları’nda bulunan fal kitabının bu açılımında ilk iki fal başlıyor. Sağda ikişer, solda dörder kırmızı nokta görüyorsun. Her iki sayfadaki satırları sağdan sola oku.",
+        "en": "The first two omens begin on this spread from the Mogao caves. Look for groups of two red dots on the right and four on the left. Read each horizontal line from right to left."
+      },
+      "warning": {
+        "tr": "Katalog 930 yılını verir. Üstteki nokta dizisi VATEC’te ilk satır sayılır. Aşağıdaki harfler el yazısının standartlaştırılmış karşılığıdır.",
+        "en": "The catalogue dates the book to 930. VATEC counts the row of pips as its first line. The typeset signs below normalize the handwriting."
+      },
+      "links": [
+        {
+          "label": "British Library · International Dunhuang Programme",
+          "url": "https://idp.bl.uk/collection/0EB6E2F74517416E9C8C2A63B67BD21D/"
+        },
+        {
+          "label": "VATEC · Irk 01–02, 06(r) / 06(l)",
+          "url": "https://altaica.c4.starlingdb.org/LIBRARY/runic/Irk_Bitig.htm"
+        },
+        {
+          "label": "Türk Bitig · 1–2",
+          "url": "https://www.turkbitig.com/irkbitig/metin.html"
+        },
+        {
+          "label": "Wikimedia Commons · Irk bitig 06",
+          "url": "https://commons.wikimedia.org/wiki/File:Irk_bitig_06.jpg"
+        }
+      ],
+      "unit": {
+        "tr": "Fal 1 ve 2",
+        "en": "Omens 1 and 2"
+      },
+      "first": "sky",
+      "lesson": "tengri",
+      "direction": "rtl",
+      "zoom": 1,
+      "pages": [
+        {
+          "image": "irk-sm",
+          "width": 260,
+          "height": 198
+        }
+      ],
+      "regions": [
+        {
+          "id": "title",
+          "loc": {
+            "tr": "Sağ sayfa · 2. satır",
+            "en": "Right page · line 2"
+          },
+          "latin": "tänsi",
+          "glyph": "𐱅𐰤 𐰾𐰃",
+          "gloss": {
+            "tr": "göğün oğlu",
+            "en": "son of heaven"
+          },
+          "explain": {
+            "tr": "Sağda ilk iki harf grubunun arasında küçük kırmızı bir ayırıcı var. Bu iki grup birlikte bir unvan oluşturur. Sağ kenarda Çince yazıyla kesişir.",
+            "en": "A small red separator divides the first two groups. Together they form one title. Chinese writing crosses the right edge."
+          },
+          "boxes": [
+            [
+              0.611992,
+              0.254743,
+              0.166782,
+              0.050587
+            ]
+          ],
+          "related": "",
+          "values": [
+            "t²",
+            "n²",
+            "s²",
+            "i"
+          ]
+        },
+        {
+          "id": "self",
+          "loc": {
+            "tr": "Sağ sayfa · 2. satır",
+            "en": "Right page · line 2"
+          },
+          "latin": "män",
+          "glyph": "𐰢𐰤",
+          "gloss": {
+            "tr": "ben",
+            "en": "I"
+          },
+          "explain": {
+            "tr": "İki işaret, üç ses. Aradaki ä ünlüsünü okuyucu tamamlar. Unvanın ardından gelen män, konuşanın kendisini tanıttığını gösterir.",
+            "en": "Two signs carry three sounds. Supply ä between them. The pronoun after the title tells us the speaker is introducing himself."
+          },
+          "boxes": [
+            [
+              0.498277,
+              0.261969,
+              0.090283,
+              0.04878
+            ]
+          ],
+          "related": "",
+          "values": [
+            "m",
+            "n²"
+          ]
+        },
+        {
+          "id": "dawn",
+          "loc": {
+            "tr": "Sağ sayfa · 3. satır",
+            "en": "Right page · line 3"
+          },
+          "latin": "yarın",
+          "glyph": "𐰖𐰺𐰣",
+          "gloss": {
+            "tr": "sabah",
+            "en": "morning"
+          },
+          "explain": {
+            "tr": "Yarın burada sabah anlamındadır. Yanındaki kečä ile günün iki ucunu anlatır. Üç ünsüzü izle.",
+            "en": "Here yarın means morning. Paired with kečä it marks the two ends of the day. Follow its three consonants."
+          },
+          "boxes": [
+            [
+              0.661613,
+              0.3243,
+              0.107512,
+              0.046974
+            ]
+          ],
+          "related": "",
+          "values": [
+            "y¹",
+            "r¹",
+            "n¹"
+          ]
+        },
+        {
+          "id": "evening",
+          "loc": {
+            "tr": "Sağ sayfa · 3. satır",
+            "en": "Right page · line 3"
+          },
+          "latin": "kečä",
+          "glyph": "𐰚𐰃𐰲𐰀",
+          "gloss": {
+            "tr": "akşam, gece",
+            "en": "evening, night"
+          },
+          "explain": {
+            "tr": "Kırmızı ayırıcının solunda dört işaret bul. Çevriyazıdaki č, Türkçedeki ç sesini gösterir.",
+            "en": "Find four signs to the left of the red separator. The transcription uses č for the sound of ch in church."
+          },
+          "boxes": [
+            [
+              0.512061,
+              0.3243,
+              0.133012,
+              0.04878
+            ]
+          ],
+          "related": "",
+          "values": [
+            "k²",
+            "i",
+            "č",
+            "ä"
+          ]
+        },
+        {
+          "id": "gold",
+          "loc": {
+            "tr": "Sağ sayfa · 4. satır",
+            "en": "Right page · line 4"
+          },
+          "latin": "altun",
+          "glyph": "𐰞𐱃𐰆𐰣",
+          "gloss": {
+            "tr": "altın",
+            "en": "gold"
+          },
+          "explain": {
+            "tr": "İlk yazılı işaret l. Başta duyulan a için ayrı bir işaret yok. Ardından gelen örgin, taht anlamındadır.",
+            "en": "The first written sign is l. Supply the opening a. The next word, örgin, means throne."
+          },
+          "boxes": [
+            [
+              0.647829,
+              0.385727,
+              0.120606,
+              0.04878
+            ]
+          ],
+          "related": "",
+          "values": [
+            "l¹",
+            "t¹",
+            "u",
+            "n¹"
+          ]
+        },
+        {
+          "id": "good",
+          "loc": {
+            "tr": "Sağ sayfa · 9. satır",
+            "en": "Right page · line 9"
+          },
+          "latin": "ädgü",
+          "glyph": "𐰓𐰏𐰇",
+          "gloss": {
+            "tr": "iyi",
+            "en": "good"
+          },
+          "explain": {
+            "tr": "Bu falın sonucunu son satırda bul. Sağdaki üç işaret ädgü, sonraki iki işaret ol diye okunur.",
+            "en": "Look for the verdict on the last line. The three signs at the right read ädgü and the next two read ol."
+          },
+          "boxes": [
+            [
+              0.674018,
+              0.719061,
+              0.090972,
+              0.04607
+            ]
+          ],
+          "related": "",
+          "values": [
+            "d²",
+            "g²",
+            "ü"
+          ]
+        },
+        {
+          "id": "ol",
+          "loc": {
+            "tr": "Sağ sayfa · 9. satır",
+            "en": "Right page · line 9"
+          },
+          "latin": "ol",
+          "glyph": "𐰆𐰞",
+          "gloss": {
+            "tr": "o, odur",
+            "en": "it is"
+          },
+          "explain": {
+            "tr": "Kırmızı noktalar arasındaki iki harf ilk falı bitirir. Ädgü ol sözünü “İyidir” diye okuyabilirsin.",
+            "en": "The two letters between the red stops close the first omen. Together ädgü ol means “It is good”."
+          },
+          "boxes": [
+            [
+              0.583046,
+              0.719964,
+              0.068918,
+              0.045167
+            ]
+          ],
+          "related": "",
+          "values": [
+            "o",
+            "l¹"
+          ]
+        },
+        {
+          "id": "ala",
+          "loc": {
+            "tr": "Sol sayfa · 2. satır",
+            "en": "Left page · line 2"
+          },
+          "latin": "ala",
+          "glyph": "𐰀𐰞𐰀",
+          "gloss": {
+            "tr": "alacalı",
+            "en": "dappled"
+          },
+          "explain": {
+            "tr": "İkinci falı soldaki sayfada bul. İlk ve son işaret aynı. Ortadaki l, kalın ünlülü dizidendir.",
+            "en": "Find the second omen on the left page. The first and last signs match. The middle l belongs to the back-vowel series."
+          },
+          "boxes": [
+            [
+              0.317712,
+              0.256549,
+              0.094418,
+              0.049684
+            ]
+          ],
+          "related": "",
+          "values": [
+            "a",
+            "l¹",
+            "a"
+          ]
+        },
+        {
+          "id": "horse",
+          "loc": {
+            "tr": "Sol sayfa · 2. satır",
+            "en": "Left page · line 2"
+          },
+          "latin": "atlıg",
+          "glyph": "𐱃𐰞𐰍",
+          "gloss": {
+            "tr": "atlı",
+            "en": "mounted"
+          },
+          "explain": {
+            "tr": "At adına bir ek gelir. Üç yazılı ünsüzün arasına ve başına ünlüleri ekleyerek (a)tl(ı)g oku.",
+            "en": "The noun at, horse, takes a suffix. Restore the vowels before and between the written consonants to read (a)tl(ı)g."
+          },
+          "boxes": [
+            [
+              0.199862,
+              0.253839,
+              0.101999,
+              0.053297
+            ]
+          ],
+          "related": "",
+          "values": [
+            "t¹",
+            "l¹",
+            "g¹"
+          ]
+        },
+        {
+          "id": "sky",
+          "loc": {
+            "tr": "Sol sayfa · 3. satır",
+            "en": "Left page · line 3"
+          },
+          "latin": "täŋri",
+          "glyph": "𐱅𐰭𐰼𐰃",
+          "gloss": {
+            "tr": "tanrı",
+            "en": "deity"
+          },
+          "explain": {
+            "tr": "Sağdan başla. Dört işaretin ilki t², sonuncusu i. İlk ünlüyü tamamlayınca t(ä)ŋri okunur. Burada yol täŋri, yol tanrısıdır.",
+            "en": "Start on the right. The first sign is t² and the last is i. Supply the first vowel to read t(ä)ŋri. Here yol täŋri means the deity of the road."
+          },
+          "boxes": [
+            [
+              0.19366,
+              0.325203,
+              0.135768,
+              0.055104
+            ]
+          ],
+          "related": "orkhon/sky",
+          "values": [
+            "t²",
+            "ŋ",
+            "r²",
+            "i"
+          ]
+        }
+      ],
+      "plot": null
+    },
+    {
+      "id": "orkhon",
+      "title": {
+        "tr": "Kül Tigin Yazıtı",
+        "en": "Kül Tigin Inscription"
+      },
+      "language": {
+        "tr": "Eski Türkçe",
+        "en": "Old Turkic"
+      },
+      "period": {
+        "tr": "MS 732",
+        "en": "732 CE"
+      },
+      "place": {
+        "tr": "Orhon Vadisi",
+        "en": "Orkhon Valley"
+      },
+      "ref": "KT D1 / E1",
+      "medium": {
+        "tr": "Estampaj · 1892",
+        "en": "Rubbing · 1892"
+      },
+      "credit": "W. Radloff · Atlas der Alterthümer der Mongolei I, XVII–XVIII · Provided by the University of Pennsylvania Libraries.",
+      "rights": {
+        "tr": "Tarihî levhadan ayrıntı · 1892",
+        "en": "Detail from historical plate · 1892"
+      },
+      "overview": {
+        "tr": "Açılış cümlesi göğün, yerin ve ikisi arasında insanın yaratılışını anlatır. Sağdan sola oku. Tekin’in çevriyazısındaki teŋri ile Irk Bitig’deki täŋri aynı işaret dizisidir.",
+        "en": "The opening describes the creation of the sky, the earth and humankind between them. Read right to left. Tekin’s teŋri and the manuscript reading täŋri share the same four signs."
+      },
+      "warning": {
+        "tr": "XVIII. levhada izler belirginleştirilmiştir. Yatay çevrilen XVII. levhada üze, kişi ve oğlı için kutular yaklaşıktır. Basılı 40. satır, bugünkü D1’dir. İki levha aynı anıta aittir.",
+        "en": "Plate XVIII enhances the impression. On the rotated XVII, boxes for üze, kişi and oğlı are approximate. Printed row 40 corresponds to modern E1. Both plates show one monument."
+      },
+      "links": [
+        {
+          "label": "Penn Libraries · Radloff, 1892",
+          "url": "https://digitalcollections.library.upenn.edu/items/8052f996-9a4a-43e2-8c23-129e05ba43bb"
+        },
+        {
+          "label": "XVIII · Penn p. 78",
+          "url": "https://iiif-images.library.upenn.edu/iiif/3/8b6c8e65-e69d-4853-b39b-4bac78fba7b1/full/!2400,2400/0/default.jpg"
+        },
+        {
+          "label": "XVII · Penn p. 77",
+          "url": "https://iiif-images.library.upenn.edu/iiif/3/857d9aa6-b91d-4b16-a5bd-fc2ce133deca/full/!2400,2400/0/default.jpg"
+        },
+        {
+          "label": "Talat Tekin · Orhon Yazıtları, 1998, s. 38–39",
+          "url": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=21"
+        },
+        {
+          "label": "Radloff · XVII–XVIII",
+          "url": "https://dsr.nii.ac.jp/toyobunko/Lc-22/V-1/page/0179.html.en"
+        },
+        {
+          "label": "Türk Bitig · D1",
+          "url": "https://www.turkbitig.com/kultigin.html"
+        },
+        {
+          "label": "Unicode · Old Turkic",
+          "url": "https://www.unicode.org/charts/PDF/U10C00.pdf"
+        }
+      ],
+      "unit": {
+        "tr": "Doğu yüzü · 1. satır",
+        "en": "East face · line 1"
+      },
+      "first": "sky",
+      "lesson": "tengri",
+      "direction": "rtl",
+      "zoom": 1.78,
+      "pages": [
+        {
+          "image": "orkhon",
+          "width": 3110,
+          "height": 1680
+        },
+        {
+          "image": "orkhon-ink",
+          "width": 2400,
+          "height": 1350
+        }
+      ],
+      "regions": [
+        {
+          "id": "above",
+          "loc": {
+            "tr": "D1 · 1. sözcük",
+            "en": "E1 · word 1"
+          },
+          "latin": "üze",
+          "glyph": "𐰇𐰔𐰀",
+          "gloss": {
+            "tr": "yukarıda",
+            "en": "above"
+          },
+          "explain": {
+            "tr": "XVII. levhada ilk sözcük neredeyse silinmiş. Çerçeve yaklaşık yerini verir. XVIII. levhadaki belirginleştirilmiş biçimle karşılaştır.",
+            "en": "The opening is barely legible on XVII. Its box shows the approximate footprint. Compare it with the enhanced signs on XVIII."
+          },
+          "boxes": [
+            [
+              0.8752411575562701,
+              0.4738095238095238,
+              0.047909967845659165,
+              0.048214285714285716
+            ],
+            [
+              0.8416666666666667,
+              0.45925925925925926,
+              0.050416666666666665,
+              0.04814814814814815
+            ]
+          ],
+          "related": "",
+          "values": [
+            "ü",
+            "z",
+            "ä"
+          ]
+        },
+        {
+          "id": "blue",
+          "loc": {
+            "tr": "D1 · 2. sözcük",
+            "en": "E1 · word 2"
+          },
+          "latin": "kök",
+          "glyph": "𐰚𐰇𐰚",
+          "gloss": {
+            "tr": "mavi, gök rengi",
+            "en": "blue"
+          },
+          "explain": {
+            "tr": "Baş ve sondaki iki k işareti aynı. Aralarında ö ile ü için kullanılan ortak işaret bulunur. Buradaki okuma ö.",
+            "en": "The matching k signs flank a sign shared by ö and ü. Here it is read ö."
+          },
+          "boxes": [
+            [
+              0.829903536977492,
+              0.47559523809523807,
+              0.04469453376205788,
+              0.050595238095238096
+            ],
+            [
+              0.7925,
+              0.4585185185185185,
+              0.04791666666666667,
+              0.04814814814814815
+            ]
+          ],
+          "related": "",
+          "values": [
+            "k²",
+            "ö",
+            "k²"
+          ]
+        },
+        {
+          "id": "sky",
+          "loc": {
+            "tr": "D1 · 3. sözcük",
+            "en": "E1 · word 3"
+          },
+          "latin": "teŋri",
+          "glyph": "𐱅𐰭𐰼𐰃",
+          "gloss": {
+            "tr": "gök",
+            "en": "sky"
+          },
+          "explain": {
+            "tr": "Kök teŋri sözünde gök anlamı öne çıkar. Sağdan ikinci işaret tek bir ŋ sesidir. Aynı dört işareti Irk Bitig’de bul.",
+            "en": "In kök teŋri the sense is sky. The second sign from the right represents a single ŋ sound. Look for these signs on paper in the Irk Bitig."
+          },
+          "boxes": [
+            [
+              0.7598070739549839,
+              0.47619047619047616,
+              0.06173633440514469,
+              0.05178571428571429
+            ],
+            [
+              0.7233333333333334,
+              0.46296296296296297,
+              0.06333333333333334,
+              0.04666666666666667
+            ]
+          ],
+          "related": "irk/sky",
+          "values": [
+            "t²",
+            "ŋ",
+            "r²",
+            "i"
+          ]
+        },
+        {
+          "id": "below",
+          "loc": {
+            "tr": "D1 · 4. sözcük",
+            "en": "E1 · word 4"
+          },
+          "latin": "asra",
+          "glyph": "𐰽𐰺𐰀",
+          "gloss": {
+            "tr": "aşağıda",
+            "en": "below"
+          },
+          "explain": {
+            "tr": "Üzä ile karşıtlık kurar. Baştaki a okurken tamamlanır, sondaki a ise ayrı bir işaretle yazılmıştır.",
+            "en": "This word contrasts with üzä. Supply the first a when reading. The final a has its own written sign."
+          },
+          "boxes": [
+            [
+              0.6951768488745981,
+              0.4744047619047619,
+              0.052733118971061095,
+              0.05
+            ],
+            [
+              0.6558333333333334,
+              0.46296296296296297,
+              0.05708333333333333,
+              0.04814814814814815
+            ]
+          ],
+          "related": "",
+          "values": [
+            "s¹",
+            "r¹",
+            "a"
+          ]
+        },
+        {
+          "id": "dark",
+          "loc": {
+            "tr": "D1 · 5. sözcük",
+            "en": "E1 · word 5"
+          },
+          "latin": "yağız",
+          "glyph": "𐰖𐰍𐰔",
+          "gloss": {
+            "tr": "koyu renkli",
+            "en": "dark"
+          },
+          "explain": {
+            "tr": "Asra’dan sonra yerin rengini veren sözcüğü bul. İlk iki ünlü ayrı işaretlerle yazılmaz.",
+            "en": "Look after asra for the word describing the earth’s colour. Both vowels are supplied in reading."
+          },
+          "boxes": [
+            [
+              0.6347266881028939,
+              0.46845238095238095,
+              0.05498392282958199,
+              0.048214285714285716
+            ],
+            [
+              0.5945833333333334,
+              0.4562962962962963,
+              0.060833333333333336,
+              0.05185185185185185
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "earth",
+          "loc": {
+            "tr": "D1 · 6. sözcük",
+            "en": "E1 · word 6"
+          },
+          "latin": "yer",
+          "glyph": "𐰘𐰼",
+          "gloss": {
+            "tr": "yer",
+            "en": "earth"
+          },
+          "explain": {
+            "tr": "Sadece iki ünsüzle yazılmıştır. Üstteki kök teŋri ile alttaki yağız yer karşı karşıya gelir.",
+            "en": "Two consonants are written. The dark earth below balances the blue sky above."
+          },
+          "boxes": [
+            [
+              0.5877813504823152,
+              0.4648809523809524,
+              0.03504823151125402,
+              0.05238095238095238
+            ],
+            [
+              0.54375,
+              0.4562962962962963,
+              0.0425,
+              0.05185185185185185
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "when",
+          "loc": {
+            "tr": "D1 · 7. sözcük",
+            "en": "E1 · word 7"
+          },
+          "latin": "kılıntukda",
+          "glyph": "𐰴𐰃𐰞𐰦𐰸𐰑𐰀",
+          "gloss": {
+            "tr": "yaratıldığında",
+            "en": "when created"
+          },
+          "explain": {
+            "tr": "Kılın- fiilinin zaman bildiren biçimini incele. Kimi çevriyazılarda kılındukda görürsün. Burada Tekin’in okuması kullanılır.",
+            "en": "This verb places the action in time. Some transcriptions use kılındukda. The form here follows Tekin."
+          },
+          "boxes": [
+            [
+              0.4588424437299035,
+              0.46964285714285714,
+              0.11993569131832797,
+              0.05476190476190476
+            ],
+            [
+              0.41291666666666665,
+              0.46,
+              0.12458333333333334,
+              0.05333333333333334
+            ]
+          ],
+          "related": "orkhon/created",
+          "values": []
+        },
+        {
+          "id": "two",
+          "loc": {
+            "tr": "D1 · 8. sözcük",
+            "en": "E1 · word 8"
+          },
+          "latin": "ekin",
+          "glyph": "𐰚𐰃𐰤",
+          "gloss": {
+            "tr": "ikisinin",
+            "en": "of the two"
+          },
+          "explain": {
+            "tr": "Önce anılan gökle yere birlikte gönderme yapar. Ara ile birlikte oku.",
+            "en": "The two are the sky and the earth just mentioned. Read it with the next word, ara."
+          },
+          "boxes": [
+            [
+              0.39967845659163986,
+              0.4648809523809524,
+              0.052411575562700964,
+              0.06428571428571428
+            ],
+            [
+              0.3591666666666667,
+              0.46370370370370373,
+              0.049166666666666664,
+              0.05333333333333334
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "between",
+          "loc": {
+            "tr": "D1 · 9. sözcük",
+            "en": "E1 · word 9"
+          },
+          "latin": "ara",
+          "glyph": "𐰺𐰀",
+          "gloss": {
+            "tr": "arasında",
+            "en": "between"
+          },
+          "explain": {
+            "tr": "İki harf var. İlk a okurken eklenir. Ekin ara birlikte “ikisinin arasında” anlamındadır.",
+            "en": "Two signs are written. Supply an opening a. Ekin ara means “between the two”."
+          },
+          "boxes": [
+            [
+              0.3665594855305466,
+              0.46904761904761905,
+              0.033118971061093246,
+              0.05773809523809524
+            ],
+            [
+              0.31666666666666665,
+              0.46444444444444444,
+              0.041666666666666664,
+              0.05333333333333334
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "person",
+          "loc": {
+            "tr": "D1 · 10. sözcük",
+            "en": "E1 · word 10"
+          },
+          "latin": "kişi",
+          "glyph": "𐰚𐰃𐰾𐰃",
+          "gloss": {
+            "tr": "insan",
+            "en": "human"
+          },
+          "explain": {
+            "tr": "İkinci ve dördüncü işaretleri karşılaştır. İkisi de i. XVII. levhada alt kısım aşınmıştır.",
+            "en": "Compare the second and fourth signs. Both are i. The lower edge is worn on XVII."
+          },
+          "boxes": [
+            [
+              0.29485530546623795,
+              0.48333333333333334,
+              0.06334405144694534,
+              0.055952380952380955
+            ],
+            [
+              0.24875,
+              0.4666666666666667,
+              0.06625,
+              0.05407407407407407
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "son",
+          "loc": {
+            "tr": "D1 · 11. sözcük",
+            "en": "E1 · word 11"
+          },
+          "latin": "oğlı",
+          "glyph": "𐰆𐰍𐰞𐰃",
+          "gloss": {
+            "tr": "oğlu",
+            "en": "offspring"
+          },
+          "explain": {
+            "tr": "Kişi oğlı ifadesi insanoğlu anlamındadır. XVII. levhada alt kenardaki kayıp okumayı zorlaştırır.",
+            "en": "Kişi oğlı refers to humankind. Loss at the lower edge makes this hard to read on XVII."
+          },
+          "boxes": [
+            [
+              0.22765273311897105,
+              0.4851190476190476,
+              0.059163987138263666,
+              0.06190476190476191
+            ],
+            [
+              0.195,
+              0.4666666666666667,
+              0.05375,
+              0.056296296296296296
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "created",
+          "loc": {
+            "tr": "D1 · 12. sözcük",
+            "en": "E1 · word 12"
+          },
+          "latin": "kılınmış",
+          "glyph": "𐰴𐰃𐰞𐰣𐰢𐰾",
+          "gloss": {
+            "tr": "yaratılmış",
+            "en": "was created"
+          },
+          "explain": {
+            "tr": "Cümlenin sonunda kılın- fiili yeniden gelir. Önceki kılıntukda ile ortak işaretleri bul.",
+            "en": "The verb stem kılın- returns at the end of the sentence. Compare its signs with kılıntukda earlier."
+          },
+          "boxes": [
+            [
+              0.13247588424437298,
+              0.4875,
+              0.08681672025723473,
+              0.06428571428571428
+            ],
+            [
+              0.10041666666666667,
+              0.46814814814814815,
+              0.08375,
+              0.05407407407407407
+            ]
+          ],
+          "related": "orkhon/when",
+          "values": []
+        }
+      ],
+      "plot": null
+    },
+    {
+      "id": "nippur",
+      "title": {
+        "tr": "Ur-Nammu Tuğlası",
+        "en": "Brick of Ur-Nammu"
+      },
+      "language": {
+        "tr": "Sümerce",
+        "en": "Sumerian"
+      },
+      "period": {
+        "tr": "MÖ 2112–2095 civarı",
+        "en": "c. 2112–2095 BCE"
+      },
+      "place": {
+        "tr": "Nippur",
+        "en": "Nippur"
+      },
+      "ref": "59.41.86",
+      "medium": {
+        "tr": "Damgalı tuğla",
+        "en": "Stamped brick"
+      },
+      "credit": "The Metropolitan Museum of Art · Rogers Fund, 1959 · DP-12499-002 / DP-211-150",
+      "rights": {
+        "tr": "Açık erişim · CC0",
+        "en": "Open access · CC0"
+      },
+      "overview": {
+        "tr": "Beş satırlık damga, Ur-Nammu’yu Ur, Sümer ve Akad kralı olarak anar. Son iki satır Enlil’in tapınağını inşa ettiğini söyler. Tekrarlanan işaretleri bulmak için fotoğrafı çizimle karşılaştır.",
+        "en": "The five-line stamp names Ur-Nammu as king of Ur, Sumer and Akkad. The final two lines credit him with building Enlil’s temple. Compare the photograph and the drawing for recurring signs."
+      },
+      "warning": {
+        "tr": "Fotoğrafta damganın ayrıntısı var. Çizim, yayımdaki işaret yorumunu gösterir. Basılı karakterler farklı dönemlerde değişebilen biçimleri tek bir işaret altında toplar.",
+        "en": "The photograph shows the stamped area. The hand copy records the editor’s interpretation. One typeset sign can cover several historical shapes."
+      },
+      "links": [
+        {
+          "label": "The Met · 59.41.86",
+          "url": "https://www.metmuseum.org/art/collection/search/324915"
+        },
+        {
+          "label": "M. Sigrist · CTMMA I, 116, p. 159",
+          "url": "https://cdn.sanity.io/files/cctd4ker/production/e8dd1c5c2856349be1ff7231b455a37c9202f55d.pdf#page=214"
+        },
+        {
+          "label": "CTMMA I · 120",
+          "url": "https://cdn.sanity.io/files/cctd4ker/production/e8dd1c5c2856349be1ff7231b455a37c9202f55d.pdf#page=373"
+        },
+        {
+          "label": "The Met · CC0",
+          "url": "https://www.metmuseum.org/hubs/open-access"
+        }
+      ],
+      "unit": {
+        "tr": "Damga · 1–4. satırlar",
+        "en": "Stamp · lines 1–4"
+      },
+      "first": "king",
+      "lesson": "aga",
+      "direction": "ltr",
+      "zoom": 1.28,
+      "pages": [
+        {
+          "image": "nippur",
+          "width": 2234,
+          "height": 2400
+        },
+        {
+          "image": "nippur-ink",
+          "width": 1922,
+          "height": 2279
+        }
+      ],
+      "regions": [
+        {
+          "id": "ur",
+          "loc": {
+            "tr": "1. satır",
+            "en": "Line 1"
+          },
+          "latin": "ur",
+          "glyph": "𒌨",
+          "gloss": {
+            "tr": "kral adının başı",
+            "en": "start of the royal name"
+          },
+          "explain": {
+            "tr": "İlk satırda soldan başla. Uzun yatay kamalara bak. Ur, hemen sağındaki tanrı adıyla birlikte Ur-Nammu adını başlatır.",
+            "en": "Begin at the left of the first line. Find the long horizontal wedges. Ur opens the name Ur-Nammu."
+          },
+          "boxes": [
+            [
+              0.13,
+              0.12,
+              0.226,
+              0.113
+            ],
+            [
+              0.203,
+              0.153,
+              0.19,
+              0.098
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "an",
+          "loc": {
+            "tr": "1. satır",
+            "en": "Line 1"
+          },
+          "latin": "ᵈ · AN",
+          "glyph": "𒀭",
+          "gloss": {
+            "tr": "Nammu önünde tanrı işareti",
+            "en": "divine marker before Nammu"
+          },
+          "explain": {
+            "tr": "Yıldız biçimini bul. Burada üst simge d ile gösterilen belirteç, ardından bir tanrı adının geldiğini bildirir. Okurken ayrı bir hece ekleme.",
+            "en": "Find the star. The superscript d marks a divine name that follows. Read the name without adding a separate syllable for this sign."
+          },
+          "boxes": [
+            [
+              0.367,
+              0.119,
+              0.301,
+              0.112
+            ],
+            [
+              0.393,
+              0.151,
+              0.332,
+              0.098
+            ]
+          ],
+          "related": "nippur/enlil",
+          "values": []
+        },
+        {
+          "id": "king",
+          "loc": {
+            "tr": "2. satır",
+            "en": "Line 2"
+          },
+          "latin": "lugal",
+          "glyph": "𒈗",
+          "gloss": {
+            "tr": "kral · “Ur kralı” sözünde",
+            "en": "king · in the title for Ur"
+          },
+          "explain": {
+            "tr": "İkinci satırın solundaki kama grubunu izle. Burada lugal Úriᵏⁱ-ma, “Ur kralı” demek. Aynı işareti bir alt satırda da bulabilir misin?",
+            "en": "Follow the wedges at the left of line two. Here lugal Úriᵏⁱ-ma means “king of Ur”. Can you find the sign again one line lower?"
+          },
+          "boxes": [
+            [
+              0.13,
+              0.242,
+              0.305,
+              0.094
+            ],
+            [
+              0.191,
+              0.254,
+              0.283,
+              0.094
+            ]
+          ],
+          "related": "nippur/title",
+          "values": []
+        },
+        {
+          "id": "title",
+          "loc": {
+            "tr": "3. satır",
+            "en": "Line 3"
+          },
+          "latin": "lugal",
+          "glyph": "𒈗",
+          "gloss": {
+            "tr": "kral · “Sümer ve Akad kralı” sözünde",
+            "en": "king · in the title for Sumer and Akkad"
+          },
+          "explain": {
+            "tr": "Önceki satırla aynı unvan, bu kez Sümer ve Akad’ın önünde. Sağ kenardaki aşınmaya rağmen grubun uzun yatay çizgisi seçiliyor.",
+            "en": "The same title now precedes Sumer and Akkad. Follow the long horizontal element despite the wear around its right end."
+          },
+          "boxes": [
+            [
+              0.13,
+              0.424,
+              0.323,
+              0.097
+            ],
+            [
+              0.192,
+              0.41,
+              0.282,
+              0.092
+            ]
+          ],
+          "related": "nippur/king",
+          "values": []
+        },
+        {
+          "id": "enlil",
+          "loc": {
+            "tr": "4. satır",
+            "en": "Line 4"
+          },
+          "latin": "ᵈ · AN",
+          "glyph": "𒀭",
+          "gloss": {
+            "tr": "Enlil önünde tanrı işareti",
+            "en": "divine marker before Enlil"
+          },
+          "explain": {
+            "tr": "Küçük yıldız bu kez dördüncü satırın sol alt tarafında. Tapınağın adandığı tanrı Enlil’in adından önce gelir.",
+            "en": "The small star is now at the lower left of the fourth line. It introduces Enlil, the deity to whom the temple was dedicated."
+          },
+          "boxes": [
+            [
+              0.123,
+              0.691,
+              0.17,
+              0.081
+            ],
+            [
+              0.183,
+              0.644,
+              0.169,
+              0.076
+            ]
+          ],
+          "related": "nippur/an",
+          "values": []
+        }
+      ],
+      "plot": null
+    },
+    {
+      "id": "grain",
+      "title": {
+        "tr": "Tahıl Hesabı",
+        "en": "Grain Account"
+      },
+      "language": {
+        "tr": "Ön çivi yazısı",
+        "en": "Proto-cuneiform"
+      },
+      "period": {
+        "tr": "MÖ 3100–2900 civarı",
+        "en": "c. 3100–2900 BCE"
+      },
+      "place": {
+        "tr": "Muhtemelen Uruk",
+        "en": "Probably Uruk"
+      },
+      "ref": "1988.433.2 · P005390",
+      "medium": {
+        "tr": "Kil tablet",
+        "en": "Clay tablet"
+      },
+      "credit": "The Metropolitan Museum of Art · DP297593 / DP-211-744",
+      "rights": {
+        "tr": "Açık erişim · CC0",
+        "en": "Open access · CC0"
+      },
+      "overview": {
+        "tr": "Kil üzerindeki daireler birer sayı işaretidir. Met Müzesi bu kaydı olası bir tahıl hesabı olarak yorumluyor. CDLI’de dil belirsizdir. Tabletin hangi sözlerle okunduğunu bilmiyoruz.",
+        "en": "Round impressions on the clay mark numbers. The Met suggests a grain account. CDLI leaves the language undetermined. We do not know how the tablet was read aloud."
+      },
+      "warning": {
+        "tr": "Tarih Met Müzesi’ne göre verilmiştir. Çizimin solundaki ön yüz, fotoğrafa göre çeyrek tur sola dönüktür. Kodlar CDLI’nin işaret tanımlarıdır.",
+        "en": "The date follows the Met. The obverse on the left of the drawing is rotated a quarter turn anticlockwise from the photograph. The codes are CDLI sign labels."
+      },
+      "links": [
+        {
+          "label": "The Met · 1988.433.2",
+          "url": "https://www.metmuseum.org/art/collection/search/327384"
+        },
+        {
+          "label": "CDLI · P005390, obv. i–ii",
+          "url": "https://cdli.earth/artifacts/5390"
+        },
+        {
+          "label": "The Met · CC0",
+          "url": "https://www.metmuseum.org/hubs/open-access"
+        }
+      ],
+      "unit": {
+        "tr": "Ön yüz · i–ii",
+        "en": "Obverse · i–ii"
+      },
+      "first": "pair",
+      "lesson": "aga",
+      "direction": "ltr",
+      "zoom": 2.04,
+      "pages": [
+        {
+          "image": "grain",
+          "width": 1875,
+          "height": 2500
+        },
+        {
+          "image": "grain-ink",
+          "width": 2060,
+          "height": 1719
+        }
+      ],
+      "regions": [
+        {
+          "id": "pair",
+          "loc": {
+            "tr": "Ön yüz · i.3",
+            "en": "Obverse · i.3"
+          },
+          "latin": "2(N14)",
+          "glyph": "",
+          "gloss": {
+            "tr": "iki benzer baskı",
+            "en": "two similar impressions"
+          },
+          "explain": {
+            "tr": "Yan yana, benzer boyda iki yuvarlak çukur var. 2 sayısı N14 işaretinin kaç kez basıldığını gösteriyor. Mal miktarı için ayrıca birim gerekir.",
+            "en": "Two circular hollows of similar size sit together. The 2 counts impressions of N14. The quantity of goods depends on the measuring system."
+          },
+          "boxes": [
+            [
+              0.28,
+              0.333,
+              0.11,
+              0.055
+            ],
+            [
+              0.092,
+              0.582,
+              0.057,
+              0.1
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "sizes",
+          "loc": {
+            "tr": "Ön yüz · i.2",
+            "en": "Obverse · i.2"
+          },
+          "latin": "1(N45) 1(N14)",
+          "glyph": "",
+          "gloss": {
+            "tr": "iki farklı boy",
+            "en": "two different sizes"
+          },
+          "explain": {
+            "tr": "Büyük dairenin hemen altında daha küçük bir baskı var. Burada işaretlerin boyutu sayıların yazımında rol oynuyor.",
+            "en": "A smaller impression sits below the large circle. Size helps distinguish the numerical signs here."
+          },
+          "boxes": [
+            [
+              0.438,
+              0.321,
+              0.113,
+              0.121
+            ],
+            [
+              0.088,
+              0.444,
+              0.117,
+              0.091
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "ear",
+          "loc": {
+            "tr": "Ön yüz · ii.2",
+            "en": "Obverse · ii.2"
+          },
+          "latin": "SZE~a",
+          "glyph": "",
+          "gloss": {
+            "tr": "başak biçimli işaret",
+            "en": "ear-shaped pictograph"
+          },
+          "explain": {
+            "tr": "Dikey gövdeden iki yana açılan kısa çizgilere bak. Başak biçimi tahıl yorumuna bir ipucu verir. Kimin neyi teslim ettiği bu işaretten çıkmaz.",
+            "en": "Short strokes branch out from a vertical stem. Its shape supports a reading involving grain. The sign alone leaves the people and transaction unidentified."
+          },
+          "boxes": [
+            [
+              0.355,
+              0.558,
+              0.099,
+              0.119
+            ],
+            [
+              0.309,
+              0.545,
+              0.121,
+              0.08
+            ]
+          ],
+          "related": "",
+          "values": []
+        }
+      ],
+      "plot": null
+    },
+    {
+      "id": "birmingham",
+      "title": {
+        "tr": "Kehf Suresi",
+        "en": "Sūrat al-Kahf"
+      },
+      "language": {
+        "tr": "Arapça",
+        "en": "Arabic"
+      },
+      "period": {
+        "tr": "Parşömen · MS 568–645",
+        "en": "Parchment · 568–645 CE"
+      },
+      "place": {
+        "tr": "Birmingham",
+        "en": "Birmingham"
+      },
+      "ref": "Mingana 1572a · 1v",
+      "medium": {
+        "tr": "Hicazî yazı",
+        "en": "Ḥijāzī script"
+      },
+      "credit": "Cadbury Research Library · University of Birmingham · Mingana Islamic Arabic 1572a · fol. 1v",
+      "rights": {
+        "tr": "Özel çalışma · Wikimedia Commons PD-Art",
+        "en": "Private study · Wikimedia Commons PD-Art"
+      },
+      "overview": {
+        "tr": "Sekizinci satırın ortalarında 27. ayet başlar. Satır sonunda kitābi kelimesini bul. Tamlamanın devamı için bir sonraki satırın sağına dön.",
+        "en": "Verse 27 starts partway across line eight. Locate kitābi at the end of the line. Continue the phrase on the right of the next line."
+      },
+      "warning": {
+        "tr": "Noktalar, harekeler ve harf biçimleri modern okuma metnine aittir. 568–645 aralığı parşömenin karbon tarihidir.",
+        "en": "Pointing, vowels and spelling follow a modern reading text. The carbon interval of 568–645 dates the parchment."
+      },
+      "links": [
+        {
+          "label": "University of Birmingham · Mingana 1572a",
+          "url": "https://www.birmingham.ac.uk/facilities/cadbury/birmingham-quran-mingana-collection/birmingham-quran/faqs"
+        },
+        {
+          "label": "Quranic Arabic Corpus · 18:27",
+          "url": "https://corpus.quran.com/wordbyword.jsp?chapter=18&verse=27"
+        },
+        {
+          "label": "Wikimedia Commons · 1_verso",
+          "url": "https://commons.wikimedia.org/wiki/File:Birmingham_Quran_manuscript_folio_1_verso.jpg"
+        }
+      ],
+      "unit": {
+        "tr": "Kehf 18:27 · 8–9. satırlar",
+        "en": "Al-Kahf 18:27 · lines 8–9"
+      },
+      "first": "book",
+      "lesson": "kitabi",
+      "direction": "rtl",
+      "zoom": 2,
+      "pages": [
+        {
+          "image": "birmingham",
+          "width": 997,
+          "height": 1317
+        }
+      ],
+      "regions": [
+        {
+          "id": "recite",
+          "loc": {
+            "tr": "18:27 · 1 / 8. satır",
+            "en": "18:27 · 1 / line 8"
+          },
+          "latin": "wa-tlu",
+          "glyph": "وَاتْلُ",
+          "gloss": {
+            "tr": "ve oku",
+            "en": "and recite"
+          },
+          "explain": {
+            "tr": "Başındaki vav önceki ifadeye bağlar. Ardından gelen emir tek bir kişiye seslenir.",
+            "en": "The initial wāw joins the instruction to the preceding words. The imperative addresses one person."
+          },
+          "boxes": [
+            [
+              0.61284,
+              0.29537,
+              0.11936,
+              0.04632
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "what",
+          "loc": {
+            "tr": "18:27 · 2 / 8. satır",
+            "en": "18:27 · 2 / line 8"
+          },
+          "latin": "mā",
+          "glyph": "مَا",
+          "gloss": {
+            "tr": "şeyi",
+            "en": "what"
+          },
+          "explain": {
+            "tr": "Mā burada “vahyedilen şey” ifadesini kurar. Tâhâ 20:2’de aynı biçim başka bir iş görür.",
+            "en": "Here mā introduces “what was revealed”. Compare its different role in Ṭā Hā 20:2."
+          },
+          "boxes": [
+            [
+              0.55366,
+              0.29613,
+              0.05817,
+              0.04024
+            ]
+          ],
+          "related": "taha/negative",
+          "values": []
+        },
+        {
+          "id": "reveal",
+          "loc": {
+            "tr": "18:27 · 3 / 8. satır",
+            "en": "18:27 · 3 / line 8"
+          },
+          "latin": "ūḥiya",
+          "glyph": "أُوحِيَ",
+          "gloss": {
+            "tr": "vahyedilen",
+            "en": "was revealed"
+          },
+          "explain": {
+            "tr": "Edilgen fiil, vahyedilen şeyi öne çıkarır. Bu harekeler modern okuma yardımında verilir.",
+            "en": "A passive verb draws attention to what was revealed. The vowels belong to the reading aid."
+          },
+          "boxes": [
+            [
+              0.41023,
+              0.29841,
+              0.13641,
+              0.04252
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "to",
+          "loc": {
+            "tr": "18:27 · 4 / 8. satır",
+            "en": "18:27 · 4 / line 8"
+          },
+          "latin": "ilayka",
+          "glyph": "إِلَيْكَ",
+          "gloss": {
+            "tr": "sana",
+            "en": "to you"
+          },
+          "explain": {
+            "tr": "İlā edatı ve -ka zamiri birleşir. Sonundaki k harfini sonraki satırda rabbika ile karşılaştır.",
+            "en": "The preposition ilā joins the suffix -ka. Compare its final kāf with rabbika on the next line."
+          },
+          "boxes": [
+            [
+              0.25878,
+              0.29157,
+              0.15145,
+              0.04252
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "from",
+          "loc": {
+            "tr": "18:27 · 5 / 8. satır",
+            "en": "18:27 · 5 / line 8"
+          },
+          "latin": "min",
+          "glyph": "مِنْ",
+          "gloss": {
+            "tr": "-den",
+            "en": "from"
+          },
+          "explain": {
+            "tr": "Kısa min edatını bul. Nûn harfinin kuyruğu komşu sözcüğün altına uzanır. Min ardından gelen adın hâlini belirler.",
+            "en": "Locate the short preposition min. The nūn tail reaches beneath the adjacent word. Min governs the following noun."
+          },
+          "boxes": [
+            [
+              0.21464,
+              0.31511,
+              0.04313,
+              0.03493
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "book",
+          "loc": {
+            "tr": "18:27 · 6 / 8. satır",
+            "en": "18:27 · 6 / line 8"
+          },
+          "latin": "kitābi",
+          "glyph": "كِتَابِ",
+          "gloss": {
+            "tr": "kitabından",
+            "en": "book (genitive)"
+          },
+          "explain": {
+            "tr": "Kenarın yakınındaki kısa yazımı incele. Min’den sonra kitābi okunur. Son i, ilgi hâlini gösterir. K–T–B kökü için kelime ağını aç.",
+            "en": "Look at the short spelling near the edge. After min, read kitābi. The final i marks the genitive. Open the word network to trace K–T–B."
+          },
+          "boxes": [
+            [
+              0.11133,
+              0.30068,
+              0.10331,
+              0.03341
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "lord",
+          "loc": {
+            "tr": "18:27 · 7 / 9. satır",
+            "en": "18:27 · 7 / line 9"
+          },
+          "latin": "rabbika",
+          "glyph": "رَبِّكَ",
+          "gloss": {
+            "tr": "Rabbinin",
+            "en": "of your Lord"
+          },
+          "explain": {
+            "tr": "Satır değişir, tamlama sürer. Kitābi rabbika birlikte “Rabbinin kitabı” anlamındadır.",
+            "en": "The line breaks inside a phrase. Kitābi rabbika together means “the book of your Lord”."
+          },
+          "boxes": [
+            [
+              0.7984,
+              0.34169,
+              0.12437,
+              0.041
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "no",
+          "loc": {
+            "tr": "18:27 · 8 / 9. satır",
+            "en": "18:27 · 8 / line 9"
+          },
+          "latin": "lā",
+          "glyph": "لَا",
+          "gloss": {
+            "tr": "yok",
+            "en": "no"
+          },
+          "explain": {
+            "tr": "Bu kısa olumsuzluk edatını sağındaki rabbika ile solundaki mubaddila arasında bul.",
+            "en": "Look for this short negative particle between rabbika on the right and mubaddila on the left."
+          },
+          "boxes": [
+            [
+              0.75326,
+              0.33789,
+              0.04213,
+              0.04404
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "change",
+          "loc": {
+            "tr": "18:27 · 9 / 9. satır",
+            "en": "18:27 · 9 / line 9"
+          },
+          "latin": "mubaddila",
+          "glyph": "مُبَدِّلَ",
+          "gloss": {
+            "tr": "değiştirecek kimse",
+            "en": "one who can change"
+          },
+          "explain": {
+            "tr": "Yazılı biçimin ortasındaki harf grubunu incele. Bu kelime değiştiren kişiyi bildirir.",
+            "en": "Inspect the cluster in the middle. This participle names a person who makes a change."
+          },
+          "boxes": [
+            [
+              0.62487,
+              0.33789,
+              0.12437,
+              0.04708
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "words",
+          "loc": {
+            "tr": "18:27 · 10 / 9. satır",
+            "en": "18:27 · 10 / line 9"
+          },
+          "latin": "li-kalimātihi",
+          "glyph": "لِكَلِمَاتِهِ",
+          "gloss": {
+            "tr": "O’nun sözlerini",
+            "en": "His words"
+          },
+          "explain": {
+            "tr": "Başındaki li- bir edat, sonundaki -hi zamirdir. Ortada kalimāt, “sözler” yer alır.",
+            "en": "The preposition li- comes first and the pronoun -hi comes last. Between them sits kalimāt, “words”."
+          },
+          "boxes": [
+            [
+              0.45737,
+              0.33485,
+              0.15547,
+              0.0448
+            ]
+          ],
+          "related": "",
+          "values": []
+        }
+      ],
+      "plot": null
+    },
+    {
+      "id": "taha",
+      "title": {
+        "tr": "Tâhâ Suresi",
+        "en": "Sūrat Ṭā Hā"
+      },
+      "language": {
+        "tr": "Arapça",
+        "en": "Arabic"
+      },
+      "period": {
+        "tr": "Parşömen · MS 568–645",
+        "en": "Parchment · 568–645 CE"
+      },
+      "place": {
+        "tr": "Birmingham",
+        "en": "Birmingham"
+      },
+      "ref": "Mingana 1572a · 2r",
+      "medium": {
+        "tr": "Hicazî yazı",
+        "en": "Ḥijāzī script"
+      },
+      "credit": "Cadbury Research Library · University of Birmingham · Mingana Islamic Arabic 1572a · fol. 2r",
+      "rights": {
+        "tr": "Özel çalışma · Wikimedia Commons PD-Art",
+        "en": "Private study · Wikimedia Commons PD-Art"
+      },
+      "overview": {
+        "tr": "Süslemeli ayraç Meryem ile Tâhâ surelerinin sınırını işaretler. Altında besmeleyi, ardından iki harfi ve olumsuzluk bildiren mā sözcüğünü bul.",
+        "en": "The ornament separates Maryam from Ṭā Hā. Find the basmala below it, followed by the two opening letters and a negative mā."
+      },
+      "warning": {
+        "tr": "Noktalar, harekeler ve harf biçimleri modern okuma metnine aittir. 568–645 aralığı parşömenin karbon tarihidir.",
+        "en": "Pointing, vowels and spelling follow a modern reading text. The carbon interval of 568–645 dates the parchment."
+      },
+      "links": [
+        {
+          "label": "University of Birmingham · Mingana 1572a",
+          "url": "https://www.birmingham.ac.uk/facilities/cadbury/birmingham-quran-mingana-collection/birmingham-quran/faqs"
+        },
+        {
+          "label": "Quranic Arabic Corpus · 20:1",
+          "url": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=1"
+        },
+        {
+          "label": "Wikimedia Commons · 2_recto",
+          "url": "https://commons.wikimedia.org/wiki/File:Birmingham_Quran_manuscript_folio_2_recto.jpg"
+        }
+      ],
+      "unit": {
+        "tr": "Tâhâ 20:1–2",
+        "en": "Ṭā Hā 20:1–2"
+      },
+      "first": "negative",
+      "lesson": "kitabi",
+      "direction": "rtl",
+      "zoom": 2,
+      "pages": [
+        {
+          "image": "taha",
+          "width": 997,
+          "height": 1317
+        }
+      ],
+      "regions": [
+        {
+          "id": "bism",
+          "loc": {
+            "tr": "2r",
+            "en": "2r"
+          },
+          "latin": "bismi llāhi r-raḥmāni r-raḥīm",
+          "glyph": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
+          "gloss": {
+            "tr": "besmele",
+            "en": "basmala"
+          },
+          "explain": {
+            "tr": "Süslemenin hemen altında sağdan başla. Besmele ile onu izleyen iki harfi birbirinden ayır.",
+            "en": "Start on the right below the ornament. Separate the opening formula from the next two letters."
+          },
+          "boxes": [
+            [
+              0.35105,
+              0.40471,
+              0.56469,
+              0.05011
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "two",
+          "loc": {
+            "tr": "20:1",
+            "en": "20:1"
+          },
+          "latin": "ṭā hā",
+          "glyph": "طه",
+          "gloss": {
+            "tr": "iki harf",
+            "en": "two letters"
+          },
+          "explain": {
+            "tr": "Burada iki harf kendi adlarıyla okunur. Tâ ve hâ ilk ayeti oluşturur.",
+            "en": "Read these two letters by name. Ṭā and hā make up the first verse."
+          },
+          "boxes": [
+            [
+              0.24473,
+              0.40319,
+              0.08425,
+              0.04328
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "negative",
+          "loc": {
+            "tr": "20:2 · 1",
+            "en": "20:2 · 1"
+          },
+          "latin": "mā",
+          "glyph": "مَا",
+          "gloss": {
+            "tr": "olumsuzluk",
+            "en": "negation"
+          },
+          "explain": {
+            "tr": "Mā bu kez “indirmedik” anlamını kurar. Kehf’te “vahyedilen şey” ifadesini başlatan mā ile karşılaştır.",
+            "en": "Mā now negates “we sent down”. Compare the same form introducing “what was revealed” in Al-Kahf."
+          },
+          "boxes": [
+            [
+              0.2016,
+              0.39636,
+              0.04313,
+              0.04632
+            ]
+          ],
+          "related": "birmingham/what",
+          "values": []
+        },
+        {
+          "id": "sent",
+          "loc": {
+            "tr": "20:2 · 2",
+            "en": "20:2 · 2"
+          },
+          "latin": "anzalnā",
+          "glyph": "أَنْزَلْنَا",
+          "gloss": {
+            "tr": "biz indirdik",
+            "en": "we sent down"
+          },
+          "explain": {
+            "tr": "Sondaki -nā, eylemi yapanı gösterir. Önündeki mā ile birlikte “indirmedik” oku.",
+            "en": "Final -nā tells us who acts. Read the verb together with the preceding negative mā."
+          },
+          "boxes": [
+            [
+              0.08826,
+              0.39484,
+              0.11334,
+              0.04935
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "upon",
+          "loc": {
+            "tr": "20:2 · 3",
+            "en": "20:2 · 3"
+          },
+          "latin": "ʿalayka",
+          "glyph": "عَلَيْكَ",
+          "gloss": {
+            "tr": "sana",
+            "en": "upon you"
+          },
+          "explain": {
+            "tr": "Bir alt satıra sağdan gir. Edatın sonundaki -ka ikinci tekil kişiyi gösterir.",
+            "en": "Return to the right of the next line. The -ka suffix addresses a single person."
+          },
+          "boxes": [
+            [
+              0.77533,
+              0.44875,
+              0.14945,
+              0.04784
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "quran",
+          "loc": {
+            "tr": "20:2 · 4",
+            "en": "20:2 · 4"
+          },
+          "latin": "al-qurʾāna",
+          "glyph": "الْقُرْآنَ",
+          "gloss": {
+            "tr": "Kur’an’ı",
+            "en": "the Qur’an"
+          },
+          "explain": {
+            "tr": "Bu ad, “indirdik” fiilinin nesnesidir. Modern okumadaki son kısa a bu görevi işaretler.",
+            "en": "This noun is the object of “we sent down”. A short final a marks that role in the reading text."
+          },
+          "boxes": [
+            [
+              0.66299,
+              0.44875,
+              0.11033,
+              0.04935
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "purpose",
+          "loc": {
+            "tr": "20:2 · 5",
+            "en": "20:2 · 5"
+          },
+          "latin": "li-tashqā",
+          "glyph": "لِتَشْقَى",
+          "gloss": {
+            "tr": "sıkıntıya düşmen için",
+            "en": "for you to suffer"
+          },
+          "explain": {
+            "tr": "Başındaki li- amaç bildirir. Olumsuzluğun etkisini görmek için ikinci ayeti mā ile birlikte oku.",
+            "en": "Initial li- expresses purpose. Read the second verse with mā to understand the scope of the negation."
+          },
+          "boxes": [
+            [
+              0.5336,
+              0.44875,
+              0.11234,
+              0.04632
+            ]
+          ],
+          "related": "",
+          "values": []
+        }
+      ],
+      "plot": null
+    },
+    {
+      "id": "tugra",
+      "title": {
+        "tr": "Kanûnî’nin Tuğrası",
+        "en": "Tughra of Süleyman"
+      },
+      "language": {
+        "tr": "Osmanlı hat sanatı",
+        "en": "Ottoman calligraphy"
+      },
+      "period": {
+        "tr": "1555–60 civarı",
+        "en": "c. 1555–60"
+      },
+      "place": {
+        "tr": "İstanbul",
+        "en": "İstanbul"
+      },
+      "ref": "38.149.1",
+      "medium": {
+        "tr": "Kâğıt, altın ve mürekkep",
+        "en": "Paper, gold and ink"
+      },
+      "credit": "The Metropolitan Museum of Art · Rogers Fund, 1938 · DP251197",
+      "rights": {
+        "tr": "Açık erişim · CC0",
+        "en": "Open access · CC0"
+      },
+      "overview": {
+        "tr": "Tuğra, padişahın yetkisini gösteren yazılı bir alamettir. Metnin tamamı “Süleyman bin Selim Han, el-muzaffer dâimâ” diye okunur. İç içe geçen çizgileri dört bölümde incele.",
+        "en": "The emblem signals imperial authority. The full formula reads “Süleyman, son of Selim Khan, ever victorious”. Follow the overlapping strokes through four structural components."
+      },
+      "warning": {
+        "tr": "İşaretli alanlar hat kompozisyonunun parçalarıdır. Bir sözcük birden fazla bölgeye uzanabilir.",
+        "en": "The regions follow the structure of the calligraphy. A word can extend across several regions."
+      },
+      "links": [
+        {
+          "label": "The Met · 38.149.1",
+          "url": "https://www.metmuseum.org/art/collection/search/449533"
+        },
+        {
+          "label": "M. Uğur Derman · TDV",
+          "url": "https://islamansiklopedisi.org.tr/tugra"
+        },
+        {
+          "label": "The Met · The Tughra in Ottoman Art",
+          "url": "https://www.metmuseum.org/it/perspectives/tughra-in-ottoman-art"
+        }
+      ],
+      "unit": {
+        "tr": "Tuğranın bölümleri",
+        "en": "Anatomy of a tughra"
+      },
+      "first": "base",
+      "lesson": "mektep",
+      "direction": "ltr",
+      "zoom": 1,
+      "pages": [
+        {
+          "image": "tugra",
+          "width": 2600,
+          "height": 2098
+        }
+      ],
+      "regions": [
+        {
+          "id": "base",
+          "loc": {
+            "tr": "Alt orta",
+            "en": "Lower centre"
+          },
+          "latin": "sere",
+          "glyph": "",
+          "gloss": {
+            "tr": "kürsü, yazı gövdesi",
+            "en": "base of the lettering"
+          },
+          "explain": {
+            "tr": "Sıkışık satırların üst üste bindiği bu bölüm, isimlerin yer aldığı gövdedir. Yukarı çıkan çizgileri buradan başlayarak izle.",
+            "en": "Find the tightly stacked strokes of the base where the names are written. Follow the upward strokes from here."
+          },
+          "boxes": [
+            [
+              0.526,
+              0.642,
+              0.142,
+              0.194
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "loops",
+          "loc": {
+            "tr": "Sol",
+            "en": "Left"
+          },
+          "latin": "beyze",
+          "glyph": "",
+          "gloss": {
+            "tr": "iç içe iki kavis",
+            "en": "two nested loops"
+          },
+          "explain": {
+            "tr": "Soldaki geniş ovalin içinde daha dar bir kavis var. Bezeme ile harfin mavi sınırını ayrı ayrı takip et.",
+            "en": "Trace the smaller oval inside the large one on the left. Distinguish the blue calligraphic outline from the ornament inside."
+          },
+          "boxes": [
+            [
+              0.057,
+              0.407,
+              0.466,
+              0.41
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "poles",
+          "loc": {
+            "tr": "Üst",
+            "en": "Top"
+          },
+          "latin": "tuğ",
+          "glyph": "",
+          "gloss": {
+            "tr": "üç dik çizgi",
+            "en": "three upright shafts"
+          },
+          "explain": {
+            "tr": "Üç tuğu say. Bu geleneksel sayı, metinde kaç elif olduğunu vermez. Sola kıvrılan çizgilere zülfe denir.",
+            "en": "Count the shafts. Three is a conventional number, independent of how many alifs the text contains. The curves to the left are called zülfe."
+          },
+          "boxes": [
+            [
+              0.544,
+              0.118,
+              0.134,
+              0.416
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "arm",
+          "loc": {
+            "tr": "Sağ",
+            "en": "Right"
+          },
+          "latin": "kol",
+          "glyph": "",
+          "gloss": {
+            "tr": "hançer",
+            "en": "arm, also called hançer"
+          },
+          "explain": {
+            "tr": "İnce mavi şeridi sağ kenardan sola doğru izle. İç içe halkaların hangi noktada uzayıp kola dönüştüğüne bak.",
+            "en": "Follow the slim blue band inward from the right edge. Trace it back to where the loops lengthen into the arm."
+          },
+          "boxes": [
+            [
+              0.671,
+              0.653,
+              0.328,
+              0.058
+            ]
+          ],
+          "related": "",
+          "values": []
+        }
+      ],
+      "plot": null
+    },
+    {
+      "id": "redhouse",
+      "title": {
+        "tr": "Redhouse Sözlüğü",
+        "en": "Redhouse Lexicon"
+      },
+      "language": {
+        "tr": "Osmanlı Türkçesi",
+        "en": "Ottoman Turkish"
+      },
+      "period": {
+        "tr": "1890 · 1987 tıpkıbasımı",
+        "en": "1890 · 1987 reprint"
+      },
+      "place": {
+        "tr": "İstanbul · Beyrut",
+        "en": "İstanbul · Beirut"
+      },
+      "ref": "Redhouse · 1953",
+      "medium": {
+        "tr": "Basılı sözlük",
+        "en": "Printed lexicon"
+      },
+      "credit": "J. W. Redhouse · Librairie du Liban · Internet Archive, n1969",
+      "rights": {
+        "tr": "Kamu malı · Internet Archive",
+        "en": "Public domain · Internet Archive"
+      },
+      "overview": {
+        "tr": "Sağ sütunda aynı harflerle başlayan iki madde var. İlkinde bir okul, ikincisinde yazı öğreten bir kişi anlatılıyor. Latin harfli okumayı yanındaki yazıyla karşılaştır.",
+        "en": "Two headwords in the right column have the same consonants. One describes a school, the other a writing master. Compare the Latin renderings with the printed headwords."
+      },
+      "warning": {
+        "tr": "1953 sayfa numarasıdır. İlk baskı 1890’da İstanbul’da yapıldı. Bu görüntü Beyrut tıpkıbasımındandır. İki baskı da aynı sözlük ailesine aittir.",
+        "en": "1953 is the page number. The first edition appeared in İstanbul in 1890. This scan is from the Beirut reprint. The two editions belong to one source family."
+      },
+      "links": [
+        {
+          "label": "Internet Archive · p. 1953 / n1969",
+          "url": "https://archive.org/details/ATurkishAndEnglishLexicon/page/n1969/mode/1up"
+        },
+        {
+          "label": "Glottolog · Redhouse 1987 [1890]",
+          "url": "https://glottolog.org/resource/reference/id/157604"
+        },
+        {
+          "label": "Internet Archive · scan",
+          "url": "https://archive.org/download/ATurkishAndEnglishLexicon/page/n1969.jpg"
+        }
+      ],
+      "unit": {
+        "tr": "Sağ sütun · s. 1953",
+        "en": "Right column · p. 1953"
+      },
+      "first": "head",
+      "lesson": "mektep",
+      "direction": "rtl",
+      "zoom": 4.0,
+      "pages": [
+        {
+          "image": "redhouse",
+          "width": 2171,
+          "height": 3186
+        }
+      ],
+      "regions": [
+        {
+          "id": "head",
+          "loc": {
+            "tr": "s. 1953 · sağ",
+            "en": "p. 1953 · right"
+          },
+          "latin": "mekteb",
+          "glyph": "مكتب",
+          "gloss": {
+            "tr": "okul",
+            "en": "school"
+          },
+          "explain": {
+            "tr": "Sağ sütundaki madde başında dört harf var. Kısa ünlüler görünmüyor. Hemen yanındaki Latin harfleri okumayı açıklar.",
+            "en": "Four letters form this headword. The short vowels are absent. The Latin spelling alongside supplies the reading."
+          },
+          "boxes": [
+            [
+              0.5555,
+              0.71343,
+              0.04284,
+              0.0182
+            ]
+          ],
+          "related": "redhouse/second",
+          "values": []
+        },
+        {
+          "id": "latin",
+          "loc": {
+            "tr": "s. 1953 · sağ",
+            "en": "p. 1953 · right"
+          },
+          "latin": "mekteb · Latin",
+          "glyph": "",
+          "gloss": {
+            "tr": "sözlüğün okuması",
+            "en": "dictionary reading"
+          },
+          "explain": {
+            "tr": "Sözlük telaffuzu kendi Latin işaretleriyle gösterir. Sondaki b ile bugünkü mektep yazımındaki p’yi karşılaştır.",
+            "en": "The dictionary uses its own Latin pronunciation marks. Compare the final b here with the p in modern mektep."
+          },
+          "boxes": [
+            [
+              0.59972,
+              0.71312,
+              0.08752,
+              0.01758
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "plural",
+          "loc": {
+            "tr": "s. 1953 · sağ",
+            "en": "p. 1953 · right"
+          },
+          "latin": "mekâtib",
+          "glyph": "مكاتب",
+          "gloss": {
+            "tr": "mektepler",
+            "en": "schools"
+          },
+          "explain": {
+            "tr": "Çoğul biçim “pl.” kısaltmasının yanında. Tekil şekle dönüp kâftan sonraki elifin eklendiğini gör.",
+            "en": "The plural sits beside the abbreviation “pl.”. Compare the singular and find the added alif after kāf."
+          },
+          "boxes": [
+            [
+              0.7485,
+              0.71375,
+              0.04606,
+              0.0182
+            ]
+          ],
+          "related": "redhouse/head",
+          "values": []
+        },
+        {
+          "id": "children",
+          "loc": {
+            "tr": "s. 1953 · sağ",
+            "en": "p. 1953 · right"
+          },
+          "latin": "sıbyan",
+          "glyph": "صبيان",
+          "gloss": {
+            "tr": "çocuklar",
+            "en": "children"
+          },
+          "explain": {
+            "tr": "Tekrarlanan mekteb yerine kısa bir çizgi kullanılmıştır. Buradaki tamlama çocuklara yönelik bir okulu anlatır.",
+            "en": "A dash stands for the repeated headword. The expression here denotes a primary school for children."
+          },
+          "boxes": [
+            [
+              0.50714,
+              0.82423,
+              0.06633,
+              0.01507
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "second",
+          "loc": {
+            "tr": "s. 1953 · sağ",
+            "en": "p. 1953 · right"
+          },
+          "latin": "müktib",
+          "glyph": "مكتب",
+          "gloss": {
+            "tr": "yazı hocası",
+            "en": "writing master"
+          },
+          "explain": {
+            "tr": "İkinci maddenin harfleri üsttekiyle aynı. Komşu okuma ve İngilizce tanım bunun kişiyi belirttiğini gösterir.",
+            "en": "The letters match the earlier headword. The adjacent reading and English definition identify a person."
+          },
+          "boxes": [
+            [
+              0.55643,
+              0.91525,
+              0.04284,
+              0.0182
+            ]
+          ],
+          "related": "redhouse/head",
+          "values": []
+        }
+      ],
+      "plot": null
+    },
+    {
+      "id": "kitab",
+      "title": {
+        "tr": "Redhouse · kitâb",
+        "en": "Redhouse · kitâb"
+      },
+      "language": {
+        "tr": "Osmanlı Türkçesi",
+        "en": "Ottoman Turkish"
+      },
+      "period": {
+        "tr": "1890 · 1987 tıpkıbasımı",
+        "en": "1890 · 1987 reprint"
+      },
+      "place": {
+        "tr": "İstanbul · Beyrut",
+        "en": "İstanbul · Beirut"
+      },
+      "ref": "Redhouse · 1523",
+      "medium": {
+        "tr": "Basılı sözlük",
+        "en": "Printed lexicon"
+      },
+      "credit": "J. W. Redhouse · Librairie du Liban · Internet Archive, n1539",
+      "rights": {
+        "tr": "Kamu malı · Internet Archive",
+        "en": "Public domain · Internet Archive"
+      },
+      "overview": {
+        "tr": "Elif bu kez t harfinden sonra gelir. Aşağıdaki ikinci maddede aynı harflere farklı ünlüler verilir.",
+        "en": "Here alif follows tāʾ. The same letters receive different vowels in the second entry below."
+      },
+      "warning": {
+        "tr": "İstanbul 1890 baskısının Beyrut 1987 tıpkıbasımı. Latin biçimler öğrenim için sadeleştirildi.",
+        "en": "The 1987 Beirut reprint of the 1890 İstanbul lexicon. Latin forms are simplified for study."
+      },
+      "links": [
+        {
+          "label": "Internet Archive · p. 1523",
+          "url": "https://archive.org/details/ATurkishAndEnglishLexicon/page/n1539/mode/1up"
+        },
+        {
+          "label": "Glottolog · 1987 [1890]",
+          "url": "https://glottolog.org/resource/reference/id/157604"
+        }
+      ],
+      "unit": {
+        "tr": "Sağ sütun",
+        "en": "Right column"
+      },
+      "first": "head",
+      "lesson": "mektep",
+      "direction": "rtl",
+      "zoom": 4.0,
+      "pages": [
+        {
+          "image": "kitab",
+          "width": 2171,
+          "height": 3186
+        }
+      ],
+      "regions": [
+        {
+          "id": "head",
+          "loc": {
+            "tr": "s. 1523 · sağ",
+            "en": "p. 1523 · right"
+          },
+          "latin": "kitâb",
+          "glyph": "كتاب",
+          "gloss": {
+            "tr": "kitap",
+            "en": "book"
+          },
+          "explain": {
+            "tr": "Elif bu kez t harfinden sonra gelir. Aşağıdaki ikinci maddede aynı harflere farklı ünlüler verilir.",
+            "en": "Here alif follows tāʾ. The same letters receive different vowels in the second entry below."
+          },
+          "boxes": [
+            [
+              0.56445,
+              0.63739,
+              0.04688,
+              0.01863
+            ]
+          ],
+          "related": "katib/head",
+          "values": []
+        },
+        {
+          "id": "kutub",
+          "loc": {
+            "tr": "s. 1523 · sağ",
+            "en": "p. 1523 · right"
+          },
+          "latin": "kütüb",
+          "glyph": "كتب",
+          "gloss": {
+            "tr": "kitaplar",
+            "en": "books"
+          },
+          "explain": {
+            "tr": "Çoğulda elif yok. Üç kök harfini sırayla bul.",
+            "en": "The plural omits the alif. Identify the three root letters."
+          },
+          "boxes": [
+            [
+              0.77734,
+              0.63739,
+              0.03906,
+              0.01863
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "kuttab",
+          "loc": {
+            "tr": "s. 1523 · sağ",
+            "en": "p. 1523 · right"
+          },
+          "latin": "küttâb",
+          "glyph": "كتاب",
+          "gloss": {
+            "tr": "yazmanlar",
+            "en": "scribes"
+          },
+          "explain": {
+            "tr": "Kâtib sözcüğünün çoğuludur. Üstte “kitap” anlamındaki maddeyle aynı yazıldığına dikkat et.",
+            "en": "This plural of kâtib shares its written form with the entry for “book” above."
+          },
+          "boxes": [
+            [
+              0.56445,
+              0.87026,
+              0.04688,
+              0.0173
+            ]
+          ],
+          "related": "katib/head",
+          "values": []
+        },
+        {
+          "id": "katib",
+          "loc": {
+            "tr": "s. 1523 · sağ",
+            "en": "p. 1523 · right"
+          },
+          "latin": "kâtib",
+          "glyph": "كاتب",
+          "gloss": {
+            "tr": "yazman",
+            "en": "scribe"
+          },
+          "explain": {
+            "tr": "İkinci maddedeki tekil biçimdir. Yanındaki çoğulla elifin yerini karşılaştır.",
+            "en": "This is the singular in the second entry. Compare the position of alif in the plural."
+          },
+          "boxes": [
+            [
+              0.79688,
+              0.87026,
+              0.04004,
+              0.0173
+            ]
+          ],
+          "related": "katib/head",
+          "values": []
+        }
+      ],
+      "plot": null
+    },
+    {
+      "id": "katib",
+      "title": {
+        "tr": "Redhouse · kâtib",
+        "en": "Redhouse · kâtib"
+      },
+      "language": {
+        "tr": "Osmanlı Türkçesi",
+        "en": "Ottoman Turkish"
+      },
+      "period": {
+        "tr": "1890 · 1987 tıpkıbasımı",
+        "en": "1890 · 1987 reprint"
+      },
+      "place": {
+        "tr": "İstanbul · Beyrut",
+        "en": "İstanbul · Beirut"
+      },
+      "ref": "Redhouse · 1513",
+      "medium": {
+        "tr": "Basılı sözlük",
+        "en": "Printed lexicon"
+      },
+      "credit": "J. W. Redhouse · Librairie du Liban · Internet Archive, n1529",
+      "rights": {
+        "tr": "Kamu malı · Internet Archive",
+        "en": "Public domain · Internet Archive"
+      },
+      "overview": {
+        "tr": "Elifin kâftan hemen sonra geldiğini gör. Kitâb maddesinde yeri değişir.",
+        "en": "Notice the alif immediately after kāf. It moves in the kitāb entry."
+      },
+      "warning": {
+        "tr": "İstanbul 1890 baskısının Beyrut 1987 tıpkıbasımı. Latin biçimler öğrenim için sadeleştirildi.",
+        "en": "The 1987 Beirut reprint of the 1890 İstanbul lexicon. Latin forms are simplified for study."
+      },
+      "links": [
+        {
+          "label": "Internet Archive · p. 1513",
+          "url": "https://archive.org/details/ATurkishAndEnglishLexicon/page/n1529/mode/1up"
+        },
+        {
+          "label": "Glottolog · 1987 [1890]",
+          "url": "https://glottolog.org/resource/reference/id/157604"
+        }
+      ],
+      "unit": {
+        "tr": "Sağ sütun",
+        "en": "Right column"
+      },
+      "first": "head",
+      "lesson": "mektep",
+      "direction": "rtl",
+      "zoom": 4.0,
+      "pages": [
+        {
+          "image": "katib",
+          "width": 2171,
+          "height": 3186
+        }
+      ],
+      "regions": [
+        {
+          "id": "head",
+          "loc": {
+            "tr": "s. 1513 · sağ",
+            "en": "p. 1513 · right"
+          },
+          "latin": "kâtib",
+          "glyph": "كاتب",
+          "gloss": {
+            "tr": "yazıcı, yazman",
+            "en": "scribe, clerk"
+          },
+          "explain": {
+            "tr": "Elifin kâftan hemen sonra geldiğini gör. Kitâb maddesinde yeri değişir.",
+            "en": "Notice the alif immediately after kāf. It moves in the kitāb entry."
+          },
+          "boxes": [
+            [
+              0.56934,
+              0.53493,
+              0.03906,
+              0.01863
+            ]
+          ],
+          "related": "kitab/head",
+          "values": []
+        },
+        {
+          "id": "katibe",
+          "loc": {
+            "tr": "s. 1513 · sağ",
+            "en": "p. 1513 · right"
+          },
+          "latin": "kâtibe",
+          "glyph": "كاتبه",
+          "gloss": {
+            "tr": "kadın yazman",
+            "en": "female scribe"
+          },
+          "explain": {
+            "tr": "“fem.” kısaltmasından sonraki kelimenin sonuna bak.",
+            "en": "Inspect the ending of the word after the abbreviation “fem.”."
+          },
+          "boxes": [
+            [
+              0.8252,
+              0.53493,
+              0.03906,
+              0.01863
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "kuttab",
+          "loc": {
+            "tr": "s. 1513 · sağ",
+            "en": "p. 1513 · right"
+          },
+          "latin": "küttâb",
+          "glyph": "كتاب",
+          "gloss": {
+            "tr": "yazmanlar",
+            "en": "scribes"
+          },
+          "explain": {
+            "tr": "Burada kâtibin çoğulu var. Aynı biçim 1523. sayfada ayrı bir maddedir.",
+            "en": "The plural of kâtib occurs as its own entry on page 1523."
+          },
+          "boxes": [
+            [
+              0.51758,
+              0.55156,
+              0.04297,
+              0.01796
+            ]
+          ],
+          "related": "kitab/kuttab",
+          "values": []
+        },
+        {
+          "id": "katiblik",
+          "loc": {
+            "tr": "s. 1513 · sağ",
+            "en": "p. 1513 · right"
+          },
+          "latin": "kâtiplik",
+          "glyph": "",
+          "gloss": {
+            "tr": "yazmanlık",
+            "en": "clerkship"
+          },
+          "explain": {
+            "tr": "Aşağıdaki yeni maddenin başında Türkçe -lik ekini ara.",
+            "en": "Find the Turkish suffix -lik in the next headword."
+          },
+          "boxes": [
+            [
+              0.56543,
+              0.78377,
+              0.04883,
+              0.0173
+            ]
+          ],
+          "related": "",
+          "values": []
+        }
+      ],
+      "plot": null
+    },
+    {
+      "id": "mektub",
+      "title": {
+        "tr": "Redhouse · mektûb",
+        "en": "Redhouse · mektûb"
+      },
+      "language": {
+        "tr": "Osmanlı Türkçesi",
+        "en": "Ottoman Turkish"
+      },
+      "period": {
+        "tr": "1890 · 1987 tıpkıbasımı",
+        "en": "1890 · 1987 reprint"
+      },
+      "place": {
+        "tr": "İstanbul · Beyrut",
+        "en": "İstanbul · Beirut"
+      },
+      "ref": "Redhouse · 1954",
+      "medium": {
+        "tr": "Basılı sözlük",
+        "en": "Printed lexicon"
+      },
+      "credit": "J. W. Redhouse · Librairie du Liban · Internet Archive, n1970",
+      "rights": {
+        "tr": "Kamu malı · Internet Archive",
+        "en": "Public domain · Internet Archive"
+      },
+      "overview": {
+        "tr": "Uzun ū için kullanılan vavı bul. Redhouse bu biçimi önce sıfat olarak açıklar.",
+        "en": "Find the wāw that carries the long ū. Redhouse lists the adjectival reading first."
+      },
+      "warning": {
+        "tr": "İstanbul 1890 baskısının Beyrut 1987 tıpkıbasımı. Latin biçimler öğrenim için sadeleştirildi.",
+        "en": "The 1987 Beirut reprint of the 1890 İstanbul lexicon. Latin forms are simplified for study."
+      },
+      "links": [
+        {
+          "label": "Internet Archive · p. 1954",
+          "url": "https://archive.org/details/ATurkishAndEnglishLexicon/page/n1970/mode/1up"
+        },
+        {
+          "label": "Glottolog · 1987 [1890]",
+          "url": "https://glottolog.org/resource/reference/id/157604"
+        }
+      ],
+      "unit": {
+        "tr": "Sağ sütun",
+        "en": "Right column"
+      },
+      "first": "head",
+      "lesson": "mektep",
+      "direction": "rtl",
+      "zoom": 4.0,
+      "pages": [
+        {
+          "image": "mektub",
+          "width": 2129,
+          "height": 3145
+        }
+      ],
+      "regions": [
+        {
+          "id": "head",
+          "loc": {
+            "tr": "s. 1954 · sağ",
+            "en": "p. 1954 · right"
+          },
+          "latin": "mektûb",
+          "glyph": "مكتوب",
+          "gloss": {
+            "tr": "yazılmış",
+            "en": "written"
+          },
+          "explain": {
+            "tr": "Uzun ū için kullanılan vavı bul. Redhouse bu biçimi önce sıfat olarak açıklar.",
+            "en": "Find the wāw that carries the long ū. Redhouse lists the adjectival reading first."
+          },
+          "boxes": [
+            [
+              0.56934,
+              0.50958,
+              0.05078,
+              0.01851
+            ]
+          ],
+          "related": "redhouse/head",
+          "values": []
+        },
+        {
+          "id": "mektup",
+          "loc": {
+            "tr": "s. 1954 · sağ",
+            "en": "p. 1954 · right"
+          },
+          "latin": "mektup",
+          "glyph": "",
+          "gloss": {
+            "tr": "gönderilen yazı",
+            "en": "letter"
+          },
+          "explain": {
+            "tr": "“vulg.” kısaltmasından sonra gündelik söyleyişi oku. Son ses p ile gösteriliyor.",
+            "en": "Read the everyday form after “vulg.”. A p marks the final sound."
+          },
+          "boxes": [
+            [
+              0.81641,
+              0.52677,
+              0.09375,
+              0.0152
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "mekatib",
+          "loc": {
+            "tr": "s. 1954 · sağ",
+            "en": "p. 1954 · right"
+          },
+          "latin": "mekâtîb",
+          "glyph": "مكاتيب",
+          "gloss": {
+            "tr": "mektuplar",
+            "en": "letters"
+          },
+          "explain": {
+            "tr": "Çoğulda vavın yerini alan harfi mektûb ile karşılaştır.",
+            "en": "Compare the letter that replaces wāw with the singular mektûb."
+          },
+          "boxes": [
+            [
+              0.55176,
+              0.54131,
+              0.05176,
+              0.01785
+            ]
+          ],
+          "related": "",
+          "values": []
+        },
+        {
+          "id": "mektuplasmak",
+          "loc": {
+            "tr": "s. 1954 · sağ",
+            "en": "p. 1954 · right"
+          },
+          "latin": "mektuplaşmak",
+          "glyph": "",
+          "gloss": {
+            "tr": "karşılıklı yazışmak",
+            "en": "to correspond"
+          },
+          "explain": {
+            "tr": "Mektup adından Türkçe eklerle türetilen fiili sayfanın altına doğru bul.",
+            "en": "Look farther down for the verb built on mektup with Turkish suffixes."
+          },
+          "boxes": [
+            [
+              0.5625,
+              0.71051,
+              0.08496,
+              0.01983
+            ]
+          ],
+          "related": "",
+          "values": []
+        }
+      ],
+      "plot": null
+    }
+  ]
+}

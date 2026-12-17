@@ -1,0 +1,553 @@
+{
+  "reference": "KT E1, KT D 1, opening sentence",
+  "description": "W. Radloff, Atlas der Alterthümer der Mongolei, plates XVII and XVIII, printed line 40. Upright XVII top to bottom, XVIII right to left. All xywh boxes from upper left of full original. XVII includes estimated locations where impressions are damaged, especially üze, kişi, oğlı.",
+  "attribution": "Provided by the University of Pennsylvania Libraries.",
+  "manifest": "https://digitalrepository.library.upenn.edu/iiif/items/8052f996-9a4a-43e2-8c23-129e05ba43bb/manifest",
+  "rights": "http://rightsstatements.org/vocab/NoC-US/1.0/",
+  "itemURL": "https://digitalcollections.library.upenn.edu/items/8052f996-9a4a-43e2-8c23-129e05ba43bb",
+  "lineNumbersAndRetouch": "https://dsr.nii.ac.jp/toyobunko/Lc-22/V-1/page/0179.html.en",
+  "normalizedReading": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=21",
+  "normalizedRunes": "https://www.turkbitig.com/kultigin.html",
+  "sources": [
+    {
+      "file": "p77-full-max.jpg",
+      "plate": "XVII",
+      "width": 6860,
+      "height": 9793,
+      "sha256": "807a5aea086c41d43cab9f1276f99785fd1e4eaa4515ac1ee1d4d825be5ba2b5",
+      "imageURL": "https://iiif-images.library.upenn.edu/iiif/3/857d9aa6-b91d-4b16-a5bd-fc2ce133deca/full/max/0/default.jpg",
+      "canvas": "https://digitalrepository.library.upenn.edu/iiif/assets/857d9aa6-b91d-4b16-a5bd-fc2ce133deca/canvas"
+    },
+    {
+      "file": "p78-full-max.jpg",
+      "plate": "XVIII",
+      "width": 9757,
+      "height": 6717,
+      "sha256": "aedb5163146893c54943322bb37fbc62f03d26fdcb60a0a8de0f8cfffd1060e5",
+      "imageURL": "https://iiif-images.library.upenn.edu/iiif/3/8b6c8e65-e69d-4853-b39b-4bac78fba7b1/full/max/0/default.jpg",
+      "canvas": "https://digitalrepository.library.upenn.edu/iiif/assets/8b6c8e65-e69d-4853-b39b-4bac78fba7b1/canvas"
+    }
+  ],
+  "words": [
+    {
+      "word": "üze",
+      "runes": "𐰇𐰔𐰀",
+      "codepoints": [
+        "U+10C07",
+        "U+10C14",
+        "U+10C00"
+      ],
+      "names": [
+        "OLD TURKIC LETTER ORKHON OE",
+        "OLD TURKIC LETTER ORKHON EZ",
+        "OLD TURKIC LETTER ORKHON A"
+      ],
+      "XVII": {
+        "xywh": [
+          4760,
+          2909,
+          65,
+          121
+        ],
+        "normalizedXYWH": [
+          0.6938776,
+          0.2970489,
+          0.0094752,
+          0.0123558
+        ]
+      },
+      "XVIII": {
+        "xywh": [
+          8812,
+          5286,
+          149,
+          81
+        ],
+        "normalizedXYWH": [
+          0.9031465,
+          0.7869585,
+          0.0152711,
+          0.012059
+        ]
+      }
+    },
+    {
+      "word": "kök",
+      "runes": "𐰚𐰇𐰚",
+      "codepoints": [
+        "U+10C1A",
+        "U+10C07",
+        "U+10C1A"
+      ],
+      "names": [
+        "OLD TURKIC LETTER ORKHON AEK",
+        "OLD TURKIC LETTER ORKHON OE",
+        "OLD TURKIC LETTER ORKHON AEK"
+      ],
+      "XVII": {
+        "xywh": [
+          4759,
+          3033,
+          65,
+          115
+        ],
+        "normalizedXYWH": [
+          0.6937318,
+          0.309711,
+          0.0094752,
+          0.0117431
+        ]
+      },
+      "XVIII": {
+        "xywh": [
+          8671,
+          5289,
+          139,
+          85
+        ],
+        "normalizedXYWH": [
+          0.8886953,
+          0.7874051,
+          0.0142462,
+          0.0126545
+        ]
+      }
+    },
+    {
+      "word": "teŋri",
+      "runes": "𐱅𐰭𐰼𐰃",
+      "codepoints": [
+        "U+10C45",
+        "U+10C2D",
+        "U+10C3C",
+        "U+10C03"
+      ],
+      "names": [
+        "OLD TURKIC LETTER ORKHON AET",
+        "OLD TURKIC LETTER ORKHON ENG",
+        "OLD TURKIC LETTER ORKHON AER",
+        "OLD TURKIC LETTER ORKHON I"
+      ],
+      "XVII": {
+        "xywh": [
+          4765,
+          3162,
+          63,
+          152
+        ],
+        "normalizedXYWH": [
+          0.6946064,
+          0.3228837,
+          0.0091837,
+          0.0155213
+        ]
+      },
+      "XVIII": {
+        "xywh": [
+          8453,
+          5290,
+          192,
+          87
+        ],
+        "normalizedXYWH": [
+          0.8663524,
+          0.787554,
+          0.0196782,
+          0.0129522
+        ]
+      }
+    },
+    {
+      "word": "asra",
+      "runes": "𐰽𐰺𐰀",
+      "codepoints": [
+        "U+10C3D",
+        "U+10C3A",
+        "U+10C00"
+      ],
+      "names": [
+        "OLD TURKIC LETTER ORKHON AS",
+        "OLD TURKIC LETTER ORKHON AR",
+        "OLD TURKIC LETTER ORKHON A"
+      ],
+      "XVII": {
+        "xywh": [
+          4765,
+          3339,
+          65,
+          137
+        ],
+        "normalizedXYWH": [
+          0.6946064,
+          0.3409578,
+          0.0094752,
+          0.0139896
+        ]
+      },
+      "XVIII": {
+        "xywh": [
+          8252,
+          5287,
+          164,
+          84
+        ],
+        "normalizedXYWH": [
+          0.8457518,
+          0.7871073,
+          0.0168084,
+          0.0125056
+        ]
+      }
+    },
+    {
+      "word": "yağız",
+      "runes": "𐰖𐰍𐰔",
+      "codepoints": [
+        "U+10C16",
+        "U+10C0D",
+        "U+10C14"
+      ],
+      "names": [
+        "OLD TURKIC LETTER ORKHON AY",
+        "OLD TURKIC LETTER ORKHON AG",
+        "OLD TURKIC LETTER ORKHON EZ"
+      ],
+      "XVII": {
+        "xywh": [
+          4756,
+          3477,
+          70,
+          146
+        ],
+        "normalizedXYWH": [
+          0.6932945,
+          0.3550495,
+          0.0102041,
+          0.0149086
+        ]
+      },
+      "XVIII": {
+        "xywh": [
+          8064,
+          5277,
+          171,
+          81
+        ],
+        "normalizedXYWH": [
+          0.8264836,
+          0.7856186,
+          0.0175259,
+          0.012059
+        ]
+      }
+    },
+    {
+      "word": "yer",
+      "runes": "𐰘𐰼",
+      "codepoints": [
+        "U+10C18",
+        "U+10C3C"
+      ],
+      "names": [
+        "OLD TURKIC LETTER ORKHON AEY",
+        "OLD TURKIC LETTER ORKHON AER"
+      ],
+      "XVII": {
+        "xywh": [
+          4756,
+          3643,
+          70,
+          102
+        ],
+        "normalizedXYWH": [
+          0.6932945,
+          0.3720004,
+          0.0102041,
+          0.0104156
+        ]
+      },
+      "XVIII": {
+        "xywh": [
+          7918,
+          5271,
+          109,
+          88
+        ],
+        "normalizedXYWH": [
+          0.8115199,
+          0.7847253,
+          0.0111715,
+          0.0131011
+        ]
+      }
+    },
+    {
+      "word": "kılıntukda",
+      "runes": "𐰴𐰃𐰞𐰦𐰸𐰑𐰀",
+      "codepoints": [
+        "U+10C34",
+        "U+10C03",
+        "U+10C1E",
+        "U+10C26",
+        "U+10C38",
+        "U+10C11",
+        "U+10C00"
+      ],
+      "names": [
+        "OLD TURKIC LETTER ORKHON AQ",
+        "OLD TURKIC LETTER ORKHON I",
+        "OLD TURKIC LETTER ORKHON AL",
+        "OLD TURKIC LETTER ORKHON ENT",
+        "OLD TURKIC LETTER ORKHON OQ",
+        "OLD TURKIC LETTER ORKHON AD",
+        "OLD TURKIC LETTER ORKHON A"
+      ],
+      "XVII": {
+        "xywh": [
+          4761,
+          3760,
+          72,
+          299
+        ],
+        "normalizedXYWH": [
+          0.6940233,
+          0.3839477,
+          0.0104956,
+          0.030532
+        ]
+      },
+      "XVIII": {
+        "xywh": [
+          7517,
+          5279,
+          373,
+          92
+        ],
+        "normalizedXYWH": [
+          0.7704212,
+          0.7859163,
+          0.038229,
+          0.0136966
+        ]
+      }
+    },
+    {
+      "word": "ekin",
+      "runes": "𐰚𐰃𐰤",
+      "codepoints": [
+        "U+10C1A",
+        "U+10C03",
+        "U+10C24"
+      ],
+      "names": [
+        "OLD TURKIC LETTER ORKHON AEK",
+        "OLD TURKIC LETTER ORKHON I",
+        "OLD TURKIC LETTER ORKHON AEN"
+      ],
+      "XVII": {
+        "xywh": [
+          4766,
+          4070,
+          72,
+          118
+        ],
+        "normalizedXYWH": [
+          0.6947522,
+          0.415603,
+          0.0104956,
+          0.0120494
+        ]
+      },
+      "XVIII": {
+        "xywh": [
+          7333,
+          5271,
+          163,
+          108
+        ],
+        "normalizedXYWH": [
+          0.751563,
+          0.7847253,
+          0.016706,
+          0.0160786
+        ]
+      }
+    },
+    {
+      "word": "ara",
+      "runes": "𐰺𐰀",
+      "codepoints": [
+        "U+10C3A",
+        "U+10C00"
+      ],
+      "names": [
+        "OLD TURKIC LETTER ORKHON AR",
+        "OLD TURKIC LETTER ORKHON A"
+      ],
+      "XVII": {
+        "xywh": [
+          4767,
+          4190,
+          72,
+          100
+        ],
+        "normalizedXYWH": [
+          0.694898,
+          0.4278566,
+          0.0104956,
+          0.0102114
+        ]
+      },
+      "XVIII": {
+        "xywh": [
+          7230,
+          5278,
+          103,
+          97
+        ],
+        "normalizedXYWH": [
+          0.7410065,
+          0.7857675,
+          0.0105565,
+          0.014441
+        ]
+      }
+    },
+    {
+      "word": "kişi",
+      "runes": "𐰚𐰃𐰾𐰃",
+      "codepoints": [
+        "U+10C1A",
+        "U+10C03",
+        "U+10C3E",
+        "U+10C03"
+      ],
+      "names": [
+        "OLD TURKIC LETTER ORKHON AEK",
+        "OLD TURKIC LETTER ORKHON I",
+        "OLD TURKIC LETTER ORKHON AES",
+        "OLD TURKIC LETTER ORKHON I"
+      ],
+      "XVII": {
+        "xywh": [
+          4770,
+          4294,
+          73,
+          159
+        ],
+        "normalizedXYWH": [
+          0.6953353,
+          0.4384765,
+          0.0106414,
+          0.0162361
+        ]
+      },
+      "XVIII": {
+        "xywh": [
+          7007,
+          5302,
+          197,
+          94
+        ],
+        "normalizedXYWH": [
+          0.7181511,
+          0.7893405,
+          0.0201906,
+          0.0139943
+        ]
+      }
+    },
+    {
+      "word": "oğlı",
+      "runes": "𐰆𐰍𐰞𐰃",
+      "codepoints": [
+        "U+10C06",
+        "U+10C0D",
+        "U+10C1E",
+        "U+10C03"
+      ],
+      "names": [
+        "OLD TURKIC LETTER ORKHON O",
+        "OLD TURKIC LETTER ORKHON AG",
+        "OLD TURKIC LETTER ORKHON AL",
+        "OLD TURKIC LETTER ORKHON I"
+      ],
+      "XVII": {
+        "xywh": [
+          4770,
+          4453,
+          76,
+          129
+        ],
+        "normalizedXYWH": [
+          0.6953353,
+          0.4547125,
+          0.0110787,
+          0.0131727
+        ]
+      },
+      "XVIII": {
+        "xywh": [
+          6798,
+          5305,
+          184,
+          104
+        ],
+        "normalizedXYWH": [
+          0.6967306,
+          0.7897871,
+          0.0188583,
+          0.0154831
+        ]
+      }
+    },
+    {
+      "word": "kılınmış",
+      "runes": "𐰴𐰃𐰞𐰣𐰢𐰾",
+      "codepoints": [
+        "U+10C34",
+        "U+10C03",
+        "U+10C1E",
+        "U+10C23",
+        "U+10C22",
+        "U+10C3E"
+      ],
+      "names": [
+        "OLD TURKIC LETTER ORKHON AQ",
+        "OLD TURKIC LETTER ORKHON I",
+        "OLD TURKIC LETTER ORKHON AL",
+        "OLD TURKIC LETTER ORKHON AN",
+        "OLD TURKIC LETTER ORKHON EM",
+        "OLD TURKIC LETTER ORKHON AES"
+      ],
+      "XVII": {
+        "xywh": [
+          4772,
+          4608,
+          73,
+          201
+        ],
+        "normalizedXYWH": [
+          0.6956268,
+          0.4705402,
+          0.0106414,
+          0.0205249
+        ]
+      },
+      "XVIII": {
+        "xywh": [
+          6502,
+          5309,
+          270,
+          108
+        ],
+        "normalizedXYWH": [
+          0.6663934,
+          0.7903826,
+          0.0276724,
+          0.0160786
+        ]
+      }
+    }
+  ]
+}

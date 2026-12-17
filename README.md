@@ -1,0 +1,78 @@
+# Yazı Atlası
+
+A Turkish-first, bilingual reading atlas. Explore 11 records with 12 image views and 68 selections, then connect the evidence to four short lessons, a word network and a map. Switch to English with **EN**.
+
+## Try one sign
+
+The *Irk Bitig* viewer uses a low-resolution preview. Open the full manuscript from the link under the image to inspect the ink.
+
+Open `#/item/orkhon/sky/p2/s4` in the running app. The final sign of *teŋri* is 𐰃 (U+10C03), at the left of the word. Copy the sign, switch between plates XVII and XVIII, then reload. Follow **Aynı işaret** or **Same sign** to see its counterpart on paper in *Irk Bitig*. The back button returns to the selected plate.
+
+All 22 Old Turkic selections support character inspection. Positions count written signs from the right. The three views of *teŋri* and *täŋri* have approximate sign boundaries. Other frames mark the entire word or group. A Unicode name identifies a character. A reading appears only when supplied in the data.
+
+**Source edition.** Nine records include local images. The two Birmingham records use edited Arabic text with links to the originals. All 68 selections keep their original IDs, including 17 text-only selections. See [image sources and reuse](research/FACSIMILES.md). Never commit private-study originals, personal journals or an old release archive.
+
+## Development cycle
+
+One developer selects the smallest ready task, runs the focused test immediately and uses `npm run check` at each checkpoint after installing the dependencies below. This checks the data, media inventory, tests and production build. Stop on failure. Keep independent review for assessed historical readings, permissions, migrations and release decisions.
+
+See the [release targets](ROADMAP.md). Validation runs on pull requests and pushes to main when GitHub Actions is enabled. A new push on the same branch cancels its superseded run. No workflow publishes the app.
+
+## Reading images in v0.3
+
+1. Open **Eserler** and choose Kül Tigin, or go to `#/item/orkhon/sky`. Zoom in on *teŋri*. Read the four signs from the right and compare the two plates. Use **Karşılaştır** to find the same signs in *Irk Bitig*.
+2. Select **Kaynaklar** for the image credit, edition and limits of the reading. The boxes are hand-placed guides. Typeset signs and vowel marks reflect editorial choices.
+3. Choose **Bul** or open `#/test/orkhon/sky`. Select a frame or its number. An unassisted correct answer schedules review in 1, 7, then 30 days. Early practice does not advance the schedule. A miss or hint makes the region due immediately.
+4. Bookmark a region or add a note. Reopen the image from **Defter**, export Markdown for reading or save a JSON backup for transfer.
+
+## Word network
+
+Open **Kökler** or the route `#/words/mektep`. Select **Ek getir** to compare mektep → mektebi, kitap → kitabı, kâtip → kâtibi and mektup → mektubu. Select a word to see its immediate neighbours, or an arrow to inspect the claim and its citations. The list button presents the same 15 relationships as rows.
+
+1. Follow mektep → maktab → K–T–B → kitāb. The diagram distinguishes Arabic word formation from borrowing into Turkish.
+2. Select **Sami dilleri** to compare kitāb with Hebrew kəṯāḇ and Aramaic kəṯāḇā. Dotted lines indicate shared root consonants. A comparison alone leaves the direction of transmission open. Expand **Harfler ve Unicode** to inspect consonants and vowel marks.
+3. Select **Belgeler** to open the word in Al-Kahf 18:27 or inspect the Redhouse entry. The graph, reading and map share the publication filter. The İstanbul pin locates the lexicon’s publication.
+4. Search for مكتب to see Arabic and Ottoman entries side by side. Save an explanation to the notebook and use **Ağda aç** to reopen its evidence. **Kendini dene** offers four questions with source feedback. Its score lasts for one round.
+
+## Guided readings
+
+Choose **Gılgamış ve Aga**, select the Uruk phrase and look for the raised ᵏⁱ. Visit the map, then return to the same selection. Search for **U+10C03** to find the Orkhon reading. In **Mektebin izinde**, change the cutoff from 1800 to 1890 and then exclude Redhouse. Save either result to a note and export a JSON backup from **Defter**. Switch to English with **EN**.
+
+| Reading | What is being compared | Evidence boundary |
+| --- | --- | --- |
+| Gilgamesh and Aga | Two Sumerian phrases from line 2 and a comparison with line 8 | ETCSL composite text in transliteration. KI is a typeset sign. The map traces a story. |
+| Al-Kahf 18:27 | The vocalized form kitābi and the K–T–B root | The catalogue identifies the Birmingham witness. The radiocarbon interval dates the parchment. The reading comes from a separate corpus. |
+| Kül Tigin, east face, line 1 | Four right-to-left Old Turkic characters and the omitted vowel | The guided lesson is ungraded. Compare Tekin’s 1998 reading with two Radloff plates of the same line in **Eserler**. |
+| Maktab, mekteb, mektep | Arabic derivation, borrowing and the 1890 Ottoman dictionary | İstanbul locates a publication. The source set cannot reconstruct a travel route or date the borrowing. |
+
+## Development
+
+Use Node.js 24, npm, and Python 3.12. No application API key, database or paid service is needed. Run each command from the project root.
+
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Install the exact dependencies in the lockfile. |
+| `npm run dev -- --host 127.0.0.1` | Run the Vite development server on the local machine. |
+| `npm test` | Test Unicode, search, provenance filtering and backup recovery. |
+| `python -m pip install -r tools/requirements.txt` | Install the schema validator in your Python environment. |
+| `python -B tools/verify.py` | Validate the collection, Unicode names and publication fixtures. |
+| `npm run check` | Run the data checks, tests, media verification and production build together. |
+| `npm run build` | Type-check the app and produce the static site in `dist/`. |
+| `npm run preview` | Serve the production build for a local check. |
+| `npm run portable` | Create a self-contained HTML copy under `.artifacts/` with embedded fonts, images, map, and notices. |
+| `python -m pip install -r tools/browser-requirements.txt` | Install the optional Playwright driver for the browser check. |
+| `python -m playwright install chromium` | Install the test browser, or set `CHROME_BIN` to a local Chrome or Chromium executable. |
+| `python tests/reader_browser.py` | Test the built app on a temporary loopback server with fresh profiles at 360 and 1366 pixels. |
+
+The HTML file can be opened in a browser with JavaScript enabled. If a mobile file viewer disables scripts or storage, use the hosted version. Source links need a connection.
+
+## Content and privacy
+
+- `content/collection.json` holds the bilingual text, prompts, source IDs, source families and links. Its version stays at 0.1.0 for notebook compatibility. Lesson IDs and graded question indices are unchanged. For new tokens, update `content/characters.json` with the official Unicode names.
+- `content/facsimiles.json` links each image to its sources, readings and normalized region boxes. Notebook entries use stable IDs such as `ms/orkhon/sky`. Existing lesson backups remain compatible. See [the alignment record](research/KT-E1-alignment.json) for the full-plate coordinates.
+- `content/roots.json` is versioned separately. It contains 19 display nodes, including repeated forms for the three views, 15 claims and 11 additional sources. A claim ID in a note such as `[#/words/C-031]` resolves inside the app. Only known IDs become links.
+- `research/atlas.ipynb` checks the lesson collection and word network. The release script tests structural invariants. Independent editorial review is still needed for historical interpretation.
+- `src/Geo.tsx` contains simplified modern geography from Natural Earth 1:50m, with representative coordinates. The site loads no external map tiles. AI-generated lesson illustrations are teaching artwork. The image reader uses documented scans and photographs. Runtime license notices are in `public/licenses/`.
+- Notes, bookmarks and answer history use IndexedDB. The last reading and language use local storage. The current selection and filters use session storage. The JSON backup includes notes, bookmarks and recorded attempts for this collection version. Save comparison settings to a note before moving devices. Markdown is for reading. Re-importing the same backup does not duplicate attempts.
+- The source edition has no authentication. Use appropriate host access controls for private installations. Keep personal notebook backups outside this repository.
+- Remaining pilot checks include physical Android copy and paste, text zoom, screen reader testing, interrupted writes, source review and fresh transfer questions. The checks run locally and support continuous integration. Deployment is separate.

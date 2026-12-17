@@ -1,0 +1,466 @@
+import { media } from './media'
+import { useState, useEffect, useRef, lazy, Suspense } from 'react'
+import { createRoot } from 'react-dom/client'
+import {
+  ScanText,
+  BookOpen,
+  Map,
+  NotebookPen,
+  Search,
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
+  Network,
+  X,
+  Grid2X2,
+  List,
+  SlidersHorizontal,
+  BookOpenText,
+  History,
+  LibraryBig,
+} from 'lucide-react'
+import '@fontsource-variable/source-serif-4'
+import '@fontsource-variable/source-sans-3'
+import '@fontsource/noto-naskh-arabic/400.css'
+import '@fontsource/noto-sans-old-turkic/400.css'
+import '@fontsource/noto-sans-cuneiform/400.css'
+import '@fontsource/noto-sans-hebrew/hebrew-400.css'
+import './style.css'
+import { useScope } from './evidence'
+import { searchWords, label, validTarget } from './roots'
+import { cases, type Entry, type Lang, getCase, tr } from './data'
+import { matches } from './search'
+import { Card, Modal, type Shared } from './common'
+import { useJournal } from './journal'
+import Reader from './Reader'
+import Notebook from './Notebook'
+import Facsimile from './Facsimile'
+import { findRegions, urlOf, findObject } from './facsimiles'
+const Words = lazy(() => import('./Words'))
+const Atlas = lazy(() => import('./Atlas'))
+const groups = [
+  ['home', ScanText, 'Eserler', 'Objects'],
+  ['read', BookOpen, 'Oku', 'Read'],
+  ['words', Network, 'Kökler', 'Roots'],
+  ['atlas', Map, 'Atlas', 'Atlas'],
+  ['notes', NotebookPen, 'Defter', 'Notebook'],
+] as const
+const filters = [
+  ['all', 'Tüm dönemler', 'All periods'],
+  ['aga', 'Eski Babil', 'Old Babylonian'],
+  ['kitabi', '6–7. yüzyıl', '6th–7th century'],
+  ['tengri', '8. yüzyıl', '8th century'],
+  ['mektep', '19. yüzyıl', '19th century'],
+] as const
+function memory(k: string) {
+  try {
+    return localStorage.getItem('ya.' + k) || ''
+  } catch {
+    return ''
+  }
+}
+function persist(k: string, v: string) {
+  try {
+    localStorage.setItem('ya.' + k, v)
+  } catch {
+    /* preferences are optional */
+  }
+}
+function jump(path: string) {
+  const hash = '#/' + path
+  if (location.hash === hash) window.scrollTo(0, 0)
+  else location.hash = hash
+}
+function App() {
+  const [lang, setLang] = useState<Lang>(memory('lang') === 'en' ? 'en' : 'tr'),
+    t = tr(lang)
+  const [hash, setHash] = useState(location.hash),
+    [search, setSearch] = useState(false)
+  const [page = 'home', id = '', focus = '', ...position] = hash
+    .replace(/^#\//, '')
+    .split('/')
+    .filter(Boolean)
+  const journal = useJournal()
+  const evidence = useScope()
+  const [last, setLast] = useState(memory('last'))
+  const isDesk = ['home', 'item', 'test'].includes(page)
+  const [filter, setFilter] = useState('all')
+  const [asList, setAsList] = useState(false)
+
+  useEffect(() => {
+    function onChange() {
+      setHash(location.hash)
+      setSearch(false)
+      const keep =
+        location.hash.startsWith('#/item/') &&
+        document.querySelector('.ms-page')?.getAttribute('data-object') === location.hash.split('/')[2]
+      if (!keep && (!location.hash.startsWith('#/words/') || !document.querySelector('.word-screen')))
+        window.scrollTo(0, 0)
+    }
+    function shortcut(e: KeyboardEvent) {
+      if (
+        e.target instanceof HTMLElement &&
+        e.target.closest('textarea,input,select,dialog,[contenteditable]')
+      )
+        return
+      if (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+        e.preventDefault()
+        setSearch(true)
+      }
+    }
+    window.addEventListener('hashchange', onChange)
+    window.addEventListener('keydown', shortcut)
+    return () => {
+      window.removeEventListener('hashchange', onChange)
+      window.removeEventListener('keydown', shortcut)
+    }
+  }, [])
+  useEffect(() => {
+    document.documentElement.lang = lang
+    persist('lang', lang)
+    document.title =
+      (page === 'item' && findObject(id)
+        ? findObject(id)!.title[lang] + ' · '
+        : page === 'words'
+          ? t('Kelime ağı', 'Word network') + ' · '
+          : page === 'read' && id
+            ? getCase(id).title[lang] + ' · '
+            : '') + 'Yazı Atlası'
+  }, [lang, page, id])
+  useEffect(() => {
+    if (page === 'read' && id && cases.some((e) => e.id === id)) {
+      setLast(id)
+      persist('last', id)
+    }
+  }, [id, page])
+  function open(id: string) {
+    setSearch(false)
+    jump('read/' + id)
+  }
+  function atlas(id: string) {
+    setSearch(false)
+    jump('atlas/' + id)
+  }
+  function roots(target: string, origin = '') {
+    setSearch(false)
+    jump('words/' + target + (origin ? '/' + origin : ''))
+  }
+  const shared = { lang, journal, open, atlas, evidence, roots }
+  const nav = (
+    <nav aria-label={t('Ana menü', 'Main menu')}>
+      {groups.map(([k, Icon, tur, eng]) => (
+        <a
+          className={(isDesk ? 'home' : page) === k ? 'current' : ''}
+          href={'#/' + k}
+          key={k}
+          aria-current={(isDesk ? 'home' : page) === k ? 'page' : undefined}
+          onClick={() => {
+            if (k === 'home' || k === 'read') {
+              setFilter('all')
+            }
+          }}
+        >
+          <Icon size={19} />
+          {t(tur, eng)}
+        </a>
+      ))}
+    </nav>
+  )
+  const title = t('Koleksiyonda ara', 'Search collection')
+  return (
+    <>
+      <header className="mast">
+        <div className="wrap navwrap">
+          <a
+            className="brand"
+            href="#/home"
+            onClick={() => {
+              setFilter('all')
+            }}
+          >
+            <img alt="" src={media('/mark.svg')} />
+            Yazı Atlası
+          </a>
+          {nav}
+          <div className="utility">
+            <button
+              aria-label={title}
+              title={title}
+              className="search-btn"
+              onClick={() => setSearch(true)}
+            >
+              <Search size={18} />
+              <span>{t('Ara', 'Search')}</span>
+              <kbd>/</kbd>
+            </button>
+            <div className="language" aria-label="Language">
+              {(['tr', 'en'] as const).map((l) => (
+                <button key={l} aria-pressed={l === lang} onClick={() => setLang(l)}>
+                  {l.toUpperCase()}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </header>
+      <main className={isDesk ? 'wrap desk-wrap' : 'wrap'}>
+        {journal.warning && (
+          <p role="alert">
+            {t(
+              'Yerel depolama kullanılamıyor. Defterinin yedeğini indir.',
+              'Storage unavailable. Download your notebook backup.',
+            )}
+          </p>
+        )}
+        {isDesk ? (
+          <Facsimile
+            id={id}
+            spot={focus}
+            position={position.join('/')}
+            testing={page === 'test'}
+            {...shared}
+          />
+        ) : page === 'read' && id && cases.some((c) => c.id === id) ? (
+          <Reader
+            key={id + '/' + focus}
+            graphOrigin={validTarget(focus) ? focus : ''}
+            entry={getCase(id)}
+            {...shared}
+            home={() => jump('home')}
+            atlas={(p) => {
+              jump('atlas/' + p + '/' + id)
+            }}
+          />
+        ) : page === 'words' ? (
+          <Suspense fallback={<p>{t('Kökler yükleniyor…', 'Loading roots…')}</p>}>
+            <Words
+              target={validTarget(id) ? id : 'mektep'}
+              origin={cases.some((c) => c.id === focus) ? focus : ''}
+              {...shared}
+            />
+          </Suspense>
+        ) : page === 'notes' ? (
+          <Notebook lang={lang} journal={journal} open={open} />
+        ) : page === 'atlas' ? (
+          <Suspense fallback={<p>{t('Harita yükleniyor…', 'Loading map…')}</p>}>
+            <Atlas
+              key={id + '/' + focus}
+              initial={id}
+              graphOrigin={validTarget(focus) && !cases.some((e) => e.id === focus) ? focus : ''}
+              back={cases.some((e) => e.id === focus) ? focus : ''}
+              {...shared}
+            />
+          </Suspense>
+        ) : (
+          <>
+            <div className="sectionTop">
+              <div className="eyebrow">
+                <LibraryBig size={16} />
+                {t('Okuma odası', 'Reading room')}
+              </div>
+              <h1>{t('Metinler', 'Texts')}</h1>
+              {last && (
+                <button className="btn primary" onClick={() => open(last)}>
+                  <History />
+                  {t('Devam et', 'Resume')} · {getCase(last).title[lang]}
+                </button>
+              )}
+            </div>
+            <div className="flex-between collectionbar">
+              <h2>
+                {page === 'read'
+                  ? t('Tüm okumalar', 'All readings')
+                  : t('Zamanda keşfet', 'Explore through time')}
+              </h2>
+              <div className="actions tiny">
+                <label className="period">
+                  <SlidersHorizontal size={16} />
+                  <span>{filters.find((f) => f[0] === filter)?.[lang === 'tr' ? 1 : 2]}</span>
+                  <select
+                    value={filter}
+                    aria-label={t('Dönem seç', 'Choose period')}
+                    onChange={(ev) => setFilter(ev.target.value)}
+                  >
+                    {filters.map(([fid, tr, en]) => (
+                      <option key={fid} value={fid}>
+                        {t(tr, en)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <div className="modes">
+                  {[Grid2X2, List].map((Icon, i) => (
+                    <button
+                      key={i}
+                      aria-label={i ? t('Liste', 'List') : t('Kartlar', 'Cards')}
+                      aria-pressed={i === Number(asList)}
+                      onClick={() => setAsList(!!i)}
+                    >
+                      <Icon size={17} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="timeline">
+              {cases.map((c, i) => (
+                <button
+                  key={c.id}
+                  className={filter === 'all' || filter === c.id ? 'lit ' + c.id : c.id}
+                  aria-pressed={filter === c.id}
+                  onClick={() => setFilter(filter === c.id ? 'all' : c.id)}
+                >
+                  <span className="rail">
+                    <i />
+                  </span>
+                  <b>{c.date[lang]}</b>
+                </button>
+              ))}
+            </div>
+            <div className={'cards ' + (asList || filter !== 'all' ? 'as-list' : '')}>
+              {cases
+                .filter((c) => filter === 'all' || c.id === filter)
+                .map((c) => (
+                  <Card key={c.id} entry={c} {...shared} />
+                ))}
+            </div>
+            {filter !== 'all' && (
+              <button className="link reset" onClick={() => setFilter('all')}>
+                <X size={16} />
+                {t('Dönem filtresini temizle', 'Clear period filter')}
+              </button>
+            )}
+            <p className="caption">
+              {t(
+                'Tarihler sırasıyla kopya dönemini, parşömeni, anıtı ve sözlüğün basımını gösterir. Görseller temsilîdir.',
+                'Dates refer to copies, parchment, dedication and publication respectively. The artwork is illustrative.',
+              )}
+            </p>
+            {filter === 'all' && (
+              <button className="root-promo" onClick={() => roots('mektep')}>
+                <span className="root-medal" dir="rtl">
+                  ك ت ب
+                </span>
+                <span>
+                  <b>{t('Kitap ve mektep nasıl bağlantılı?', 'How are kitap and mektep connected?')}</b>
+                  <small>
+                    {t('K–T–B kökünden dört Türkçe sözcüğe', 'Follow K–T–B into four Turkish words')}
+                  </small>
+                </span>
+                <ChevronRight size={22} />
+              </button>
+            )}
+          </>
+        )}
+      </main>
+      <div className="mobile-nav">{nav}</div>
+      {search && <Find lang={lang} roots={roots} open={open} close={() => setSearch(false)} />}
+    </>
+  )
+}
+function Find({
+  lang,
+  roots,
+  open,
+  close,
+}: {
+  lang: Lang
+  roots: (id: string) => void
+  open: (id: string) => void
+  close: () => void
+}) {
+  const t = tr(lang),
+    [q, set] = useState(''),
+    input = useRef<HTMLInputElement>(null)
+  const found = matches(cases, q)
+  const regions = findRegions(q).slice(0, 10)
+  function chooseRegion(i: number) {
+    const { o, r } = regions[i]
+    close()
+    jump(urlOf(o, r).slice(2))
+  }
+  const terms = searchWords(q).slice(0, 8)
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => input.current?.focus())
+    return () => cancelAnimationFrame(frame)
+  }, [])
+  return (
+    <Modal title={t('Koleksiyonda ara', 'Search the collection')} onClose={close}>
+      <label className="findinput">
+        <Search size={20} />
+        <input
+          ref={input}
+          type="search"
+          value={q}
+          onChange={(ev) => set(ev.target.value)}
+          onKeyDown={(ev) => {
+            if (ev.key === 'Enter') {
+              if (regions.length) chooseRegion(0)
+              else if (terms[0]) roots(terms[0].id)
+              else if (found[0]) open(found[0].id)
+            }
+          }}
+          placeholder={t('Sözcük, dil, metin veya işaret', 'Word, language, reading or sign')}
+        />
+      </label>
+      <div className="pills">
+        {['K–T–B', 'כתב', '𒆠', 'Kiş', 'مكتب', '𐱅𐰭𐰼𐰃', 'U+10C03'].map((s) => (
+          <button key={s} onClick={() => set(s)}>
+            {s}
+          </button>
+        ))}
+      </div>
+      <div className="results">
+        {regions.map(({ o, r, id }, i) => (
+          <button key={id} onClick={() => chooseRegion(i)}>
+            <img src={media('/' + o.id + '-sm.webp')} alt="" />
+            <span>
+              <b>
+                {o.title[lang]} · {r.latin}
+              </b>{' '}
+              <bdi className={'hit-script f-' + o.id}>{r.glyph}</bdi>
+              <small>
+                {r.loc[lang]} · {r.gloss[lang]}
+              </small>
+            </span>
+          </button>
+        ))}
+        {terms.map((w) => (
+          <button key={'term-' + w.id} onClick={() => roots(w.id)}>
+            <i className="root-hit">
+              <Network size={21} />
+            </i>
+            <span>
+              <b>{w.latin}</b> <bdi className="hit-script">{w.glyph}</bdi>
+              <small>
+                {t('Kökler', 'Roots')} · {label[w.lang][lang]} · {w.gloss[lang]}
+              </small>
+            </span>
+            <ChevronRight size={18} />
+          </button>
+        ))}
+        {found.map((e) => (
+          <button key={e.id} onClick={() => open(e.id)}>
+            <img alt="" src={media('/' + e.art + '.webp')} />
+            <span>
+              <b>{e.title[lang]}</b>
+              <small>
+                {e.language[lang]} · {e.date[lang]}
+              </small>
+            </span>
+            <ChevronRight size={18} />
+          </button>
+        ))}
+      </div>
+      {!found.length && !terms.length && !regions.length && (
+        <p>
+          {t(
+            'Koleksiyonda eşleşme yok. Örnek sözcüklerden birini dene.',
+            'No results in this collection. Try one of the examples.',
+          )}
+        </p>
+      )}
+    </Modal>
+  )
+}
+createRoot(document.getElementById('root')!).render(<App />)

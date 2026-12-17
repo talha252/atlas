@@ -1,0 +1,36 @@
+name: Validate Yazı Atlası
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tools/requirements.txt
+      - run: npm ci --no-fund
+      - run: npm run check
+      - name: Test the built reader in Chrome
+        run: |
+          python -m pip install -r tools/browser-requirements.txt
+          CHROME_BIN="$(command -v google-chrome)" python tests/reader_browser.py

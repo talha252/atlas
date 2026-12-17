@@ -1,0 +1,400 @@
+.journal {
+  padding: clamp(1.75rem, 4vw, 3.5rem) 0 5rem;
+  color: #f6eee3;
+}
+.journal h1,
+.journal h2 {
+  font-family: var(--serif);
+  font-weight: 550;
+  line-height: 1.2;
+  margin: 0;
+}
+.journal h1 {
+  font-size: clamp(2.2rem, 4vw, 3.3rem);
+  margin-bottom: 1.6rem;
+  letter-spacing: -0.035em;
+}
+.journal h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.62rem);
+  letter-spacing: -0.02em;
+}
+.journal p {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0.65rem 0;
+}
+.journal button,
+.journal summary {
+  color: inherit;
+  font: inherit;
+  font-weight: 550;
+  border: 0;
+  background: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  min-height: 44px;
+}
+.journal button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.journal button:hover:not(:disabled),
+.journal summary:hover {
+  color: var(--accent);
+}
+.journal :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.journal svg {
+  flex: none;
+}
+.journal .jn-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 29%);
+  gap: clamp(1.2rem, 3vw, 2.25rem);
+  align-items: start;
+}
+.journal .jn-tabs {
+  display: flex;
+  gap: 0.25rem 1.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.35rem;
+  border-bottom: 1px solid var(--line);
+}
+.journal .jn-tabs button {
+  color: var(--muted);
+  padding-bottom: 0.65rem;
+  font-size: 1rem;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  gap: 0.38rem;
+  border-radius: 0;
+}
+.journal .jn-tabs button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.journal .jn-tabs span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--panel);
+  padding: 1px 7px;
+  border-radius: 6px;
+}
+.journal .jn-backup,
+.journal .jn-record,
+.journal .jn-empty {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+.journal .jn-record + .jn-record {
+  margin-top: 1rem;
+}
+.journal .jn-backup h2 {
+  font-size: 1.34rem;
+}
+.journal .jn-backup p {
+  margin: 0.7rem 0 1.2rem;
+}
+.journal .jn-backup button,
+.journal .jn-editor button,
+.journal .jn-empty button {
+  border: 1px solid #39485c;
+  border-radius: 9px;
+  justify-content: center;
+  padding: 0.45rem 0.9rem;
+}
+.journal .jn-backup button {
+  width: 100%;
+}
+.journal .jn-backup button + button,
+.journal .jn-backup input + button {
+  margin-top: 0.6rem;
+}
+.journal .jn-backup button:not(:disabled):hover {
+  border-color: var(--accent);
+}
+.journal .jn-backup button.jn-confirm,
+.journal .jn-editor button.jn-confirm,
+.journal .jn-empty button {
+  background: var(--accent);
+  color: #161a20;
+  border-color: transparent;
+  font-weight: 650;
+}
+.journal button.jn-confirm:hover:not(:disabled),
+.journal .jn-empty button:hover {
+  background: #ffbf90;
+  color: #121923;
+}
+.journal .jn-preview {
+  border-top: 1px solid var(--line);
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+}
+.journal .jn-preview p {
+  margin: 0.5rem 0 0.75rem;
+}
+.journal .jn-alert,
+.journal .jn-ok {
+  border-radius: 9px;
+  color: #ffd1ac;
+  background: #392821;
+  padding: 0.8rem 1rem;
+}
+.journal .jn-ok {
+  color: #dbe7f8;
+  background: #213451;
+}
+.journal .jn-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+}
+.journal .jn-region {
+  grid-column: 1 / 3;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: inherit;
+  overflow-wrap: anywhere;
+  border-radius: 10px;
+}
+.journal .jn-region h2 {
+  margin: 0.16rem 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.7rem;
+}
+.journal .jn-region:hover h2,
+.journal .jn-actions a:hover {
+  color: var(--accent);
+}
+.journal .jn-glyph {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 1.1em;
+  letter-spacing: normal;
+}
+.journal .jn-gloss {
+  color: #d6dfec;
+}
+.journal .jn-schedule {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.65rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+.journal .jn-schedule strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+.journal .jn-row img {
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+.journal .jn-row h2 button {
+  min-height: 0;
+  margin: 0.18rem 0;
+  text-align: left;
+  letter-spacing: inherit;
+}
+.journal .jn-meta,
+.journal .jn-progress {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.journal .jn-meta {
+  color: #e8b990;
+}
+.journal .jn-progress {
+  display: flex;
+  gap: 0.28rem;
+  align-items: center;
+}
+.journal .jn-progress span {
+  width: 1.6rem;
+  height: 0.3rem;
+  border-radius: 0.2rem;
+  background: #39495d;
+}
+.journal .jn-progress span:last-child {
+  margin-right: 0.25rem;
+}
+.journal .jn-progress .jn-solved {
+  background: var(--accent);
+}
+.journal .jn-mark {
+  justify-content: center;
+  align-self: start;
+  width: 44px;
+  margin-top: -0.5rem;
+  margin-right: -0.55rem;
+  color: var(--muted);
+}
+.journal .jn-mark[aria-pressed='true'] {
+  color: var(--accent);
+}
+.journal .jn-note {
+  border-left: 2px solid #8275a7;
+  padding: 0.1rem 0 0.1rem 0.9rem;
+  margin: 1.2rem 0 0.5rem;
+}
+.journal .jn-note strong {
+  color: #c4b6e9;
+  font-size: 0.9rem;
+}
+.journal .jn-note p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #e1e4ea;
+  margin: 0;
+}
+.journal .jn-review {
+  background: #1c283a;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  margin: 1rem 0 0.4rem;
+}
+.journal .jn-review strong {
+  color: var(--accent);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.journal .jn-review p {
+  color: #d5dce6;
+  margin: 0.35rem 0 0;
+}
+.journal .jn-editor {
+  margin: 1rem 0;
+}
+.journal .jn-editor textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  resize: vertical;
+  background: #0c1420;
+  border: 1px solid #46556b;
+  border-radius: 8px;
+  padding: 0.85rem;
+  margin-bottom: 0.9rem;
+}
+.journal .jn-editor button + button {
+  margin-left: 0.6rem;
+}
+.journal .jn-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1.3rem;
+  margin-top: 0.75rem;
+  color: #cad3e0;
+}
+.journal .jn-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 550;
+  min-height: 44px;
+}
+.journal .jn-actions > :first-child {
+  color: var(--accent);
+}
+.journal .jn-history {
+  color: var(--muted);
+  margin-top: 0.45rem;
+  border-top: 1px solid var(--line);
+}
+.journal .jn-history summary {
+  display: flex;
+  width: 100%;
+  list-style: none;
+}
+.journal .jn-history summary::-webkit-details-marker {
+  display: none;
+}
+.journal .jn-history summary svg:last-child {
+  margin-left: auto;
+}
+.journal .jn-history[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.journal .jn-history > div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  flex-wrap: wrap;
+  color: #d6dfec;
+}
+.journal .jn-history time {
+  font-size: 0.9rem;
+  margin-left: auto;
+  color: var(--muted);
+}
+.journal .jn-empty {
+  text-align: center;
+  padding: clamp(2rem, 5vw, 4rem) 1rem;
+}
+.journal .jn-empty > svg {
+  display: inline-block;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+.journal .jn-empty p {
+  max-width: 25rem;
+  margin: 0.8rem auto 1.4rem;
+}
+@media (max-width: 790px) {
+  .journal .jn-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 510px) {
+  .journal .jn-tabs {
+    column-gap: 0.55rem;
+    justify-content: space-between;
+  }
+  .journal .jn-tabs button {
+    font-size: 0.94rem;
+    gap: 0.22rem;
+  }
+  .journal .jn-tabs span {
+    padding: 1px 4px;
+  }
+  .journal .jn-row {
+    gap: 0.6rem;
+  }
+  .journal .jn-row img {
+    width: 55px;
+    height: 68px;
+  }
+  .journal .jn-progress span {
+    display: none;
+  }
+  .journal .jn-row h2 {
+    font-size: 1.2rem;
+  }
+  .journal .jn-meta,
+  .journal .jn-progress {
+    font-size: 0.89rem;
+  }
+  .journal .jn-actions {
+    column-gap: 1rem;
+  }
+}
