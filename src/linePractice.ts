@@ -24,7 +24,7 @@ export const progressKey = (line: Line) => 'ya.line.' + line.id + '.v' + line.re
 
 // Exact transcription, keyboard substitution and a different edition are separate outcomes.
 // Every replacement is directional. Never drop punctuation, vowels or arbitrary diacritics.
-const keys: Record<string, string> = { ü: 'u', ö: 'o', ğ: 'g', ı: 'i', ŋ: 'ng', ş: 's' }
+const keys: Record<string, string> = { ü: 'u', ö: 'o', ğ: 'g', ı: 'i', ŋ: 'ng', ş: 's', ç: 'c' }
 function lower(s: string) {
   return s.normalize('NFC').trim().toLocaleLowerCase('tr')
 }
@@ -35,13 +35,16 @@ function keyboardMatches(input: string, target: string) {
   return new RegExp('^' + pattern.join('') + '$', 'u').test(input)
 }
 export function compareReading(typed: string, word: Word) {
+  return compareLatin(typed, word.r.latin, word.variant)
+}
+export function compareLatin(typed: string, reading: string, variant?: string) {
   const a = lower(typed)
   if (!a) return 'reveal'
-  if (a === word.r.latin) return 'exact'
+  if (a === reading) return 'exact'
   // ASCII upper case (KISI) needs locale-neutral folding as a second check.
   const plain = typed.normalize('NFC').trim().replaceAll('İ', 'i').toLowerCase()
-  if (keyboardMatches(plain, word.r.latin)) return 'keyboard'
-  if (word.variant && keyboardMatches(plain, word.variant)) return 'variant'
+  if (keyboardMatches(plain, reading)) return 'keyboard'
+  if (variant && keyboardMatches(plain, variant)) return 'variant'
   return 'different'
 }
 

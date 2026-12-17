@@ -38,6 +38,7 @@ import Notebook from './Notebook'
 import Facsimile from './Facsimile'
 import Practice, { PracticeLink } from './Practice'
 import Course from './Course'
+import Independent from './Independent'
 import { lines, defaultLine } from './linePractice'
 import { findRegions, urlOf, findObject } from './facsimiles'
 const Words = lazy(() => import('./Words'))
@@ -90,7 +91,13 @@ function App() {
   const evidence = useScope()
   const [last, setLast] = useState(memory('last'))
   const isDesk = ['home', 'item', 'test'].includes(page)
-  const activeNav = isDesk ? 'home' : page === 'practice' ? 'read' : page
+  const activeNav = isDesk
+    ? 'home'
+    : page === 'practice'
+      ? 'read'
+      : page === 'independent'
+        ? 'course'
+        : page
   const practiceLine = lines.find((l) => l.id === id) ?? defaultLine
   const [filter, setFilter] = useState('all')
   const [asList, setAsList] = useState(false)
@@ -127,17 +134,19 @@ function App() {
     document.documentElement.lang = lang
     persist('lang', lang)
     document.title =
-      (page === 'course'
-        ? t('Taştan kâğıda', 'From stone to paper') + ' · '
-        : page === 'practice'
-          ? practiceLine.title[lang] + ' · '
-          : page === 'item' && findObject(id)
-            ? findObject(id)!.title[lang] + ' · '
-            : page === 'words'
-              ? t('Kelime ağı', 'Word network') + ' · '
-              : page === 'read' && id
-                ? getCase(id).title[lang] + ' · '
-                : '') + 'Yazı Atlası'
+      (page === 'independent'
+        ? t('Bağımsız okuma', 'Independent reading') + ' · '
+        : page === 'course'
+          ? t('Taştan kâğıda', 'From stone to paper') + ' · '
+          : page === 'practice'
+            ? practiceLine.title[lang] + ' · '
+            : page === 'item' && findObject(id)
+              ? findObject(id)!.title[lang] + ' · '
+              : page === 'words'
+                ? t('Kelime ağı', 'Word network') + ' · '
+                : page === 'read' && id
+                  ? getCase(id).title[lang] + ' · '
+                  : '') + 'Yazı Atlası'
   }, [lang, page, id])
   useEffect(() => {
     if (page === 'read' && id && cases.some((e) => e.id === id)) {
@@ -224,7 +233,9 @@ function App() {
             )}
           </p>
         )}
-        {page === 'course' ? (
+        {page === 'independent' ? (
+          <Independent lang={lang} />
+        ) : page === 'course' ? (
           <Course lang={lang} />
         ) : page === 'practice' ? (
           <Practice line={practiceLine} key={practiceLine.id} lang={lang} />

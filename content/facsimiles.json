@@ -1,6 +1,10 @@
 {
   "edition": "0.3.0",
   "names": {
+    "𐰉": "OLD TURKIC LETTER ORKHON AB",
+    "𐰯": "OLD TURKIC LETTER ORKHON EP",
+    "𐰋": "OLD TURKIC LETTER ORKHON AEB",
+    "𐰠": "OLD TURKIC LETTER ORKHON AEL",
     "𐱅": "OLD TURKIC LETTER ORKHON AET",
     "𐰤": "OLD TURKIC LETTER ORKHON AEN",
     "𐰾": "OLD TURKIC LETTER ORKHON AES",

@@ -1,6 +1,7 @@
 """Exercise the built app in a fresh Chromium profile using only local files."""
 import os
 import threading
+from datetime import datetime, timedelta, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -159,6 +160,79 @@ def practice(page, root, mobile):
     expect(field).to_have_value("ŋ")
 
 
+def independent(page, root, mobile):
+    # Fixed browser time checks the gate, never a claim of learning after a week.
+    initial = datetime(2026, 12, 17, 10, tzinfo=timezone.utc)
+    page.clock.set_fixed_time(initial)
+    page.goto(root + "#/course")
+    page.locator(".reading-links .solo-link").click()
+    expect(page).to_have_url(root + "#/independent")
+    buttons = page.locator(".solo-row button")
+    second = page.locator(".solo-tabs button").last
+    expect(second).to_be_disabled()
+    expect(buttons).to_have_count(5)
+    assert 'buluŋ' not in page.locator(".solo").inner_text()
+    assert 'tüzsüz' not in page.locator(".solo").inner_text()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    buttons.last.click()
+    fields = page.locator(".solo-form input")
+    expect(fields).to_have_count(5)
+    fields.first.fill("tort")
+    page.locator(".solo-zoom button").click()
+    page.reload()
+    expect(fields.first).to_have_value("tort")
+    expect(page.locator(".solo-zoom bdi")).to_be_visible()
+    page.get_by_role("button", name="EN" if mobile else "TR", exact=True).click()
+    expect(fields.first).to_have_value("tort")
+    page.get_by_role("button", name="TR" if mobile else "EN", exact=True).click()
+    fields.nth(1).fill("boling")
+    fields.nth(3).fill("yagi")
+    # A shorter viewport than its viewBox would expose neighboring text.
+    def cropped(svg):
+        return svg.evaluate("""el => {
+            const rect = el.getBoundingClientRect()
+            const box = el.viewBox.baseVal
+            return rect.height > 0 && Math.abs(rect.width - rect.height * box.width / box.height) < 1
+        }""")
+    assert cropped(page.locator(".solo-detail svg"))
+    fields.nth(4).fill("ermis")
+    page.locator(".solo-form button").click()
+    page.reload()
+    expect(fields).to_have_count(0)
+    assert 'buluŋ' not in page.locator(".solo").inner_text()
+    page.locator(".solo-options button").nth(1).click()
+    expect(page.locator(".solo-skills")).to_contain_text("4 / 5")
+    expect(page.locator(".solo-report")).to_contain_text("buluŋ")
+    assert all(cropped(svg) for svg in page.locator(".solo-mini svg").all())
+    expect(second).to_be_disabled()
+    page.locator(".solo-review button").nth(1).click()
+    expect(page.locator(".solo-signs")).to_contain_text("U+10C2D")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator(".solo-report .primary").click()
+    buttons.first.click()
+    page.locator(".solo-form button").click()
+    page.locator(".solo-options button").last.click()
+    expect(page.locator(".solo-skills")).to_contain_text("0 / 5")
+    page.locator(".solo-report .solo-flex button").click()
+    expect(page.locator(".solo-skills")).to_contain_text("4 / 5")
+    page.clock.set_fixed_time(initial + timedelta(days=7) - timedelta(seconds=1))
+    page.reload()
+    expect(second).to_be_disabled()
+    page.clock.set_fixed_time(initial + timedelta(days=7))
+    page.reload()
+    expect(second).to_be_enabled()
+    second.click()
+    expect(buttons).to_have_count(4)
+    buttons.last.click()
+    for i, value in enumerate(["begleri", "boduni", "tuzsuz", "ucun"]):
+        fields.nth(i).fill(value)
+    page.locator(".solo-form button").click()
+    page.locator(".solo-options button").first.click()
+    expect(page.locator(".solo-skills")).to_contain_text("4 / 4")
+    expect(page.locator(".solo-report")).to_contain_text("tüzsüz")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def verify(browser, root, width):
     mobile = width < 600
     context = browser.new_context(
@@ -226,6 +300,7 @@ def verify(browser, root, width):
     page.goto(root + "#/test/birmingham/book")
     expect(page.locator(".text-witness")).to_be_visible()
     expect(page.locator(".ms-drill, .sheet img")).to_have_count(0)
+    independent(page, root, mobile)
     assert not errors, errors
     context.close()
     print(f"Passed reader checks at {width}px")

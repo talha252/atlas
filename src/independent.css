@@ -1,0 +1,481 @@
+.reading-links,
+.solo-cta,
+.solo-flex,
+.solo-schedule,
+.solo-sources,
+.solo-start p,
+.solo-start label,
+.solo-sources a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.solo-link,
+.btn.solo-link,
+.solo-cta {
+  color: #94dfd1;
+  border-color: #366a6e;
+}
+.solo-cta {
+  border-radius: 12px;
+  border: 1px solid #376369;
+  padding: 14px 18px;
+  background: #102a31;
+  margin-top: 22px;
+  font-weight: 600;
+}
+.solo {
+  max-width: 940px;
+  overflow-wrap: anywhere;
+}
+.solo button:focus-visible,
+.solo a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.solo h1 {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+}
+.solo h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-block: 12px;
+}
+.solo h3 {
+  margin: 0 0 8px;
+}
+.solo p {
+  font-size: 1.1rem;
+  color: #dae3ee;
+}
+.solo small,
+.solo .solo-meta,
+.solo footer {
+  font-size: 0.97rem;
+  color: #b5c4d5;
+}
+.solo footer {
+  text-align: center;
+  padding: 18px 0;
+}
+.solo-flex {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.solo-tabs,
+.solo-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+.solo-tabs button,
+.solo-skills > div {
+  border: 1px solid #32435b;
+  background: #111b2b;
+  justify-content: start;
+  gap: 14px;
+  border-radius: 13px;
+  padding: 14px 21px;
+  text-align: left;
+}
+.solo-tabs button:disabled {
+  opacity: 1;
+  color: #b4bfce;
+}
+.solo-tabs button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: #251f1c;
+  color: var(--accent);
+}
+.solo-tabs button[aria-pressed='false']:enabled {
+  border-color: #42817a;
+  color: var(--aqua);
+}
+.solo-tabs b,
+.solo-tabs small,
+.solo-skills b,
+.solo-review small {
+  display: block;
+}
+.solo-tabs b {
+  font-weight: 620;
+  font-size: 1.1rem;
+}
+.solo-task,
+.solo-report {
+  border: 1px solid #33435b;
+  background: var(--panel);
+  border-radius: 18px;
+  padding: clamp(18px, 3.2vw, 34px);
+}
+.solo-plate {
+  border: 1px solid #3a4e65;
+  border-radius: 14px;
+  margin: 23px 0 18px;
+  background: #0c1522;
+  overflow: hidden;
+}
+.solo-plate figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 11px 18px;
+  background: #1a293c;
+  font-size: 1.03rem;
+  font-weight: 600;
+}
+.solo-row {
+  position: relative;
+  margin: 25px 21px;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+}
+.solo-row svg,
+.solo-mini svg,
+.solo-detail svg {
+  width: 100%;
+  display: block;
+  height: auto;
+  border-radius: 5px;
+}
+.solo-row button,
+.solo-row i {
+  position: absolute;
+  top: -6px;
+  height: calc(100% + 12px);
+  border: 1px solid #91b4d1a3;
+  border-radius: 6px;
+}
+.solo-row button:hover,
+.solo-row button:focus-visible,
+.solo-row .selected,
+.solo-row i {
+  background: #efaf5c21;
+  box-shadow: 0 0 0 1px var(--accent);
+  border-color: var(--accent);
+}
+.solo-start label {
+  width: fit-content;
+  cursor: pointer;
+  min-height: 46px;
+  font-size: 1.05rem;
+}
+.solo-start input {
+  margin: 0;
+  accent-color: var(--accent);
+  width: 19px;
+  height: 19px;
+}
+.solo-start p,
+.solo-note {
+  background: #192739;
+  padding: 14px 16px;
+  border-radius: 10px;
+  margin-top: 18px;
+}
+.solo-start p,
+.solo .solo-note {
+  font-size: 1rem;
+  color: #c6d6e8;
+}
+.solo-start svg {
+  color: var(--aqua);
+}
+.solo-panel {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.solo-zoom {
+  display: grid;
+  justify-items: center;
+  gap: 15px;
+  margin-top: 4px;
+  background: #0d1521;
+  border-radius: 14px;
+  padding: 20px;
+  color: #c1cfe0;
+}
+.solo-detail {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.solo-detail svg {
+  --crop-height: 143px;
+}
+.solo [lang='otk'] {
+  font:
+    400 1.9rem/1.25 'Noto Sans Old Turkic',
+    sans-serif;
+  letter-spacing: 0.09em;
+  color: var(--cream);
+}
+.solo-text,
+.solo-sources a {
+  color: var(--accent);
+  font-weight: 580;
+  min-height: 42px;
+}
+.solo-sources a {
+  gap: 6px;
+}
+.solo-text:hover,
+.solo-sources a:hover {
+  text-decoration: underline;
+}
+.solo-form {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.solo-form label {
+  display: flex;
+  align-items: center;
+  border: 1px solid #415570;
+  border-radius: 9px;
+  background: #0a131e;
+}
+.solo-form label.current {
+  border-color: var(--accent);
+}
+.solo-form label span {
+  color: var(--muted);
+  padding: 0 15px;
+}
+.solo-form label.current span {
+  color: var(--accent);
+}
+.solo .solo-form input {
+  margin: 0;
+  padding: 5px 8px 5px 0;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: 8px;
+  outline: none;
+  background: none;
+  min-height: 45px;
+  font-size: 1.16rem;
+}
+.solo-form small {
+  padding: 4px 0;
+}
+.solo .solo-options {
+  margin: 0;
+}
+.solo-phrase {
+  color: var(--cream);
+  font-size: 1.68rem;
+}
+.solo-skills {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.solo-skills span {
+  font-size: 0.95rem;
+  color: #b4c6dc;
+}
+.solo-skills b {
+  font-size: 1.13rem;
+  color: var(--aqua);
+  font-weight: 600;
+}
+.solo-note {
+  margin-bottom: 23px;
+}
+.solo-review {
+  margin-block: 15px;
+}
+.solo-review button {
+  padding: 14px 12px;
+  display: grid;
+  grid-template-columns: minmax(60px, 145px) 1fr minmax(120px, 0.85fr);
+  gap: 24px;
+  width: 100%;
+  text-align: left;
+  border-top: 1px solid #33445b;
+}
+.solo-review button:hover,
+.solo-review button[aria-expanded='true'] {
+  background: #192a3e;
+}
+.solo-review button[aria-expanded='true'] {
+  border-color: var(--accent);
+}
+.solo-review strong {
+  font-weight: 650;
+}
+.solo-review button [lang='otk'] {
+  display: block;
+  width: fit-content;
+  margin-bottom: 5px;
+  font-size: 1.5rem;
+}
+.solo-review small {
+  color: var(--aqua);
+}
+.solo-mini svg {
+  --crop-height: 70px;
+  margin-inline: auto;
+}
+.solo-signs,
+.solo-reason {
+  padding: 16px 18px;
+  background: #0a131e;
+  border-radius: 10px;
+}
+.solo-signs > div {
+  display: grid;
+  grid-template-columns: 40px 53px auto;
+  gap: 6px;
+  align-items: center;
+  min-height: 50px;
+}
+.solo-signs span {
+  font-size: 0.88rem;
+  color: #c1cfe0;
+}
+.solo .solo-reason p {
+  margin: 8px 0;
+  color: #d2e1f3;
+}
+.solo-sources {
+  flex-wrap: wrap;
+  column-gap: 22px;
+  row-gap: 0;
+  margin: 12px 0;
+}
+.solo-schedule {
+  margin-top: 18px;
+  padding: 14px 20px;
+  background: #142735;
+  border-radius: 12px;
+  color: var(--aqua);
+}
+@media (max-width: 850px) {
+  .reading-links {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .course-header:has(.reading-links) {
+    flex-wrap: wrap;
+  }
+  .solo-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .solo-zoom {
+    gap: 7px;
+    padding: 10px 16px;
+  }
+  .solo-detail svg {
+    --crop-height: 95px;
+  }
+  .solo-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .solo-form small,
+  .solo-form button {
+    grid-column: 1/-1;
+  }
+  .solo-form label span {
+    padding-inline: 10px;
+  }
+  .solo-tabs button,
+  .solo-skills > div {
+    padding: 10px 12px;
+    gap: 9px;
+  }
+  .solo-review button {
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 8px 15px;
+  }
+  .solo-review button > span:last-child {
+    grid-column: 2;
+  }
+  .solo-skills {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .solo-skills div {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .solo-review button {
+    padding-inline: 5px;
+  }
+  .solo-skills b {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 570px) {
+  .reading-links {
+    width: 100%;
+    gap: 20px;
+  }
+  .solo h1 {
+    font-size: 1.75rem;
+  }
+  .solo p {
+    font-size: 1.02rem;
+  }
+  .solo-plate {
+    margin: 15px -6px;
+  }
+  .solo-row {
+    margin: 15px 8px;
+  }
+  .solo-plate figcaption {
+    font-size: 0.9rem;
+    padding: 10px 9px;
+  }
+  .solo-tabs {
+    margin: 16px 0;
+    gap: 9px;
+  }
+  .solo-tabs b {
+    font-size: 1rem;
+  }
+  .solo-tabs small,
+  .solo-plate small,
+  .solo .solo-meta {
+    font-size: 0.89rem;
+  }
+  .solo-tabs button {
+    align-items: flex-start;
+    padding: 11px 9px;
+  }
+  .solo-tabs svg {
+    width: 15px;
+  }
+  .solo-review button {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+  .solo-phrase {
+    font-size: 1.38rem;
+  }
+  .solo-start p {
+    padding: 12px;
+  }
+  .solo-signs {
+    padding: 10px;
+  }
+  .solo-signs > div {
+    grid-template-columns: 28px 43px auto;
+  }
+  .solo-text {
+    font-size: 0.95rem;
+  }
+  .solo-panel {
+    align-items: stretch;
+  }
+  .solo-row button {
+    border-radius: 3px;
+  }
+}
