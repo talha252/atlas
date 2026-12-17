@@ -528,8 +528,12 @@ def browse_periods(page, root, mobile):
     expect(cards).to_have_count(32)
     expect(cards.last).to_have_attribute("data-work", "ottoman")
     expect(page.locator(".era-section")).to_have_count(4)
-    page.locator(".era-index a").nth(2).click()
+    # The hash transition remounts the search field. Type into the selected period.
+    period = page.locator(".era-index a").nth(2)
+    period.click()
+    expect(period).to_have_attribute("aria-current", "page")
     field.fill("Eski Turkce")
+    expect(field).to_have_value("Eski Turkce")
     expect(cards).to_have_count(2)
     page.reload()
     expect(field).to_have_value("Eski Turkce")
