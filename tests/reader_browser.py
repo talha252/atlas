@@ -326,11 +326,13 @@ def recovery(page, root):
     upload(incoming)
     expect(page.locator(".jn-preview")).to_be_visible()
     other = page.context.new_page()
+    other.set_default_timeout(5000)
     other.goto(root + "#/notes")
     target = other.locator(".jn-record").filter(has=other.locator(".jn-note"))
     target.locator(".jn-actions button").last.click()
-    target.locator("textarea").fill("𐰃 · yeni not")
-    target.locator(".jn-editor .jn-confirm").click()
+    # The editor replaces the note display until Save is clicked.
+    other.locator(".jn-editor textarea").fill("𐰃 · yeni not")
+    other.locator(".jn-editor .jn-confirm").click()
     expect(target.locator(".jn-note p")).to_have_text(["𐰃 · yeni not", "كتاب · 𐰃"])
     edited = {**merged, "notes": [
         {"id": "ms/birmingham/book", "text": "𐰃 · yeni not"}, *conflict["notes"]
