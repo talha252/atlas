@@ -127,6 +127,7 @@ export function stageBackup(before: JournalData, incoming: unknown) {
 }
 
 type Stage = ReturnType<typeof stageBackup>
+export class StalePreview extends Error {}
 const equal = (a: JournalData, b: JournalData) => JSON.stringify(a) === JSON.stringify(b)
 
 // The two records live in the same transaction. Neither becomes visible
@@ -137,6 +138,7 @@ function commitImport(stage: Stage) {
     (store) =>
       new Promise<void>((resolve, reject) => {
         const tx = store.transaction
+        let stale = false
         const abort = () => {
           try {
             tx.abort()
@@ -147,12 +149,16 @@ function commitImport(stage: Stage) {
           }
         }
         tx.oncomplete = () => resolve()
-        tx.onabort = () => reject(tx.error ?? new Error('Notebook import aborted'))
+        tx.onabort = () =>
+          reject(stale ? new StalePreview() : (tx.error ?? new Error('Notebook import aborted')))
         const read = store.get(KEY)
         read.onsuccess = () => {
           try {
             const current = read.result === undefined ? emptyJournal() : parseBackup(read.result)
-            valid(equal(current, stage.before))
+            if (!equal(current, stage.before)) {
+              stale = true
+              return abort()
+            }
             if (equal(current, stage.after)) return
             store.put(current, ROLLBACK)
             store.put(stage.after, KEY)
@@ -297,7 +303,8 @@ export function useJournal() {
   }
   function merge(stage: Stage) {
     const operation = writes.current.then(async () => {
-      valid(loaded.current && !blocked.current && equal(stage.before, local.current))
+      valid(loaded.current && !blocked.current)
+      if (!equal(stage.before, local.current)) throw new StalePreview()
       await commitImport(stage)
       if (!equal(stage.before, stage.after)) setRollback(stage.before)
       // Edits made during the transaction are already queued for persistence.

@@ -321,6 +321,34 @@ def recovery(page, root):
         assert stored() == [merged, sample]
     print("Verified two restores, conflict, download, invalid input, abort and mismatched write")
 
+    # A preview belongs to the state the reader actually approved.
+    incoming = {**empty, "bookmarks": ["tengri"]}
+    upload(incoming)
+    expect(page.locator(".jn-preview")).to_be_visible()
+    other = page.context.new_page()
+    other.set_default_timeout(5000)
+    other.goto(root + "#/notes")
+    target = other.locator(".jn-record").filter(has=other.locator(".jn-note"))
+    target.locator(".jn-actions button").last.click()
+    # The editor replaces the note display until Save is clicked.
+    other.locator(".jn-editor textarea").fill("𐰃 · yeni not")
+    other.locator(".jn-editor .jn-confirm").click()
+    expect(target.locator(".jn-note p")).to_have_text(["𐰃 · yeni not", "كتاب · 𐰃"])
+    edited = {**merged, "notes": [
+        {"id": "ms/birmingham/book", "text": "𐰃 · yeni not"}, *conflict["notes"]
+    ]}
+    assert stored() == [edited, sample]
+    page.locator(".jn-preview .jn-confirm").click()
+    expect(page.locator(".jn-stale")).to_be_visible()
+    expect(page.locator(".jn-ok")).to_have_count(0)
+    assert stored() == [edited, sample]
+    page.reload()
+    expect(page.locator(".jn-note p")).to_have_text(["𐰃 · yeni not", "كتاب · 𐰃"])
+    restore(incoming)
+    assert stored() == [{**edited, "bookmarks": ["ms/orkhon/sky", "tengri"]}, edited]
+    other.close()
+    print("Verified two-tab conflict, refusal, rollback preservation and successful retry")
+
 
 def verify(browser, root, width):
     mobile = width < 600

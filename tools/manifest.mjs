@@ -1,31 +1,33 @@
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-import { join } from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { join, resolve } from 'node:path'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 function list(folder) {
-  return readdirSync(join(root, folder), { recursive: true, withFileTypes: true })
+  return readdirSync(resolve(root, folder), { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile())
     .map((entry) =>
       join(entry.parentPath, entry.name)
-        .slice(join(root, folder).length + 1)
+        .slice(resolve(root, folder).length + 1)
         .replaceAll('\\', '/'),
     )
     .sort()
 }
-const read = (path) => readFileSync(join(root, path))
+const read = (path) => readFileSync(resolve(root, path))
 const json = (path) => JSON.parse(read(path).toString())
 const hash = (path) => createHash('sha256').update(read(path)).digest('hex')
 const hashes = (folder, names) =>
   Object.fromEntries(names.map((name) => [name, hash(join(folder, name))]))
 
-export function manifest() {
+export function verifyOutput(expected, actual) {
+  if (JSON.stringify(expected) !== JSON.stringify(actual)) throw new Error('Build manifests differ')
+}
+export function manifest(folder = 'dist') {
   const registry = json('content/legacy-v1.json')
-  const files = list('dist').filter((name) => name !== 'release.json')
+  const files = list(folder).filter((name) => name !== 'release.json')
   const assets = json('content/public-files.json')
-  const output = hashes('dist', files)
+  const output = hashes(folder, files)
   for (const [name, digest] of Object.entries(assets)) {
     if (output[name] !== digest) throw new Error('Unexpected or missing asset in build: ' + name)
   }

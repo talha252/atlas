@@ -17,7 +17,7 @@ import {
   Upload,
 } from 'lucide-react'
 import { cases, sources, tr, type Lang } from './data'
-import { stageBackup, type Journal } from './journal'
+import { stageBackup, StalePreview, type Journal } from './journal'
 import { prompts } from './legacy'
 import './notebook.css'
 
@@ -124,9 +124,9 @@ function Backup({ journal, lang }: Omit<Props, 'open'>) {
   const t = tr(lang)
   const file = useRef<HTMLInputElement>(null)
   const [preview, setPreview] = useState<ReturnType<typeof stageBackup> | null>(null)
-  const [state, setState] = useState<'idle' | 'reading' | 'error' | 'saving' | 'failed' | 'merged'>(
-    'idle',
-  )
+  const [state, setState] = useState<
+    'idle' | 'reading' | 'error' | 'saving' | 'failed' | 'stale' | 'merged'
+  >('idle')
   const data = journal.data
   const busy = state === 'reading' || state === 'saving'
   const empty = !(data.attempts.length || data.bookmarks.length || data.notes.length)
@@ -149,8 +149,8 @@ function Backup({ journal, lang }: Omit<Props, 'open'>) {
     try {
       await journal.merge(preview)
       setState('merged')
-    } catch {
-      setState('failed')
+    } catch (error) {
+      setState(error instanceof StalePreview ? 'stale' : 'failed')
     }
   }
   const added = preview?.added
@@ -206,6 +206,14 @@ function Backup({ journal, lang }: Omit<Props, 'open'>) {
       <div role="status" aria-live="polite">
         {state === 'reading' && <p>{t('Dosya inceleniyor…', 'Checking file…')}</p>}
         {state === 'saving' && <p>{t('Kayıtlar doğrulanıyor…', 'Verifying saved records…')}</p>}
+        {state === 'stale' && (
+          <p className="jn-alert jn-stale" role="alert">
+            {t(
+              'Önizlemeden sonra defter değişti. Yedek birleştirilmedi. Açık notlarını kaydet, sayfayı yenile ve dosyayı yeniden seç.',
+              'Your notebook changed after the preview. No merge was made. Save any open notes, reload the page and select the file again.',
+            )}
+          </p>
+        )}
         {state === 'failed' && (
           <p className="jn-alert" role="alert">
             {t(
