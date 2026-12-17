@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { get, update } from 'idb-keyval'
-import { entries } from './facsimiles.ts'
-import collection from '../content/collection.json' with { type: 'json' }
+import { createStore, get, update } from 'idb-keyval'
+import { frozen, v1Collection, prompts } from './legacy.ts'
 
 const KEY = 'yazi-atlasi/journal/v1'
-const checks = new Map(collection.cases.map((item) => [item.id, item.checks.length]))
-for (const item of entries) checks.set(item.id, 1)
+const ROLLBACK = KEY + '/rollback'
+const journalStore = createStore('keyval-store', 'keyval')
+const checks = new Map(Object.entries(frozen).map(([id, keys]) => [id, keys.length]))
 
 type Note = { id: string; text: string }
 type Attempt = {
@@ -29,7 +29,7 @@ export function emptyJournal(): JournalData {
   return {
     format: 'yazi-atlasi',
     version: 1,
-    collection: collection.version,
+    collection: v1Collection,
     bookmarks: [],
     notes: [],
     attempts: [],
@@ -52,9 +52,7 @@ function reading(id: unknown): asserts id is string {
 // whole backup rather than discarding entries that the reader cannot interpret.
 export function parseBackup(value: unknown): JournalData {
   object(value)
-  valid(
-    value.format === 'yazi-atlasi' && value.version === 1 && value.collection === collection.version,
-  )
+  valid(value.format === 'yazi-atlasi' && value.version === 1 && value.collection === v1Collection)
   valid(Array.isArray(value.bookmarks) && Array.isArray(value.notes) && Array.isArray(value.attempts))
   const data = emptyJournal()
   for (const id of value.bookmarks) {
@@ -117,12 +115,75 @@ export function mergeBackup(current: JournalData, incoming: JournalData): Journa
   }
 }
 
+export function stageBackup(before: JournalData, incoming: unknown) {
+  const checked = parseBackup(incoming)
+  const after = mergeBackup(before, checked)
+  const added = {
+    marks: after.bookmarks.length - before.bookmarks.length,
+    notes: after.notes.length - before.notes.length,
+    attempts: after.attempts.length - before.attempts.length,
+  }
+  return { before, after, added }
+}
+
+type Stage = ReturnType<typeof stageBackup>
+const equal = (a: JournalData, b: JournalData) => JSON.stringify(a) === JSON.stringify(b)
+
+// The two records live in the same transaction. Neither becomes visible
+// until both readbacks match. A duplicate restore keeps the prior snapshot.
+function commitImport(stage: Stage) {
+  return journalStore(
+    'readwrite',
+    (store) =>
+      new Promise<void>((resolve, reject) => {
+        const tx = store.transaction
+        const abort = () => {
+          try {
+            tx.abort()
+          } catch (error) {
+            // An external cancellation can finish the transaction before
+            // the next request. Its abort event still rejects this promise.
+            if (!(error instanceof DOMException && error.name === 'InvalidStateError')) throw error
+          }
+        }
+        tx.oncomplete = () => resolve()
+        tx.onabort = () => reject(tx.error ?? new Error('Notebook import aborted'))
+        const read = store.get(KEY)
+        read.onsuccess = () => {
+          try {
+            const current = read.result === undefined ? emptyJournal() : parseBackup(read.result)
+            valid(equal(current, stage.before))
+            if (equal(current, stage.after)) return
+            store.put(current, ROLLBACK)
+            store.put(stage.after, KEY)
+            for (const [key, expected] of [
+              [ROLLBACK, current],
+              [KEY, stage.after],
+            ] as const) {
+              const saved = store.get(key)
+              saved.onsuccess = () => {
+                try {
+                  valid(equal(parseBackup(saved.result), expected))
+                } catch {
+                  abort()
+                }
+              }
+            }
+          } catch {
+            abort()
+          }
+        }
+      }),
+  )
+}
+
 type Change = (data: JournalData) => JournalData
 
 export function useJournal() {
   const [data, setData] = useState(emptyJournal)
   const [ready, setReady] = useState(false)
   const [warning, setWarning] = useState(false)
+  const [rollback, setRollback] = useState<JournalData>()
   const local = useRef(data)
   const loaded = useRef(false)
   const blocked = useRef(false)
@@ -141,10 +202,14 @@ export function useJournal() {
       if (blocked.current) return
       try {
         let result: JournalData | undefined
-        await update<JournalData>(KEY, (previous) => {
-          result = change(previous === undefined ? emptyJournal() : parseBackup(previous))
-          return result
-        })
+        await update<JournalData>(
+          KEY,
+          (previous) => {
+            result = change(previous === undefined ? emptyJournal() : parseBackup(previous))
+            return result
+          },
+          journalStore,
+        )
         pending.current.shift()
         if (!pending.current.length && result) {
           local.current = result
@@ -169,12 +234,19 @@ export function useJournal() {
     let disposed = false
     async function load() {
       try {
-        const previous = await get<unknown>(KEY)
+        const previous = await get<unknown>(KEY, journalStore)
         if (disposed) return
         const stored = previous === undefined ? emptyJournal() : parseBackup(previous)
         local.current = pending.current.reduce((s, fn) => fn(s), stored)
         setData(local.current)
         pending.current.forEach(persist)
+        void get<unknown>(ROLLBACK, journalStore)
+          .then((snapshot) => {
+            if (!disposed && snapshot !== undefined) setRollback(parseBackup(snapshot))
+          })
+          .catch(() => {
+            /* A damaged snapshot cannot block the primary journal. */
+          })
       } catch {
         if (!disposed) memoryOnly()
       }
@@ -209,14 +281,31 @@ export function useJournal() {
   }
   function record(id: string, checkIndex: number, correct: boolean, assisted: boolean) {
     reading(id)
+    checkIndex = prompts.toStored(id, checkIndex)
     valid(Number.isInteger(checkIndex) && checkIndex >= 0 && checkIndex < checks.get(id)!)
     const uid =
       crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
     const attempt = { uid, id, checkIndex, correct, assisted, at: Date.now() }
     apply((s) => ({ ...s, attempts: [...s.attempts, attempt] }))
   }
+  const activeAttempts = data.attempts.flatMap((a) => {
+    const checkIndex = prompts.toCurrent(a.id, a.checkIndex)
+    return checkIndex < 0 ? [] : [{ ...a, checkIndex }]
+  })
   function completed(id: string) {
-    return new Set(data.attempts.filter((a) => a.id === id && a.correct).map((a) => a.checkIndex)).size
+    return new Set(activeAttempts.filter((a) => a.id === id && a.correct).map((a) => a.checkIndex)).size
+  }
+  function merge(stage: Stage) {
+    const operation = writes.current.then(async () => {
+      valid(loaded.current && !blocked.current && equal(stage.before, local.current))
+      await commitImport(stage)
+      if (!equal(stage.before, stage.after)) setRollback(stage.before)
+      // Edits made during the transaction are already queued for persistence.
+      local.current = pending.current.reduce((s, fn) => fn(s), stage.after)
+      setData(local.current)
+    })
+    writes.current = operation.catch(() => {})
+    return operation
   }
   return {
     ready,
@@ -228,10 +317,9 @@ export function useJournal() {
     saveNote,
     record,
     completed,
-    merge: (incoming: JournalData) => {
-      const checked = parseBackup(incoming)
-      apply((s) => mergeBackup(s, checked))
-    },
+    activeAttempts,
+    rollback,
+    merge,
   }
 }
 

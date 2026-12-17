@@ -17,7 +17,8 @@ import {
   Upload,
 } from 'lucide-react'
 import { cases, sources, tr, type Lang } from './data'
-import { mergeBackup, parseBackup, type Journal, type JournalData } from './journal'
+import { stageBackup, type Journal } from './journal'
+import { prompts } from './legacy'
 import './notebook.css'
 
 type Props = { lang: Lang; journal: Journal; open: (id: string) => void }
@@ -110,50 +111,49 @@ function markdown(lang: Lang, journal: Journal) {
       }
     }
   }
+  for (const record of archivedRecords(journal)) {
+    lines.push('', '## ' + t('Eski kayıt', 'Legacy record') + ' · ' + record.id, '')
+    for (const note of record.notes)
+      lines.push(...note.text.split(/\r\n?|\n/).map((line) => '    ' + line), '')
+    lines.push(t('Eşleşmeyen yanıtlar', 'Unmatched attempts') + ' ' + record.attempts.length, '')
+  }
   return lines.join('\n') + '\n'
 }
 
 function Backup({ journal, lang }: Omit<Props, 'open'>) {
   const t = tr(lang)
   const file = useRef<HTMLInputElement>(null)
-  const [preview, setPreview] = useState<JournalData | null>(null)
-  const [state, setState] = useState<'idle' | 'reading' | 'error' | 'merged'>('idle')
+  const [preview, setPreview] = useState<ReturnType<typeof stageBackup> | null>(null)
+  const [state, setState] = useState<'idle' | 'reading' | 'error' | 'saving' | 'failed' | 'merged'>(
+    'idle',
+  )
   const data = journal.data
-  const reading = state === 'reading'
+  const busy = state === 'reading' || state === 'saving'
   const empty = !(data.attempts.length || data.bookmarks.length || data.notes.length)
 
   async function prepare(input: File) {
     setPreview(null)
     setState('reading')
     try {
-      const value = parseBackup(JSON.parse(await input.text()))
-      mergeBackup(data, value)
-      setPreview(value)
+      setPreview(stageBackup(data, JSON.parse(await input.text())))
       setState('idle')
     } catch {
       setState('error')
     }
   }
 
-  function confirm() {
+  async function confirm() {
     if (!preview) return
+    setState('saving')
+    setPreview(null)
     try {
-      journal.merge(preview)
+      await journal.merge(preview)
       setState('merged')
     } catch {
-      setState('error')
-    }
-    setPreview(null)
-  }
-  let added: { marks: number; notes: number; attempts: number } | undefined
-  if (preview) {
-    const merged = mergeBackup(data, preview)
-    added = {
-      marks: merged.bookmarks.length - data.bookmarks.length,
-      notes: merged.notes.length - data.notes.length,
-      attempts: merged.attempts.length - data.attempts.length,
+      setState('failed')
     }
   }
+  const added = preview?.added
 
   return (
     <aside className="jn-backup">
@@ -172,7 +172,7 @@ function Backup({ journal, lang }: Omit<Props, 'open'>) {
         <Download size={18} />
         {t('Yedeği indir', 'Download backup')}
       </button>
-      <button type="button" disabled={reading} onClick={() => file.current?.click()}>
+      <button type="button" disabled={busy || journal.warning} onClick={() => file.current?.click()}>
         <Upload size={18} />
         {t('Yedek yükle', 'Import backup')}
       </button>
@@ -192,8 +192,28 @@ function Backup({ journal, lang }: Omit<Props, 'open'>) {
         <FileText size={18} />
         {t('Markdown olarak indir', 'Download Markdown')}
       </button>
+      {journal.rollback && (
+        <button
+          type="button"
+          className="jn-rollback"
+          disabled={busy}
+          onClick={() => download(JSON.stringify(journal.rollback, null, 2), 'json')}
+        >
+          <History size={18} />
+          {t('Birleştirme öncesi yedeği indir', 'Download pre-merge backup')}
+        </button>
+      )}
       <div role="status" aria-live="polite">
-        {reading && <p>{t('Dosya inceleniyor…', 'Checking file…')}</p>}
+        {state === 'reading' && <p>{t('Dosya inceleniyor…', 'Checking file…')}</p>}
+        {state === 'saving' && <p>{t('Kayıtlar doğrulanıyor…', 'Verifying saved records…')}</p>}
+        {state === 'failed' && (
+          <p className="jn-alert" role="alert">
+            {t(
+              'Birleştirme kaydedilemedi. Depolama alanını kontrol et ve güncel defterle yeniden dene.',
+              'Merge was not saved. Check browser storage and retry with the latest notebook.',
+            )}
+          </p>
+        )}
         {state === 'error' && (
           <p className="jn-alert">
             {t(
@@ -231,6 +251,21 @@ function Backup({ journal, lang }: Omit<Props, 'open'>) {
   )
 }
 
+function archivedRecords({ data }: Journal) {
+  const attempts = data.attempts.filter((a) => prompts.toCurrent(a.id, a.checkIndex) < 0)
+  const notes = data.notes.filter((n) => !prompts.present(n.id))
+  const ids = new Set([
+    ...data.bookmarks.filter((id) => !prompts.present(id)),
+    ...notes.map((n) => n.id),
+    ...attempts.map((a) => a.id),
+  ])
+  return [...ids].map((id) => ({
+    id,
+    notes: notes.filter((n) => n.id === id),
+    attempts: attempts.filter((a) => a.id === id),
+  }))
+}
+
 function savedRecords(journal: Journal) {
   const { data } = journal
   const active = new Set([
@@ -242,7 +277,7 @@ function savedRecords(journal: Journal) {
     id,
     marked: journal.has(id),
     notes: data.notes.filter((n) => n.id === id),
-    attempts: data.attempts.filter((a) => a.id === id),
+    attempts: journal.activeAttempts.filter((a) => a.id === id),
   })
   const readings = cases
     .filter((e) => active.has(e.id))
@@ -253,7 +288,7 @@ function savedRecords(journal: Journal) {
       return { ...item, entry, region: null, review, due: review.length > 0 }
     })
   const selections = entries
-    .filter(({ id }) => active.has(id))
+    .filter(({ id }) => active.has(id) && prompts.present(id))
     .map(({ o, r, id }) => {
       const item = activity(id)
       const schedule = reviewState(item.attempts, id)
@@ -491,6 +526,7 @@ export default function Notebook(props: Props) {
   const t = tr(lang)
   const [tab, setTab] = useState(0)
   const records = savedRecords(journal)
+  const archive = archivedRecords(journal)
   const views = [
     { title: t('Tümü', 'All'), list: records },
     { title: t('Yer imleri', 'Bookmarks'), list: records.filter((r) => r.marked) },
@@ -535,7 +571,7 @@ export default function Notebook(props: Props) {
               </div>
               {visible.length ? (
                 visible.map((item) => <RecordCard {...props} key={item.id} item={item} />)
-              ) : (
+              ) : archive.length && tab === 0 ? null : (
                 <div className="jn-empty">
                   <NotebookPen size={31} strokeWidth={1.5} />
                   <h2>{emptyText[tab]}</h2>
@@ -565,6 +601,30 @@ export default function Notebook(props: Props) {
             </div>
             <Backup lang={lang} journal={journal} />
           </div>
+          {archive.length > 0 && (
+            <section>
+              <h2>{t('Eski kayıtlar', 'Legacy records')}</h2>
+              <p>
+                {t(
+                  'Bu kayıtlar güncel sorularla eşleşmedi. İlerlemene dahil edilmez.',
+                  'These records have no matching prompt and do not count toward progress.',
+                )}
+              </p>
+              {archive.map(({ id, notes, attempts }) => (
+                <article className="jn-record" key={id}>
+                  <bdi>{id}</bdi>
+                  {notes.map((n) => (
+                    <p dir="auto" key={n.text}>
+                      {n.text}
+                    </p>
+                  ))}
+                  <p>
+                    {t('Eşleşmeyen yanıtlar', 'Unmatched attempts')} · {attempts.length}
+                  </p>
+                </article>
+              ))}
+            </section>
+          )}
         </>
       )}
     </section>

@@ -1,5 +1,7 @@
 # Yazı Atlası development targets
 
+**Active release · v0.3.1** — [Current work, evidence and next task](STATUS.md). Work through the active release before taking another feature. The checked-in product version stays at the last accepted baseline until a release decision.
+
 The current source edition is v0.3.0. Prioritize reading historical documents. Use one active developer and one release at a time. Choose a small change that can be tested in 30–90 minutes. Run a focused check, then `npm run check`. Continue immediately after success. Fix failures before integrating the change.
 
 The preview covers the Kül Tigin opening sentence and nine guided exercises ending with a comparison to *Irk Bitig* 02. The browser check exercises the guided sequence, all twelve words, hints, recovery and targeted review. Release checks still include a physical Android device, independent review of readings and frames, a second passage and unseen examples. Notebook recovery and access control have separate checks.
@@ -10,7 +12,10 @@ The preview covers the Kül Tigin opening sentence and nine guided exercises end
 | v0.4 | 9–14 | Reopen one selected Kül Tigin sign after reload in the first preview, then read the opening sentence. Verify another passage and physical Android behavior. |
 | v0.5 | 14–22 | Complete a guided path from Kül Tigin to Irk Bitig with reviewed exercises and unseen transfer examples. |
 | v0.6 | 20–31 | Two ungraded passages now support saved first attempts, retries and a seven-day delay. Verify with an independent reader and a real delayed attempt. |
-| v0.7–v1.0 | 42–66 through v1.0 | Add historical comparison, Arabic and Ottoman sources and clay, then check all release requirements on one build. |
+| v0.7 | 27–42 | Compare event and evidence dates across sources, maps and word histories. |
+| v0.8 | 32–50 | Read an Arabic and an Ottoman witness with the same controls. |
+| v0.9 | 38–59 | Read Sumerian on clay, tracking the exact passage and source. |
+| v1.0 | 42–66 | Verify all seven release requirements on a single private candidate. |
 
 Count cumulative engineering days from the start of work. The first sign preview targets day 4 if recovery and access checks pass by day 3. Targets assume editorial preparation in parallel. Reassess at v0.4 and v0.6. Keep provisional readings ungraded until independently checked.
 

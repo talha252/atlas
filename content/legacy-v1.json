@@ -1,0 +1,606 @@
+{
+  "collection": "0.1.0",
+  "edition": "0.3.0",
+  "keys": {
+    "aga": [
+      [
+        "Elçilerin yola çıktığı yeri hangi ifade gösteriyor?",
+        "Which phrase shows the point of departure?",
+        "kišᵏⁱ-ta",
+        "kišᵏⁱ-ta"
+      ],
+      [
+        "8. satırdaki kišᵏⁱ-še₃ ifadesinde ne değişti?",
+        "What changed in kišᵏⁱ-še₃ on line 8?",
+        "Kiş artık yönelme eki alıyor.",
+        "Kish now takes the directional ending."
+      ]
+    ],
+    "kitabi": [
+      [
+        "Kitābi sözcüğünün kök ünsüzleri hangileri?",
+        "Which consonants form the root of kitābi?",
+        "K–T–B",
+        "K–T–B"
+      ],
+      [
+        "568–645 tarih aralığı neyi tarihlendiriyor?",
+        "What does the 568–645 interval date?",
+        "Parşömeni",
+        "Parchment"
+      ]
+    ],
+    "tengri": [
+      [
+        "Bu sözcüğün ilk işareti hangisi?",
+        "Which sign comes first in this word?",
+        "𐱅",
+        "𐱅"
+      ],
+      [
+        "t(ä)ŋri okumasında hangi ünlü kendi işaretiyle yazılı?",
+        "Which vowel has a sign in t(ä)ŋri?",
+        "i",
+        "i"
+      ]
+    ],
+    "mektep": [
+      [
+        "Bu bağlantılardan hangisi diller arası ödünçlemeyi gösteriyor?",
+        "Which link shows borrowing across languages?",
+        "maktab / mektep",
+        "maktab / mektep"
+      ],
+      [
+        "1890 yılı burada neyi gösterir?",
+        "What does 1890 date here?",
+        "Sözlüğün basımını",
+        "The publication of the lexicon"
+      ]
+    ],
+    "ms/irk/title": [
+      [
+        "𐱅𐰤 𐰾𐰃",
+        "tänsi",
+        "Sağ sayfa · 2. satır",
+        "Right page · line 2"
+      ]
+    ],
+    "ms/irk/self": [
+      [
+        "𐰢𐰤",
+        "män",
+        "Sağ sayfa · 2. satır",
+        "Right page · line 2"
+      ]
+    ],
+    "ms/irk/dawn": [
+      [
+        "𐰖𐰺𐰣",
+        "yarın",
+        "Sağ sayfa · 3. satır",
+        "Right page · line 3"
+      ]
+    ],
+    "ms/irk/evening": [
+      [
+        "𐰚𐰃𐰲𐰀",
+        "kečä",
+        "Sağ sayfa · 3. satır",
+        "Right page · line 3"
+      ]
+    ],
+    "ms/irk/gold": [
+      [
+        "𐰞𐱃𐰆𐰣",
+        "altun",
+        "Sağ sayfa · 4. satır",
+        "Right page · line 4"
+      ]
+    ],
+    "ms/irk/good": [
+      [
+        "𐰓𐰏𐰇",
+        "ädgü",
+        "Sağ sayfa · 9. satır",
+        "Right page · line 9"
+      ]
+    ],
+    "ms/irk/ol": [
+      [
+        "𐰆𐰞",
+        "ol",
+        "Sağ sayfa · 9. satır",
+        "Right page · line 9"
+      ]
+    ],
+    "ms/irk/ala": [
+      [
+        "𐰀𐰞𐰀",
+        "ala",
+        "Sol sayfa · 2. satır",
+        "Left page · line 2"
+      ]
+    ],
+    "ms/irk/horse": [
+      [
+        "𐱃𐰞𐰍",
+        "atlıg",
+        "Sol sayfa · 2. satır",
+        "Left page · line 2"
+      ]
+    ],
+    "ms/irk/sky": [
+      [
+        "𐱅𐰭𐰼𐰃",
+        "täŋri",
+        "Sol sayfa · 3. satır",
+        "Left page · line 3"
+      ]
+    ],
+    "ms/orkhon/above": [
+      [
+        "𐰇𐰔𐰀",
+        "üze",
+        "D1 · 1. sözcük",
+        "E1 · word 1"
+      ]
+    ],
+    "ms/orkhon/blue": [
+      [
+        "𐰚𐰇𐰚",
+        "kök",
+        "D1 · 2. sözcük",
+        "E1 · word 2"
+      ]
+    ],
+    "ms/orkhon/sky": [
+      [
+        "𐱅𐰭𐰼𐰃",
+        "teŋri",
+        "D1 · 3. sözcük",
+        "E1 · word 3"
+      ]
+    ],
+    "ms/orkhon/below": [
+      [
+        "𐰽𐰺𐰀",
+        "asra",
+        "D1 · 4. sözcük",
+        "E1 · word 4"
+      ]
+    ],
+    "ms/orkhon/dark": [
+      [
+        "𐰖𐰍𐰔",
+        "yağız",
+        "D1 · 5. sözcük",
+        "E1 · word 5"
+      ]
+    ],
+    "ms/orkhon/earth": [
+      [
+        "𐰘𐰼",
+        "yer",
+        "D1 · 6. sözcük",
+        "E1 · word 6"
+      ]
+    ],
+    "ms/orkhon/when": [
+      [
+        "𐰴𐰃𐰞𐰦𐰸𐰑𐰀",
+        "kılıntukda",
+        "D1 · 7. sözcük",
+        "E1 · word 7"
+      ]
+    ],
+    "ms/orkhon/two": [
+      [
+        "𐰚𐰃𐰤",
+        "ekin",
+        "D1 · 8. sözcük",
+        "E1 · word 8"
+      ]
+    ],
+    "ms/orkhon/between": [
+      [
+        "𐰺𐰀",
+        "ara",
+        "D1 · 9. sözcük",
+        "E1 · word 9"
+      ]
+    ],
+    "ms/orkhon/person": [
+      [
+        "𐰚𐰃𐰾𐰃",
+        "kişi",
+        "D1 · 10. sözcük",
+        "E1 · word 10"
+      ]
+    ],
+    "ms/orkhon/son": [
+      [
+        "𐰆𐰍𐰞𐰃",
+        "oğlı",
+        "D1 · 11. sözcük",
+        "E1 · word 11"
+      ]
+    ],
+    "ms/orkhon/created": [
+      [
+        "𐰴𐰃𐰞𐰣𐰢𐰾",
+        "kılınmış",
+        "D1 · 12. sözcük",
+        "E1 · word 12"
+      ]
+    ],
+    "ms/nippur/ur": [
+      [
+        "𒌨",
+        "ur",
+        "1. satır",
+        "Line 1"
+      ]
+    ],
+    "ms/nippur/an": [
+      [
+        "𒀭",
+        "ᵈ · AN",
+        "1. satır",
+        "Line 1"
+      ]
+    ],
+    "ms/nippur/king": [
+      [
+        "𒈗",
+        "lugal",
+        "2. satır",
+        "Line 2"
+      ]
+    ],
+    "ms/nippur/title": [
+      [
+        "𒈗",
+        "lugal",
+        "3. satır",
+        "Line 3"
+      ]
+    ],
+    "ms/nippur/enlil": [
+      [
+        "𒀭",
+        "ᵈ · AN",
+        "4. satır",
+        "Line 4"
+      ]
+    ],
+    "ms/grain/pair": [
+      [
+        "",
+        "2(N14)",
+        "Ön yüz · i.3",
+        "Obverse · i.3"
+      ]
+    ],
+    "ms/grain/sizes": [
+      [
+        "",
+        "1(N45) 1(N14)",
+        "Ön yüz · i.2",
+        "Obverse · i.2"
+      ]
+    ],
+    "ms/grain/ear": [
+      [
+        "",
+        "SZE~a",
+        "Ön yüz · ii.2",
+        "Obverse · ii.2"
+      ]
+    ],
+    "ms/birmingham/recite": [
+      [
+        "وَاتْلُ",
+        "wa-tlu",
+        "18:27 · 1 / 8. satır",
+        "18:27 · 1 / line 8"
+      ]
+    ],
+    "ms/birmingham/what": [
+      [
+        "مَا",
+        "mā",
+        "18:27 · 2 / 8. satır",
+        "18:27 · 2 / line 8"
+      ]
+    ],
+    "ms/birmingham/reveal": [
+      [
+        "أُوحِيَ",
+        "ūḥiya",
+        "18:27 · 3 / 8. satır",
+        "18:27 · 3 / line 8"
+      ]
+    ],
+    "ms/birmingham/to": [
+      [
+        "إِلَيْكَ",
+        "ilayka",
+        "18:27 · 4 / 8. satır",
+        "18:27 · 4 / line 8"
+      ]
+    ],
+    "ms/birmingham/from": [
+      [
+        "مِنْ",
+        "min",
+        "18:27 · 5 / 8. satır",
+        "18:27 · 5 / line 8"
+      ]
+    ],
+    "ms/birmingham/book": [
+      [
+        "كِتَابِ",
+        "kitābi",
+        "18:27 · 6 / 8. satır",
+        "18:27 · 6 / line 8"
+      ]
+    ],
+    "ms/birmingham/lord": [
+      [
+        "رَبِّكَ",
+        "rabbika",
+        "18:27 · 7 / 9. satır",
+        "18:27 · 7 / line 9"
+      ]
+    ],
+    "ms/birmingham/no": [
+      [
+        "لَا",
+        "lā",
+        "18:27 · 8 / 9. satır",
+        "18:27 · 8 / line 9"
+      ]
+    ],
+    "ms/birmingham/change": [
+      [
+        "مُبَدِّلَ",
+        "mubaddila",
+        "18:27 · 9 / 9. satır",
+        "18:27 · 9 / line 9"
+      ]
+    ],
+    "ms/birmingham/words": [
+      [
+        "لِكَلِمَاتِهِ",
+        "li-kalimātihi",
+        "18:27 · 10 / 9. satır",
+        "18:27 · 10 / line 9"
+      ]
+    ],
+    "ms/taha/bism": [
+      [
+        "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
+        "bismi llāhi r-raḥmāni r-raḥīm",
+        "2r",
+        "2r"
+      ]
+    ],
+    "ms/taha/two": [
+      [
+        "طه",
+        "ṭā hā",
+        "20:1",
+        "20:1"
+      ]
+    ],
+    "ms/taha/negative": [
+      [
+        "مَا",
+        "mā",
+        "20:2 · 1",
+        "20:2 · 1"
+      ]
+    ],
+    "ms/taha/sent": [
+      [
+        "أَنْزَلْنَا",
+        "anzalnā",
+        "20:2 · 2",
+        "20:2 · 2"
+      ]
+    ],
+    "ms/taha/upon": [
+      [
+        "عَلَيْكَ",
+        "ʿalayka",
+        "20:2 · 3",
+        "20:2 · 3"
+      ]
+    ],
+    "ms/taha/quran": [
+      [
+        "الْقُرْآنَ",
+        "al-qurʾāna",
+        "20:2 · 4",
+        "20:2 · 4"
+      ]
+    ],
+    "ms/taha/purpose": [
+      [
+        "لِتَشْقَى",
+        "li-tashqā",
+        "20:2 · 5",
+        "20:2 · 5"
+      ]
+    ],
+    "ms/tugra/base": [
+      [
+        "",
+        "sere",
+        "Alt orta",
+        "Lower centre"
+      ]
+    ],
+    "ms/tugra/loops": [
+      [
+        "",
+        "beyze",
+        "Sol",
+        "Left"
+      ]
+    ],
+    "ms/tugra/poles": [
+      [
+        "",
+        "tuğ",
+        "Üst",
+        "Top"
+      ]
+    ],
+    "ms/tugra/arm": [
+      [
+        "",
+        "kol",
+        "Sağ",
+        "Right"
+      ]
+    ],
+    "ms/redhouse/head": [
+      [
+        "مكتب",
+        "mekteb",
+        "s. 1953 · sağ",
+        "p. 1953 · right"
+      ]
+    ],
+    "ms/redhouse/latin": [
+      [
+        "",
+        "mekteb · Latin",
+        "s. 1953 · sağ",
+        "p. 1953 · right"
+      ]
+    ],
+    "ms/redhouse/plural": [
+      [
+        "مكاتب",
+        "mekâtib",
+        "s. 1953 · sağ",
+        "p. 1953 · right"
+      ]
+    ],
+    "ms/redhouse/children": [
+      [
+        "صبيان",
+        "sıbyan",
+        "s. 1953 · sağ",
+        "p. 1953 · right"
+      ]
+    ],
+    "ms/redhouse/second": [
+      [
+        "مكتب",
+        "müktib",
+        "s. 1953 · sağ",
+        "p. 1953 · right"
+      ]
+    ],
+    "ms/kitab/head": [
+      [
+        "كتاب",
+        "kitâb",
+        "s. 1523 · sağ",
+        "p. 1523 · right"
+      ]
+    ],
+    "ms/kitab/kutub": [
+      [
+        "كتب",
+        "kütüb",
+        "s. 1523 · sağ",
+        "p. 1523 · right"
+      ]
+    ],
+    "ms/kitab/kuttab": [
+      [
+        "كتاب",
+        "küttâb",
+        "s. 1523 · sağ",
+        "p. 1523 · right"
+      ]
+    ],
+    "ms/kitab/katib": [
+      [
+        "كاتب",
+        "kâtib",
+        "s. 1523 · sağ",
+        "p. 1523 · right"
+      ]
+    ],
+    "ms/katib/head": [
+      [
+        "كاتب",
+        "kâtib",
+        "s. 1513 · sağ",
+        "p. 1513 · right"
+      ]
+    ],
+    "ms/katib/katibe": [
+      [
+        "كاتبه",
+        "kâtibe",
+        "s. 1513 · sağ",
+        "p. 1513 · right"
+      ]
+    ],
+    "ms/katib/kuttab": [
+      [
+        "كتاب",
+        "küttâb",
+        "s. 1513 · sağ",
+        "p. 1513 · right"
+      ]
+    ],
+    "ms/katib/katiblik": [
+      [
+        "",
+        "kâtiplik",
+        "s. 1513 · sağ",
+        "p. 1513 · right"
+      ]
+    ],
+    "ms/mektub/head": [
+      [
+        "مكتوب",
+        "mektûb",
+        "s. 1954 · sağ",
+        "p. 1954 · right"
+      ]
+    ],
+    "ms/mektub/mektup": [
+      [
+        "",
+        "mektup",
+        "s. 1954 · sağ",
+        "p. 1954 · right"
+      ]
+    ],
+    "ms/mektub/mekatib": [
+      [
+        "مكاتيب",
+        "mekâtîb",
+        "s. 1954 · sağ",
+        "p. 1954 · right"
+      ]
+    ],
+    "ms/mektub/mektuplasmak": [
+      [
+        "",
+        "mektuplaşmak",
+        "s. 1954 · sağ",
+        "p. 1954 · right"
+      ]
+    ]
+  }
+}

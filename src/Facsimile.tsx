@@ -317,11 +317,11 @@ function Desk({
       'The last sign on the left. It is read as i in this word.',
     ),
   ]
-  const current = reviewState(journal.data.attempts, key)
+  const current = reviewState(journal.activeAttempts, key)
   const completed = o.regions.filter(
-    (a) => reviewState(journal.data.attempts, regionKey(o.id, a.id)).stage > 0,
+    (a) => reviewState(journal.activeAttempts, regionKey(o.id, a.id)).stage > 0,
   ).length
-  const due = entries.filter((e) => hasScan(e.o) && reviewState(journal.data.attempts, e.id).due)
+  const due = entries.filter((e) => hasScan(e.o) && reviewState(journal.activeAttempts, e.id).due)
   const other = r.related.split('/'),
     pair = findObject(other[0]),
     compare = pair ? regionOf(pair, other[1]) : null
@@ -369,9 +369,9 @@ function Desk({
     setHint(false)
     setRight(0)
     setFinished([])
-    const todo = o.regions.find((a) => reviewState(journal.data.attempts, regionKey(o.id, a.id)).due)
+    const todo = o.regions.find((a) => reviewState(journal.activeAttempts, regionKey(o.id, a.id)).due)
     const pending = o.regions.filter(
-      (a) => !reviewState(journal.data.attempts, regionKey(o.id, a.id)).stage && a !== r,
+      (a) => !reviewState(journal.activeAttempts, regionKey(o.id, a.id)).stage && a !== r,
     )
     const list = pending.length ? pending : o.regions.filter((a) => a !== r)
     const next = todo ?? list[Math.floor(Math.random() * list.length)]

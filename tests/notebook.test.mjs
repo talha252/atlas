@@ -1,6 +1,57 @@
 import test from 'node:test'
+import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
-import { emptyJournal, mergeBackup, parseBackup } from '../src/journal.ts'
+import { emptyJournal, mergeBackup, parseBackup, stageBackup } from '../src/journal.ts'
+import { frozen, mapPrompts, prompts } from '../src/legacy.ts'
+import collection from '../content/collection.json' with { type: 'json' }
+import { entries } from '../src/facsimiles.ts'
+
+test('every current prompt has precisely one original v1 answer key', () => {
+  const baseline = readFileSync(new URL('../content/legacy-v1.json', import.meta.url))
+  assert.equal(
+    createHash('sha256').update(baseline).digest('hex'),
+    '9c4b5341b021b80d7a13c309e669b560a9208aa2464cd656fe52667519d012b7',
+  )
+  for (const [id, slots] of prompts.slots) {
+    for (const [index, slot] of slots.entries()) {
+      assert.ok(slot >= 0, id)
+      assert.equal(prompts.toCurrent(id, slot), index)
+    }
+  }
+})
+
+test('v1 uses the same prompt after reorder, isolates corrected answers and keeps withdrawn notes', () => {
+  const cases = structuredClone(collection.cases)
+  const lesson = cases.find((e) => e.id === 'aga')
+  lesson.checks.reverse()
+  const index = lesson.checks.length - 1
+  const reordered = mapPrompts(
+    cases,
+    entries.filter((e) => e.id !== 'ms/orkhon/sky'),
+  )
+  assert.equal(reordered.toCurrent('aga', 0), index)
+  assert.equal(reordered.toStored('aga', index), 0)
+  assert.equal(lesson.checks[index].question.en, frozen.aga[0][1])
+  lesson.checks[index].correct = lesson.checks[index].correct === 0 ? 1 : 0
+  const corrected = mapPrompts(cases)
+  assert.equal(corrected.toCurrent('aga', 0), -1)
+  assert.equal(corrected.toStored('aga', index), -1)
+  assert.equal(reordered.present('ms/orkhon/sky'), false)
+  assert.equal(reordered.toCurrent('ms/orkhon/sky', 0), -1)
+  const old = sample()
+  old.notes.push({ id: 'ms/orkhon/sky', text: '𐰃' })
+  assert.deepEqual(parseBackup(old), old)
+})
+
+test('staging reports the exact delta without mutating prior data', () => {
+  const before = emptyJournal()
+  const stage = stageBackup(before, sample())
+  assert.deepEqual(stage.added, { marks: 2, notes: 2, attempts: 1 })
+  assert.deepEqual(stage.after, sample())
+  assert.deepEqual(before, emptyJournal())
+  assert.deepEqual(stageBackup(stage.after, sample()).added, { marks: 0, notes: 0, attempts: 0 })
+})
 
 function sample() {
   const data = emptyJournal()
