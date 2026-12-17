@@ -332,7 +332,7 @@
 }
 .study-options {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0 22px;
   margin: 28px 0 38px;
 }
@@ -344,6 +344,14 @@
   padding: 24px 0;
   font-size: 1.16rem;
   font-weight: 570;
+}
+@media (min-width: 801px) and (max-width: 1080px) {
+  .study-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.study-options svg {
+  flex-shrink: 0;
 }
 .study-options svg,
 .study-options a:hover {

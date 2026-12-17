@@ -53,15 +53,24 @@ Try `#/focus/irk/evening/2` for the second sign of *kečä*. **Tam görünüm / 
 
 ## From stone to paper
 
-Open **Alıştırma / Practice** and choose **Rehberli ders / Guided lesson** at `#/course`. Nine ungraded exercises connect Kül Tigin D1 to *Irk Bitig* 02. Select a sign on a plate or use the typeset buttons, try a Latin reading, compare two forms of *r* and assemble a verb. Finally, compare two spellings and decide what the word means in each passage.
+Open **Alıştırma / Practice** and choose **Taştan kâğıda / From stone to paper** at `#/course`. Nine ungraded exercises connect Kül Tigin D1 to *Irk Bitig* 02. Select a sign on a plate or use the typeset buttons, try a Latin reading, compare two forms of *r* and assemble a verb. Finally, compare two spellings and decide what the word means in each passage.
 
-After each attempt, select the Latin reading below the image to inspect the original in context. Return to **Rehberli ders / Guided lesson** to resume. The summary keeps first-round results by skill. Review repeats only missed or assisted questions. Starting a new round clears these results. Progress lives in the current browser, separately from the notebook and the twelve-word exercise.
+After each attempt, select the Latin reading below the image to inspect the original in context. Return to the lesson to resume. The summary keeps first-round results by skill. Review repeats only missed or assisted questions. Starting a new round clears these results. Progress lives in the current browser, separately from the notebook and the twelve-word exercise.
+
+## Rulers and people
+
+Open **Kağanlar ve halk / Rulers and people** at `#/course/continuation`. Seven exercises use the photographed E3–E5 excerpts, a comparison to E1 and one typeset E14 pair. The two lessons keep separate positions and reviews under `ya.course.stone-paper.v1` and `ya.course.continuation.v1`. Check **Practice** for the current step in each.
+
+- For the two spellings of *bodun*, compare [Türk Bitig, KT-D-14](https://www.turkbitig.com/kultigin.html) after *Tabgaç* and *Tokuz Oğuz* with [Tekin 2003, §§294–295](https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=136). Both readings give the same word. E14 has no image alignment in this lesson.
+- For the E3 adjective, compare [Tekin 2003, §373](https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=158) with [Wilkens 2021, p. 170, ¹bilgä](https://univerlag.uni-goettingen.de/bitstream/handle/3/isbn-978-3-86395-481-9/Wilkens_handwoerterbuch.pdf?sequence=4#page=189). The Old Uyghur parallel concerns meaning. The supplied *g* in *bil⟨g⟩e* remains an editorial decision in the [E3 reading](research/KT-E3.md).
 
 ## Read independently
 
-Choose **Bağımsız okuma** or **Independent reading** on the course page, or open `#/independent`. Find the first word of a fresh passage on the plate, enter a reading for each group and explain a supplied vowel. Select a frame to magnify a word. The typeset hint records help. Blank fields count as skipped. After submission, expand a word to compare your input, transcription, gloss and Unicode sign names.
+Choose **Bağımsız okuma** or **Independent reading** on the course page, or open `#/independent`. Find the first word of a fresh passage on the plate, enter a reading for each group, choose the meaning of the clause and explain a supplied vowel. Select a frame to magnify a word. The typeset hint records help. Blank fields count as skipped. After submission, expand a word to compare your input, transcription, gloss and Unicode sign names.
 
 The first attempt stays available alongside the latest retry. A second passage unlocks 168 hours after the first submission, using the device clock. The same browser remembers both passages, hints and local dates under `ya.independent.v1`. Clearing browser storage removes this history. It is separate from notebook exports and the image recognition schedule. Both readings remain ungraded. This is a local study exercise and its sources are visible in the code.
+
+The results page can download a local JSON record of submitted responses. It includes typed answers, skill comparisons, passage and revision IDs, help flags, retries and device timestamps in milliseconds. The extra meaning question has its own revision. Older answers show “Not asked” and keep the original retest date. Drafts and unattempted passages stay out of the export. This record is for review only. A clean first attempt means the learner reported no prior exposure and did not use the typeset hint. It cannot certify prior knowledge or elapsed time.
 
 ## Compare two descriptions of earlier rulers
 

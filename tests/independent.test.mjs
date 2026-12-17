@@ -1,15 +1,25 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { samples, verdict } from '../src/independentData.ts'
-import { update, begin, restore, week, dueAt, available } from '../src/independentSession.ts'
+import {
+  evidence,
+  update,
+  begin,
+  restore,
+  week,
+  dueAt,
+  available,
+} from '../src/independentSession.ts'
 import { entries, names } from '../src/facsimiles.ts'
-import { steps } from '../src/courseData.ts'
+import { steps, continuation } from '../src/courseData.ts'
 import { defaultLine } from '../src/linePractice.ts'
 
 const at = Date.UTC(2026, 11, 17, 10)
 const roundtrip = (s) => restore(JSON.stringify(s))
 const start = (s, index = 0) => update(s, { type: 'start', index })
-const submit = (s) => update(s, { type: 'seal' })
+const seal = (s) => update(s, { type: 'seal' })
+const sense = (s, choice = 0) => update(s, { type: 'sense', choice })
+const submit = (s) => sense(seal(s))
 const finish = (s, now = at, choice = 1) => update(s, { type: 'finish', choice, now })
 const write = (s, index, value) => update(s, { type: 'input', index, value })
 const open = (s, now, index = 1) => update(s, { type: 'open', index, now })
@@ -21,7 +31,7 @@ test('reserved examples stay out of the normal reader, search records and guided
   )
   assert.equal(new Set(samples.map((p) => p.id)).size, 2)
   for (const p of samples) {
-    assert.ok(!steps.some((step) => step.target.includes(p.id)))
+    assert.ok(![...steps, ...continuation].some((step) => step.target.includes(p.id)))
     assert.ok(!entries.some((entry) => entry.id.includes(p.id)))
     const plate = defaultLine.o.pages[0]
     assert.equal(p.row, 41 - p.line)
@@ -121,4 +131,46 @@ test('malformed storage and forged cross-line records do not open an unstarted p
   ])
     assert.deepEqual(roundtrip(s), empty)
   assert.deepEqual(restore('bad json'), empty)
+})
+
+test('meaning is recorded once between sealed reading and vowel choice, with safe legacy restore', () => {
+  const first = start(begin())
+  const sealed = seal(first)
+  assert.equal(sense(first), first)
+  assert.equal(finish(sealed), sealed)
+  assert.equal(sense(sealed, 4), sealed)
+  const answered = sense(sealed, 3)
+  assert.equal(sense(answered, 0), answered)
+  assert.deepEqual(roundtrip(answered), answered)
+  assert.deepEqual(evidence(answered).passages, [])
+  const done = finish(answered)
+  const [row] = evidence(done).passages
+  assert.equal(row.first.skills.meaning.skipped, true)
+  assert.equal(row.first.skills.meaning.matched, false)
+  const invalid = structuredClone(done)
+  invalid.rounds[0].first.sense.revision = 700
+  assert.deepEqual(roundtrip(invalid), begin())
+  delete done.rounds[0].first.sense
+  assert.deepEqual(roundtrip(done), done)
+  assert.equal(evidence(done).passages[0].first.skills.meaning, null)
+  assert.equal(dueAt(done), at + week)
+})
+test('skill export includes only submitted occurrences and never promotes retries or hints', () => {
+  let s = finish(submit(write(start(begin()), 0, 'tort')))
+  const record = evidence(s).passages[0].first
+  assert.equal(record.unaidedFirst, true)
+  assert.equal(record.skills.direction.matched, true)
+  assert.equal(record.skills.readings[0].result, 'keyboard')
+  assert.equal(record.skills.meaning.matched, true)
+  assert.equal(record.skills.suppliedVowel.matched, true)
+  assert.equal(JSON.stringify(evidence(s)).includes(samples[1].id), false)
+  s = finish(submit(start(update(s, { type: 'retry' }))), at + 5)
+  assert.deepEqual(evidence(s).passages[0].first, record)
+  assert.equal(evidence(s).passages[0].latestRetry.unaidedFirst, false)
+  const next = open(s, at + week)
+  const second = finish(sense(seal(update(start(next), { type: 'hint' })), 2), at + week, 0)
+  assert.equal(evidence(second).passages[1].first.unaidedFirst, false)
+  assert.equal(evidence(second).passages[1].first.skills.meaning.matched, true)
+  const seen = finish(submit(start(update(begin(), { type: 'familiar' }))))
+  assert.equal(evidence(seen).passages[0].first.unaidedFirst, false)
 })

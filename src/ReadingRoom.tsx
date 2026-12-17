@@ -20,6 +20,9 @@ import { readCursor } from './focusWords'
 import { collectionId, findObject } from './facsimiles'
 import { resumeUrl, preference, remember } from './readingPlace'
 import { rotation } from './leaves'
+import { continuation, steps } from './courseData'
+import { restoreCourse, courseKey, continuationKey } from './courseSession'
+import { restore, key as soloKey, dueAt, available } from './independentSession'
 import { lineUrl, lines } from './linePractice'
 import { PracticeLink } from './Practice'
 import { inventory } from './leafPhotos'
@@ -122,6 +125,8 @@ function lastReading(all: Work[], last: string, saved: string) {
   const strip = stripPlace(last)
   if (strip) return { ...stone, href: strip.href, title: strip.line.title }
   if (line) return { ...stone, href: lineUrl(line), title: line.title }
+  if (last === '#/course/continuation')
+    return { ...stone, href: last, title: { tr: 'Kağanlar ve halk', en: 'Rulers and people' } }
   if (last === '#/course' || last === '#/independent')
     return {
       ...stone,
@@ -372,8 +377,58 @@ export function Collection({
     </section>
   )
 }
+function savedItem(key: string) {
+  try {
+    return localStorage.getItem(key)
+  } catch {
+    return null
+  }
+}
 export function Study({ lang }: Props) {
   const t = tr(lang)
+  const [now, tick] = useState(Date.now)
+  useEffect(() => {
+    const refresh = () => tick(Date.now())
+    const timer = window.setInterval(refresh, 30000)
+    window.addEventListener('storage', refresh)
+    window.addEventListener('focus', refresh)
+    return () => {
+      window.clearInterval(timer)
+      window.removeEventListener('storage', refresh)
+      window.removeEventListener('focus', refresh)
+    }
+  }, [])
+  const lessons = [
+    restoreCourse(savedItem(courseKey), steps),
+    restoreCourse(savedItem(continuationKey), continuation),
+  ]
+  function progress(i: number) {
+    const l = lessons[i]
+    if (l.cursor === l.queue.length) return t('Özet', 'Summary')
+    return [
+      l.first.length ? t('Tekrar', 'Review') : t('Ders', 'Lesson') + ' ' + (i + 1),
+      l.cursor + 1 + ' / ' + l.queue.length,
+    ].join(' · ')
+  }
+  const solo = restore(savedItem(soloKey)),
+    due = dueAt(solo)
+  const ready = available(solo, now)
+  const label = solo.rounds[1].first
+    ? t('Sonuçlar', 'Results')
+    : ready
+      ? t('İkinci parça hazır', 'Second passage ready')
+      : due
+        ? t('İkinci parça', 'Next') +
+          ' · ' +
+          new Date(due).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-GB', {
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+          })
+        : solo.rounds[0].draft?.start != null
+          ? t('Devam et', 'Resume')
+          : t('İpucu olmadan dene', 'Read without hints')
   return (
     <section className="room study">
       <h1>{t('Alıştırmalar', 'Practice')}</h1>
@@ -381,8 +436,22 @@ export function Study({ lang }: Props) {
         <a href="#/course">
           <GraduationCap />
           <span>
-            {t('Rehberli ders', 'Guided lesson')}
-            <small>{t('Eski Türkçe · Taştan kâğıda', 'Old Turkic · From stone to paper')}</small>
+            {t('Taştan kâğıda', 'From stone to paper')}
+            <small>{progress(0)}</small>
+          </span>
+        </a>
+        <a href="#/course/continuation">
+          <ScrollText />
+          <span>
+            {t('Kağanlar ve halk', 'Rulers and people')}
+            <small>{progress(1)}</small>
+          </span>
+        </a>
+        <a href="#/independent">
+          <TextSearch />
+          <span>
+            {t('Bağımsız okuma', 'Independent reading')}
+            <small>{label}</small>
           </span>
         </a>
         <a href="#/discover/signs">
@@ -390,13 +459,6 @@ export function Study({ lang }: Props) {
           <span>
             {t('İşareti bul', 'Spot a sign')}
             <small>{t('Taş, kâğıt ve kil', 'Stone, paper and clay')}</small>
-          </span>
-        </a>
-        <a href="#/independent">
-          <TextSearch />
-          <span>
-            {t('Bağımsız okuma', 'Independent reading')}
-            <small>{t('İpucu olmadan dene', 'Read without hints')}</small>
           </span>
         </a>
       </div>

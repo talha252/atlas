@@ -13,7 +13,7 @@ Keep this label until both checks pass. Record the build, date, result and any c
 1. **Physical Android · P02.** On a phone open `#/check` from Notebook. With the last sign of *teŋri* selected, switch to plate XVII, change language and reload. Confirm the same plate, fourth sign and U+10C03 remain. Copy the sign and return to paste it in the first field. Repeat with the Birmingham word **كِتَابِ** and all vowel marks in the second field. Verify two exact matches. Record phone, Android version and browser. The page never records a pass.
 2. **Human reading review.** Check the [22 close-up selections](research/FOCUS.md) against the source plates and manuscript, including repeated letters. Verify the [six-word D3 passage](research/KT-E3.md) at `#/line/orkhon-e3/wise` alongside `#/practice/orkhon-e3`, particularly the supplied *g* in *bil⟨g⟩e* and the uncertain final verb. Record any frame or reading that needs correction.
 
-The public and owner builds passed 89 and 84 local tests respectively. Two public builds matched across 89 files and the portable export verified all 26 images. [Browser tests](tests/reader_browser.py) cover both directions on two plates, 76 sign links and clipboard round trips. Browser results cannot establish touch behavior on a physical device or the accuracy of the reading.
+The public and owner builds passed 92 and 87 local tests respectively. Two public builds matched across 89 files and the portable export verified all 26 images. [Browser tests](tests/reader_browser.py) cover both directions on two plates, 76 sign links and clipboard round trips. Browser results cannot establish touch behavior on a physical device or the accuracy of the reading.
 
 ## v0.3.1 decision · 17 December 2026
 
@@ -39,8 +39,8 @@ Changing the application version and root lock metadata to 0.3.1 left all 81 pub
 | T16 / P06 | Passed on build 7 | One owner. HTTP 401 for all 95 signed-out requests covering 86 output files, the root, release manifest and seven content paths. Public ZIP, 164 local Git blobs and portable HTML had no matching excluded image fingerprints. The public register accounts for 26 images and 11 notices. |
 | Reader recovery | Passed in Chrome | [Main checks](https://github.com/talha252/atlas/actions/runs/50033582458) at 360 and 1366 px. Sign, plate, manual zoom, filters and quiz isolation passed. Returning from *Irk Bitig* to sign 4 of *teŋri* in the private build restored the second plate at 912% zoom across reload. |
 | T33 / P02 | Active | [Reader](https://github.com/talha252/atlas/pull/1) covers the Kül Tigin opening sentence. The column preview uses the same logical offsets and image frames. The Chrome check traverses all twelve words in both directions on two plates and blocks both font formats in an isolated profile. A physical Android check and editorial verification remain. |
-| T34 | Preview | [Nine exercises](https://github.com/talha252/atlas/pull/2) lead to Irk Bitig. Reserve and independently review unseen examples. |
-| T35 | Preview | [Independent reading](https://github.com/talha252/atlas/pull/3) has two ungraded passages. A real seven-day retest is outstanding. |
+| T34 | Preview | Two separately saved lessons cover 16 exercises. [References](README.md#rulers-and-people) document the typeset E14 and dictionary comparisons. Awaiting named editorial review. |
+| T35 | Preview | [Independent reading](README.md#read-independently) separates direction, transcription, clause meaning and vowel supply. Review both passages, then collect two ungraded first attempts at least 168 hours apart. Record any misses and revisit the corresponding teaching step. |
 
 ## T16 · portable image audit
 

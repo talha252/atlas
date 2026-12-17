@@ -161,7 +161,9 @@ function App() {
             : page === 'independent'
               ? t('Bağımsız okuma', 'Independent reading') + ' · '
               : page === 'course'
-                ? t('Taştan kâğıda', 'From stone to paper') + ' · '
+                ? (id === 'continuation'
+                    ? t('Kağanlar ve halk', 'Rulers and people')
+                    : t('Taştan kâğıda', 'From stone to paper')) + ' · '
                 : page === 'practice'
                   ? practiceLine.title[lang] + ' · '
                   : page === 'item' && findObject(id)
@@ -290,7 +292,7 @@ function App() {
         ) : page === 'independent' ? (
           <Independent lang={lang} />
         ) : page === 'course' ? (
-          <Course lang={lang} />
+          <Course key={id} lang={lang} second={id === 'continuation'} />
         ) : page === 'practice' ? (
           <Practice line={practiceLine} key={practiceLine.id} lang={lang} />
         ) : isDesk ? (

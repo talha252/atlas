@@ -1,10 +1,11 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { BookOpen, Check, ExternalLink, Lightbulb, RotateCcw, ScanText, Undo2 } from 'lucide-react'
 import { type Lang, tr } from './data'
-import { skills, steps, type Step } from './courseData'
+import { comparisons, spellings, continuation, skills, steps, type Step } from './courseData'
 import {
   byId,
   courseKey,
+  continuationKey,
   courseReducer,
   match,
   restoreCourse,
@@ -15,23 +16,39 @@ import {
   type Session,
 } from './courseSession'
 import { readingUrl, signBounds } from './facsimiles'
-import { defaultLine, lineUrl } from './linePractice'
+import { defaultLine, lines, lineUrl } from './linePractice'
 import { media } from './media'
 import './course.css'
 
 const grammar =
   'https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_A%20Grammar%20of%20Orkhon%20Turkic%201968.pdf'
 type Local = { lang: Lang }
-function resume() {
+function resume(second: boolean) {
+  const pack = second ? continuation : steps
   try {
-    return restoreCourse(localStorage.getItem(courseKey))
+    return restoreCourse(localStorage.getItem(second ? continuationKey : courseKey), pack)
   } catch {
-    return restoreCourse(null)
+    return restoreCourse(null, pack)
   }
 }
 function Sources({ step, lang }: { step: Step } & Local) {
   const t = tr(lang)
-  const sources = [defaultLine.source, defaultLine.o.links[1]]
+  const plates = [
+    ...new Set(
+      [step.target, step.pair].flatMap((path) =>
+        lines.filter((l) => path?.startsWith(l.o.id + '/')),
+      ),
+    ),
+  ]
+  const sources =
+    step.cite === 'pair'
+      ? [comparisons.pair, comparisons.grammar]
+      : [...plates.map((l) => l.source), defaultLine.o.links[1], ...plates.map((l) => l.other)]
+  if (step.cite === 'dictionary')
+    sources.push(comparisons.dictionary, {
+      ...comparisons.grammar,
+      url: comparisons.grammar.url.split('#')[0] + '#page=158',
+    })
   if (step.cite === 'grammar')
     sources.push({ label: 'Tekin · A Grammar of Orkhon Turkic', url: grammar })
   if (step.cite === 'paper') sources.push(witness('irk/sky').o.links[1])
@@ -44,12 +61,14 @@ function Sources({ step, lang }: { step: Step } & Local) {
           'The typeset signs use normalized Unicode forms. Frames are approximate. These exercises are ungraded.',
         )}
       </p>
-      {sources.map((s) => (
-        <a href={s.url} target="_blank" rel="noreferrer" key={s.url}>
-          {s.label}
-          <ExternalLink size={15} />
-        </a>
-      ))}
+      {sources
+        .filter((s, i) => sources.findIndex((x) => x.url === s.url) === i)
+        .map((s) => (
+          <a href={s.url} target="_blank" rel="noreferrer" key={s.url}>
+            {s.label}
+            <ExternalLink size={15} />
+          </a>
+        ))}
     </details>
   )
 }
@@ -73,9 +92,15 @@ function Fragment({
   const question = step.kind === 'sign'
   const preview = page.image.endsWith('-sm')
   const [broken, setBroken] = useState(false)
-  const location = o.id === 'orkhon' ? 'Kül Tigin · XVIII' : 'Irk Bitig · 06'
+  const location = o.id === 'irk' ? 'Irk Bitig · 06' : 'Kül Tigin · XVIII'
   const status = (i: number) =>
-    !attempt || !question ? '' : i === step.correct ? 'hit' : Number(attempt.input) === i ? 'miss' : ''
+    !attempt || !question
+      ? ''
+      : i === step.correct
+        ? 'hit'
+        : Number(attempt.input) === i
+          ? 'miss'
+          : ''
   return (
     <figure className="course-fragment">
       <figcaption>
@@ -178,6 +203,7 @@ function Summary({
 }: { s: Session; retry: () => void; restart: () => void } & Local) {
   const t = tr(lang)
   const pending = s.answers.filter(revisit)
+  const second = continuation.includes(byId(s.queue[0]))
   return (
     <div className="course-end">
       <div className="course-overline">{t('Tur tamamlandı', 'Round complete')}</div>
@@ -209,18 +235,23 @@ function Summary({
             {t('Tekrar et', 'Review')} · {pending.length}
           </button>
         )}
-        <a href={lineUrl(defaultLine)} className={'btn ' + (pending.length ? 'ghost' : 'primary')}>
+        <a
+          href={lineUrl(second ? lines.find((l) => l.id === 'orkhon-e3')! : defaultLine)}
+          className={'btn ' + (pending.length ? 'ghost' : 'primary')}
+        >
           <BookOpen />
-          {t('12 sözcüğü oku', 'Read all 12 words')}
+          {second ? t('D3’ü oku', 'Read E3') : t('12 sözcüğü oku', 'Read all 12 words')}
         </a>
         <button className="btn ghost" onClick={restart}>
           {t('Yeni tur', 'New round')}
         </button>
       </div>
-      <h3>{s.first.length ? t('Son tekrar', 'Latest review') : t('Ders özeti', 'Lesson review')}</h3>
+      <h3>
+        {s.first.length ? t('Son tekrar', 'Latest review') : t('Ders özeti', 'Lesson review')}
+      </h3>
       {s.answers.map((a) => {
-        const item = byId(a.id),
-          { o, r } = witness(item.target)
+        const item = byId(a.id)
+        const detail = item.cite === 'pair' ? null : witness(item.target)
         return (
           <details key={item.id}>
             <summary>
@@ -234,18 +265,30 @@ function Summary({
               </span>
             </summary>
             <p>{item.reason[lang]}</p>
-            <a className="course-deep" href={readingUrl(o, r)}>
-              {o.title[lang]} · {r.latin}
-            </a>
+            {detail ? (
+              <a className="course-deep" href={readingUrl(detail.o, detail.r)}>
+                {detail.o.title[lang]} · {detail.r.latin}
+              </a>
+            ) : (
+              <a
+                className="course-deep"
+                href={comparisons.pair.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {comparisons.pair.label}
+              </a>
+            )}
           </details>
         )
       })}
     </div>
   )
 }
-export default function Course({ lang }: Local) {
+export default function Course({ lang, second = false }: Local & { second?: boolean }) {
+  const pack = second ? continuation : steps
   const t = tr(lang)
-  const [s, send] = useReducer(courseReducer, undefined, resume)
+  const [s, send] = useReducer(courseReducer, second, resume)
   const [saved, setSaved] = useState(true)
   const heading = useRef<HTMLHeadingElement>(null)
   const step = byId(s.queue[s.cursor]),
@@ -253,13 +296,13 @@ export default function Course({ lang }: Local) {
   const index = s.cursor + 1
   useEffect(() => {
     try {
-      localStorage.setItem(courseKey, JSON.stringify(s))
-      localStorage.setItem('ya.lastView', '#/course')
+      localStorage.setItem(second ? continuationKey : courseKey, JSON.stringify(s))
+      localStorage.setItem('ya.lastView', second ? '#/course/continuation' : '#/course')
       setSaved(true)
     } catch {
       setSaved(false)
     }
-  }, [s])
+  }, [s, second])
   function change(type: 'retry' | 'new' | 'next') {
     send({ type })
     heading.current?.focus({ preventScroll: true })
@@ -292,10 +335,16 @@ export default function Course({ lang }: Local) {
             {s.first.length ? t('Tekrar', 'Review') : t('Rehberli ders', 'Guided lesson')}
           </div>
           <h1 tabIndex={-1} ref={heading}>
-            {t('Taştan kâğıda', 'From stone to paper')}
+            {second
+              ? t('Kağanlar ve halk', 'Rulers and people')
+              : t('Taştan kâğıda', 'From stone to paper')}
           </h1>
         </div>
         <div className="reading-links">
+          <a className="course-jump" href={second ? '#/course' : '#/course/continuation'}>
+            <BookOpen size={18} />
+            {second ? t('Ders 1', 'Lesson 1') : t('Ders 2', 'Lesson 2')}
+          </a>
           <a className="course-jump solo-link" href="#/independent">
             <ScanText size={18} />
             {t('Bağımsız okuma', 'Independent reading')}
@@ -309,9 +358,12 @@ export default function Course({ lang }: Local) {
       )}
       {!step ? (
         <>
-          <a className="solo-cta" href="#/independent">
+          <a className="solo-cta" href={second ? '#/independent' : '#/course/continuation'}>
             <ScanText />
-            {t('Öğrendiklerini yeni bir satırda dene', 'Try a new line on your own')} →
+            {second
+              ? t('Öğrendiklerini yeni bir satırda dene', 'Try a new line on your own')
+              : t('Ders 2 · Kağanlar ve halk', 'Lesson 2 · Rulers and people')}{' '}
+            →
           </a>
           <Summary s={s} lang={lang} retry={() => change('retry')} restart={() => change('new')} />
         </>
@@ -322,7 +374,7 @@ export default function Course({ lang }: Local) {
               <div key={row.skill} aria-current={step.skill === row.skill ? 'step' : undefined}>
                 <span>{skills[row.skill][lang]}</span>
                 <div>
-                  {steps
+                  {pack
                     .filter((it) => it.skill === row.skill)
                     .map((item) => (
                       <i
@@ -342,9 +394,26 @@ export default function Course({ lang }: Local) {
           </div>
           <div className="course-board" key={step.id}>
             <div className="course-originals">
-              {[step.target, ...(step.pair ? [step.pair] : [])].map((path) => (
-                <Fragment key={path} {...{ path, lang, step, pick, attempt }} />
-              ))}
+              {step.cite === 'pair'
+                ? spellings.map((x) => (
+                    <figure className="course-fragment" key={x.after}>
+                      <figcaption>
+                        <strong>Kül Tigin · {t('D14', 'E14')}</strong>
+                        <span>{t('Dizgi', 'Typeset')}</span>
+                      </figcaption>
+                      <div className="course-strip">
+                        <bdi lang="otk" dir="rtl">
+                          {x.glyph}
+                        </bdi>
+                        <span>
+                          {attempt ? x.reading : t(x.after + ' sonrası', 'After ' + x.after)}
+                        </span>
+                      </div>
+                    </figure>
+                  ))
+                : [step.target, ...(step.pair ? [step.pair] : [])].map((path) => (
+                    <Fragment key={path} {...{ path, lang, step, pick, attempt }} />
+                  ))}
             </div>
             <section className="course-challenge">
               <div className="course-kicker">
@@ -428,7 +497,11 @@ export default function Course({ lang }: Local) {
                     value={s.draft}
                     onChange={(e) => edit(e.target.value)}
                   />
-                  <small>{t('ŋ için ng yazabilirsin.', 'Type ng for ŋ if needed.')}</small>
+                  <small>
+                    {second
+                      ? t('ğ için g yazabilirsin.', 'Type g for ğ if needed.')
+                      : t('ŋ için ng yazabilirsin.', 'Type ng for ŋ if needed.')}
+                  </small>
                   <button className="btn primary course-action" disabled={!s.draft.trim()}>
                     {t('Kontrol et', 'Check')}
                   </button>
@@ -450,7 +523,9 @@ export default function Course({ lang }: Local) {
                 <>
                   <div className="course-feedback" role="status">
                     <b>
-                      {correct ? t('Eşleşti', 'Matched') : t('Birlikte inceleyelim', 'Let’s compare')}
+                      {correct
+                        ? t('Eşleşti', 'Matched')
+                        : t('Birlikte inceleyelim', 'Let’s compare')}
                       {attempt.hint ? ' · ' + t('İpucuyla', 'With a hint') : ''}
                     </b>
                     {submitted && submitted !== expected && (
