@@ -20,12 +20,77 @@ class Static(SimpleHTTPRequestHandler):
             pass
 
 
-def practice(page, root, mobile):
+def course(page, root, mobile):
     page.goto(root)
-    field = page.locator("#line-input")
-    expect(field).to_be_visible()
+    expect(page.locator(".course-challenge")).to_be_visible()
     if not mobile:
         page.get_by_role("button", name="EN", exact=True).click()
+    signs = page.locator(".course-signs button")
+    options = page.locator(".course-choices button")
+    proceed = page.locator(".course-action")
+    feedback = page.locator(".course-feedback")
+
+    def advance():
+        expect(feedback).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        proceed.click()
+
+    expect(signs).to_have_count(4)
+    assert signs.first.bounding_box()["x"] > signs.last.bounding_box()["x"]
+    page.locator(".course-hint-btn").click()
+    page.locator(".course-region button").first.click()
+    expect(signs.first).to_have_class("hit")
+    advance()
+    signs.nth(1).click()
+    advance()
+    field = page.locator(".course input")
+    field.fill("tengri")
+    page.reload()
+    expect(field).to_have_value("tengri")
+    field.press("Enter")
+    expect(feedback).to_contain_text("tengri")
+    expect(feedback.locator("strong")).to_have_text("teŋri")
+    advance()
+    for index in (1, 2):
+        options.nth(index).click()
+        advance()
+    blocks = page.locator(".course-blocks button")
+    blocks.first.click()
+    page.locator(".course-assembly button").click()
+    for index in (1, 2, 0):
+        blocks.nth(index).click()
+    proceed.click()
+    expect(feedback.locator("strong")).to_have_text("kılın · tuk · da")
+    advance()
+    options.first.click()
+    advance()
+    expect(page.locator(".course-fragment svg image")).to_have_count(2)
+    options.nth(1).click()
+    page.locator(".course-fragment .course-deep").last.click()
+    expect(page).to_have_url(root + "#/item/irk/sky")
+    expect(page.locator(".sheet img")).to_be_visible()
+    page.goto(root + "#/course")
+    expect(feedback).to_contain_text("ä")
+    advance()
+    options.nth(2).click()
+    advance()
+    expect(page.locator(".course-stats > div")).to_have_count(4)
+    retry = page.locator(".course-buttons button.primary")
+    expect(retry).to_contain_text("1")
+    retry.click()
+    expect(page.locator(".course-kicker")).to_contain_text("1 / 1")
+    signs.first.click()
+    advance()
+    expect(page.locator(".course-stats b").first).to_have_text("0 / 1")
+    expect(retry).to_have_count(0)
+    expect(page.locator(".course-buttons a")).to_have_attribute("href", "#/practice/orkhon")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def practice(page, root, mobile):
+    page.goto(root + "#/practice/orkhon")
+    field = page.locator("#line-input")
+    expect(field).to_be_visible()
     expect(page.locator(".line-plate")).to_be_visible()
     expect(page.locator(".line-hint,.line-verdict,.line-signs")).to_have_count(0)
     assert not page.get_by_text("üze", exact=True).count()
@@ -107,6 +172,7 @@ def verify(browser, root, width):
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
+    course(page, root, mobile)
     practice(page, root, mobile)
     page.goto(root + "#/item/orkhon/sky")
     page.locator(".sky-signs button").nth(3).click()

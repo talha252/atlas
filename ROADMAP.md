@@ -2,7 +2,7 @@
 
 The current source edition is v0.3.0. Prioritize reading historical documents. Use one active developer and one release at a time. Choose a small change that can be tested in 30–90 minutes. Run a focused check, then `npm run check`. Continue immediately after success. Fix failures before integrating the change.
 
-The source preview now covers the Kül Tigin opening sentence. Run the browser check in the README to exercise all twelve words, both hint levels, recovery and targeted review. Before certifying a release, verify selections and typing on physical Android, independently check the provisional readings and frames, and try a second reviewed passage. Notebook recovery and access control still have their own release checks.
+The preview covers the Kül Tigin opening sentence and nine guided exercises ending with a comparison to *Irk Bitig* 02. The browser check exercises the guided sequence, all twelve words, hints, recovery and targeted review. Release checks still include a physical Android device, independent review of readings and frames, a second passage and unseen examples. Notebook recovery and access control have separate checks.
 
 | Version | Target development day | Evidence needed |
 | --- | --- | --- |
