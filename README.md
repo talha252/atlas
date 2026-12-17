@@ -2,6 +2,14 @@
 
 A Turkish-first, bilingual reading atlas. Explore 11 records with 12 image views and 68 selections, then connect the evidence to four short lessons, a word network and a map. Switch to English with **EN**.
 
+## More readings
+
+Open **Yeni okumalar / More readings** or `#/discover` to study six regions on the Gudea cone. Select a sign in the museum photograph or choose **Görselde bul / Find on the cone**. The public build requests the museum image only after you choose to load it. The text remains readable offline.
+
+**İşareti tanı / Recognize signs** at `#/discover/signs` uses 85 approximate image positions from Kül Tigin D1, D3, D4 and D5. Identify a sign, inspect its Unicode name, then follow it into the full inscription. The reading room also includes two short passages on mourning and succession.
+
+**Metin arşivi / Text archive** at `#/discover/archive` searches 98 source samples in the compact build. See [the corpus guide](research/CORPUS.md) for the six pinned inputs, how to build the 224,366-record collection and how to interpret the evidence.
+
 ## From stone to paper
 
 Start with **Ders** or **Course** at `#/course`. Nine ungraded exercises connect Kül Tigin D1 to *Irk Bitig* 02. Select a sign on a plate or use the typeset buttons, try a Latin reading, compare two forms of *r* and assemble a verb. Finally, compare two spellings and decide what the word means in each passage.

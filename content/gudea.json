@@ -1,0 +1,119 @@
+{
+  "objectID": 324015,
+  "pid": "P233915",
+  "photo": "https://images.metmuseum.org/CRDImages/an/original/DP-32865-001.jpg",
+  "width": 4000,
+  "height": 2912,
+  "attribution": "The Metropolitan Museum of Art, New York · Gift of Mrs. E. Parmalee Prentice, 1945 · 45.90 · Public Domain (CC0)",
+  "source": "https://cdli.earth/artifacts/233915",
+  "words": [
+    {
+      "box": [
+        658,
+        1184,
+        241,
+        232
+      ],
+      "latin": "ᵈ",
+      "glyph": "𒀭",
+      "tr": "Tanrı adı belirteci",
+      "en": "Divine name marker",
+      "explain": {
+        "tr": "İlk satırın başındaki yıldız biçimli işareti bul. Üst simge ᵈ, ardından bir tanrı adı geldiğini gösterir. Adı okurken bu işareti seslendirme.",
+        "en": "Find the star at the start of line 1. The raised ᵈ tells you that a divine name follows. Skip it when you read the name aloud."
+      }
+    },
+    {
+      "box": [
+        901,
+        1161,
+        405,
+        257
+      ],
+      "latin": "nin",
+      "glyph": "𒎏",
+      "tr": "Adın ilk işareti",
+      "en": "First sign of the name",
+      "explain": {
+        "tr": "Yıldızın hemen sağındaki açılı şekil ile yatay çizgili kutuyu birlikte oku. Bu iki parça tek bir NIN işareti oluşturur.",
+        "en": "Look just right of the star. The angle and the box with horizontal strokes form a single sign, NIN."
+      }
+    },
+    {
+      "box": [
+        1350,
+        1204,
+        394,
+        218
+      ],
+      "latin": "ĝir₂",
+      "glyph": "𒄈",
+      "tr": "Ĝirsu adının başlangıcı",
+      "en": "Start of the name Ĝirsu",
+      "explain": {
+        "tr": "Soldaki çapraz çizgiler ve sağdaki sivri şekil aynı işarete aittir. Alttaki ₂, benzer okunan işaretleri ayırt eder. Seslendirilmez.",
+        "en": "The crossed strokes and the pointed shape to their right belong together. The subscript ₂ distinguishes signs with similar readings. It is silent."
+      }
+    },
+    {
+      "box": [
+        1755,
+        1214,
+        288,
+        205
+      ],
+      "latin": "su",
+      "glyph": "𒋢",
+      "tr": "Ninĝirsu adının sonu",
+      "en": "End of the name Ninĝirsu",
+      "explain": {
+        "tr": "İlk satırın sonundaki işaretin içinde ince çizgiler var. Yıldızdan sonraki üç işareti birleştirerek tanrının adını oku (nin-ĝir₂-su).",
+        "en": "Look for fine strokes inside the last sign on line 1. Join the three signs after the star to read the god’s name, nin-ĝir₂-su."
+      }
+    },
+    {
+      "box": [
+        613,
+        1464,
+        790,
+        217
+      ],
+      "latin": "ur-saĝ",
+      "glyph": "𒌨𒊕",
+      "tr": "Savaşçı",
+      "en": "Warrior",
+      "explain": {
+        "tr": "İkinci satırın başına dön. Soldaki iki işaret birlikte “savaşçı” anlamına gelir. Bu söz üst satırda adı geçen Ninĝirsu’yu tanımlar.",
+        "en": "Return to the left edge of line 2. Its first two signs form one word meaning “warrior.” It describes Ninĝirsu, named just above."
+      }
+    },
+    {
+      "box": [
+        1404,
+        1425,
+        688,
+        244
+      ],
+      "latin": "kalag-ga",
+      "glyph": "𒆗𒂵",
+      "tr": "Güçlü",
+      "en": "Mighty",
+      "explain": {
+        "tr": "İkinci satırın son iki işareti savaşçıyı niteler. Sümercede niteleyici burada isimden sonra gelir. Türkçede sırayı değiştirerek “güçlü savaşçı” deriz.",
+        "en": "The last pair on line 2 describes the warrior. Here the modifier follows the noun. Reverse the order in English to read “mighty warrior.”"
+      }
+    }
+  ],
+  "names": {
+    "𒀭": "CUNEIFORM SIGN AN",
+    "𒎏": "CUNEIFORM SIGN NIN",
+    "𒄈": "CUNEIFORM SIGN GIR2",
+    "𒋢": "CUNEIFORM SIGN SU",
+    "𒌨": "CUNEIFORM SIGN UR",
+    "𒊕": "CUNEIFORM SIGN SAG",
+    "𒆗": "CUNEIFORM SIGN KAL",
+    "𒂵": "CUNEIFORM SIGN GA"
+  },
+  "edition": "https://cdn.sanity.io/files/cctd4ker/production/e8dd1c5c2856349be1ff7231b455a37c9202f55d.pdf#page=207",
+  "catalog": "https://www.metmuseum.org/art/collection/search/324015"
+}

@@ -352,9 +352,13 @@ function Summary({
         <>
           <h2>
             {line.words
-              .map((w, i) => (w.editorial ?? w.r.latin) + (line.breaks.includes(i + 1) ? ',' : ''))
+              .map(
+                (w, i) =>
+                  (w.editorial ?? w.r.latin) +
+                  (line.stops?.includes(i + 1) ? '.' : line.breaks.includes(i + 1) ? ',' : ''),
+              )
               .join(' ')}
-            .
+            {line.trailing ?? '.'}
           </h2>
           <p>{line.translation[lang]}</p>
           {line.guidance && <p className="line-guidance">{line.guidance[lang]}</p>}
@@ -368,7 +372,7 @@ function Summary({
           </button>
         )}
         <button className="btn ghost" onClick={() => update(begin(line))}>
-          {t('Cümleyi baştan oku', 'Read again')}
+          {t('Baştan oku', 'Read again')}
         </button>
         <a className="btn solo-link" href="#/independent">
           <ScanText size={18} />
@@ -530,9 +534,7 @@ export default function Practice({ line, lang }: Props) {
                     setSign={setSign}
                   />
                   <button className="btn primary line-next" onClick={() => move(advance(session))}>
-                    {final
-                      ? t('Cümleyi gör', 'See the sentence')
-                      : t('Sonraki sözcük', 'Next word')}
+                    {final ? t('Metni gör', 'See passage') : t('Sonraki sözcük', 'Next word')}
                     <ArrowRight />
                   </button>
                 </>

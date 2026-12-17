@@ -296,6 +296,7 @@ export default function Course({ lang }: Local) {
           </h1>
         </div>
         <div className="reading-links">
+          <a className="course-jump" href="#/discover">{t('Yeni okumalar','More readings')}</a>
           <a className="course-jump" href={lineUrl(defaultLine)}>
             <BookOpen size={18} />
             {t('Cümleyi oku', 'Read the line')}

@@ -460,7 +460,7 @@ def second_passage(page, root, mobile):
     page.goto(root + "#/practice/orkhon")
     field = page.locator("#line-input")
     expect(field).to_have_value("ŋ")
-    page.locator(".passage-tabs a").last.click()
+    page.locator(".passage-tabs a[href='#/practice/orkhon-e3']").click()
     expect(page).to_have_url(root + "#/practice/orkhon-e3")
     expect(field).to_have_value("")
     expect(page.locator(".line-switch")).to_have_count(0)
@@ -518,6 +518,45 @@ def second_passage(page, root, mobile):
     page.locator(".passage-tabs a").first.click()
     expect(page.locator(".ms-page")).to_have_attribute("data-object", "orkhon")
     print("Verified second passage, restoration, repeated signs, review and isolated resume")
+
+
+def discoveries(page, root, mobile):
+    page.goto(root + "#/read")
+    expect(page.locator(".line-link")).to_have_count(4)
+    page.locator(".discover-links a").first.click()
+    expect(page.locator(".xp-gridwords button")).to_have_count(6)
+    page.locator(".xp-gridwords button").nth(2).click()
+    expect(page.locator(".xp-panel")).to_contain_text("CUNEIFORM SIGN GIR2")
+    page.reload()
+    expect(page.locator(".xp-gridwords button").nth(2)).to_have_attribute("aria-pressed", "true")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator(".xp-nav a").nth(1).click()
+    expect(page.locator(".xp-options button")).to_have_count(4)
+    expect(page.locator(".xp-step")).to_contain_text("1 / 85")
+    page.locator(".xp-options button").first.click()
+    expect(page.locator(".xp-panel .xp-source")).to_have_count(0)
+    page.locator(".xp-options button").nth(2).click()
+    expect(page.locator(".xp-panel .xp-source")).to_have_attribute("href", "#/item/orkhon/above/p1/s1")
+    for i, name in ((2, "orkhon-e4"), (3, "orkhon-e5")):
+        page.locator(".xp-jump button").nth(i).click()
+        page.locator(".xp-panel .ghost").click()
+        page.locator(".xp-panel .xp-source").click()
+        expect(page.locator(".ms-page")).to_have_attribute("data-object", name)
+        expect(page.locator(".sign-location")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.go_back()
+    page.locator(".xp-nav a").last.click()
+    for index, token in [(1, "Gen.1.1"), (3, "ISic000001"), (2, "1000281"), (0, "P233915")]:
+        page.locator(".archive .examples button").nth(index).click()
+        expect(page.locator(".archive-grid")).to_contain_text(token, timeout=15000)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator(".archive-entry .archive-controls button").first.click()
+    expect(page.locator(".archive-record a").first).to_have_attribute("href", "https://cdli.earth/artifacts/233915")
+    page.locator(".archive-controls a[href='#/discover']").first.click()
+    expect(page.locator(".xp-gridwords")).to_be_visible()
+    page.go_back()
+    expect(page.locator(".archive-record")).to_be_visible()
+    print("Verified cone steps, sign recognition, new lines and multilingual archive")
 
 
 def missing_font(browser, root, width):
@@ -610,6 +649,7 @@ def verify(browser, root, width):
     resume_reader(page, root, mobile)
     check_sign_layout(page, root, mobile)
     second_passage(page, root, mobile)
+    discoveries(page, root, mobile)
     independent(page, root, mobile)
     assert not errors, errors
     context.close()

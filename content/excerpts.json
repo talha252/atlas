@@ -278,5 +278,447 @@
         "related": "orkhon-e3/were-1"
       }
     ]
+  },
+  {
+    "id": "orkhon-e4",
+    "object": "orkhon-e4",
+    "parent": "orkhon",
+    "images": [
+      "orkhon"
+    ],
+    "revision": 1,
+    "reference": "KT D4 · E4",
+    "unit": {
+      "tr": "Doğu yüzü · 4. satır",
+      "en": "East face · line 4"
+    },
+    "title": {
+      "tr": "Kül Tigin · Yas tutanlar",
+      "en": "Kül Tigin · The mourners"
+    },
+    "overview": {
+      "tr": "Önceki kağanların ölümü iki sözcüklük bir kalıpla anlatılır. Ardından cenaze törenine katılanların hangi görevlerle geldiklerini okuruz.",
+      "en": "Two words describe the death of the earlier khagans. The next two introduce the roles of those who came to the funeral."
+    },
+    "warning": {
+      "tr": "Radloff’un belirginleştirdiği XVIII. levhada basılı 37. satırın başı. Son sözcükte ç işaretinin biçimi belirsiz. Çerçeve sözcüğün tamamını gösterir.",
+      "en": "The start of printed row 37 on Radloff’s enhanced plate XVIII. The shape of ç in the last word is unclear, so the outline covers the whole word."
+    },
+    "translation": {
+      "tr": "Vefat etmişler. Yasçı ve ağıtçı olarak…",
+      "en": "They passed away. As mourners and lamenters…"
+    },
+    "guidance": {
+      "tr": "İlk iki sözcüğü birlikte oku. Kergek bol- burada ölümü anlatır. Sonraki iki sözcüğün ortak -çı ekini bul. Törene katılan halkların adları kesitten sonra gelir.",
+      "en": "Read the first two words together. Kergek bol- is an expression for dying. Find the shared ending -çı in the next two words. The names of the peoples attending the funeral follow later in the line."
+    },
+    "edition": "Talat Tekin · Orhon Yazıtları, 1998, s. 38–39",
+    "comparison": "Türk Bitig · D4",
+    "comparisonUrl": "https://www.turkbitig.com/kultigin.html",
+    "plates": [
+      {
+        "label": "XVIII",
+        "caption": {
+          "tr": "Belirginleştirilmiş kopya",
+          "en": "Enhanced reproduction"
+        },
+        "worn": []
+      }
+    ],
+    "breaks": [],
+    "words": [
+      {
+        "id": "kergek",
+        "loc": {
+          "tr": "D4 · 1. sözcük (kesit)",
+          "en": "E4 · excerpt word 1"
+        },
+        "latin": "kergek",
+        "glyph": "𐰚𐰼𐰏𐰚",
+        "units": "k(e) r g(e) k",
+        "values": [
+          "k²",
+          "r²",
+          "g²",
+          "k²"
+        ],
+        "gloss": {
+          "tr": "kergek bol- içinde “vefat etmek”",
+          "en": "part of kergek bol-, “to pass away”"
+        },
+        "explain": {
+          "tr": "İki uçta da aynı ince k işareti var. İki e için de ayrı bir işaret yok. Anlamı bulmak için sıradaki fiili de oku.",
+          "en": "The same front-vowel k stands at both ends. Neither e has a separate sign. Read the next verb to complete the expression."
+        },
+        "boxes": [
+          [
+            0.85434084,
+            0.29821429,
+            0.06881029,
+            0.05654762
+          ]
+        ],
+        "edges": {
+          "orkhon": [
+            0,
+            23,
+            48,
+            77,
+            100
+          ]
+        },
+        "related": ""
+      },
+      {
+        "id": "became",
+        "loc": {
+          "tr": "D4 · 2. sözcük (kesit)",
+          "en": "E4 · excerpt word 2"
+        },
+        "latin": "bolmış",
+        "glyph": "𐰉𐰆𐰞𐰢𐰾",
+        "units": "b o l m(ı) ş",
+        "values": [
+          "b¹",
+          "o",
+          "l¹",
+          "m",
+          "s²"
+        ],
+        "gloss": {
+          "tr": "olmuşlar",
+          "en": "they had become"
+        },
+        "explain": {
+          "tr": "Bol- fiiline -mış eklenir. Kökün o ünlüsü yazılı, ekin ı ünlüsü okurken tamamlanır. D5’te aynı fiil kağan ile kullanılır.",
+          "en": "Bol- takes the ending -mış. The o of the stem is written. Supply the ı in the ending. In E5 the same verb follows kağan."
+        },
+        "boxes": [
+          [
+            0.76784566,
+            0.29464286,
+            0.07877814,
+            0.06011905
+          ]
+        ],
+        "edges": {
+          "orkhon": [
+            0,
+            11,
+            42,
+            56,
+            76,
+            100
+          ]
+        },
+        "related": "orkhon-e5/became"
+      },
+      {
+        "id": "mourner",
+        "loc": {
+          "tr": "D4 · 3. sözcük (kesit)",
+          "en": "E4 · excerpt word 3"
+        },
+        "latin": "yoğçı",
+        "glyph": "𐰖𐰆𐰍𐰲𐰃",
+        "units": "y o ğ ç ı",
+        "values": [
+          "y¹",
+          "o",
+          "ğ¹",
+          "č",
+          "ı"
+        ],
+        "gloss": {
+          "tr": "yasçı, yas tutan kişi",
+          "en": "mourner"
+        },
+        "explain": {
+          "tr": "Yoğ cenaze törenidir. Sondaki -çı bir kişiyi belirtir. 𐰆 hem o hem u için kullanılır. Tekin yoğçı, Türk Bitig YUGÇI okur.",
+          "en": "Yoğ is a funeral rite. The ending -çı names a person. The sign 𐰆 can stand for o or u. Tekin reads yoğçı and Türk Bitig gives YUGÇI."
+        },
+        "boxes": [
+          [
+            0.67909968,
+            0.29404762,
+            0.07909968,
+            0.06071429
+          ]
+        ],
+        "edges": {
+          "orkhon": [
+            0,
+            13,
+            33,
+            61,
+            80,
+            100
+          ]
+        },
+        "variant": "yugçı",
+        "related": ""
+      },
+      {
+        "id": "lamenter",
+        "loc": {
+          "tr": "D4 · 4. sözcük (kesit)",
+          "en": "E4 · excerpt word 4"
+        },
+        "latin": "sığıtçı",
+        "glyph": "𐰾𐰃𐰍𐱃𐰲𐰃",
+        "units": "s ı ğ(ı) t ç ı",
+        "values": [
+          "s²",
+          "ı",
+          "ğ¹",
+          "t¹",
+          "č",
+          "ı"
+        ],
+        "gloss": {
+          "tr": "ağıtçı, ağlayıcı",
+          "en": "lamenter"
+        },
+        "explain": {
+          "tr": "Sığıt “ağıt” anlamındadır. Bir önceki sözcükteki -çı ekini burada da okuruz. Soldan ikinci konumda levhada yalnızca dik bir iz seçiliyor. Dizgideki 𐰲 için Türk Bitig’i izliyoruz.",
+          "en": "Sığıt means “lament”. The same -çı ending occurs here. Only an upright trace is clear in the second position from the left. The typeset 𐰲 follows Türk Bitig."
+        },
+        "boxes": [
+          [
+            0.58392283,
+            0.29166667,
+            0.08778135,
+            0.0625
+          ]
+        ],
+        "caution": {
+          "tr": "Ç işaretini bu kopyadan tek başına doğrulamak güç. Okumayı yayınla karşılaştır. Bu sözcük otomatik tekrara alınmaz.",
+          "en": "The ç sign is difficult to verify from this copy alone. Compare the reading with the edition. This word is excluded from automatic retries."
+        },
+        "related": ""
+      }
+    ],
+    "stops": [
+      2
+    ],
+    "trailing": "…"
+  },
+  {
+    "id": "orkhon-e5",
+    "object": "orkhon-e5",
+    "parent": "orkhon",
+    "images": [
+      "orkhon"
+    ],
+    "revision": 1,
+    "reference": "KT D5 · E5",
+    "unit": {
+      "tr": "Doğu yüzü · 5. satır",
+      "en": "East face · line 5"
+    },
+    "title": {
+      "tr": "Kül Tigin · Oğulların tahta çıkışı",
+      "en": "Kül Tigin · Sons become khagans"
+    },
+    "overview": {
+      "tr": "Yazıt, kağanların ardından önce küçük kardeşlerden, sonra oğullardan söz eder. Bu kesit oğullarla ilgili cümleciği içerir.",
+      "en": "The inscription first mentions the rulers’ younger brothers and then their sons. This excerpt covers the clause about the sons."
+    },
+    "warning": {
+      "tr": "Radloff’un belirginleştirdiği XVIII. levhada basılı 36. satırın üçüncü sözcüğünden başlıyoruz. İşaret sınırları yaklaşık konumları gösterir.",
+      "en": "The excerpt starts at word three of printed row 36 on Radloff’s enhanced plate XVIII. The sign boundaries are approximate."
+    },
+    "translation": {
+      "tr": "Oğulları da kuşkusuz kağan olmuşlar.",
+      "en": "Their sons too had surely become khagans."
+    },
+    "guidance": {
+      "tr": "Oğlıtı sözcüğünün ilk dört işaretini D1’deki oğlı ile karşılaştır. Kağan bol- tahta çıkmayı anlatır. Tekin, sondaki erinç sözcüğünü “şüphesiz” diye çevirir.",
+      "en": "Compare the first four signs of oğlıtı with oğlı in E1. Kağan bol- means to become a khagan. Tekin translates the final erinç as şüphesiz, “without doubt”."
+    },
+    "edition": "Talat Tekin · Orhon Yazıtları, 1998, s. 40–41",
+    "comparison": "Türk Bitig · D5",
+    "comparisonUrl": "https://www.turkbitig.com/kultigin.html",
+    "plates": [
+      {
+        "label": "XVIII",
+        "caption": {
+          "tr": "Belirginleştirilmiş kopya",
+          "en": "Enhanced reproduction"
+        },
+        "worn": []
+      }
+    ],
+    "breaks": [],
+    "words": [
+      {
+        "id": "sons",
+        "loc": {
+          "tr": "D5 · 1. sözcük (kesit)",
+          "en": "E5 · excerpt word 1"
+        },
+        "latin": "oğlıtı",
+        "glyph": "𐰆𐰍𐰞𐰃𐱃𐰃",
+        "units": "o ğ l ı t ı",
+        "values": [
+          "o",
+          "ğ¹",
+          "l¹",
+          "ı",
+          "t¹",
+          "ı"
+        ],
+        "gloss": {
+          "tr": "oğulları",
+          "en": "their sons"
+        },
+        "explain": {
+          "tr": "D1’deki oğlı dizisinin ardından iki işaret daha gelir. Soldaki 𐱃 ve 𐰃 işaretlerini sağdan sola tı diye oku. Tekin burada oğulları anlamını verir.",
+          "en": "Two more signs follow the sequence oğlı found in E1. Read the leftmost pair 𐱃 and 𐰃 from right to left as tı. Tekin translates the whole word as “their sons”."
+        },
+        "boxes": [
+          [
+            0.71414791,
+            0.23035714,
+            0.10353698,
+            0.06190476
+          ]
+        ],
+        "edges": {
+          "orkhon": [
+            0,
+            14,
+            34,
+            46,
+            61,
+            83,
+            100
+          ]
+        },
+        "related": "orkhon/son"
+      },
+      {
+        "id": "ruler",
+        "loc": {
+          "tr": "D5 · 2. sözcük (kesit)",
+          "en": "E5 · excerpt word 2"
+        },
+        "latin": "kağan",
+        "glyph": "𐰴𐰍𐰣",
+        "units": "k(a) ğ(a) n",
+        "values": [
+          "k¹",
+          "ğ¹",
+          "n¹"
+        ],
+        "gloss": {
+          "tr": "kağan, hükümdar",
+          "en": "khagan, ruler"
+        },
+        "explain": {
+          "tr": "Sağdaki k ile soldaki n arasındaki üç parçalı biçim tek bir ğ işaretidir. D3’te iki kez geçen bu unvan burada bol- fiilinin önünde.",
+          "en": "The three parts between k on the right and n on the left form a single ğ sign. This title appears twice in E3. Here it precedes bol-."
+        },
+        "boxes": [
+          [
+            0.65401929,
+            0.23452381,
+            0.0511254,
+            0.06071429
+          ]
+        ],
+        "edges": {
+          "orkhon": [
+            0,
+            31,
+            73,
+            100
+          ]
+        },
+        "related": "orkhon-e3/ruler-1"
+      },
+      {
+        "id": "became",
+        "loc": {
+          "tr": "D5 · 3. sözcük (kesit)",
+          "en": "E5 · excerpt word 3"
+        },
+        "latin": "bolmış",
+        "glyph": "𐰉𐰆𐰞𐰢𐰾",
+        "units": "b o l m(ı) ş",
+        "values": [
+          "b¹",
+          "o",
+          "l¹",
+          "m",
+          "s²"
+        ],
+        "gloss": {
+          "tr": "olmuşlar",
+          "en": "they had become"
+        },
+        "explain": {
+          "tr": "D4’te kergek ile birlikte okuduğun fiil burada kağan ile kullanılıyor. Son işaret 𐰾, -mış ekinde ş okunur.",
+          "en": "In E4 this verb follows kergek. Here it follows kağan. Read the final sign 𐰾 as ş in the ending -mış."
+        },
+        "boxes": [
+          [
+            0.56237942,
+            0.22559524,
+            0.09163987,
+            0.05892857
+          ]
+        ],
+        "edges": {
+          "orkhon": [
+            0,
+            11,
+            40,
+            59,
+            79,
+            100
+          ]
+        },
+        "related": "orkhon-e4/became"
+      },
+      {
+        "id": "surely",
+        "loc": {
+          "tr": "D5 · 4. sözcük (kesit)",
+          "en": "E5 · excerpt word 4"
+        },
+        "latin": "erinç",
+        "glyph": "𐰼𐰨",
+        "units": "(e)r (i)nç",
+        "values": [
+          "r²",
+          "nç"
+        ],
+        "gloss": {
+          "tr": "kuşkusuz, şüphesiz",
+          "en": "surely, without doubt"
+        },
+        "explain": {
+          "tr": "Sağdaki 𐰼 r, soldaki tek işaret 𐰨 ise nç değerindedir. İki ünlüyü okurken eklersin. Tekin burada erinç ile anlatıcının sözünü pekiştirdiğini gösterir.",
+          "en": "The right-hand sign 𐰼 gives r. The single sign 𐰨 on the left gives nç. Supply both vowels as you read. In Tekin’s translation erinç reinforces the narrator’s assertion."
+        },
+        "boxes": [
+          [
+            0.52540193,
+            0.23035714,
+            0.03697749,
+            0.05178571
+          ]
+        ],
+        "edges": {
+          "orkhon": [
+            0,
+            42,
+            100
+          ]
+        },
+        "related": ""
+      }
+    ]
   }
 ]
