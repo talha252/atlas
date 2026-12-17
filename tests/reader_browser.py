@@ -456,6 +456,70 @@ def check_sign_layout(page, root, mobile):
     print("Verified vertical order, language, clipboard and both directions on two plates")
 
 
+def second_passage(page, root, mobile):
+    page.goto(root + "#/practice/orkhon")
+    field = page.locator("#line-input")
+    expect(field).to_have_value("ŋ")
+    page.locator(".passage-tabs a").last.click()
+    expect(page).to_have_url(root + "#/practice/orkhon-e3")
+    expect(field).to_have_value("")
+    expect(page.locator(".line-switch")).to_have_count(0)
+    expect(page.locator(".line-crop image")).to_have_attribute("href", "/orkhon.webp")
+    page.locator(".line-help button").first.click()
+    expect(page.locator(".line-hint bdi")).to_have_text("𐰋𐰃𐰠𐰀")
+    assert "bilge" not in page.locator(".line-panel").inner_text()
+    for index, text in enumerate(["bile", "kagan", "ermis", "alp", "kagan", ""]):
+        if text:
+            field.fill(text)
+            field.press("Enter")
+        else:
+            expect(page.locator(".line-worn")).to_be_visible()
+            page.locator(".line-help button").last.click()
+        expect(page.locator(".line-verdict")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        if index == 0:
+            expect(page.locator(".line-reading strong")).to_have_text("bil⟨g⟩e")
+            expect(page.locator(".line-signs button")).to_have_count(4)
+            page.locator(".line-signs button").last.click()
+            expect(page.locator(".line-crop [data-sign]")).to_have_count(0)
+            page.locator(".line-detail").click()
+            expect(page.locator(".ms-gloss")).to_contain_text("bil⟨g⟩e")
+            expect(page.locator(".ms-tabs button")).to_have_count(2)
+            expect(page.locator(".sign-location, .ms-bottom")).to_have_count(0)
+            page.locator(".ms-sequence-title button").click()
+            expect(page.locator(".silent-sign")).to_have_count(4)
+            assert "bil⟨g⟩e" not in page.locator(".ms-side").inner_text()
+            page.locator(".ms-sequence-title button").click()
+            page.locator(".line-link").click()
+        if index == 1:
+            expect(page.locator(".line-verdict")).to_contain_text("Klavye" if mobile else "Keyboard")
+            page.locator(".line-signs button").nth(1).click()
+            page.reload()
+            expect(page.locator(".line-crop [data-sign='1']")).to_be_visible()
+            page.locator(".line-detail").click()
+            expect(page).to_have_url(root + "#/item/orkhon-e3/ruler-1/p1/s2")
+            expect(page.locator(".sign-location")).to_be_visible()
+            page.locator(".sign-compare").click()
+            expect(page).to_have_url(root + "#/item/orkhon-e3/ruler-2/p1/s2")
+            expect(page.locator(".ms-box").nth(4)).to_have_attribute("aria-pressed", "true")
+            page.locator(".line-link").click()
+            expect(page.locator(".line-step")).to_contain_text("2 / 6")
+        page.locator(".line-next").click()
+    expect(page.locator(".line-actions .primary")).to_contain_text("1")
+    expect(page.locator(".line-row")).to_have_count(6)
+    expect(page.locator(".line-guidance")).to_contain_text("⟨g⟩")
+    page.locator(".line-reread button").click()
+    expect(page.locator(".line-guidance, .line-row")).to_have_count(0)
+    page.locator(".passage-tabs a").first.click()
+    expect(field).to_have_value("ŋ")
+    page.goto(root + "#/test/orkhon-e3/were-2")
+    expect(page.locator(".worn-word")).to_be_visible()
+    expect(page.locator(".ms-drill, .sign-location")).to_have_count(0)
+    page.locator(".passage-tabs a").first.click()
+    expect(page.locator(".ms-page")).to_have_attribute("data-object", "orkhon")
+    print("Verified second passage, restoration, repeated signs, review and isolated resume")
+
+
 def missing_font(browser, root, width):
     with browser.new_context(viewport={"width": width, "height": 850}) as isolated:
         page = isolated.new_page()
@@ -545,6 +609,7 @@ def verify(browser, root, width):
     expect(page.locator(".ms-drill, .sheet img")).to_have_count(0)
     resume_reader(page, root, mobile)
     check_sign_layout(page, root, mobile)
+    second_passage(page, root, mobile)
     independent(page, root, mobile)
     assert not errors, errors
     context.close()

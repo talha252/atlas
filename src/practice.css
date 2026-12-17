@@ -1,3 +1,44 @@
+.passage-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.line-head + .passage-tabs {
+  margin-top: 14px;
+}
+.passage-tabs a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 4px 12px;
+  color: #ced9e7;
+  background: #172332;
+  border: 1px solid #39485e;
+  border-radius: 9px;
+  font-size: 0.945rem;
+}
+.passage-tabs a:hover,
+.passage-tabs [aria-current] {
+  color: #ffca9e;
+  border-color: #c59267;
+  background: #322b2b;
+}
+@media (max-width: 550px) {
+  .passage-tabs a {
+    flex: 1;
+    font-size: 0.86rem;
+    padding-inline: 5px;
+    text-align: center;
+  }
+}
+.line-summary .line-guidance {
+  font-size: 1rem;
+  border-left: 2px solid var(--gold);
+  padding-left: 12px;
+  color: #c4d0e1;
+}
 .line-practice {
   max-width: 1120px;
   margin: clamp(20px, 4vw, 52px) auto 0;

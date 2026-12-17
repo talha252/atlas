@@ -1,0 +1,282 @@
+[
+  {
+    "id": "orkhon-e3",
+    "object": "orkhon-e3",
+    "parent": "orkhon",
+    "images": [
+      "orkhon"
+    ],
+    "revision": 1,
+    "reference": "KT D3 · E3",
+    "unit": {
+      "tr": "Doğu yüzü · 3. satır",
+      "en": "East face · line 3"
+    },
+    "title": {
+      "tr": "Kül Tigin · İki niteleme",
+      "en": "Kül Tigin · Two descriptions"
+    },
+    "overview": {
+      "tr": "Doğu yüzünün üçüncü satırında önceki kağanlar iki paralel öbekle anlatılır. Her öbekte bir sıfat, kağan ve ermiş sıralanır.",
+      "en": "Line three of the east face describes earlier rulers in two parallel clauses. In each one an adjective precedes kağan and ermiş."
+    },
+    "warning": {
+      "tr": "XVIII. levhanın basılı 38. satırından bir kesit. Radloff izleri belirginleştirmiştir. Dizilmiş işaretler yaklaşık bir gösterimdir. İlk ve son sözcüğü yalnızca bütün olarak işaretledik.",
+      "en": "An excerpt from printed row 38 of plate XVIII. Radloff enhanced the traces. The typeset signs are an interpretation. Only whole words are outlined at the beginning and end."
+    },
+    "translation": {
+      "tr": "Bilge kağanlarmış, yiğit kağanlarmış.",
+      "en": "They were said to be wise khagans, brave khagans."
+    },
+    "guidance": {
+      "tr": "İki öbekte de kağan ermiş tekrarlanıyor. Bilge ile alp aynı yerde duruyor. Bu yüzden bilge burada önceki kağanların bir niteliği. ⟨g⟩ Tekin’in tamamlamasıdır. Son ermiş için yayındaki okumayı izliyoruz.",
+      "en": "Both clauses end in kağan ermiş. Bilge and alp occupy the same position and describe the earlier rulers. Tekin supplies ⟨g⟩. The last ermiş follows the edition."
+    },
+    "edition": "Talat Tekin · Orhon Yazıtları, 1998, s. 38–39",
+    "comparison": "Türk Bitig · D3",
+    "comparisonUrl": "https://www.turkbitig.com/kultigin.html",
+    "plates": [
+      {
+        "label": "XVIII",
+        "caption": {
+          "tr": "Belirginleştirilmiş kopya",
+          "en": "Enhanced reproduction"
+        },
+        "worn": []
+      }
+    ],
+    "breaks": [
+      3
+    ],
+    "words": [
+      {
+        "id": "wise",
+        "loc": {
+          "tr": "D3 · 1. sözcük (kesit)",
+          "en": "E3 · excerpt word 1"
+        },
+        "latin": "bilge",
+        "editorial": "bil⟨g⟩e",
+        "glyph": "𐰋𐰃𐰠𐰀",
+        "units": "b i l e",
+        "values": [
+          "b²",
+          "i",
+          "l²",
+          "ä"
+        ],
+        "gloss": {
+          "tr": "bilge, akıllı",
+          "en": "wise"
+        },
+        "explain": {
+          "tr": "Tekin, eksik g harfini ⟨g⟩ ile tamamlar. Türk Bitig bu konumda 𐰏 yazar. Levhada bu harf için ayrı bir iz seçilemiyor. Burada bilge bir sıfattır.",
+          "en": "Tekin supplies ⟨g⟩. Türk Bitig prints 𐰏 in this position. No separate trace for it can be distinguished on the plate. Here bilge is an adjective."
+        },
+        "boxes": [
+          [
+            0.37813505,
+            0.35714286,
+            0.07363344,
+            0.05833333
+          ]
+        ],
+        "related": ""
+      },
+      {
+        "id": "ruler-1",
+        "loc": {
+          "tr": "D3 · 2. sözcük (kesit)",
+          "en": "E3 · excerpt word 2"
+        },
+        "latin": "kağan",
+        "glyph": "𐰴𐰍𐰣",
+        "units": "k(a) ğ(a) n",
+        "values": [
+          "k¹",
+          "ğ¹",
+          "n¹"
+        ],
+        "gloss": {
+          "tr": "kağan, hükümdar",
+          "en": "khagan, ruler"
+        },
+        "explain": {
+          "tr": "Üç ünsüzü sağdan sola izle. İki a sesini okurken eklersin. İkinci öbekte aynı işaret dizisini bul.",
+          "en": "Follow the three consonants from right to left. Supply two a vowels as you read. Look for the same sequence in the second clause."
+        },
+        "boxes": [
+          [
+            0.30803859,
+            0.36011905,
+            0.05659164,
+            0.05833333
+          ]
+        ],
+        "edges": {
+          "orkhon": [
+            0,
+            30,
+            66,
+            100
+          ]
+        },
+        "related": "orkhon-e3/ruler-2"
+      },
+      {
+        "id": "were-1",
+        "loc": {
+          "tr": "D3 · 3. sözcük (kesit)",
+          "en": "E3 · excerpt word 3"
+        },
+        "latin": "ermiş",
+        "glyph": "𐰼𐰢𐰾",
+        "units": "(e)r m(i) ş",
+        "values": [
+          "r²",
+          "m",
+          "s²"
+        ],
+        "gloss": {
+          "tr": "imiş",
+          "en": "were said to be"
+        },
+        "explain": {
+          "tr": "er- fiiline -miş eklenir. Son işaret 𐰾, bu sözcükte ş okunur. Bugünkü Türkçedeki imiş ile karşılaştır.",
+          "en": "The verb er- takes -miş. The last sign 𐰾 is read as ş here. Compare modern Turkish imiş."
+        },
+        "boxes": [
+          [
+            0.24115756,
+            0.3702381,
+            0.06173633,
+            0.06011905
+          ]
+        ],
+        "edges": {
+          "orkhon": [
+            0,
+            11,
+            54,
+            100
+          ]
+        },
+        "related": "orkhon-e3/were-2"
+      },
+      {
+        "id": "brave",
+        "loc": {
+          "tr": "D3 · 4. sözcük (kesit)",
+          "en": "E3 · excerpt word 4"
+        },
+        "latin": "alp",
+        "glyph": "𐰞𐰯",
+        "units": "(a)l p",
+        "values": [
+          "l¹",
+          "p"
+        ],
+        "gloss": {
+          "tr": "yiğit, cesur",
+          "en": "brave, valiant"
+        },
+        "explain": {
+          "tr": "İkinci öbek burada başlıyor. İlk sözcük değişti. İki işaretten ilki kalın ünlülü l. Baştaki a için ayrı bir işaret arama.",
+          "en": "The second clause starts here with a new adjective. Its first sign is the back-vowel form of l. The initial a has no separate sign."
+        },
+        "boxes": [
+          [
+            0.20385852,
+            0.37738095,
+            0.02733119,
+            0.05535714
+          ]
+        ],
+        "edges": {
+          "orkhon": [
+            0,
+            56,
+            100
+          ]
+        },
+        "related": ""
+      },
+      {
+        "id": "ruler-2",
+        "loc": {
+          "tr": "D3 · 5. sözcük (kesit)",
+          "en": "E3 · excerpt word 5"
+        },
+        "latin": "kağan",
+        "glyph": "𐰴𐰍𐰣",
+        "units": "k(a) ğ(a) n",
+        "values": [
+          "k¹",
+          "ğ¹",
+          "n¹"
+        ],
+        "gloss": {
+          "tr": "kağan, hükümdar",
+          "en": "khagan, ruler"
+        },
+        "explain": {
+          "tr": "Az önce okuduğun üç işareti yeniden görüyorsun. İki kağan sözcüğünü karşılaştır. Biçimler biraz değişse de sıra aynıdır.",
+          "en": "Compare this group with the first kağan. The shapes differ slightly, but the signs occur in the same order."
+        },
+        "boxes": [
+          [
+            0.15080386,
+            0.37559524,
+            0.05144695,
+            0.0547619
+          ]
+        ],
+        "edges": {
+          "orkhon": [
+            0,
+            20,
+            63,
+            100
+          ]
+        },
+        "related": "orkhon-e3/ruler-1"
+      },
+      {
+        "id": "were-2",
+        "loc": {
+          "tr": "D3 · 6. sözcük (kesit)",
+          "en": "E3 · excerpt word 6"
+        },
+        "latin": "ermiş",
+        "glyph": "𐰼𐰢𐰾",
+        "units": "(e)r m(i) ş",
+        "values": [
+          "r²",
+          "m",
+          "s²"
+        ],
+        "gloss": {
+          "tr": "imiş",
+          "en": "were said to be"
+        },
+        "explain": {
+          "tr": "Yatay çizginin altındaki izleri tek tek ayırmak güç. Tekin burada da ermiş okur. Dizilmiş işaretleri ilk öbeğin sonuyla karşılaştır.",
+          "en": "Individual marks under the horizontal stroke are hard to distinguish. Tekin reads ermiş here too. Compare the typeset signs with the end of the first clause."
+        },
+        "boxes": [
+          [
+            0.09517685,
+            0.37083333,
+            0.05562701,
+            0.06130952
+          ]
+        ],
+        "caution": {
+          "tr": "Kesik çerçeve yaklaşık konumu gösterir. Bu bölümde okumayı yayınla karşılaştır. Otomatik tekrara alınmaz.",
+          "en": "The dashed frame is approximate. Compare your reading with the edition. This word is excluded from automatic retries."
+        },
+        "related": "orkhon-e3/were-1"
+      }
+    ]
+  }
+]
