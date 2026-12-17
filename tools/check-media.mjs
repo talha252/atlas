@@ -12,7 +12,8 @@ for (const file of readdirSync(dir, { recursive: true })) {
   const stat = lstatSync(path)
   if (stat.isDirectory()) continue
   const key = file.replaceAll('\\', '/')
-  if (!stat.isFile() || /^(birmingham|taha)(-sm)?\.webp$/i.test(key) || !required.delete(key)) {
+  const restricted = /(?:^|\/)(?:irk|(?:birmingham|taha)(?:-sm)?)\.webp$/i.test(key)
+  if (!stat.isFile() || restricted || !required.delete(key)) {
     throw new Error('Unapproved file in public directory: ' + key)
   }
   if (createHash('sha256').update(readFileSync(path)).digest('hex') !== approved[key]) {
