@@ -1,10 +1,24 @@
 # Yazı Atlası
 
-A Turkish-first, bilingual reading atlas. Explore 11 records with 12 image views and 68 selections, then connect the evidence to four short lessons, a word network and a map. Switch to English with **EN**.
+A Turkish-first atlas of historical writing. Switch to English with **EN**. The home screen at `#/start` rotates the featured object on each visit. **Devam et / Continue** returns to the last object or exercise on this device. Old links to the detailed viewer at `#/home` still work.
+
+## Reading with images
+
+Choose **Koleksiyon / Collection** to browse 20 entries by medium, open the map or word network, or find the books, archive and text studies. **Alıştırma / Practice** groups the Old Turkic course, independent reading, sign exercises and four passages. **Defter / Notebook** keeps its original 68 selections and backup format.
+
+Tap the image or a text button in **İncele / Study**. **Bul / Find** tests recognition without recording a grade. The five new readings add 22 targets. See [the reading records](content/leaves.json) for the photographs, reference editions, source notes and coordinates. The public build includes the text and asks before loading images from Wikimedia. It makes no image request to Wikimedia on startup.
+
+| Link | Scope |
+| --- | --- |
+| `#/leaf/tugra/1` | Four parts of Süleyman’s tughra. Use the full viewer for notes. |
+| `#/leaf/rosetta/1` | Three words in the first Greek line of the Rosetta Stone decree. |
+| `#/leaf/greek/5` and `#/leaf/latin/4` | John 1:1 in Cod. Sang. 48 and the St Cuthbert Gospel. Compare *logos* and *verbum*. The Greek article has no separate Latin token. |
+| `#/leaf/dinar/1` | Three lines on the obverse of ANS 1971.49.292. The Oxford record documents another coin of the same year. |
+| `#/leaf/ottoman/1` | Seven words of the opening line printed in Cerîde-i Resmiye on 21 March 1921. |
 
 ## More readings
 
-Open **Yeni okumalar / More readings** or `#/discover` to study six regions on the Gudea cone. Select a sign in the museum photograph or choose **Görselde bul / Find on the cone**. The public build requests the museum image only after you choose to load it. The text remains readable offline.
+Open **Koleksiyon / Collection** and select the Gudea cone, or visit `#/discover` to study six regions on the Gudea cone. Select a sign in the museum photograph or choose **Görselde bul / Find on the cone**. The public build requests the museum image only after you choose to load it. The text remains readable offline.
 
 **İşareti tanı / Recognize signs** at `#/discover/signs` uses 85 approximate image positions from Kül Tigin D1, D3, D4 and D5. Identify a sign, inspect its Unicode name, then follow it into the full inscription. The reading room also includes two short passages on mourning and succession.
 
@@ -14,9 +28,9 @@ Open **Yeni okumalar / More readings** or `#/discover` to study six regions on t
 
 ## From stone to paper
 
-Start with **Ders** or **Course** at `#/course`. Nine ungraded exercises connect Kül Tigin D1 to *Irk Bitig* 02. Select a sign on a plate or use the typeset buttons, try a Latin reading, compare two forms of *r* and assemble a verb. Finally, compare two spellings and decide what the word means in each passage.
+Open **Alıştırma / Practice** and choose **Rehberli ders / Guided lesson** at `#/course`. Nine ungraded exercises connect Kül Tigin D1 to *Irk Bitig* 02. Select a sign on a plate or use the typeset buttons, try a Latin reading, compare two forms of *r* and assemble a verb. Finally, compare two spellings and decide what the word means in each passage.
 
-After each attempt, select the Latin reading below the image to inspect the original in context. Return to **Ders** to resume. The summary keeps first-round results by skill. Review repeats only missed or assisted questions. Starting a new round clears these results. Progress lives in the current browser, separately from the notebook and the twelve-word exercise.
+After each attempt, select the Latin reading below the image to inspect the original in context. Return to **Rehberli ders / Guided lesson** to resume. The summary keeps first-round results by skill. Review repeats only missed or assisted questions. Starting a new round clears these results. Progress lives in the current browser, separately from the notebook and the twelve-word exercise.
 
 ## Read independently
 
@@ -26,7 +40,7 @@ The first attempt stays available alongside the latest retry. A second passage u
 
 ## Compare two descriptions of earlier rulers
 
-Open **Oku / Read** and choose **Kül Tigin · İki niteleme / Two descriptions**, or go to `#/practice/orkhon-e3`. Read six words on plate XVIII, then compare the two occurrences of *kağan* and *ermiş*. Select a sign in the first *kağan* and follow **Aynı işaret / Same sign** to its counterpart.
+Open **Alıştırma / Practice** and choose **Kül Tigin · İki niteleme / Two descriptions**, or go to `#/practice/orkhon-e3`. Read six words on plate XVIII, then compare the two occurrences of *kağan* and *ermiş*. Select a sign in the first *kağan* and follow **Aynı işaret / Same sign** to its counterpart.
 
 The brackets in *bil⟨g⟩e* mark a restored letter. Enter either *bile* or *bilge* to see the distinction. No sign frame is assigned to the supplied g. The last verb is uncertain on the plate and excluded from automatic retries. See [the alignment and source notes](research/KT-E3.md).
 
@@ -34,7 +48,7 @@ Use the east-face line selector in the reader or practice to switch between D1 a
 
 ## Read the opening sentence
 
-Choose **Cümleyi oku** or **Read the line** for the twelve words of Kül Tigin D1. You can also reach the exercise from **Oku** or **Read**, or visit `#/practice/orkhon`.
+Choose **Cümleyi oku** or **Read the line** for the twelve words of Kül Tigin D1. You can also reach the exercise from **Alıştırma / Practice**, or visit `#/practice/orkhon`.
 
 1. Read the framed word from right to left. Use the zoom control to see its surroundings. Compare the enhanced reproduction on XVIII with the impression on XVII. A dashed frame warns of a worn area.
 2. Type a reading in Latin letters. The first hint shows the normalized signs. The second adds the meaning. Choose **Yanıtı göster** or **Reveal** to study a word before retrying it.
@@ -49,7 +63,7 @@ The *Irk Bitig* viewer uses a low-resolution preview. Open the full manuscript f
 
 Open `#/item/orkhon/sky/p2/s4` in the running app. The final sign of *teŋri* is 𐰃 (U+10C03), at the left of the word. Copy the sign, switch between plates XVII and XVIII, then reload. Follow **Aynı işaret** or **Same sign** to see its counterpart on paper in *Irk Bitig*. The back button returns to the selected plate.
 
-**Resume a document.** Choose **Tüm eserler** or **All objects**. The **Devam et** or **Resume** label shows the last region and selected sign for each document. Returning from image practice restores the reading view. The collection filter, plate, manual pan and zoom, and hidden readings stay in this browser. They are separate from notebook backups. Opening another bookmark takes you to the requested word.
+**Resume a document.** Select the button next to the title in the detailed viewer. The **Devam et** or **Resume** label shows the last region and selected sign for each document. Returning from image practice restores the reading view. The collection filter, plate, manual pan and zoom, and hidden readings stay in this browser. They are separate from notebook backups. Opening another bookmark takes you to the requested word.
 
 **Read a column.** Open *teŋri* and choose **Dikey** or **Column**. The four rows follow reading order. The first row reads *t(e)*, where the parentheses mark a supplied vowel. Tap row four to inspect U+10C03, copy just that sign or compare it with the manuscript. Switching layouts leaves the plate and selection intact. The column is a study aid. Consult the image for the original arrangement. In *Irk Bitig* the rows give sign values from the catalogue.
 
@@ -67,7 +81,7 @@ See the [release targets](ROADMAP.md). Validation runs on pull requests and push
 
 ## Reading images in v0.3
 
-1. Open **Eserler** and choose Kül Tigin, or go to `#/item/orkhon/sky`. Zoom in on *teŋri*. Read the four signs from the right and compare the two plates. Use **Karşılaştır** to find the same signs in *Irk Bitig*.
+1. Open **Koleksiyon** and choose Kül Tigin, or go to `#/item/orkhon/sky`. Zoom in on *teŋri*. Read the four signs from the right and compare the two plates. Use **Karşılaştır** to find the same signs in *Irk Bitig*.
 2. Select **Kaynaklar** for the image credit, edition and limits of the reading. The boxes are hand-placed guides. Typeset signs and vowel marks reflect editorial choices.
 3. Choose **Bul** or open `#/test/orkhon/sky`. Select a frame or its number. An unassisted correct answer schedules review in 1, 7, then 30 days. Early practice does not advance the schedule. A miss or hint makes the region due immediately.
 4. Bookmark a region or add a note. Reopen the image from **Defter**, export Markdown for reading or save a JSON backup for transfer.
@@ -89,7 +103,7 @@ Choose **Gılgamış ve Aga**, select the Uruk phrase and look for the raised �
 | --- | --- | --- |
 | Gilgamesh and Aga | Two Sumerian phrases from line 2 and a comparison with line 8 | ETCSL composite text in transliteration. KI is a typeset sign. The map traces a story. |
 | Al-Kahf 18:27 | The vocalized form kitābi and the K–T–B root | The catalogue identifies the Birmingham witness. The radiocarbon interval dates the parchment. The reading comes from a separate corpus. |
-| Kül Tigin, east face, line 1 | Four right-to-left Old Turkic characters and the omitted vowel | The guided lesson is ungraded. Compare Tekin’s 1998 reading with two Radloff plates of the same line in **Eserler**. |
+| Kül Tigin, east face, line 1 | Four right-to-left Old Turkic characters and the omitted vowel | The guided lesson is ungraded. Compare Tekin’s 1998 reading with two Radloff plates of the same line in **Koleksiyon**. |
 | Maktab, mekteb, mektep | Arabic derivation, borrowing and the 1890 Ottoman dictionary | İstanbul locates a publication. The source set cannot reconstruct a travel route or date the borrowing. |
 
 ## Development

@@ -1,0 +1,698 @@
+/* The reading room uses the object's surface as its cover. */
+:root {
+  --bg: #10161d;
+  --accent: #efb477;
+  --line: #303944;
+  --muted: #aeb8c2;
+}
+.mast,
+.mobile-nav {
+  background: var(--bg);
+  border-color: var(--line);
+}
+.navwrap nav a {
+  font-size: 1.04rem;
+  font-weight: 500;
+}
+.navwrap nav a svg,
+.search-btn kbd {
+  display: none;
+}
+.navwrap .search-btn,
+.navwrap .language,
+.navwrap .language button {
+  background: transparent;
+  border: none;
+}
+.navwrap .language button {
+  height: 40px;
+  color: var(--muted);
+  font-weight: 450;
+}
+.navwrap .language button[aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 670;
+}
+.navwrap .language button + button {
+  position: relative;
+}
+.navwrap .language button + button:before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 14px;
+  height: 12px;
+  border-left: 1px solid #647283;
+}
+.navwrap .search-btn {
+  font-size: 1rem;
+  padding: 0 6px;
+}
+.mobile-nav nav a {
+  width: 25%;
+  font-size: 0.93rem;
+}
+.room {
+  margin: clamp(24px, 3vw, 38px) auto 0;
+  max-width: 1160px;
+}
+.room-resume {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent);
+  padding: 14px 0;
+  min-height: 44px;
+}
+.room-resume b {
+  color: var(--ink);
+  font-weight: 480;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.room-resume span {
+  white-space: nowrap;
+}
+.room-resume:hover b {
+  text-decoration: underline;
+}
+.room-resume + .shelf-title {
+  margin-top: 12px;
+}
+.room-feature {
+  --ground: #222e37;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(320px, 32vw, 405px);
+  background: var(--ground);
+  color: var(--ink);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.room-feature.on-paper {
+  --ground: #efe0c9;
+  color: #222222;
+}
+.work-art {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #263541;
+  isolation: isolate;
+}
+.work-art img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.work-art bdi,
+.folio-placeholder bdi {
+  font:
+    500 clamp(1.45rem, 2.6vw, 2.75rem) / 1.6 var(--serif),
+    'Noto Naskh Arabic',
+    'Noto Sans Old Turkic';
+  color: #edcf9f;
+}
+.work-art bdi {
+  max-width: 95%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.room-feature .work-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 61%;
+  mask-image: linear-gradient(to right, transparent, #000 27%);
+  z-index: -1;
+}
+.room-feature .art-tugra {
+  width: 58%;
+  mask-image: linear-gradient(to right, transparent, #000 15%);
+}
+.art-tugra img {
+  object-position: 50% 38%;
+}
+.art-orkhon img {
+  object-position: 36% top;
+  transform: scale(1.58);
+  transform-origin: 35% top;
+}
+.art-ottoman img {
+  object-position: 50% 0;
+}
+.art-greek img {
+  object-position: 15% 11%;
+  transform: scale(1.65);
+  transform-origin: 16% 16%;
+}
+.art-latin img {
+  object-position: center 10%;
+  transform: scale(1.12);
+  transform-origin: 50% 12%;
+}
+.art-dinar img {
+  object-position: left center;
+  transform: scale(1.85);
+  transform-origin: 0% 46%;
+}
+.art-grain img {
+  transform: scale(1.7);
+  transform-origin: 50% 65%;
+}
+.art-rosetta img {
+  object-position: center 10%;
+}
+.room-text {
+  padding: clamp(28px, 4.5vw, 64px);
+  padding-right: 0;
+  width: 48%;
+}
+.room-text > span {
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  font-size: 1.03rem;
+  color: #d2dce5;
+}
+.on-paper .room-text > span {
+  color: #624925;
+}
+.room-text h1 {
+  font-size: clamp(2.55rem, 4.65vw, 4.4rem);
+  letter-spacing: -0.045em;
+  line-height: 1.07;
+  font-weight: 540;
+  margin: 14px 0 32px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.room-text b,
+.folio-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  line-height: 1.1;
+  font-weight: 620;
+  background: #f1dab9;
+  color: #171c21;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-size: 1.07rem;
+}
+.on-paper .room-text b {
+  color: #fff8ed;
+  background: #17222d;
+}
+.room-feature:hover b,
+.folio-next:hover {
+  background: #f6bd7a;
+  color: #171c21;
+}
+.room-feature.on-paper:hover b {
+  background: #28435c;
+  color: white;
+}
+.shelf-title,
+.library-row,
+.folio-head,
+.folio-answer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.shelf-title {
+  margin: clamp(27px, 3.3vw, 46px) 0 18px;
+  align-items: baseline;
+}
+.shelf-title h2,
+.study h2 {
+  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+  font-weight: 500;
+}
+.shelf-title a,
+.find-links a,
+.folio-jump,
+.folio-translation a,
+.folio-source a,
+.reading-note summary,
+.folio-placeholder :is(a, button) {
+  color: var(--accent);
+  font-weight: 550;
+}
+.shelf-title a:hover,
+.folio-view a:hover,
+.find-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.work-shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 34px clamp(14px, 1.8vw, 26px);
+}
+.work-shelf .work-art {
+  aspect-ratio: 1.63;
+  border-radius: 6px;
+}
+.work-shelf a:hover .work-art {
+  filter: brightness(1.11);
+}
+.work-shelf a:hover h3 {
+  color: var(--accent);
+}
+.work-shelf h3 {
+  font-size: clamp(1.23rem, 1.9vw, 1.52rem);
+  margin: 14px 0 5px;
+  font-weight: 540;
+  line-height: 1.15;
+}
+.work-shelf span,
+.folio-meta,
+.study-options small {
+  color: var(--muted);
+  line-height: 1.35;
+  font-size: 0.98rem;
+  display: block;
+}
+.library-row {
+  flex-wrap: wrap;
+}
+.library-tools,
+.library-filters,
+.find-links,
+.folio-source div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+}
+.library-tools a,
+.folio-translation a {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  color: #dfc6a4;
+  min-height: 38px;
+}
+.library-tools a:hover,
+.library-filters a:hover {
+  color: var(--accent);
+}
+.library h1,
+.study h1,
+.folio-head h1 {
+  font-size: clamp(2rem, 3.5vw, 3.1rem);
+  font-weight: 530;
+}
+.library-filters {
+  margin: 20px 0 26px;
+  border-bottom: 1px solid var(--line);
+}
+.library-filters a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.library-filters a[aria-current] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+.study {
+  max-width: 920px;
+}
+.study-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 22px;
+  margin: 28px 0 38px;
+}
+.study-options a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-block: 1px solid var(--line);
+  padding: 24px 0;
+  font-size: 1.16rem;
+  font-weight: 570;
+}
+.study-options svg,
+.study-options a:hover {
+  color: var(--accent);
+}
+.study-options small {
+  font-weight: 400;
+  margin-top: 2px;
+}
+.study h2 {
+  margin-bottom: 18px;
+}
+.study .line-link {
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  padding-inline: 0;
+}
+.study .line-link:hover {
+  color: var(--accent);
+}
+.find-links {
+  margin: 16px 0;
+}
+.reading-note summary,
+.folio-source summary {
+  cursor: pointer;
+  width: fit-content;
+  padding: 10px 0;
+}
+.ms-actions:empty {
+  display: none;
+}
+
+/* Keep the text and its physical position together when the reader changes scale. */
+.folio-view {
+  max-width: 920px;
+  margin: 30px auto;
+}
+.folio-head {
+  margin-bottom: 21px;
+}
+.folio-head h1 {
+  margin-top: 6px;
+}
+.folio-meta {
+  letter-spacing: 0.025em;
+}
+.folio-modes {
+  display: flex;
+  gap: 4px;
+  background: #202a36;
+  border-radius: 8px;
+  padding: 4px;
+}
+.folio-modes button {
+  padding: 9px 15px;
+  min-height: 40px;
+  color: #c4cdd5;
+  border-radius: 5px;
+}
+.folio-modes button[aria-pressed='true'] {
+  background: #394757;
+  color: white;
+}
+.folio-paper {
+  position: relative;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #1d2630;
+  display: grid;
+  place-items: center;
+}
+.folio-paper svg[viewBox]:not(.lucide) {
+  width: 100%;
+  height: auto;
+  max-height: clamp(250px, 44vh, 455px);
+  display: block;
+  overflow: hidden;
+}
+.folio-paper rect {
+  cursor: pointer;
+  stroke: #11192050;
+  stroke-width: 1.2;
+  fill: transparent;
+}
+.folio-paper rect.selected,
+.folio-paper rect:hover {
+  stroke: #146071;
+  stroke-width: 2.5;
+  fill: #43bbd32b;
+}
+.folio-paper rect.miss {
+  fill: #f851324f;
+  stroke: #aa2d1e;
+  stroke-width: 2.5;
+}
+.leaf-rosetta rect {
+  stroke: #ffefd540;
+}
+.leaf-rosetta rect.selected,
+.leaf-rosetta rect:hover {
+  stroke: #ffd595;
+  fill: #ffd59520;
+}
+.folio-zoom {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  border-radius: 50%;
+  background: #111a23dd;
+  color: white;
+  width: 40px;
+  height: 40px;
+}
+.folio-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 9px;
+  margin: 16px auto 0;
+}
+.folio-tokens button {
+  font:
+    500 1.15rem/1.25 var(--serif),
+    'Noto Naskh Arabic';
+  color: #d7dee5;
+  padding: 6px 11px;
+  min-height: 44px;
+  min-width: 44px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.folio-tokens[dir='rtl'] button {
+  font: 400 1.5rem/1.3 'Noto Naskh Arabic';
+}
+.folio-tokens button[aria-pressed='true'],
+.folio-tokens button:hover {
+  border-color: var(--accent);
+  color: #ffcf99;
+  background: #3e3026;
+}
+.folio-answer {
+  border-bottom: 1px solid var(--line);
+  padding: 25px 0;
+  overflow-wrap: anywhere;
+}
+.folio-answer h2 {
+  margin: 5px 0;
+  font-size: clamp(1.55rem, 3.1vw, 2rem);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.folio-answer h2 svg {
+  color: #93deb8;
+}
+.folio-answer p,
+.folio-translation p,
+.folio-source p {
+  font-size: 1.08rem;
+}
+.folio-answer button {
+  flex-shrink: 0;
+}
+.folio-translation {
+  padding: 20px 0;
+}
+.folio-translation bdi {
+  display: block;
+  font:
+    450 clamp(1.22rem, 2.5vw, 1.55rem) / 1.4 var(--serif),
+    'Noto Naskh Arabic';
+  margin-bottom: 5px;
+}
+.leaf-dinar .folio-translation bdi {
+  font: 400 1.8rem 'Noto Naskh Arabic';
+  text-align: left;
+}
+.folio-translation a {
+  margin-top: 10px;
+  color: var(--accent);
+}
+.folio-source {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 4px;
+}
+.folio-source summary {
+  color: #ccd3db;
+}
+.folio-source small {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--muted);
+  margin: 14px 0;
+}
+.folio-placeholder {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  padding: 45px 20px;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  .work-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .room-text h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+  }
+  .room-feature {
+    min-height: 284px;
+  }
+  .study-options {
+    grid-template-columns: 1fr;
+  }
+  .study-options a {
+    padding: 16px 0;
+    border-top: none;
+  }
+}
+@media (max-width: 650px) {
+  .room {
+    margin-top: 16px;
+  }
+  .room-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .room-feature .work-art {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(174px, 55vw, 329px);
+    mask-image: linear-gradient(black 82%, transparent);
+  }
+  .room-feature .art-tugra img {
+    object-fit: cover;
+    object-position: center 41%;
+  }
+  .room-text {
+    width: 100%;
+    padding: 3px 20px 20px;
+  }
+  .room-text h1 {
+    margin: 6px 0 18px;
+    font-size: clamp(1.85rem, 7.3vw, 2.6rem);
+  }
+  .room-text > span {
+    font-size: 0.94rem;
+  }
+  .room-text b {
+    min-height: 44px;
+    font-size: 1rem;
+    padding: 11px 17px;
+  }
+  .work-shelf {
+    gap: 24px 14px;
+  }
+  .work-shelf .work-art {
+    aspect-ratio: 1.35;
+  }
+  .work-shelf h3 {
+    font-size: 1.15rem;
+    margin: 10px 0 4px;
+  }
+  .work-shelf span {
+    font-size: 0.88rem;
+  }
+  .shelf-title {
+    margin: 26px 0 14px;
+    gap: 7px;
+  }
+  .shelf-title h2 {
+    font-size: 1.36rem;
+  }
+  .shelf-title a {
+    font-size: 0.94rem;
+  }
+  .library {
+    margin-top: 22px;
+  }
+  .library-row {
+    gap: 12px;
+  }
+  .library-tools {
+    gap: 2px 16px;
+  }
+  .library-tools a {
+    font-size: 0.94rem;
+    min-height: 38px;
+  }
+  .library-filters {
+    gap: 0 12px;
+    margin: 13px 0 19px;
+  }
+  .library-filters a {
+    font-size: 0.92rem;
+    min-height: 40px;
+  }
+  .folio-view {
+    margin: 20px auto;
+  }
+  .folio-head {
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    gap: 14px;
+  }
+  .folio-head h1 {
+    font-size: 1.8rem;
+  }
+  .folio-modes {
+    padding: 3px;
+  }
+  .folio-modes button {
+    min-height: 38px;
+    padding: 7px 13px;
+  }
+  .folio-tokens {
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .folio-tokens button {
+    padding-inline: 8px;
+    font-size: 1rem;
+  }
+  .folio-answer {
+    padding: 20px 0;
+    gap: 12px;
+  }
+  .folio-next {
+    min-height: 44px;
+    padding: 10px 15px;
+    font-size: 1rem;
+  }
+  .folio-answer .link {
+    font-size: 0.92rem;
+  }
+  .folio-zoom {
+    bottom: 5px;
+    right: 5px;
+    width: 35px;
+    height: 35px;
+  }
+  .folio-source div {
+    gap: 14px;
+  }
+}

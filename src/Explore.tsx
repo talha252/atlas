@@ -1,11 +1,8 @@
 import { useState, useEffect, lazy, Suspense } from 'react'
 import {
-  BookOpen,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  Library,
-  BookMarked,
   ScanSearch,
   ZoomIn,
   ZoomOut,
@@ -25,6 +22,9 @@ type Props = { lang: Lang }
 function Clay({ lang, focus, position }: Props & { focus: string; position?: string }) {
   const cone = clay.find((c) => c.id === focus) ?? clay[0]
   const [draw, setDraw] = useState(false)
+  useEffect(()=>{
+    try {localStorage.setItem('ya.lastView',clayUrl(cone))} catch {}
+  },[cone])
   const isDraw = draw || cone.id === 'mixed'
   const layer = draw && cone.drawing ? cone.drawing : cone
   const file =
@@ -663,10 +663,10 @@ export default function Explore({
 }) {
   const t = tr(lang)
   const parts = [
-    ['', BookOpen, t('Kil üzerine yazı', 'Writing on clay')],
-    ['signs', ScanSearch, t('İşareti tanı', 'Recognize signs')],
-    ['books', BookMarked, t('Eski kitaplar', 'Early books')],
-    ['archive', Library, t('Metin arşivi', 'Text archive')],
+    ['', t('Kil üzerine yazı', 'Writing on clay')],
+    ['signs', t('İşareti tanı', 'Recognize signs')],
+    ['books', t('Eski kitaplar', 'Early books')],
+    ['archive', t('Metin arşivi', 'Text archive')],
   ] as const
   const [visited, visit] = useState(section === 'archive')
   useEffect(() => {
@@ -674,28 +674,16 @@ export default function Explore({
   }, [section])
   const active = parts.find((p) => p[0] === section) ?? parts[0]
   useEffect(() => {
-    document.title = active[2] + ' · Yazı Atlası'
-  }, [active[2]])
+    document.title = active[1] + ' · Yazı Atlası'
+  }, [active[1]])
   return (
     <article className="explore">
       <div className="xp-top">
-        <a className="xp-source" href="#/read">
-          {t('Okuma odası', 'Reading room')}
+        <a className="xp-source" href={section==='signs'?'#/read':'#/collection'}>
+          {section==='signs'?t('Alıştırmalar','Practice'):t('Koleksiyon','Collection')}
         </a>
-        <div className="xp-nav">
-          {parts.map(([key, Icon, label]) => (
-            <a
-              key={key}
-              href={'#/discover' + (key ? '/' + key : '')}
-              aria-current={active[0] === key ? 'page' : undefined}
-            >
-              <Icon size={18} />
-              {label}
-            </a>
-          ))}
-        </div>
       </div>
-      <h1>{active[2]}</h1>
+      <h1>{active[1]}</h1>
       {(visited || section === 'archive') && (
         <div hidden={section !== 'archive'}>
           <Suspense fallback={<p>…</p>}>
