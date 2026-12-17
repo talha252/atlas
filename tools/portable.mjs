@@ -1,4 +1,5 @@
 import { build } from 'vite'
+import { checkPortable } from './check-portable.mjs'
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -55,6 +56,7 @@ if (
   !html.includes('data:image/webp')
 )
   throw Error('Page is not self-contained')
+const verified = checkPortable(html)
 await mkdir(dirname(output), { recursive: true })
 await writeFile(output, html)
-console.log('Created', output)
+console.log('Created', output, 'with', verified, 'verified images.')
