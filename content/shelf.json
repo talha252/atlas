@@ -157,6 +157,48 @@
           "reading": "1. {d}nin-gir2-su \n2. ur-sag kal-ga \n3. {d}en-lil2-la2-ra \n4. gu3-de2-a \n5. ensi2 \n6. lagasz{ki}-ke4 \n7. nig2-du7-e pa mu-na-e3 \n8. e2-ninnu anzu2{muszen}-babbar2-ra-ni \n9. mu-na-du3 \n10. ki-be2 mu-na-gi4",
           "translation": "",
           "url": "https://cdli.earth/artifacts/233915"
+        },
+        {
+          "id": "CDLI-16718",
+          "source": "CDLI",
+          "ref": "P108698",
+          "title": "CTMMA 1, 014",
+          "lang": "Sumerian",
+          "period": "Ur III (ca. 2100-2000 BC)",
+          "place": "Puzriš-Dagan (mod. Drehem)",
+          "accession": "MMA 11.217.12",
+          "met": "322456",
+          "reading": "1. 1(disz) gu4 \n2. 2(disz) ab2 \n3. szu-gid2 \n4. e2-muhaldim-sze3 \n5. u4 2(u) 6(disz)-kam \n1. ki ab-ba-sa6-ga-ta ba-zi \n2. iti ezem-{d}nin-a-zu \n3. mu {d}amar-{d}suen lugal-e ur-bi2-lum{ki} mu-hul ",
+          "translation": "",
+          "url": "https://cdli.earth/artifacts/108698"
+        },
+        {
+          "id": "CDLI-16722",
+          "source": "CDLI",
+          "ref": "P108702",
+          "title": "CTMMA 1, 018",
+          "lang": "Sumerian",
+          "period": "Ur III (ca. 2100-2000 BC)",
+          "place": "Puzriš-Dagan (mod. Drehem)",
+          "accession": "MMA 11.217.19",
+          "met": "322463",
+          "reading": "1. 1(u) 2(disz) sila4 \n2. u4 1(u) 6(disz)-kam \n3. ki ab-ba-sa6-ga-ta \n4. in-ta-e3-a \n1. i3-dab5 \n2. iti ezem-{d}szul-gi \n3. mu sza-asz-ru{ki} ba-hul \n1. 1(u) 2(disz) ",
+          "translation": "",
+          "url": "https://cdli.earth/artifacts/108702"
+        },
+        {
+          "id": "CDLI-16724",
+          "source": "CDLI",
+          "ref": "P108704",
+          "title": "CTMMA 1, 020",
+          "lang": "Sumerian",
+          "period": "Ur III (ca. 2100-2000 BC)",
+          "place": "Puzriš-Dagan (mod. Drehem)",
+          "accession": "MMA 11.217.18",
+          "met": "322462",
+          "reading": "1. 1(disz) gu4 3(disz) sila4 \n2. u4 1(u) 2(disz)-kam \n3. ki ab-ba-sa6-ga-ta \n4. in-ta-e3-a \n1. i3-dab5 \n2. iti ezem-me-ki-gal2 \n3. mu sza-asz-ru{ki} ba-hul \n1. 1(disz) gu4 3(disz) udu ",
+          "translation": "",
+          "url": "https://cdli.earth/artifacts/108704"
         }
       ],
       "count": 93230

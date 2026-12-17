@@ -1,0 +1,490 @@
+{
+  "focus": [
+    {
+      "id": 31935,
+      "year": 1919,
+      "page": 193,
+      "pages": 244,
+      "bytes": 6965343,
+      "sha256": "d7457b0b0b0c92cf57f8e6b3ff8480381d59e3d115345a0fa97f19a898fef6a5",
+      "tr": "El çizimi çivi yazısı kopyaları",
+      "en": "Hand copies of cuneiform tablets"
+    },
+    {
+      "id": 39292,
+      "year": 1914,
+      "page": 7,
+      "pages": 28,
+      "bytes": 283923,
+      "sha256": "e117d9a5358bda9b0dc04c64e9a2c73d854acb1aeee0dfc129405bc0dd3834de",
+      "tr": "Yunan alfabesi ve harf biçimleri",
+      "en": "The Greek alphabet and letterforms"
+    },
+    {
+      "id": 26145,
+      "year": 1903,
+      "page": 7,
+      "pages": 62,
+      "bytes": 290486,
+      "sha256": "f40368c25113dd466aedb10453a84e2e61ac126c0713fd10b55055d312a0b6ee",
+      "tr": "Amarna tabletlerinin keşfi",
+      "en": "The discovery of the Amarna tablets"
+    },
+    {
+      "id": 28282,
+      "year": 1901,
+      "page": 3,
+      "pages": 488,
+      "bytes": 3046243,
+      "sha256": "e3aaf575dfa11c0e0a2a9baa9e4da25e448c3db28d4ab7dcc3b14859b2450ae0",
+      "tr": "Mısır metinlerinin İngilizce çevirileri",
+      "en": "Egyptian texts in English translation"
+    },
+    {
+      "id": 28369,
+      "year": 1901,
+      "page": 3,
+      "pages": 502,
+      "bytes": 2996636,
+      "sha256": "079c6c660970cc9aae4e8f47034d7bed6ddd932664292da2d864f6d07553ac73",
+      "tr": "İbranice eserlerin İngilizce çevirileri",
+      "en": "Hebrew works in English translation"
+    },
+    {
+      "id": 32883,
+      "year": 1884,
+      "page": 10,
+      "pages": 178,
+      "bytes": 1135096,
+      "sha256": "3a37066d1fd6bea3569b18414350fdb32f558c3b960afaf8d53eb5b6d4209515",
+      "tr": "Anıtların 19. yüzyılda yorumlanışı",
+      "en": "A nineteenth-century interpretation of monuments"
+    },
+    {
+      "id": 32856,
+      "year": 1862,
+      "page": 7,
+      "pages": 410,
+      "bytes": 2540870,
+      "sha256": "91263e6cb6959a3572383e9e6c4e503de337c11d96311d735bb993560a5d338c",
+      "tr": "Max Müller’in dil dersleri",
+      "en": "Max Müller’s lectures on language"
+    },
+    {
+      "id": 28233,
+      "year": 1687,
+      "page": 8,
+      "pages": 316,
+      "bytes": 4017826,
+      "sha256": "f8bc098c531c8aff2c9500a377e524bf4ec5874bdcf7467d17da3fe4400a185c",
+      "tr": "Latince tanımlar ve æ harfi",
+      "en": "Latin definitions and the letter æ"
+    },
+    {
+      "id": 26400,
+      "year": 1886,
+      "page": 4,
+      "pages": 82,
+      "bytes": 570611,
+      "sha256": "dcce2fa7aeb859579b324fc736a6394fbd9b24fc9938b4227bb8e6d3ca30d228",
+      "tr": "Descartes’ın Fransızca terimleri",
+      "en": "Descartes’ French terminology"
+    },
+    {
+      "id": 21076,
+      "year": 1885,
+      "page": 12,
+      "pages": 228,
+      "bytes": 1860807,
+      "sha256": "fa77c91ea6b1e31fe09dea4d9a4310e7f8345dba5be0563603f62e7742ffce5c",
+      "tr": "Öklid’in tanımları, İngilizce baskı",
+      "en": "Euclid’s definitions in English"
+    },
+    {
+      "id": 7825,
+      "year": 1909,
+      "page": 5,
+      "pages": 59,
+      "bytes": 427615,
+      "sha256": "7b08dfe5ee1f5cc16ed20b2416b78bed6478d7dd34bcc31911eb22eb7f3e9778",
+      "tr": "Arşimet’in yöntemi, İngilizce çeviri",
+      "en": "Archimedes’ method in English translation"
+    }
+  ],
+  "sample": [
+    {
+      "id": 31935,
+      "title": "Sumerian Liturgies and Psalms",
+      "author": "Langdon, Stephen, 1876-1937",
+      "lang": "en",
+      "pdf": true,
+      "early": false
+    },
+    {
+      "id": 39292,
+      "title": "A Greek Primer: For Beginners in New Testament Greek",
+      "author": "Stearns, Wallace N. (Wallace Nelson), 1866-",
+      "lang": "en",
+      "pdf": true,
+      "early": false
+    },
+    {
+      "id": 26145,
+      "title": "The Tell El Amarna Period",
+      "author": "Niebuhr, Carl, 1861-1927; Hutchison, J. (Jane) [Translator]",
+      "lang": "en",
+      "pdf": true,
+      "early": false
+    },
+    {
+      "id": 28282,
+      "title": "Egyptian Literature Comprising Egyptian tales, hymns, litanies, invocations, the Book of the Dead, and cuneiform writings",
+      "author": "Wilson, Epiphanius, 1845-1916 [Editor]",
+      "lang": "en",
+      "pdf": true,
+      "early": false
+    },
+    {
+      "id": 28369,
+      "title": "Hebrew Literature",
+      "author": "Wilson, Epiphanius, 1845-1916 [Editor]",
+      "lang": "en",
+      "pdf": true,
+      "early": false
+    },
+    {
+      "id": 32883,
+      "title": "Fresh light from the ancient monuments",
+      "author": "Sayce, A. H. (Archibald Henry), 1845-1933",
+      "lang": "en",
+      "pdf": true,
+      "early": false
+    },
+    {
+      "id": 32856,
+      "title": "Lectures on the Science of Language",
+      "author": "Müller, F. Max (Friedrich Max), 1823-1900",
+      "lang": "en",
+      "pdf": true,
+      "early": false
+    },
+    {
+      "id": 28233,
+      "title": "Philosophiae Naturalis Principia Mathematica",
+      "author": "Newton, Isaac, 1642-1727",
+      "lang": "la",
+      "pdf": true,
+      "early": true
+    },
+    {
+      "id": 26400,
+      "title": "La géométrie",
+      "author": "Descartes, René, 1596-1650",
+      "lang": "fr",
+      "pdf": true,
+      "early": true
+    },
+    {
+      "id": 21076,
+      "title": "The First Six Books of the Elements of Euclid",
+      "author": "Euclid; Casey, John, 1820-1891",
+      "lang": "en",
+      "pdf": true,
+      "early": false
+    },
+    {
+      "id": 7825,
+      "title": "Geometrical Solutions Derived from Mechanics; a Treatise of Archimedes",
+      "author": "Archimedes, 281? BCE-212? BCE; Smith, David Eugene, 1860-1944 [Author of introduction, etc.]; Heiberg, J. L. (Johan Ludvig), 1854-1928 [Translator]; Robinson, Lydia Gillingham, 1875- [Translator]",
+      "lang": "en",
+      "pdf": true,
+      "early": true
+    },
+    {
+      "id": 57943,
+      "title": "A Treatyse of Fysshynge wyth an Angle Being a facsimile reproduction of the first book on the subject of fishing printed in England by Wynkyn de Worde at Westminster in 1496",
+      "author": "Berners, Juliana, 1388?-; Watkins, M. G. (Morgan George), 1835- [Author of introduction, etc.]",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 14761,
+      "title": "Caxton's Book of Curtesye",
+      "author": "Furnivall, Frederick James, 1825-1910 [Editor]",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 2270,
+      "title": "Shakespeare's First Folio",
+      "author": "Shakespeare, William, 1564-1616",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 52639,
+      "title": "Moses and Aaron: Civil and Ecclesiastical Rites, Used by the Ancient Hebrews",
+      "author": "Goodwin, Thomas, 1587?-1642",
+      "lang": "en",
+      "pdf": false,
+      "early": true
+    },
+    {
+      "id": 78654,
+      "title": "The biography and typography of William Caxton, England's first printer",
+      "author": "Blades, William, 1824-1890",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 65596,
+      "title": "A Brief History of Printing in England A Short History of Printing in England from Caxton to the Present Time",
+      "author": "Hamilton, Frederick W. (Frederick William), 1860-1940",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 11000,
+      "title": "An Old Babylonian Version of the Gilgamesh Epic",
+      "author": "Jastrow, Morris, 1861-1921; Clay, Albert Tobias, 1866-1925",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 48094,
+      "title": "Sumerian Hymns from Cuneiform Texts in the British Museum",
+      "author": "Vanderburgh, Frederick Augustus, 1847-1923 [Translator]",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 7096,
+      "title": "The Babylonian Story of the Deluge as Told by Assyrian Tablets from Nineveh The Discovery of the Tablets at Nineveh by Layard, Rassam and Smith",
+      "author": "Budge, E. A. Wallis (Ernest Alfred Wallis), Sir, 1857-1934",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 9914,
+      "title": "The Babylonian Legends of the Creation",
+      "author": "Budge, E. A. Wallis (Ernest Alfred Wallis), Sir, 1857-1934",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 18897,
+      "title": "The Epic of Gilgamish A Fragment of the Gilgamish Legend in Old-Babylonian Cuneiform",
+      "author": "Langdon, Stephen, 1876-1937",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 28674,
+      "title": "Babylonian and Assyrian Laws, Contracts and Letters",
+      "author": "Johns, C. H. W. (Claude Hermann Walter), 1857-1920",
+      "lang": "en",
+      "pdf": true,
+      "early": false
+    },
+    {
+      "id": 49345,
+      "title": "A History of Sumer and Akkad An account of the early races of Babylonia from prehistoric times to the foundation of the Babylonian monarchy",
+      "author": "King, L. W. (Leonard William), 1869-1919",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 71905,
+      "title": "The discovery and decipherment of the trilingual cuneiform inscriptions",
+      "author": "Booth, Arthur John",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 67742,
+      "title": "The archæology of the cuneiform inscriptions",
+      "author": "Sayce, A. H. (Archibald Henry), 1845-1933",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 9700,
+      "title": "I. Beówulf: an Anglo-Saxon poem. II. The fight at Finnsburh: a fragment.",
+      "author": "Harrison, James A. (James Albert), 1848-1911 [Editor]; Sharp, Robert, 1851-1932 [Editor]",
+      "lang": "en; ang",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 657,
+      "title": "The Anglo-Saxon Chronicle",
+      "author": "Ingram, J. (James), 1774-1850 [Translator]; Giles, J. A. (John Allen), 1808-1884 [Translator]",
+      "lang": "en",
+      "pdf": false,
+      "early": true
+    },
+    {
+      "id": 34316,
+      "title": "Anglo-Saxon Primer, With Grammar, Notes, and Glossary Eighth Edition Revised",
+      "author": "Sweet, Henry, 1845-1912",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 31543,
+      "title": "A Concise Anglo-Saxon Dictionary For the Use of Students",
+      "author": "Hall, J. R. Clark (John R. Clark), 1855-",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 15665,
+      "title": "New Latin Grammar",
+      "author": "Bennett, Charles E. (Charles Edwin), 1858-1921",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 44653,
+      "title": "A Latin Grammar for Schools and Colleges",
+      "author": "Lane, George Martin, 1823-1897; Morgan, M. H. (Morris Hicky), 1859-1910 [Editor]",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 56836,
+      "title": "The Foundation of the Ottoman Empire; a history of the Osmanlis up to the death of Bayezid I (1300-1403)",
+      "author": "Gibbons, Herbert Adams, 1880-1934",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 38334,
+      "title": "The Homilies of the Anglo-Saxon Church Containing the Sermones Catholici, or Homilies of Ælfric, in the Original Anglo-Saxon, with an English Version. Volume I.",
+      "author": "Aelfric, Abbot of Eynsham, 955?-1020?; Thorpe, Benjamin, 1782-1870 [Translator]",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 48950,
+      "title": "English translations from the Greek, a bibliographical survey",
+      "author": "Foster, Finley Melville Kendall, 1892-1953",
+      "lang": "en",
+      "pdf": true,
+      "early": false
+    },
+    {
+      "id": 24869,
+      "title": "The Rámáyan of Válmíki, translated into English verse",
+      "author": "Valmiki; Griffith, Ralph T. H. (Ralph Thomas Hotchkin), 1826-1906 [Translator]",
+      "lang": "en",
+      "pdf": true,
+      "early": false
+    },
+    {
+      "id": 24146,
+      "title": "A Commentary on Herodotus",
+      "author": "How, W. W. (Walter Wybergh), 1861-1932; Wells, J. (Joseph), 1855-1929",
+      "lang": "en",
+      "pdf": true,
+      "early": false
+    },
+    {
+      "id": 35856,
+      "title": "The religions of ancient Egypt and Babylonia",
+      "author": "Sayce, A. H. (Archibald Henry), 1845-1933",
+      "lang": "en",
+      "pdf": true,
+      "early": false
+    },
+    {
+      "id": 48664,
+      "title": "The Works of the Emperor Julian, Vol. 1",
+      "author": "Julian, Emperor of Rome, 331-363; Wright, Wilmer Cave, 1868-1951 [Translator]",
+      "lang": "en",
+      "pdf": true,
+      "early": false
+    },
+    {
+      "id": 48768,
+      "title": "The Works of the Emperor Julian, Vol. 2",
+      "author": "Julian, Emperor of Rome, 331-363; Wright, Wilmer Cave, 1868-1951 [Translator]",
+      "lang": "en",
+      "pdf": true,
+      "early": false
+    },
+    {
+      "id": 36548,
+      "title": "A Plain Introduction to the Criticism of the New Testament, Vol. I.",
+      "author": "Scrivener, Frederick Henry Ambrose, 1813-1891",
+      "lang": "en",
+      "pdf": true,
+      "early": false
+    },
+    {
+      "id": 36549,
+      "title": "A Plain Introduction to the Criticism of the New Testament, Vol. II.",
+      "author": "Scrivener, Frederick Henry Ambrose, 1813-1891",
+      "lang": "en",
+      "pdf": true,
+      "early": false
+    },
+    {
+      "id": 10,
+      "title": "The King James Version of the Bible",
+      "author": "",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 8300,
+      "title": "The Bible, Douay-Rheims, Complete The Challoner Revision",
+      "author": "",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    },
+    {
+      "id": 17611,
+      "title": "Summa Theologica, Part I (Prima Pars) From the Complete American Edition",
+      "author": "Thomas, Aquinas, Saint, 1225?-1274",
+      "lang": "en",
+      "pdf": false,
+      "early": true
+    },
+    {
+      "id": 11310,
+      "title": "Hindu Tales from the Sanskrit",
+      "author": "D'Anvers, N., 1844-1933 [Editor]; Mitra, Siddha Mohana, 1856-1925 [Translator]",
+      "lang": "en",
+      "pdf": false,
+      "early": false
+    }
+  ],
+  "total": 78518,
+  "pdf": 557,
+  "feeds": {
+    "pg.csv.gz": "66847ed72335833379699bd2c3d0ae1c1180521c43d405a7ab9b28e28e1afd8e",
+    "rdf.tar.bz2": "d7c7f28d5fdd8033f1f1c1e0da4b22a2eeac21eadf7a3f28080a8ee40b9c1050"
+  }
+}

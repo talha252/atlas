@@ -236,7 +236,7 @@ function App() {
           </p>
         )}
         {page==='discover'?(
-          <Suspense fallback={<p>…</p>}><Explore lang={lang} section={id}/></Suspense>
+          <Suspense fallback={<p>…</p>}><Explore lang={lang} section={id} focus={focus} position={position[0]}/></Suspense>
         ):page === 'independent' ? (
           <Independent lang={lang} />
         ) : page === 'course' ? (
@@ -298,8 +298,9 @@ function App() {
               )}
             </div>
             <div className="discover-links">
-              <a className="btn primary" href="#/discover">{t('Gudea konisi · Sümerce','Gudea’s cone · Sumerian')}</a>
+              <a className="btn primary" href="#/discover">{t('Kil üzerine yazı · Sümerce','Sumerian on clay')}</a>
               <a className="btn ghost" href="#/discover/signs">{t('İşareti tanı','Recognize signs')}</a>
+              <a className="btn ghost" href="#/discover/books">{t('Eski kitaplar','Early books')}</a>
               <a className="btn ghost" href="#/discover/archive">{t('Metin arşivi','Text archive')}</a>
             </div>
             {lines.map((line) => (
@@ -442,6 +443,7 @@ function Find({
           placeholder={t('Sözcük, dil, metin veya işaret', 'Word, language, reading or sign')}
         />
       </label>
+      <a className="link" href="#/discover/books" onClick={close}>{t('Eski kitaplarda ara','Search early books')}</a>
       <a className="link" href="#/discover/archive" onClick={close}>{t('Metin arşivini aç','Open the text archive')}</a>
       <div className="pills">
         {['K–T–B', 'כתב', '𒆠', 'Kiş', 'مكتب', '𐱅𐰭𐰼𐰃', 'U+10C03'].map((s) => (

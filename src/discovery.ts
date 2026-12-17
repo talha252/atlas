@@ -24,6 +24,8 @@ export const targets = lines.flatMap((line) =>
               ref: line.reference,
               page,
               word: r.latin,
+              wordId: r.id,
+              wordBox: [x - 0.1 * h, y - 0.2 * h, w + 0.2 * h, h * 1.4].join(' '),
               gloss: r.gloss,
               box: [left, y, width, h],
               viewBox: [
@@ -140,7 +142,12 @@ export function validRows(raw: unknown, count: number): raw is Reading[] {
 // The web edition retrieves a single bounded block at a time. Preview samples stay offline.
 export async function loadBlock(chunk: Chunk, signal: AbortSignal) {
   if (!/^[a-z]+-[a-f0-9]{16}\.json\.gz$/.test(chunk.file)) throw Error('Invalid collection name')
-  const response = await fetch('/shelf/' + chunk.file, { signal })
+  const data: unknown = await readCompressed('/shelf/' + chunk.file, signal)
+  if (!validRows(data, chunk.count)) throw Error('Invalid collection block')
+  return data
+}
+export async function readCompressed(path: string, signal: AbortSignal): Promise<unknown> {
+  const response = await fetch(path, { signal })
   if (!response.ok) throw Error('Text unavailable')
   const bytes = new Uint8Array(await response.arrayBuffer())
   const body = new Blob([bytes])
@@ -148,7 +155,5 @@ export async function loadBlock(chunk: Chunk, signal: AbortSignal) {
     bytes[0] === 31 && bytes[1] === 139
       ? await new Response(body.stream().pipeThrough(new DecompressionStream('gzip'))).text()
       : await body.text()
-  const data: unknown = JSON.parse(decoded)
-  if (!validRows(data, chunk.count)) throw Error('Invalid collection block')
-  return data
+  return JSON.parse(decoded)
 }

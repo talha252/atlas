@@ -1,0 +1,246 @@
+.press-lead,
+.print-side,
+.print-card,
+.volume-actions,
+.volume form {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.press-lead {
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(125deg, #172b35, #1f3940);
+  justify-content: space-between;
+  border-radius: 16px;
+  border: 1px solid #39555c;
+  margin-top: 22px;
+}
+.press-lead > div {
+  padding: clamp(20px, 3vw, 38px);
+  max-width: 650px;
+}
+.press-lead h2 {
+  margin: 8px 0;
+}
+.press-lead p {
+  color: #dfebeb;
+}
+.press-lead img {
+  width: 30%;
+  height: 240px;
+  object-fit: cover;
+  object-position: 50% 43%;
+  opacity: 0.83;
+  mix-blend-mode: luminosity;
+  mask-image: linear-gradient(to right, transparent, #000 30%);
+}
+.press-lead .btn {
+  margin-top: 8px;
+}
+.print-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 12px;
+}
+.print-card {
+  background: #121e2d;
+  padding: 17px;
+  border: var(--rim);
+  border-radius: 12px;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.print-card > svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: #9ccfc6;
+}
+.print-card small {
+  margin-top: 0;
+}
+.print-card h3 {
+  font-size: 1.16rem;
+  font-family: 'Source Serif 4 Variable', serif;
+  line-height: 1.25;
+  color: #f9eedd;
+  margin: 0 0 8px;
+}
+.print-card p {
+  margin: 0;
+  font-size: 0.97rem;
+}
+.print-card img {
+  width: 28%;
+  height: auto;
+  max-height: 160px;
+  border-radius: 4px;
+  object-fit: cover;
+  object-position: top;
+}
+.press-archive {
+  margin-top: 28px;
+  border-top: var(--rim);
+  padding-top: 16px;
+  scroll-margin-top: 110px;
+}
+.press-resume {
+  margin-bottom: 15px;
+}
+.press-rights {
+  margin-top: 24px;
+  border-top: var(--rim);
+  padding: 18px 0;
+  font-size: 0.93rem;
+}
+.press-rights a,
+.press-archive small a {
+  color: #9cddd2;
+  text-decoration: underline;
+}
+.press-rights p {
+  color: #acbbca;
+  margin-top: 8px;
+  line-height: 1.45;
+}
+.volume-actions {
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.volume form {
+  gap: 8px;
+}
+.volume .xp-panel {
+  padding: clamp(12px, 1.6vw, 22px);
+}
+.volume input[type='number'] {
+  width: 5em;
+  padding: 8px;
+}
+.volume .xp-step {
+  margin-bottom: 12px;
+}
+.volume .sheet {
+  display: block;
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  background: white;
+}
+.page-text {
+  white-space: pre-wrap;
+  padding: 16px 0;
+  font-family: 'Source Serif 4 Variable', serif;
+  color: #f6eedf;
+  line-height: 1.7;
+  font-size: 1.17rem;
+  max-height: 68vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.page-results {
+  max-height: 52vh;
+  overflow: auto;
+}
+.page-results a {
+  display: block;
+  overflow-wrap: anywhere;
+  padding: 12px 9px;
+  line-height: 1.45;
+  border-top: var(--rim);
+}
+.page-results b,
+.print-side b {
+  color: var(--glow);
+}
+.print-side {
+  display: block;
+  min-width: 0;
+  font-size: 1.1rem;
+}
+.print-side img {
+  float: right;
+  width: 45%;
+  max-height: 300px;
+  object-fit: contain;
+  margin: 0 0 12px 14px;
+  border-radius: 8px;
+}
+.blackletter {
+  background: #fff9ec;
+  border-radius: 12px;
+  padding: 18px 12px;
+  overflow: auto;
+  margin: 20px 0;
+}
+.blackletter svg {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  mix-blend-mode: multiply;
+}
+.blackletter rect {
+  cursor: pointer;
+  fill: transparent;
+}
+.blackletter rect[aria-pressed='true'],
+.blackletter rect:hover,
+.blackletter rect:focus-visible {
+  fill: #ffae4b88;
+  stroke: #ab5400;
+  stroke-width: 2;
+  outline: none;
+}
+.word-lens {
+  width: 100%;
+  height: 110px;
+  display: block;
+  margin: 14px 0;
+  background: #fff9ec;
+  border-radius: 8px;
+}
+@media (max-width: 600px) {
+  .press-lead > div {
+    padding: 18px 14px;
+    max-width: 76%;
+  }
+  .press-lead img {
+    width: 29%;
+    height: 270px;
+    position: absolute;
+    right: 0;
+  }
+  .press-lead .archive-label {
+    font-size: 0.8rem;
+    letter-spacing: 0;
+  }
+  .press-lead p {
+    font-size: 0.95rem;
+  }
+  .press-lead {
+    gap: 0;
+  }
+  .print-card {
+    padding: 13px;
+  }
+  .print-side img {
+    width: 34%;
+  }
+  .volume .xp-grid > .read-type {
+    grid-row: 1;
+  }
+  .volume .read-type p {
+    display: none;
+  }
+  .volume .xp-step form {
+    flex: auto;
+  }
+  .volume .xp-step {
+    justify-content: center;
+  }
+  .blackletter {
+    padding: 10px;
+  }
+}

@@ -1,0 +1,349 @@
+[
+  {
+    "id": "cattle",
+    "objectID": 322456,
+    "pid": "P108698",
+    "accession": "11.217.12",
+    "title": {
+      "tr": "Sığır kaydı",
+      "en": "Cattle account"
+    },
+    "photo": "https://images.metmuseum.org/CRDImages/an/original/ME11_217_12A.jpg",
+    "width": 674,
+    "height": 800,
+    "view": "95 145 535 250",
+    "year": 2045,
+    "lines": 2,
+    "textNo": 14,
+    "reading": "1 gu₄　/　2 ab₂",
+    "meaning": {
+      "tr": "Bir öküz, iki inek. Tabletin devamında hayvanların ayın 26. günü mutfak için verildiği yazıyor.",
+      "en": "One ox, two cows. The rest of the tablet records that the animals were issued for the kitchen on the 26th day of the month."
+    },
+    "note": {
+      "tr": "Drehem (Puzriš-Dagan), III. Ur dönemi. Ön yüzün ilk iki satırı. Sigrist’in áb yazımı ile buradaki ab₂ aynı işaretin iki çevriyazısıdır.",
+      "en": "Drehem (Puzriš-Dagan), Ur III. The first two lines on the front. Sigrist’s áb and the form ab₂ used here transliterate the same sign."
+    },
+    "attribution": "The Metropolitan Museum of Art, New York · Purchase, by exchange, 1911 · 11.217.12 · Public Domain (CC0)",
+    "source": "https://cdli.earth/artifacts/108698",
+    "words": [
+      {
+        "box": [
+          137,
+          191,
+          81,
+          101
+        ],
+        "glyph": "𒁹",
+        "latin": "1(diš)",
+        "tr": "Bir",
+        "en": "One",
+        "explain": {
+          "tr": "Üst soldaki tek dik kamayı bul. Bu satırda bir hayvan sayılıyor.",
+          "en": "Find the single upright wedge at top left. This line counts one animal."
+        }
+      },
+      {
+        "box": [
+          406,
+          180,
+          187,
+          107
+        ],
+        "glyph": "𒄞",
+        "latin": "gu₄",
+        "tr": "Öküz",
+        "en": "Ox",
+        "explain": {
+          "tr": "Aynı satırın sağına geç. Aradaki boşluğu atlayıp sayıyla hayvan adını birleştir.",
+          "en": "Move to the right on the same line. Read across the gap to pair the quantity with the animal."
+        }
+      },
+      {
+        "box": [
+          134,
+          301,
+          87,
+          84
+        ],
+        "glyph": "𒈫",
+        "latin": "2(diš)",
+        "tr": "İki",
+        "en": "Two",
+        "explain": {
+          "tr": "İkinci satırın solunda yan yana iki dik kama var. Bunlar birlikte 2 sayısını gösterir.",
+          "en": "Two upright wedges sit side by side at the left of line two. Together they give the number 2."
+        }
+      },
+      {
+        "box": [
+          405,
+          289,
+          192,
+          74
+        ],
+        "glyph": "𒀖",
+        "latin": "ab₂",
+        "tr": "İnek",
+        "en": "Cow",
+        "explain": {
+          "tr": "İkinci satırın sağındaki işaret inek demek. Alttaki ₂ işaretin okunuşunu ayırt eder. Hayvan sayısı satırın solunda.",
+          "en": "The sign at the right of line two means cow. The subscript ₂ distinguishes the reading. The animal count is at the left."
+        }
+      }
+    ],
+    "names": {
+      "𒁹": "CUNEIFORM SIGN DISH",
+      "𒄞": "CUNEIFORM SIGN GUD",
+      "𒈫": "CUNEIFORM SIGN MIN",
+      "𒀖": "CUNEIFORM SIGN AB2"
+    },
+    "edition": "https://cdn.sanity.io/files/cctd4ker/production/e8dd1c5c2856349be1ff7231b455a37c9202f55d.pdf#page=74",
+    "catalog": "https://www.metmuseum.org/art/collection/search/322456",
+    "drawing": {
+      "photo": "https://images.metmuseum.org/CRDImages/an/original/DP-211-019.jpg",
+      "width": 2239,
+      "height": 1328,
+      "view": "212 300 660 320",
+      "boxes": [
+        [
+          285,
+          375,
+          99,
+          116
+        ],
+        [
+          604,
+          354,
+          217,
+          124
+        ],
+        [
+          259,
+          496,
+          121,
+          115
+        ],
+        [
+          615,
+          479,
+          212,
+          99
+        ]
+      ]
+    }
+  },
+  {
+    "id": "lambs",
+    "objectID": 322463,
+    "pid": "P108702",
+    "accession": "11.217.19",
+    "title": {
+      "tr": "Kuzu makbuzu",
+      "en": "Receipt for lambs"
+    },
+    "photo": "https://images.metmuseum.org/CRDImages/an/original/ME11_217_19.jpg",
+    "width": 800,
+    "height": 722,
+    "view": "141 63 503 238",
+    "year": 2041,
+    "lines": 1,
+    "textNo": 18,
+    "reading": "12 sila₄",
+    "meaning": {
+      "tr": "On iki kuzu. Soldaki onluk kama ile iki birimi topla. Bir sonraki satırda ayın 16. günü belirtiliyor.",
+      "en": "Twelve lambs. Add the ten at the left to the two units. The following line gives the 16th day of the month."
+    },
+    "note": {
+      "tr": "Drehem (Puzriš-Dagan), III. Ur dönemi. Ön yüzün ilk satırı. Çivi yazısında bir sayı birden çok işaretten oluşabilir.",
+      "en": "Drehem (Puzriš-Dagan), Ur III. First line on the front. A single number can span several cuneiform signs."
+    },
+    "attribution": "The Metropolitan Museum of Art, New York · Purchase, by exchange, 1911 · 11.217.19 · Public Domain (CC0)",
+    "source": "https://cdli.earth/artifacts/108702",
+    "words": [
+      {
+        "box": [
+          192,
+          124,
+          77,
+          91
+        ],
+        "glyph": "𒌋",
+        "latin": "1(u)",
+        "tr": "On",
+        "en": "Ten",
+        "explain": {
+          "tr": "Sol üstteki köşeli iz bir onluğu gösterir. Yanındaki dik kamalar birimleri verir.",
+          "en": "The angle at top left stands for one ten. The upright wedges beside it give the units."
+        }
+      },
+      {
+        "box": [
+          270,
+          124,
+          111,
+          106
+        ],
+        "glyph": "𒈫",
+        "latin": "2(diš)",
+        "tr": "İki birim",
+        "en": "Two units",
+        "explain": {
+          "tr": "İki dik kamayı soldaki onluğa ekle. Sayı 12 olur.",
+          "en": "Add the two upright wedges to the ten on the left to make 12."
+        }
+      },
+      {
+        "box": [
+          424,
+          124,
+          154,
+          84
+        ],
+        "glyph": "𒃢",
+        "latin": "sila₄",
+        "tr": "Kuzu",
+        "en": "Lamb",
+        "explain": {
+          "tr": "Kutunun içindeki ince çizgilere bak. Çerçeve ve iç çizgiler birlikte tek bir işaret oluşturur.",
+          "en": "Look for the fine strokes inside the box. The outline and the marks inside form a single sign."
+        }
+      }
+    ],
+    "names": {
+      "𒌋": "CUNEIFORM SIGN U",
+      "𒈫": "CUNEIFORM SIGN MIN",
+      "𒃢": "CUNEIFORM SIGN GA2 TIMES PA"
+    },
+    "edition": "https://cdn.sanity.io/files/cctd4ker/production/e8dd1c5c2856349be1ff7231b455a37c9202f55d.pdf#page=81",
+    "catalog": "https://www.metmuseum.org/art/collection/search/322463",
+    "drawing": {
+      "photo": "https://images.metmuseum.org/CRDImages/an/original/DP-211-025.jpg",
+      "width": 2226,
+      "height": 957,
+      "view": "205 134 604 280",
+      "boxes": [
+        [
+          264,
+          229,
+          95,
+          118
+        ],
+        [
+          360,
+          233,
+          138,
+          141
+        ],
+        [
+          558,
+          226,
+          191,
+          116
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mixed",
+    "objectID": 322462,
+    "pid": "P108704",
+    "accession": "11.217.18",
+    "title": {
+      "tr": "Öküz ve kuzu makbuzu",
+      "en": "Receipt for an ox and lambs"
+    },
+    "photo": "https://images.metmuseum.org/CRDImages/an/original/DP-211-027.jpg",
+    "width": 2337,
+    "height": 1017,
+    "view": "274 100 653 310",
+    "year": 2041,
+    "lines": 1,
+    "textNo": 20,
+    "reading": "1 gu₄　3 sila₄",
+    "meaning": {
+      "tr": "Bir öküz ve üç kuzu. Bu kez iki sayı da aynı satırda. İkinci sayıdan sonra başka bir hayvan adı geliyor.",
+      "en": "One ox and three lambs. Both quantities are on one line here. The second number introduces a different animal."
+    },
+    "note": {
+      "tr": "Drehem (Puzriš-Dagan), III. Ur dönemi. Müze çiziminde solda ön yüz yer alır. İlk satırdaki sila₄, kuzu anlamındadır. Sol kenardaki özette daha genel bir sözcük olan udu, yani koyun, kullanılır.",
+      "en": "Drehem (Puzriš-Dagan), Ur III. The museum drawing shows the front at left. Its first line says sila₄, lamb. The summary on the left edge uses the broader term udu, sheep."
+    },
+    "attribution": "The Metropolitan Museum of Art, New York · Purchase, by exchange, 1911 · 11.217.18 · Public Domain (CC0)",
+    "source": "https://cdli.earth/artifacts/108704",
+    "words": [
+      {
+        "box": [
+          344,
+          252,
+          101,
+          94
+        ],
+        "glyph": "𒁹",
+        "latin": "1(diš)",
+        "tr": "Bir",
+        "en": "One",
+        "explain": {
+          "tr": "Soldaki dik kamayı bul. Üst çizginin sağa uzandığına dikkat et.",
+          "en": "Find the upright wedge at left. Notice the top stroke extending to the right."
+        }
+      },
+      {
+        "box": [
+          447,
+          248,
+          141,
+          107
+        ],
+        "glyph": "𒄞",
+        "latin": "gu₄",
+        "tr": "Öküz",
+        "en": "Ox",
+        "explain": {
+          "tr": "İlk dik kamadan sonra gelen işaret, sığır kaydında da gördüğün gu₄.",
+          "en": "The sign after the first wedge is gu₄, the same sign you saw in the cattle account."
+        }
+      },
+      {
+        "box": [
+          589,
+          253,
+          111,
+          95
+        ],
+        "glyph": "𒐈",
+        "latin": "3(diš)",
+        "tr": "Üç",
+        "en": "Three",
+        "explain": {
+          "tr": "Satırın ortasındaki üç dik kama yeni bir miktar bildiriyor.",
+          "en": "Three upright wedges in the middle of the line introduce a new quantity."
+        }
+      },
+      {
+        "box": [
+          701,
+          225,
+          167,
+          119
+        ],
+        "glyph": "𒃢",
+        "latin": "sila₄",
+        "tr": "Kuzu",
+        "en": "Lamb",
+        "explain": {
+          "tr": "Satırın sonunda çerçevenin içindeki çizgileri bul. Kuzu makbuzundaki işareti yeniden okuyorsun.",
+          "en": "Look for strokes inside the box at the end of the line. This sign also occurs on the receipt for lambs."
+        }
+      }
+    ],
+    "names": {
+      "𒁹": "CUNEIFORM SIGN DISH",
+      "𒄞": "CUNEIFORM SIGN GUD",
+      "𒐈": "CUNEIFORM NUMERIC SIGN THREE DISH",
+      "𒃢": "CUNEIFORM SIGN GA2 TIMES PA"
+    },
+    "edition": "https://cdn.sanity.io/files/cctd4ker/production/e8dd1c5c2856349be1ff7231b455a37c9202f55d.pdf#page=82",
+    "catalog": "https://www.metmuseum.org/art/collection/search/322462"
+  }
+]
