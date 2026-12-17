@@ -21,6 +21,16 @@ The Met records identify the museum’s open-access images. The [Met’s CC0 pol
 
 ## Kül Tigin east face, line 1
 
+### Reading practice
+
+[Passage records](../content/passages.json) use the first sentence of D1, also called E1. The reference reading follows [Talat Tekin, 1998, pp. 38–39](https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=21), with ŋ for the nasal. The normalized Old Turkic sign sequence follows [Türk Bitig, KT-D-1](https://www.turkbitig.com/kultigin.html). That resource also supplies the comparison readings *kılındukda* and *ikin* where the reference here has *kılıntukda* and *ekin*. A keyboard form like *tengri* belongs to the input interface.
+
+Each space-delimited unit in the data describes the reading of one written sign in this word. Parentheses mark a supplied vowel. A single sign can correspond to a sequence such as *nt* or *uk*. Spacing on the summary screen separates teaching units and does not reconstruct punctuation on the stone.
+
+The sign boundaries are provisional hand estimates from the cropped plates. Percentages increase from the left edge of each word box, while logical sign positions count from the right. XVIII has boundaries for the twelve words. XVII has them only for *teŋri*. The locations of *üze*, *kişi* and *oğlı* on XVII are especially uncertain. The exercise awards no independent reading credit. Independent editorial review is pending.
+
+### Plate coordinates
+
 [Penn Libraries · Radloff, 1892](https://digitalcollections.library.upenn.edu/items/8052f996-9a4a-43e2-8c23-129e05ba43bb). Provided by the University of Pennsylvania Libraries. Printed row 40 corresponds to KT E1 (Turkish D1). Plate XVIII enhances the impression. Both views represent the same monument. The draft alignment follows [Talat Tekin · Orhon Yazıtları, 1998, s. 38–39](https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=21) for the reading and [Türk Bitig · D1](https://www.turkbitig.com/kultigin.html) for normalized runes. Placement on XVII is especially uncertain for *üze*, *kişi* and *oğlı*.
 
 The [alignment file](KT-E1-alignment.json) gives the IIIF source URLs, SHA-256 hashes and 12 word boxes in original pixels. Coordinates start at the upper left. Apply the crop before rotating.

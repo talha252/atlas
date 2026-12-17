@@ -1,4 +1,5 @@
 import archive from '../content/facsimiles.json' with { type: 'json' }
+import passages from '../content/passages.json' with { type: 'json' }
 import { normalize } from './search.ts'
 
 export const { objects, edition } = archive
@@ -173,19 +174,15 @@ export function fitArea(view: Frame, base: Frame, boxes: number[][], maxZoom = 1
   })
 }
 
-// Edges of i, r², ŋ, t² from the left edge of each word image.
-// Sign indices follow reading order from the right. The boxes indicate approximate ink areas.
-const skyEdges: Record<string, number[]> = {
-  'irk-sm': [0, 0.22, 0.52, 0.74, 1],
-  orkhon: [0, 0.19, 0.6, 0.8, 1],
-  'orkhon-ink': [0, 0.21, 0.56, 0.785, 1],
-}
+// Percentages run from the left edge of each word. Indices follow logical reading order.
+const ink: Record<string, Record<string, number[]>> = passages.signEdges
 export function signBounds(image: string, r: Region, index: number) {
-  const edges = skyEdges[image]
-  if (r.id !== 'sky' || !edges || index < 0 || index > 3) return
+  const edges = ink[image]?.[r.id]
+  if (!edges || !Number.isInteger(index) || index < 0 || index >= edges.length - 1) return
+  const i = edges.length - 2 - index
   return {
-    left: edges[3 - index] * 100 + '%',
-    width: (edges[4 - index] - edges[3 - index]) * 100 + '%',
+    left: edges[i] + '%',
+    width: edges[i + 1] - edges[i] + '%',
   }
 }
 export function firstView(

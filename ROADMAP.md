@@ -2,7 +2,7 @@
 
 The current source edition is v0.3.0. Prioritize reading historical documents. Use one active developer and one release at a time. Choose a small change that can be tested in 30–90 minutes. Run a focused check, then `npm run check`. Continue immediately after success. Fix failures before integrating the change.
 
-The first sign preview is in the source tree. It supports copying a sign, reloading the same plate and comparing the sign in another document. Run the browser check in the README. The next test is the same task on a physical Android device. Keep image recognition and unassisted reading separate when evaluating progress.
+The source preview now covers the Kül Tigin opening sentence. Run the browser check in the README to exercise all twelve words, both hint levels, recovery and targeted review. Before certifying a release, verify selections and typing on physical Android, independently check the provisional readings and frames, and try a second reviewed passage. Notebook recovery and access control still have their own release checks.
 
 | Version | Target development day | Evidence needed |
 | --- | --- | --- |
