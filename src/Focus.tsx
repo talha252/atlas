@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { ScanSearch, Scan, ChevronDown, Check, Copy, BookOpen, RotateCcw } from 'lucide-react'
+import { ScanSearch, Scan, ChevronDown, Check, BookOpen, RotateCcw } from 'lucide-react'
 import { type Lang, tr } from './data'
 import { media } from './media'
-import { useScriptFont } from './SignReader'
+import { stripUrl } from './inscription'
+import { CopySign, useScriptFont } from './SignReader'
 import { remember } from './readingPlace'
 import { defaultLine } from './linePractice'
 import {
@@ -196,38 +197,6 @@ function Match({
   )
 }
 
-function CopySign({ glyph, lang }: { glyph: string; lang: Lang }) {
-  const [state, setState] = useState<'ready' | 'copied' | 'manual'>('ready')
-  const t = tr(lang)
-  const label = state === 'copied' ? t('Kopyalandı', 'Copied') : t('İşareti kopyala', 'Copy sign')
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(glyph)
-      setState('copied')
-    } catch {
-      setState('manual')
-    }
-  }
-  return state === 'manual' ? (
-    <label className="detail-manual">
-      {t('Seç ve kopyala', 'Select and copy')}
-      <input
-        autoFocus
-        readOnly
-        dir="rtl"
-        lang="otk"
-        value={glyph}
-        onFocus={(e) => e.currentTarget.select()}
-        onClick={(e) => e.currentTarget.select()}
-      />
-    </label>
-  ) : (
-    <button className="detail-copy" aria-label={label} title={label} onClick={copy}>
-      {state === 'copied' ? <Check size={19} /> : <Copy size={19} />}
-    </button>
-  )
-}
-
 export default function Focus({ initial, lang }: { initial: Cursor; lang: Lang }) {
   const t = tr(lang)
   const [cursor, set] = useState(initial)
@@ -355,6 +324,12 @@ export default function Focus({ initial, lang }: { initial: Cursor; lang: Lang }
           </section>
         )}
       </div>
+      {!paperWord && (
+        <a className="detail-line" href={stripUrl(defaultLine, r, 0, index)}>
+          <BookOpen size={18} />
+          {t('Satırın tamamını oku', 'Read the whole line')}
+        </a>
+      )}
       <details className="folio-source" key={word.base}>
         <summary>{t('Okuma notu ve kaynaklar', 'Reading note and sources')}</summary>
         <p>{r.explain[lang]}</p>
@@ -387,12 +362,6 @@ export default function Focus({ initial, lang }: { initial: Cursor; lang: Lang }
           </a>
         </div>
       </details>
-      {!paperWord && (
-        <a className="detail-line" href="#/practice/orkhon">
-          <BookOpen size={18} />
-          {t('Cümleyi oku', 'Read the sentence')}
-        </a>
-      )}
     </article>
   )
 }

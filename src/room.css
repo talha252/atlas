@@ -1044,3 +1044,24 @@
     gap: 14px;
   }
 }
+
+.study-lines {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin-bottom: 10px;
+}
+.study-lines h2 {
+  margin: 0;
+}
+.study-lines a,
+.passage-tabs a.passage-read {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 550;
+}

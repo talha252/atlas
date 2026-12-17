@@ -49,6 +49,7 @@ import { inspectSigns } from './signReading'
 import { preference, readingPlace, remember, resumeUrl } from './readingPlace'
 import { PassageTabs, PracticeLink } from './Practice'
 import { lines } from './linePractice'
+import { stripUrl } from './inscription'
 import './facsimile.css'
 const small = (o: Artifact) => media('/' + collectionId(o) + '-sm.webp')
 function readLocation() {
@@ -496,7 +497,9 @@ function Desk({
           )}
         </div>
       </div>
-      {!testing && line && <PassageTabs line={line} lang={lang} reader />}
+      {!testing && line && (
+        <PassageTabs line={line} lang={lang} reader strip={stripUrl(line, r, layer, sign)} />
+      )}
       {!testing && (line || o.id === 'irk') && <PracticeLink line={line} lang={lang} />}
       <div className="ms-layout">
         <div className="ms-stage" ref={stage}>

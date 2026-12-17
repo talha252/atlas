@@ -4,6 +4,17 @@ A Turkish-first atlas of historical writing. Switch to English with **EN**. The 
 
 **v0.4.0-rc.1** is the current candidate. Open **Defter → Cihaz kontrolü / Notebook → Device check** at `#/check` to compare a pasted sign and a vocalized Arabic word. Each title opens the full viewer in a new tab. The check compares exact text locally and discards it. Results disappear on reload. See the [two checks required for acceptance](STATUS.md).
 
+## Follow the inscription
+
+Choose **Alıştırma → Yazıtı oku / Practice → Read the inscription**. The full transcription and translation appear with the plate. Tap a word in either place to bring it into view. Scroll the image horizontally to inspect its neighbours. In a selected word, tap a framed sign or the corresponding character below for its reading, value and Unicode name. The frame control hides the guides.
+
+- `#/line/orkhon/above` opens the twelve-word sentence on D1. Switch between XVIII and XVII while keeping the selected sign.
+- `#/line/orkhon-e3/wise` opens D3. The two occurrences of *kağan* have separate frames. **Aynı sözcük / Same word** also links to D5. The supplied *g* in *bil⟨g⟩e* has no sign position.
+- `#/line/orkhon-e4/kergek` opens D4. Its final ellipsis marks where the excerpt ends. Compare *bolmış* with the occurrence on D5.
+- `#/line/orkhon-e5/sons` opens D5. Use the reading note to compare *oğlıtı* with *oğlı* on D1.
+
+The four passages use the existing [plate alignments](research/CORPUS.md). D1 on XVII has individual targets only for *teŋri*. Whole-word frames on XVIII stay at word level where the edition lacks sign coordinates. The home screen resumes the plate, word and sign. Practice attempts stay separate.
+
 ## Reading with images
 
 Choose a period on the home screen or open **Koleksiyon / Collection** for all 32 readings, earliest first. The timeline combines 20 illustrated entries, a blackletter heading and 11 featured editions. Dates follow each object's label or source edition. The two Birmingham entries carry the date range of the parchment. The 1496 heading is shown through an 1880 facsimile.

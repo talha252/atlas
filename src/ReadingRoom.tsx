@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { tr, type Lang } from './data'
 import { media } from './media'
+import { resumeStrip, stripPlace } from './inscription'
 import { readCursor } from './focusWords'
 import { collectionId, findObject } from './facsimiles'
 import { resumeUrl, preference, remember } from './readingPlace'
@@ -118,6 +119,8 @@ function lastReading(all: Work[], last: string, saved: string) {
   const focus = readCursor(last)
   if (focus) return { ...find(focus.word.o.id)!, href: focus.href }
   const stone = find('orkhon')!
+  const strip = stripPlace(last)
+  if (strip) return { ...stone, href: strip.href, title: strip.line.title }
   if (line) return { ...stone, href: lineUrl(line), title: line.title }
   if (last === '#/course' || last === '#/independent')
     return {
@@ -397,7 +400,13 @@ export function Study({ lang }: Props) {
           </span>
         </a>
       </div>
-      <h2>{t('Orhun’dan satırlar', 'Lines from Orkhon')}</h2>
+      <div className="study-lines">
+        <h2>{t('Orhun’dan satırlar', 'Lines from Orkhon')}</h2>
+        <a href={resumeStrip()}>
+          <BookOpen size={18} />
+          {t('Yazıtı oku', 'Read the inscription')}
+        </a>
+      </div>
       {lines.map((line) => (
         <PracticeLink key={line.id} line={line} lang={lang} />
       ))}

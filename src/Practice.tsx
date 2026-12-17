@@ -16,6 +16,7 @@ import {
 import { tr, type Lang } from './data'
 import { media } from './media'
 import { collectionId, readingUrl, signBounds } from './facsimiles'
+import { stripUrl, transcription } from './inscription'
 import { resumeUrl } from './readingPlace'
 import {
   advance,
@@ -45,7 +46,12 @@ function loadProgress(line: Line) {
   }
 }
 
-export function PassageTabs({ lang, line, reader = false }: Props & { reader?: boolean }) {
+export function PassageTabs({
+  lang,
+  line,
+  reader = false,
+  strip,
+}: Props & { reader?: boolean; strip: string }) {
   const choices = lines.filter((l) => collectionId(l.o) === collectionId(line.o))
   if (choices.length < 2) return null
   const t = tr(lang)
@@ -60,6 +66,10 @@ export function PassageTabs({ lang, line, reader = false }: Props & { reader?: b
           {l.o.unit[lang]}
         </a>
       ))}
+      <a className="passage-read" href={strip}>
+        <BookOpen size={17} />
+        {t('Satırı oku', 'Read line')}
+      </a>
     </div>
   )
 }
@@ -351,14 +361,9 @@ function Summary({
       {visible && (
         <>
           <h2>
-            {line.words
-              .map(
-                (w, i) =>
-                  (w.editorial ?? w.r.latin) +
-                  (line.stops?.includes(i + 1) ? '.' : line.breaks.includes(i + 1) ? ',' : ''),
-              )
+            {transcription(line)
+              .map(({ text, mark }) => text + mark)
               .join(' ')}
-            {line.trailing ?? '.'}
           </h2>
           <p>{line.translation[lang]}</p>
           {line.guidance && <p className="line-guidance">{line.guidance[lang]}</p>}
@@ -485,7 +490,7 @@ export default function Practice({ line, lang }: Props) {
           {t('Eseri aç', 'Open reader')}
         </a>
       </div>
-      <PassageTabs line={line} lang={lang} />
+      <PassageTabs line={line} lang={lang} strip={stripUrl(line, inspect.r, plate, sign)} />
       {!saved && (
         <p role="alert">
           {t('İlerleme bu tarayıcıda kaydedilemiyor.', 'This browser cannot save your progress.')}

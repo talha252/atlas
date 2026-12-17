@@ -43,6 +43,8 @@ import Independent from './Independent'
 import { lines, defaultLine } from './linePractice'
 import { findRegions, urlOf, findObject } from './facsimiles'
 import { readCursor } from './focusWords'
+import { stripPlace } from './inscription'
+const Inscription = lazy(() => import('./Inscription'))
 const Focus = lazy(() => import('./Focus'))
 const Explore = lazy(() => import('./Explore'))
 const Words = lazy(() => import('./Words'))
@@ -92,6 +94,7 @@ function App() {
   const evidence = useScope()
   const [last, setLast] = useState(memory('last'))
   const isDesk = ['home', 'item', 'test'].includes(page)
+  const strip = page === 'line' ? stripPlace(hash) : undefined
   const cursor = page === 'focus' ? readCursor(hash) : undefined
   const leaf = page === 'leaf' ? leafById(id) : undefined
   const activeNav =
@@ -143,7 +146,7 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = lang
     persist('lang', lang)
-    if (page === 'focus' && cursor) return
+    if (strip || cursor) return
     if (page === 'check') {
       document.title = t('Cihaz kontrolü', 'Device check') + ' · Yazı Atlası'
       return
@@ -256,6 +259,18 @@ function App() {
         )}
         {page === 'start' ? (
           <Start lang={lang} last={memory('lastView')} saved={memory('facsimile')} />
+        ) : strip ? (
+          <Suspense fallback={<p>…</p>}>
+            <Inscription
+              key={strip.line.id}
+              place={strip}
+              lang={lang}
+              onSelect={(url) => {
+                history.replaceState(history.state, '', url)
+                setHash(url)
+              }}
+            />
+          </Suspense>
         ) : cursor ? (
           <Suspense fallback={<p>…</p>}>
             <Focus key={hash} initial={cursor} lang={lang} />
@@ -264,7 +279,7 @@ function App() {
           <LeafReader key={hash} lang={lang} d={leaf} position={focus} />
         ) : page === 'collection' ? (
           <Collection key={hash} lang={lang} filter={id} period={focus} term={position[0]} />
-        ) : page === 'leaf' || page === 'focus' ? (
+        ) : page === 'leaf' || page === 'focus' || page === 'line' ? (
           <Collection key={hash} lang={lang} filter="all" />
         ) : page === 'read' && !id ? (
           <Study lang={lang} />
