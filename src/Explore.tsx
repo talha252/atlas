@@ -1,18 +1,12 @@
 import { useState, useEffect, lazy, Suspense } from 'react'
-import {
-  ChevronLeft,
-  ChevronRight,
-  ExternalLink,
-  ScanSearch,
-  ZoomIn,
-  ZoomOut,
-} from 'lucide-react'
+import { ChevronLeft, ChevronRight, ExternalLink, ScanSearch, ZoomIn, ZoomOut } from 'lucide-react'
 import { tr, type Lang } from './data'
 import { media } from './media'
+import { decodeTerm } from './library'
 import { preference, remember } from './readingPlace'
 import { alternatives, safeIndex, targets } from './discovery'
 import { compareLatin } from './linePractice'
-import inventory from '../content/public-files.json'
+import { inventory } from './leafPhotos'
 
 const Archive = lazy(() => import('./Archive'))
 const Books = lazy(() => import('./Books'))
@@ -22,9 +16,11 @@ type Props = { lang: Lang }
 function Clay({ lang, focus, position }: Props & { focus: string; position?: string }) {
   const cone = clay.find((c) => c.id === focus) ?? clay[0]
   const [draw, setDraw] = useState(false)
-  useEffect(()=>{
-    try {localStorage.setItem('ya.lastView',clayUrl(cone))} catch {}
-  },[cone])
+  useEffect(() => {
+    try {
+      localStorage.setItem('ya.lastView', clayUrl(cone))
+    } catch {}
+  }, [cone])
   const isDraw = draw || cone.id === 'mixed'
   const layer = draw && cone.drawing ? cone.drawing : cone
   const file =
@@ -665,7 +661,7 @@ export default function Explore({
   const parts = [
     ['', t('Kil üzerine yazı', 'Writing on clay')],
     ['signs', t('İşareti tanı', 'Recognize signs')],
-    ['books', t('Eski kitaplar', 'Early books')],
+    ['books', t('Kitaplar', 'Books')],
     ['archive', t('Metin arşivi', 'Text archive')],
   ] as const
   const [visited, visit] = useState(section === 'archive')
@@ -679,9 +675,15 @@ export default function Explore({
   return (
     <article className="explore">
       <div className="xp-top">
-        <a className="xp-source" href={section==='signs'?'#/read':'#/collection'}>
-          {section==='signs'?t('Alıştırmalar','Practice'):t('Koleksiyon','Collection')}
+        <a className="xp-source" href={section === 'signs' ? '#/read' : '#/collection'}>
+          {section === 'signs' ? t('Alıştırmalar', 'Practice') : t('Koleksiyon', 'Collection')}
         </a>
+        {section === 'books' && !focus && (
+          <a className="xp-source" href="#/discover/books/catalogue">
+            <ScanSearch size={16} />
+            {t('Katalogda ara', 'Search catalogue')}
+          </a>
+        )}
       </div>
       <h1>{active[1]}</h1>
       {(visited || section === 'archive') && (
@@ -691,6 +693,7 @@ export default function Explore({
               lang={lang}
               visible={section === 'archive'}
               seed={section === 'archive' ? focus : ''}
+              query={section === 'archive' && focus === 'search' ? decodeTerm(position) : ''}
             />
           </Suspense>
         </div>

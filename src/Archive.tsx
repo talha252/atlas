@@ -83,10 +83,12 @@ export default function Archive({
   lang,
   visible,
   seed,
+  query,
 }: {
   lang: Lang
   visible: boolean
   seed: string
+  query: string
 }) {
   const t = tr(lang)
   const numbers = (n: number) => n.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US')
@@ -178,6 +180,12 @@ export default function Archive({
   const start = (key = group, query = q) => run({ group: key, query, part: 0, offset: 0 })
   useEffect(() => {
     if (!visible || !seed) return
+    if (seed === 'search' && query) {
+      type(query)
+      pick('all')
+      void start('all', query)
+      return
+    }
     let term: string
     try {
       term = decodeURIComponent(seed)
@@ -188,7 +196,7 @@ export default function Archive({
     type(term)
     pick('sux')
     void start('sux', term)
-  }, [seed, visible])
+  }, [seed, visible, query])
   const title = tag
     ? (groups.find((g) => g.key === tag.group)?.[lang] ?? t('Tümü', 'All'))
     : t('Seçme metinler', 'Featured texts')
@@ -211,16 +219,9 @@ export default function Archive({
           aria-label={t('Derlem', 'Collection')}
           value={group}
           onChange={(e) => {
-            stop()
-            pick(e.target.value)
-            setError(false)
-            setNext(null)
-            describe(null)
-            show(
-              e.target.value === 'all'
-                ? initial
-                : groups.find((g) => g.key === e.target.value)!.sample,
-            )
+            const key = e.target.value
+            pick(key)
+            void start(key, q)
           }}
         >
           <option value="all">{t('Tüm derlemler', 'All collections')}</option>
@@ -331,6 +332,11 @@ export default function Archive({
           <Card key={item.id} item={item} lang={lang} />
         ))}
       </div>
+      {!tag && !progress && (
+        <button type="button" className="btn ghost" onClick={() => void start()}>
+          {t('Tüm kayıtları tara', 'Browse all records')}
+        </button>
+      )}
       {next && !progress && (
         <button type="button" className="btn ghost" onClick={() => void run(next, true)}>
           {error ? t('Yeniden dene', 'Retry') : t('Daha fazla göster', 'Show more')}

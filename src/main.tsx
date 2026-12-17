@@ -34,6 +34,7 @@ import Facsimile from './Facsimile'
 import './explore.css'
 import Practice from './Practice'
 import { Start, Collection, Study } from './ReadingRoom'
+import { extraResults, searchUrl } from './library'
 import { leafById, leafResults } from './leaves'
 import LeafReader from './LeafReader'
 import Course from './Course'
@@ -257,7 +258,7 @@ function App() {
         ) : leaf ? (
           <LeafReader key={hash} lang={lang} d={leaf} position={focus} />
         ) : page === 'collection' || page === 'leaf' || page === 'focus' ? (
-          <Collection lang={lang} filter={id} />
+          <Collection key={hash} lang={lang} filter={id} period={focus} term={position[0]} />
         ) : page === 'read' && !id ? (
           <Study lang={lang} />
         ) : page === 'discover' ? (
@@ -414,6 +415,7 @@ function Find({
     input = useRef<HTMLInputElement>(null)
   const found = q.trim() ? matches(cases, q) : []
   const readings = leafResults(q)
+  const additional = extraResults(q)
   const regions = q.trim() ? findRegions(q).slice(0, 10) : []
   function chooseRegion(i: number) {
     const { o, r } = regions[i]
@@ -439,6 +441,9 @@ function Find({
               if (readings[0]) {
                 close()
                 jump(readings[0].href.slice(2))
+              } else if (additional[0]) {
+                close()
+                jump(additional[0].href.slice(2))
               } else if (regions.length) chooseRegion(0)
               else if (terms[0]) roots(terms[0].id)
               else if (found[0]) open(found[0].id)
@@ -448,11 +453,11 @@ function Find({
         />
       </label>
       <div className="find-links">
-        <a href="#/discover/books" onClick={close}>
-          {t('Eski kitaplar', 'Early books')}
+        <a href={searchUrl('books', q)} onClick={close}>
+          {q.trim() ? t('Kitaplarda ara', 'Search books') : t('Kitaplar', 'Books')}
         </a>
-        <a href="#/discover/archive" onClick={close}>
-          {t('Metin arşivi', 'Text archive')}
+        <a href={searchUrl('archive', q)} onClick={close}>
+          {q.trim() ? t('Arşivde ara', 'Search archive') : t('Metin arşivi', 'Text archive')}
         </a>
       </div>
       <div className="results">
@@ -472,6 +477,23 @@ function Find({
               <small>
                 {d.language[lang]} · {d.date[lang]}
               </small>
+            </span>
+          </button>
+        ))}
+        {additional.map((hit) => (
+          <button
+            key={hit.id}
+            onClick={() => {
+              close()
+              jump(hit.href.slice(2))
+            }}
+          >
+            <i className="root-hit">
+              <BookOpen size={21} />
+            </i>
+            <span>
+              <b>{hit.title[lang]}</b>
+              <small>{hit.date[lang]}</small>
             </span>
           </button>
         ))}
@@ -516,9 +538,19 @@ function Find({
           </button>
         ))}
       </div>
-      {q.trim() && !readings.length && !found.length && !terms.length && !regions.length && (
-        <p>{t('Koleksiyonda eşleşme yok.', 'No results in this collection.')}</p>
-      )}
+      {q.trim() &&
+        !readings.length &&
+        !additional.length &&
+        !found.length &&
+        !terms.length &&
+        !regions.length && (
+          <p>
+            {t(
+              'Okumalarda sonuç yok. Kitaplarda veya arşivde arayabilirsin.',
+              'No matching readings. Try the books or text archive.',
+            )}
+          </p>
+        )}
     </Modal>
   )
 }

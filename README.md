@@ -4,7 +4,13 @@ A Turkish-first atlas of historical writing. Switch to English with **EN**. The 
 
 ## Reading with images
 
-Choose **Koleksiyon / Collection** to browse 20 entries by medium, open the map or word network, or find the books, archive and text studies. **Alıştırma / Practice** groups the Old Turkic course, independent reading, sign exercises and four passages. **Defter / Notebook** keeps its original 68 selections and backup format.
+Choose a period on the home screen or open **Koleksiyon / Collection** for all 32 readings, earliest first. The timeline combines 20 illustrated entries, a blackletter heading and 11 featured editions. Dates follow each object's label or source edition. The two Birmingham entries carry the date range of the parchment. The 1496 heading is shown through an 1880 facsimile.
+
+Use the medium filter and search together. For example, open `#/collection/all/ancient` for early clay and stone, `#/collection/ms/first` for manuscripts from the first millennium CE, or `#/collection/book/early/Newton` for the 1687 edition of the Principia. Back returns to the selected period and query.
+
+**Kitaplar / Books** and **Metin arşivi / Text archive** are accessible from both home and collection. Their counts represent catalogue titles and individual source records available in each build. Dates in these datasets vary in scope and completeness, so they remain separately searchable. Both links carry an active query from the collection or global search. Selecting a text collection loads its first page and offers more records where available.
+
+The map, word network and text studies remain accessible from the collection. **Alıştırma / Practice** groups the Old Turkic course, independent reading, sign exercises and four passages. **Defter / Notebook** keeps its original 68 selections and backup format.
 
 Tap the image or a text button in **İncele / Study**. **Bul / Find** tests recognition without recording a grade. The five new readings add 22 targets. See [the reading records](content/leaves.json) for the photographs, reference editions, source notes and coordinates. The public build includes the text and asks before loading images from Wikimedia. It makes no image request to Wikimedia on startup.
 
@@ -22,7 +28,7 @@ Open **Koleksiyon / Collection** and select the Gudea cone, or visit `#/discover
 
 **İşareti tanı / Recognize signs** at `#/discover/signs` uses 85 approximate image positions from Kül Tigin D1, D3, D4 and D5. Identify a sign, inspect its Unicode name, then follow it into the full inscription. The reading room also includes two short passages on mourning and succession.
 
-**Eski kitaplar / Early books** at `#/discover/books` adds a 1496 heading and a catalogue with eleven featured PDF editions. See [Books and tablets](research/BOOKS.md) for sources, access and page indexing. The clay reader now covers three Drehem accounts alongside the cone. Whole-word practice and the sign comparison strip are also ungraded.
+**Kitaplar / Books** at `#/discover/books` adds a 1496 heading and a catalogue with eleven featured PDF editions. See [Books and tablets](research/BOOKS.md) for sources, access and page indexing. The clay reader now covers three Drehem accounts alongside the cone. Whole-word practice and the sign comparison strip are also ungraded.
 
 **Metin arşivi / Text archive** at `#/discover/archive` searches 101 source samples in the compact build. See [the corpus guide](research/CORPUS.md) for the six pinned inputs, how to build the 224,366-record collection and how to interpret the evidence.
 

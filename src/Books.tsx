@@ -10,6 +10,7 @@ import {
   BookOpen,
 } from 'lucide-react'
 import { type Lang, tr } from './data'
+import { decodeTerm } from './library'
 import { preference, remember } from './readingPlace'
 import { readCompressed } from './discovery'
 import {
@@ -26,7 +27,7 @@ import {
   type Volume,
 } from './books'
 import books from '../content/books.json' with { type: 'json' }
-import inventory from '../content/public-files.json'
+import { inventory } from './leafPhotos'
 import './books.css'
 
 const present = (path: string) => Object.hasOwn(inventory, 'press/' + path)
@@ -493,12 +494,20 @@ function VolumeReader({ lang, vol, position }: { lang: Lang; vol: Volume; positi
   )
 }
 
-function Catalogue({ lang }: { lang: Lang }) {
+function Catalogue({
+  lang,
+  initial = '',
+  expanded = false,
+}: {
+  lang: Lang
+  initial?: string
+  expanded?: boolean
+}) {
   const t = tr(lang)
-  const [mode, pick] = useState('featured')
+  const [mode, pick] = useState(expanded ? 'all' : 'featured')
   const [all, set] = useState<Book[]>([])
-  const [query, type] = useState('')
-  const [applied, search] = useState('')
+  const [query, type] = useState(initial)
+  const [applied, search] = useState(initial)
   const [language, select] = useState('')
   const [count, more] = useState(12)
   const [error, fail] = useState(false)
@@ -691,6 +700,8 @@ export default function Books({
   const t = tr(lang)
   const selected = featured.find((f) => String(f.id) === focus)
   const headingOpen = focus === '57943'
+  const requested = focus === 'search' ? decodeTerm(position) : ''
+  const expanded = focus === 'catalogue' || !!requested
   const [previous, last] = preference(lastKey).split('/')
   const resume = featured.find((b) => String(b.id) === previous)
   const [seen, visit] = useState(!selected && !headingOpen)
@@ -705,77 +716,92 @@ export default function Books({
       )}
       {seen && (
         <div hidden={!!selected || headingOpen}>
-          <div className="press-lead">
-            <div>
-              <div className="archive-label">WESTMINSTER　·　1496</div>
-              <h2>{t('Bir satır gotik yazı', 'One line of blackletter')}</h2>
-              <p>
-                {t(
-                  'Bir balıkçılık kitabının ilk satırını çöz. Harfleri büyüt, eski yazımı oku ve bugünkü İngilizceyle karşılaştır.',
-                  'Decipher the opening line of an angling book. Enlarge each word and compare it with modern English.',
-                )}
-              </p>
-              <a className="btn primary" href={volumeUrl(57943)}>
-                <BookOpen size={18} />
-                {t('Başlığı oku', 'Read the heading')}
-              </a>
-            </div>
-            {present('angler.png') && <img src="/press/angler.png" alt="" />}
-          </div>
-          <div className="xp-caption">
-            <span>
-              {featured.length} PDF ·{' '}
-              {num(
-                featured.reduce((s, b) => s + b.pages, 0),
-                lang,
-              )}{' '}
-              {t('sayfa', 'pages')}
-            </span>
-            <a
-              className="xp-source"
-              href="#press-catalogue"
-              onClick={(e) => {
-                e.preventDefault()
-                document.querySelector('.press-archive')?.scrollIntoView({ block: 'start' })
-              }}
-            >
-              <Library size={16} />
-              {t('Katalogda ara', 'Search catalogue')}
-            </a>
-          </div>
-          {resume && full && (
-            <a
-              className="xp-source press-resume"
-              href={volumeUrl(resume.id, pageNumber(last, resume))}
-            >
-              {t('Devam et', 'Resume')} · {volumeTitle(resume.id)} · {pageNumber(last, resume)}
+          {expanded && (
+            <a className="xp-source" href={shelfPath}>
+              <BookOpen size={16} />
+              {t('Seçkiye dön', 'Back to featured books')}
             </a>
           )}
-          <small>
-            {t(
-              'Yıllar kaynak baskılara aittir. PDF’ler dijital dizgidir. Çizim ve tıpkıbasım ayrıca belirtilir.',
-              'Dates identify source editions. The PDFs are digital typesettings. Hand copies and facsimiles are labelled separately.',
-            )}
-          </small>
-          <div className="print-grid">
-            {featured.map((b) => (
-              <a className="print-card" key={b.id} href={volumeUrl(b.id)}>
-                {preview(b.id) ? (
-                  <img loading="lazy" src={'/press/' + b.id + '.png'} alt="" />
-                ) : (
-                  <FileText size={26} />
-                )}
+          {!expanded && (
+            <>
+              <div className="press-lead">
                 <div>
-                  <small>
-                    {b.year}　·　{b.pages} {t('sayfa', 'pages')}
-                  </small>
-                  <h3>{b.id === 28282 ? 'Egyptian Literature' : volumeTitle(b.id)}</h3>
-                  <p>{b[lang]}</p>
+                  <div className="archive-label">WESTMINSTER　·　1496</div>
+                  <h2>{t('Bir satır gotik yazı', 'One line of blackletter')}</h2>
+                  <p>
+                    {t(
+                      'Bir balıkçılık kitabının ilk satırını çöz. Harfleri büyüt, eski yazımı oku ve bugünkü İngilizceyle karşılaştır.',
+                      'Decipher the opening line of an angling book. Enlarge each word and compare it with modern English.',
+                    )}
+                  </p>
+                  <a className="btn primary" href={volumeUrl(57943)}>
+                    <BookOpen size={18} />
+                    {t('Başlığı oku', 'Read the heading')}
+                  </a>
                 </div>
-              </a>
-            ))}
-          </div>
-          <Catalogue lang={lang} />
+                {present('angler.png') && <img src="/press/angler.png" alt="" />}
+              </div>
+              <div className="xp-caption">
+                <span>
+                  {featured.length} PDF ·{' '}
+                  {num(
+                    featured.reduce((s, b) => s + b.pages, 0),
+                    lang,
+                  )}{' '}
+                  {t('sayfa', 'pages')}
+                </span>
+                <a
+                  className="xp-source"
+                  href="#press-catalogue"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    document.querySelector('.press-archive')?.scrollIntoView({ block: 'start' })
+                  }}
+                >
+                  <Library size={16} />
+                  {t('Katalogda ara', 'Search catalogue')}
+                </a>
+              </div>
+              {resume && full && (
+                <a
+                  className="xp-source press-resume"
+                  href={volumeUrl(resume.id, pageNumber(last, resume))}
+                >
+                  {t('Devam et', 'Resume')} · {volumeTitle(resume.id)} · {pageNumber(last, resume)}
+                </a>
+              )}
+              <small>
+                {t(
+                  'Yıllar kaynak baskılara aittir. PDF’ler dijital dizgidir. Çizim ve tıpkıbasım ayrıca belirtilir.',
+                  'Dates identify source editions. The PDFs are digital typesettings. Hand copies and facsimiles are labelled separately.',
+                )}
+              </small>
+              <div className="print-grid">
+                {featured.map((b) => (
+                  <a className="print-card" key={b.id} href={volumeUrl(b.id)}>
+                    {preview(b.id) ? (
+                      <img loading="lazy" src={'/press/' + b.id + '.png'} alt="" />
+                    ) : (
+                      <FileText size={26} />
+                    )}
+                    <div>
+                      <small>
+                        {b.year}　·　{b.pages} {t('sayfa', 'pages')}
+                      </small>
+                      <h3>{b.id === 28282 ? 'Egyptian Literature' : volumeTitle(b.id)}</h3>
+                      <p>{b[lang]}</p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </>
+          )}
+          <Catalogue
+            key={expanded ? 'query-' + requested : 'featured'}
+            lang={lang}
+            initial={requested}
+            expanded={expanded}
+          />
         </div>
       )}
     </>
