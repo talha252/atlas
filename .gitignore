@@ -1,0 +1,23 @@
+dist/
+node_modules/
+.env*
+!.env.example
+*.local
+.DS_Store
+*.log
+**/__pycache__/
+.venv/
+.vite/
+.ipynb_checkpoints/
+coverage/
+.artifacts/
+.wrangler/
+
+# Study materials kept outside the source repository
+/public/birmingham*.webp
+/public/taha*.webp
+*.bundle
+*.zip
+*.tar.gz
+/.openai/
+*.backup.json
