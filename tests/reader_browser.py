@@ -555,6 +555,83 @@ def check_closeup_links(page, root):
     print(f"Verified {positions} selected signs and source links across {groups} groups")
 
 
+def continuous_reader(page, root):
+    # Opening the inscription must not reveal answers inside a practice session.
+    saved = "() => Object.entries(localStorage).filter(([k]) => k.startsWith('ya.line.')).sort()"
+    previous = page.evaluate(saved)
+    page.goto(root + "#/read")
+    page.locator(".study-lines a").click()
+    expect(page).to_have_url(root + "#/line/orkhon/above")
+    text = page.locator(".strip-text button")
+    photo = page.locator(".strip-target")
+    tabs = page.locator(".strip-tabs a")
+    signs = page.locator(".strip-signs button")
+    check = page.locator(".strip-translation")
+    for passage, (count, start, end) in enumerate([
+        (12, "üze", "kılınmış."), (6, "bil⟨g⟩e", "ermiş."),
+        (4, "kergek", "sığıtçı…"), (4, "oğlıtı", "erinç."),
+    ]):
+        if passage:
+            tabs.nth(passage).click()
+        expect(text).to_have_count(count)
+        expect(photo).to_have_count(count)
+        expect(text.first).to_have_text(start)
+        expect(text.last).to_have_text(end)
+        expect(check).to_be_visible()
+        expect(check).not_to_be_empty()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        for i in range(count):
+            text.nth(i).click()
+            expect(photo.nth(i)).to_have_attribute("aria-pressed", "true")
+            assert photo.nth(i).evaluate("""el => {
+                const rail = el.closest('.strip-rail').getBoundingClientRect()
+                const box = el.getBoundingClientRect()
+                return box.left >= rail.left - 1 && box.right <= rail.right + 1
+            }""")
+        if passage == 1:
+            signs.last.click()
+            expect(page.locator(".strip-selected")).to_have_count(0)
+            expect(page.locator(".strip-note").first).to_be_visible()
+            text.nth(1).click()
+            signs.nth(1).click()
+            page.locator(".strip-peers a").first.click()
+            expect(page).to_have_url(root + "#/line/orkhon-e3/ruler-2/p1/s2")
+            expect(text.nth(4)).to_have_attribute("aria-pressed", "true")
+            expect(page.locator(".strip-selected")).to_have_count(1)
+        if passage == 2:
+            expect(text.nth(1)).to_have_text("bolmış.")
+    tabs.first.click()
+    expect(text.last).to_have_attribute("aria-pressed", "true")
+    photo.nth(2).click()
+    expect(text.nth(2)).to_have_attribute("aria-pressed", "true")
+    photo.nth(2).locator("[data-position='3']").click()
+    expect(page.locator(".strip-inspect")).to_contain_text("U+10C03")
+    page.locator(".strip-plates button").last.click()
+    expect(page.locator(".strip-image image")).to_have_attribute("href", "/orkhon-ink.webp")
+    page.locator(".strip-marks").click()
+    expect(page.locator(".strip-selected")).to_have_count(0)
+    expect(check).to_be_visible()
+    page.reload()
+    expect(page.locator(".strip-selected")).to_have_count(1)
+    page.locator(".strip-links a").first.click()
+    expect(page).to_have_url(root + "#/item/orkhon/sky/p2/s4")
+    page.locator(".passage-read").click()
+    expect(page).to_have_url(root + "#/line/orkhon/sky/p2/s4")
+    expect(signs.last).to_have_attribute("aria-pressed", "true")
+    page.locator(".brand").click()
+    expect(page.locator(".room-resume")).to_have_attribute("href", "#/line/orkhon/sky/p2/s4")
+    page.locator(".room-resume").click()
+    expect(page.locator(".strip-inspect")).to_contain_text("U+10C03")
+    page.goto(root + "#/focus/orkhon/blue/3")
+    page.locator(".detail-line").click()
+    expect(page).to_have_url(root + "#/line/orkhon/blue/p1/s3")
+    expect(signs.last).to_have_attribute("aria-pressed", "true")
+    page.goto(root + "#/line/orkhon-e3/wise/p1/s5")
+    expect(page.locator(".work-shelf a")).to_have_count(32)
+    assert page.evaluate(saved) == previous
+    print("Verified four continuous passages, 26 word positions, sign and plate resume")
+
+
 def check_paste(page, root):
     page.goto(root + "#/notes")
     version = json.loads((Path(__file__).resolve().parents[1] / "package.json").read_text())["version"]
@@ -888,6 +965,7 @@ def verify(browser, root, width):
     closeups(page, root, mobile)
     browse_periods(page, root, mobile)
     check_closeup_links(page, root)
+    continuous_reader(page, root)
     check_paste(page, root)
     assert not errors, errors
     context.close()

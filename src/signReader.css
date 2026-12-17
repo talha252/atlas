@@ -159,3 +159,32 @@
 .ms-focus:has(.sign-reader) {
   container: signs / inline-size;
 }
+
+.detail-copy,
+.detail-manual {
+  margin-inline-start: auto;
+}
+.detail-copy {
+  width: 44px;
+  height: 44px;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.detail-copy:hover {
+  background: var(--panel2);
+}
+.detail-manual {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+}
+.detail-manual input {
+  width: 52px;
+  min-height: 44px;
+  font:
+    1.6rem 'Noto Sans Old Turkic',
+    sans-serif;
+  text-align: center;
+}

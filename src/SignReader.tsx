@@ -1,9 +1,41 @@
 import { useEffect, useState } from 'react'
-import { Columns2, Rows3 } from 'lucide-react'
+import { Columns2, Rows3, Check, Copy } from 'lucide-react'
 import { tr, type Lang } from './data'
 import type { InspectedSign } from './signReading'
 import { preference, remember } from './readingPlace'
 import './signReader.css'
+
+export function CopySign({ glyph, lang }: { glyph: string; lang: Lang }) {
+  const [state, setState] = useState<'ready' | 'copied' | 'manual'>('ready')
+  const t = tr(lang)
+  const label = state === 'copied' ? t('Kopyalandı', 'Copied') : t('İşareti kopyala', 'Copy sign')
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(glyph)
+      setState('copied')
+    } catch {
+      setState('manual')
+    }
+  }
+  return state === 'manual' ? (
+    <label className="detail-manual">
+      {t('Seç ve kopyala', 'Select and copy')}
+      <input
+        autoFocus
+        readOnly
+        dir="rtl"
+        lang="otk"
+        value={glyph}
+        onFocus={(e) => e.currentTarget.select()}
+        onClick={(e) => e.currentTarget.select()}
+      />
+    </label>
+  ) : (
+    <button className="detail-copy" aria-label={label} title={label} onClick={copy}>
+      {state === 'copied' ? <Check size={19} /> : <Copy size={19} />}
+    </button>
+  )
+}
 
 export function useScriptFont(sample?: string) {
   const [missing, setMissing] = useState(false)
