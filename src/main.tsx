@@ -257,8 +257,10 @@ function App() {
           </Suspense>
         ) : leaf ? (
           <LeafReader key={hash} lang={lang} d={leaf} position={focus} />
-        ) : page === 'collection' || page === 'leaf' || page === 'focus' ? (
+        ) : page === 'collection' ? (
           <Collection key={hash} lang={lang} filter={id} period={focus} term={position[0]} />
+        ) : page === 'leaf' || page === 'focus' ? (
+          <Collection key={hash} lang={lang} filter="all" />
         ) : page === 'read' && !id ? (
           <Study lang={lang} />
         ) : page === 'discover' ? (
