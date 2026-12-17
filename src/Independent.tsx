@@ -44,7 +44,12 @@ function Crop({ p, w }: { p: Sample; w?: ReadingWord }) {
   const x = w?.left ?? p.words.at(-1)!.left
   const right = w?.right ?? p.words[0].right
   return (
-    <svg viewBox={[x, p.top, right - x, p.height].join(' ')} aria-hidden="true" focusable="false">
+    <svg
+      viewBox={[x, p.top, right - x, p.height].join(' ')}
+      style={w ? { maxWidth: 'calc(var(--crop-height) * ' + (right - x) / p.height + ')' } : undefined}
+      aria-hidden="true"
+      focusable="false"
+    >
       <image href={media('/' + page.image + '.webp')} width={page.width} height={page.height} />
     </svg>
   )

@@ -42,7 +42,7 @@ export const samples = [
     ),
     focus: 3,
     question: t(
-      'Dördüncü sözcükte hangi ünlüyü okur tamamlar?',
+      'Dördüncü sözcüğü okurken hangi ünlüyü eklersin?',
       'Which vowel does the reader supply in word four?',
     ),
     choices: [

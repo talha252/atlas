@@ -187,6 +187,14 @@ def independent(page, root, mobile):
     page.get_by_role("button", name="TR" if mobile else "EN", exact=True).click()
     fields.nth(1).fill("boling")
     fields.nth(3).fill("yagi")
+    # A shorter viewport than its viewBox would expose neighboring text.
+    def cropped(svg):
+        return svg.evaluate("""el => {
+            const rect = el.getBoundingClientRect()
+            const box = el.viewBox.baseVal
+            return rect.height > 0 && Math.abs(rect.width - rect.height * box.width / box.height) < 1
+        }""")
+    assert cropped(page.locator(".solo-detail svg"))
     fields.nth(4).fill("ermis")
     page.locator(".solo-form button").click()
     page.reload()
@@ -195,6 +203,7 @@ def independent(page, root, mobile):
     page.locator(".solo-options button").nth(1).click()
     expect(page.locator(".solo-skills")).to_contain_text("4 / 5")
     expect(page.locator(".solo-report")).to_contain_text("buluŋ")
+    assert all(cropped(svg) for svg in page.locator(".solo-mini svg").all())
     expect(second).to_be_disabled()
     page.locator(".solo-review button").nth(1).click()
     expect(page.locator(".solo-signs")).to_contain_text("U+10C2D")

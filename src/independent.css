@@ -206,7 +206,7 @@
   justify-content: center;
 }
 .solo-detail svg {
-  max-height: 143px;
+  --crop-height: 143px;
 }
 .solo [lang='otk'] {
   font:
@@ -250,7 +250,9 @@
 .solo-form label.current span {
   color: var(--accent);
 }
-.solo-form input {
+.solo .solo-form input {
+  margin: 0;
+  padding: 5px 8px 5px 0;
   width: 100%;
   min-width: 0;
   border: 0;
@@ -317,7 +319,8 @@
   color: var(--aqua);
 }
 .solo-mini svg {
-  max-height: 70px;
+  --crop-height: 70px;
+  margin-inline: auto;
 }
 .solo-signs,
 .solo-reason {
@@ -370,7 +373,7 @@
     padding: 10px 16px;
   }
   .solo-detail svg {
-    max-height: 95px;
+    --crop-height: 95px;
   }
   .solo-form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -465,11 +468,6 @@
   }
   .solo-signs > div {
     grid-template-columns: 28px 43px auto;
-  }
-  .solo-zoom {
-    position: sticky;
-    top: 6px;
-    z-index: 1;
   }
   .solo-text {
     font-size: 0.95rem;
