@@ -352,7 +352,7 @@ function Desk({
   const focusSign = tab === 'reading' && !testing && showLatin ? sign : -1
   const selected = signs[focusSign]
   const aligned = !!signBounds(o.pages[layer].image, r, 0)
-  const unit = selected?.chunk
+  const unit = selected?.reading
   const worn = line?.plates[layer]?.worn.includes(r.id)
   const returnToImage = () => {
     const el = stage.current
@@ -730,7 +730,7 @@ function Desk({
                       <div className="sky-info">
                         <div className="sign-heading">
                           <b>
-                            {(selected.value || unit) && (selected.value || unit) + ' · '}
+                            {(unit || selected.value) && (unit || selected.value) + ' · '}
                             {selected.code}
                           </b>
                           <button onClick={() => copyText(selected.glyph, 'sign')}>
@@ -740,6 +740,9 @@ function Desk({
                               : t('İşareti kopyala', 'Copy sign')}
                           </button>
                         </div>
+                        {selected.value && unit && selected.value !== unit && (
+                          <small>{t('İşaret değeri', 'Sign value')} · {selected.value}</small>
+                        )}
                         <small>{selected.name}</small>
                         {aligned
                           ? selected.note

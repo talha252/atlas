@@ -1,4 +1,5 @@
 import archive from '../content/facsimiles.json' with { type: 'json' }
+import paper from '../content/irk-signs.json' with { type: 'json' }
 import passages from '../content/passages.json' with { type: 'json' }
 import extra from '../content/excerpts.json' with { type: 'json' }
 import { normalize } from './search.ts'
@@ -226,7 +227,23 @@ const excerptWords = new Map<Region, Excerpt['words'][number]>(
   excerpts.flatMap((e) => e.words.map((w) => [w, w] as const)),
 )
 export const excerptWord = (r: Region) => excerptWords.get(r)
+// Coordinates on the manuscript are measured separately. The punctuation
+// inside the two groups of tänsi is outside both neighbouring spans.
+const manuscript = findObject('irk')!
+const paperWords: Record<string,{units:string;spans?:number[][]}> = paper.words
+export function paperWord(r:Region) {
+  return manuscript.regions.includes(r) ? paperWords[r.id] : undefined
+}
 export function signBounds(image: string, r: Region, index: number) {
+  if (image===manuscript.pages[0].image) {
+    const word=paperWord(r)
+    if (!word) return
+    if (word.spans) {
+      const edge=word.spans[index]
+      if(!edge) return
+      return {left:edge[0]+'%',width:edge[1]-edge[0]+'%'}
+    }
+  }
   const extra = excerptWord(r)
   const edges = extra ? extra.edges?.[image] : ink[image]?.[r.id]
   if (!edges || !Number.isInteger(index) || index < 0 || index >= edges.length - 1) return
