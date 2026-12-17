@@ -33,6 +33,10 @@ Open `#/item/orkhon/sky/p2/s4` in the running app. The final sign of *teŋri* is
 
 **Resume a document.** Choose **Tüm eserler** or **All objects**. The **Devam et** or **Resume** label shows the last region and selected sign for each document. Returning from image practice restores the reading view. The collection filter, plate, manual pan and zoom, and hidden readings stay in this browser. They are separate from notebook backups. Opening another bookmark takes you to the requested word.
 
+**Read a column.** Open *teŋri* and choose **Dikey** or **Column**. The four rows follow reading order. The first row reads *t(e)*, where the parentheses mark a supplied vowel. Tap row four to inspect U+10C03, copy just that sign or compare it with the manuscript. Switching layouts leaves the plate and selection intact. The column is a study aid. Consult the image for the original arrangement. In *Irk Bitig* the rows give sign values from the catalogue.
+
+**Hide the reading.** Check yourself before revealing the Latin text. If the Old Turkic font fails to load, Unicode codes keep the positions selectable in the reader. Copying still uses the original character.
+
 All 22 Old Turkic selections support character inspection. Positions count written signs from the right. Plate XVIII has approximate frames for all 44 sign occurrences in the opening sentence. Plate XVII and the *Irk Bitig* preview have individual frames only for *teŋri* and *täŋri*. Other frames there mark the entire word or group.
 
 **Source edition.** Nine records include local images. The two Birmingham records use edited Arabic text with links to the originals. All 68 selections keep their original IDs, including 17 text-only selections. See [image sources](research/FACSIMILES.md) and [the public media register](research/MEDIA.md). Never commit private-study originals, personal journals or an old release archive.

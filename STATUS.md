@@ -8,7 +8,7 @@ Keep one active change. Fix a failed check on main first. Work through the ready
 
 ## Ready queue for v0.4
 
-1. **Read a word in either layout.** Show vertical sign order with a usable fallback when the script font fails. Preserve logical offsets, the plate and hidden readings.
+1. **Reader verification.** Check the column and row layouts with and without the Old Turkic font. Verify the 22 selections and the distinction between a manuscript sign value and a supplied vowel in the inscription.
 2. **P02 · check the reader.** Walk 12 words on both plates in both directions. Test the last sign of *teŋri* and vocalized Arabic on a physical Android device. Browser emulation covers layout only.
 3. **Second passage.** Independently review a trial passage, load it using data only and record the bundle diff. Keep the exercises ungraded.
 
@@ -28,7 +28,7 @@ Changing the application version and root lock metadata to 0.3.1 left all 81 pub
 | T17 / P07 | Passed on build 7 | An isolated Chrome profile loaded the private application bundles. Importing twice added no duplicates. Both conflicting notes survived. An incompatible file was rejected. After an aborted write the journal survived reload and the downloaded rollback matched the original JSON. Both builds 6 and 7 reopened the notes. No live journal changes. [Two-tab and recovery checks](https://github.com/talha252/atlas/actions/runs/50033582458). |
 | T16 / P06 | Passed on build 7 | One owner. HTTP 401 for all 95 signed-out requests covering 86 output files, the root, release manifest and seven content paths. Public ZIP, 164 local Git blobs and portable HTML had no matching excluded image fingerprints. The public register accounts for 26 images and 11 notices. |
 | Reader recovery | Passed in Chrome | [Main checks](https://github.com/talha252/atlas/actions/runs/50033582458) at 360 and 1366 px. Sign, plate, manual zoom, filters and quiz isolation passed. Returning from *Irk Bitig* to sign 4 of *teŋri* in the private build restored the second plate at 912% zoom across reload. |
-| T33 / P02 | Active | [Reader](https://github.com/talha252/atlas/pull/1) covers the Kül Tigin opening sentence. A physical Android check and editorial verification remain. |
+| T33 / P02 | Active | [Reader](https://github.com/talha252/atlas/pull/1) covers the Kül Tigin opening sentence. The column preview uses the same logical offsets and image frames. The Chrome check traverses all twelve words in both directions on two plates and blocks both font formats in an isolated profile. A physical Android check and editorial verification remain. |
 | T34 | Preview | [Nine exercises](https://github.com/talha252/atlas/pull/2) lead to Irk Bitig. Reserve and independently review unseen examples. |
 | T35 | Preview | [Independent reading](https://github.com/talha252/atlas/pull/3) has two ungraded passages. A real seven-day retest is outstanding. |
 

@@ -17,6 +17,26 @@
     "orkhon-ink": {"sky": [0, 21, 56, 78.5, 100]},
     "irk-sm": {"sky": [0, 22, 52, 74, 100]}
   },
+  "signNotes": {
+    "𐱅𐰭𐰼𐰃": [
+      {
+        "tr": "Ön ünlülerle kullanılan t. Ardından gelen ünlü ayrı bir işaretle yazılmamış.",
+        "en": "The front-vowel form of t. The following vowel is left unwritten."
+      },
+      {
+        "tr": "Tek bir işaret, tek bir geniz sesi. N ve g diye ikiye ayırma.",
+        "en": "A single nasal consonant, like the ng in sing."
+      },
+      {
+        "tr": "Ön ünlülerle kullanılan r. İki üst çizgiyi aynı işaret içinde izle.",
+        "en": "The front-vowel form of r. Follow both branches of the same sign."
+      },
+      {
+        "tr": "Sözcüğün son işareti. Bu sözcükte i okunur.",
+        "en": "The final sign of the word. It is read as i here."
+      }
+    ]
+  },
   "lines": [
     {
       "id": "orkhon",

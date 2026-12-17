@@ -403,6 +403,79 @@ def resume_reader(page, root, mobile):
     print("Verified sign, plate, zoom, filter, masked reading and quiz isolation")
 
 
+def check_sign_layout(page, root, mobile):
+    address = root + "#/item/orkhon/sky/p2/s4"
+    page.goto(address)
+    buttons = page.locator(".sign-layout button")
+    buttons.nth(1).click()
+    rows = page.locator(".sign-stack button")
+    expect(rows).to_have_count(4)
+    expect(rows.first.locator(".sign-reading")).to_have_text("t(e)")
+    expect(rows.nth(3).locator(".sign-code")).to_have_text("U+10C03")
+    positions = rows.evaluate_all("els => els.map(el => el.getBoundingClientRect().top)")
+    assert all(b - a >= 44 for a, b in zip(positions, positions[1:]))
+    page.get_by_role("button", name="EN" if mobile else "TR", exact=True).click()
+    expect(rows.nth(3)).to_have_attribute("aria-pressed", "true")
+    expect(page).to_have_url(address)
+    page.reload()
+    expect(rows.nth(3)).to_have_attribute("aria-pressed", "true")
+    page.locator(".sky-info button").click()
+    expect(page.locator(".sky-info")).to_contain_text("Copied" if mobile else "Kopyalandı")
+    assert page.evaluate("navigator.clipboard.readText()") == "𐰃"
+    page.get_by_role("button", name="TR" if mobile else "EN", exact=True).click()
+    page.locator(".ms-sequence-title button").click()
+    expect(page.locator(".silent-sign")).to_have_count(4)
+    expect(page.locator(".sign-reading, .sky-info, .ms-gloss, .ms-passage")).to_have_count(0)
+    expect(page.locator(".ms-box.selected")).to_have_attribute("title", "Bölge 3" if mobile else "Area 3")
+    page.locator(".ms-sequence-title button").click()
+    items = json.loads((Path(__file__).resolve().parents[1] / "content/passages.json").read_text())
+    line = items["lines"][0]
+    words = line["words"]
+    for layer, plate in enumerate(line["plates"]):
+        page.locator(".film-mode button").nth(layer).click()
+        page.locator(".ms-sequence button").first.click()
+        for step in [1, -1]:
+            for k in range(len(words)):
+                index = k * step % len(words)
+                word = words[index]
+                expect(page).to_have_url(root + "#/item/orkhon/" + word["id"] + ("/p2" if layer else ""))
+                expect(page.locator(".ms-box").nth(index)).to_have_class("ms-box selected")
+                expect(page.locator(".worn-word")).to_have_count(int(word["id"] in plate["worn"]))
+                expect(rows).to_have_count(len(word["units"].split()))
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.locator(".ms-counter button").nth(1 if step == 1 else 0).click()
+    page.goto(root + "#/item/irk/title")
+    expect(buttons.first).to_have_attribute("aria-pressed", "true")
+    buttons.nth(1).click()
+    expect(rows).to_have_count(4)
+    assert rows.nth(2).evaluate("el => getComputedStyle(el).marginBlockStart === '10px'")
+    page.goto(root + "#/item/birmingham/book")
+    page.locator(".ms-edit .iconbtn").click()
+    expect(page.locator(".ms-edit .iconbtn svg.lucide-check")).to_have_count(1)
+    assert page.evaluate("navigator.clipboard.readText()") == "كِتَابِ"
+    print("Verified vertical order, language, clipboard and both directions on two plates")
+
+
+def missing_font(browser, root, width):
+    with browser.new_context(viewport={"width": width, "height": 850}) as isolated:
+        page = isolated.new_page()
+        page.set_default_timeout(5000)
+        page.route("**/noto-sans-old-turkic-old-turkic-*.woff*", lambda route: route.abort())
+        page.goto(root + "#/item/orkhon/sky")
+        expect(page.locator(".font-warning")).to_be_visible()
+        expect(page.locator(".sign-codes button").last).to_have_text("U+10C03")
+        page.locator(".sign-layout button").last.click()
+        page.locator(".sign-stack button").last.click()
+        expect(page.locator(".sky-info")).to_contain_text("OLD TURKIC LETTER ORKHON I")
+        expect(page.locator(".sign-location")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator(".ms-sequence-title button").click()
+        expect(page.locator(".sign-reading, .ms-gloss")).to_have_count(0)
+        expect(page.locator(".silent-sign").last).to_contain_text("U+10C03")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        print("Verified code fallback with both Old Turkic font formats blocked")
+
+
 def verify(browser, root, width):
     mobile = width < 600
     context = browser.new_context(
@@ -471,6 +544,7 @@ def verify(browser, root, width):
     expect(page.locator(".text-witness")).to_be_visible()
     expect(page.locator(".ms-drill, .sheet img")).to_have_count(0)
     resume_reader(page, root, mobile)
+    check_sign_layout(page, root, mobile)
     independent(page, root, mobile)
     assert not errors, errors
     context.close()
@@ -481,6 +555,7 @@ def verify(browser, root, width):
         notebook.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
         recovery(notebook, root)
         assert not errors, errors
+    missing_font(browser, root, width)
     print(f"Passed reader checks at {width}px")
 
 
