@@ -128,6 +128,37 @@ def course(page, root, mobile):
     expect(page.locator(".course-buttons a")).to_have_attribute("href", "#/practice/orkhon")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
+    page.locator(".course .solo-cta").click()
+    expect(page).to_have_url(root + "#/course/continuation")
+    expect(page.locator(".course-kicker")).to_contain_text("1 / 7")
+    options.nth(1).click()
+    advance()
+    expect(page.locator(".course-originals bdi")).to_have_count(2)
+    expect(page.locator(".course-originals svg")).to_have_count(0)
+    page.locator(".course-hint-btn").click()
+    page.reload()
+    expect(page.locator(".course-hint")).to_be_visible()
+    options.nth(2).click()
+    advance()
+    field.fill("kagan")
+    page.goto(root + "#/read")
+    chapter = page.locator(".study-options a[href='#/course/continuation']")
+    expect(chapter).to_contain_text("3 / 7")
+    chapter.click()
+    expect(field).to_have_value("kagan")
+    field.press("Enter")
+    expect(feedback.locator("strong")).to_have_text("kağan")
+    advance()
+    for index in (0, 1, 2, 0):
+        options.nth(index).click()
+        advance()
+    expect(page.locator(".course-stats > div")).to_have_count(4)
+    expect(page.locator(".course-buttons a")).to_have_attribute("href", "#/practice/orkhon-e3")
+    expect(page.locator(".course .solo-cta")).to_have_attribute("href", "#/independent")
+    expect(retry).to_contain_text("1")
+    page.goto(root + "#/course")
+    expect(page.locator(".course-stats b").first).to_have_text("0 / 1")
+
 
 def practice(page, root, mobile):
     page.goto(root + "#/practice/orkhon")
@@ -241,7 +272,20 @@ def independent(page, root, mobile):
     page.reload()
     expect(fields).to_have_count(0)
     assert 'buluŋ' not in page.locator(".solo").inner_text()
+    expect(page.locator(".solo-options")).to_have_count(0)
+    expect(page.locator(".solo-sense")).to_contain_text("tort")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator(".solo-sense button").first.click()
+    page.reload()
+    expect(page.locator(".solo-sense")).to_have_count(0)
     page.locator(".solo-options button").nth(1).click()
+    expect(page.locator(".solo-skills > div")).to_have_count(4)
+    exported = page.locator(".solo-export").get_attribute("href")
+    from urllib.parse import unquote
+    report = json.loads(unquote(exported.split(",", 1)[1]))
+    assert len(report["passages"]) == 1 and report["graded"] is False
+    first = report["passages"][0]["first"]
+    assert not first["unaidedFirst"] and first["skills"]["meaning"]["matched"]
     expect(page.locator(".solo-skills")).to_contain_text("4 / 5")
     expect(page.locator(".solo-report")).to_contain_text("buluŋ")
     assert all(cropped(svg) for svg in page.locator(".solo-mini svg").all())
@@ -252,6 +296,7 @@ def independent(page, root, mobile):
     page.locator(".solo-report .primary").click()
     buttons.first.click()
     page.locator(".solo-form button").click()
+    page.locator(".solo-sense button").last.click()
     page.locator(".solo-options button").last.click()
     expect(page.locator(".solo-skills")).to_contain_text("0 / 5")
     page.locator(".solo-report .solo-flex button").click()
@@ -268,7 +313,13 @@ def independent(page, root, mobile):
     for i, value in enumerate(["begleri", "boduni", "tuzsuz", "ucun"]):
         fields.nth(i).fill(value)
     page.locator(".solo-form button").click()
+    page.locator(".solo-sense button").nth(2).click()
     page.locator(".solo-options button").first.click()
+    exported = page.locator(".solo-export").get_attribute("href")
+    records = json.loads(unquote(exported.split(",", 1)[1]))["passages"]
+    assert len(records) == 2 and records[0]["first"] == first
+    assert records[0]["latestRetry"]["skills"]["meaning"]["skipped"]
+    assert records[1]["first"]["skills"]["meaning"]["matched"]
     expect(page.locator(".solo-skills")).to_contain_text("4 / 4")
     expect(page.locator(".solo-report")).to_contain_text("tüzsüz")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -477,8 +528,12 @@ def browse_periods(page, root, mobile):
     expect(cards).to_have_count(32)
     expect(cards.last).to_have_attribute("data-work", "ottoman")
     expect(page.locator(".era-section")).to_have_count(4)
-    page.locator(".era-index a").nth(2).click()
+    # The hash transition remounts the search field. Type into the selected period.
+    period = page.locator(".era-index a").nth(2)
+    period.click()
+    expect(period).to_have_attribute("aria-current", "page")
     field.fill("Eski Turkce")
+    expect(field).to_have_value("Eski Turkce")
     expect(cards).to_have_count(2)
     page.reload()
     expect(field).to_have_value("Eski Turkce")

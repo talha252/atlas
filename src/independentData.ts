@@ -40,6 +40,20 @@ export const samples = [
       'İkinci sözcüğün son işareti bu kopyada belirsiz. Tekin buluŋ, Türk Bitig bolıŋ okur. Her ikisini de karşılaştırabilirsin.',
       'The last sign of word two is unclear in this reproduction. Tekin reads buluŋ and Türk Bitig reads bolıŋ. Both readings are recognized.',
     ),
+    sense: {
+      revision: 1,
+      prompt: t('Bu cümle ne bildiriyor?', 'What does this sentence report?'),
+      options: [
+        t('Her yandaki halklar düşmanmış.', 'The peoples on every side were enemies.'),
+        t('Düşmanlar yalnızca bir yönden gelmiş.', 'Enemies came from just one direction.'),
+        t('Dört halk bir anlaşma yapmış.', 'Four peoples made an agreement.'),
+      ],
+      correct: 0,
+      reason: t(
+        'Tört buluŋ dört yönü, kop ise bütününü anlatır. Yağı, bu halkları düşman olarak niteler.',
+        'Tört buluŋ sets the scope to all four directions. Kop includes everyone in that scope. Yağı identifies them as enemies.',
+      ),
+    },
     focus: 3,
     question: t(
       'Dördüncü sözcüğü okurken hangi ünlüyü eklersin?',
@@ -51,7 +65,10 @@ export const samples = [
         'İlk a, çünkü son ı için ayrı bir işaret var.',
         'The first a, because the final ı has its own sign.',
       ),
-      t('İkisini de, çünkü yalnızca ünsüzler yazılmış.', 'Both, because only consonants are written.'),
+      t(
+        'İkisini de, çünkü yalnızca ünsüzler yazılmış.',
+        'Both, because only consonants are written.',
+      ),
     ],
     correct: 1,
     reason: t(
@@ -81,6 +98,23 @@ export const samples = [
       'Bu bir yan cümle. Son sözcüğün bütün işaretleri bu kopyada ayrı ayrı seçilemiyor. Dizgi, Türk Bitig’in normalleştirilmiş metnini izler.',
       'This is a dependent clause. The individual strokes of the final word are hard to separate here. The typeset sequence follows the normalized text in Türk Bitig.',
     ),
+    sense: {
+      revision: 1,
+      prompt: t('Bu sözler neyi açıklıyor?', 'What does this clause explain?'),
+      options: [
+        t('Beylerin verdiği bir buyruğu', 'An order given by the lords'),
+        t('Halkın göç ettiği yönü', 'The direction the people moved in'),
+        t(
+          'Beylerin ve halkın itaatsizliğini bir neden olarak',
+          'The disobedience of the lords and people as a cause',
+        ),
+      ],
+      correct: 2,
+      reason: t(
+        'Tüzsüz hem beyleri hem halkı niteler. Üçün bütün bu durumu bir nedene bağlar. Sonucu öğrenmek için devamını okumak gerekir.',
+        'Tüzsüz describes both groups. Üçün makes their disobedience the reason for what follows. The result lies beyond this excerpt.',
+      ),
+    },
     focus: 2,
     question: t(
       'Üçüncü sözcükte iki ü ünlüsü nasıl yazılmış?',

@@ -4,13 +4,13 @@
 
 The accepted app version is v0.3.1. The source edition stays at v0.3.0. Prioritize reading historical documents. Use one active developer and one release at a time. Choose a small change that can be tested in 30–90 minutes. Run a focused check, then `npm run check`. Continue immediately after success. Fix failures before integrating the change.
 
-The preview covers the Kül Tigin opening sentence and nine guided exercises ending with a comparison to *Irk Bitig* 02. The browser check exercises the guided sequence, all twelve words, hints, recovery and targeted review. Release checks still include a physical Android device, independent review of readings and frames, a second passage and unseen examples. Notebook recovery and access control have separate checks.
+Phase one now includes the four continuous Kül Tigin excerpts, two guided lessons with 16 stops and a separate pair of independent passages. Technical checks include recovery, targeted review, comprehension and delayed access. Release checks still include physical Android testing, named human review of readings and frames and a real pair of learner attempts at least 168 hours apart. Notebook recovery and access control have separate checks.
 
 | Version | Target development day | Evidence needed |
 | --- | --- | --- |
 | v0.3.1 | 3–5 | Passed for the owner-only pilot on 17 December 2026. See [the evidence](STATUS.md). |
 | v0.4 | 9–14 | Reopen one selected Kül Tigin sign after reload in the first preview, then read the opening sentence. Verify another passage and physical Android behavior. |
-| v0.5 | 14–22 | Complete a guided path from Kül Tigin to Irk Bitig with reviewed exercises and unseen transfer examples. |
+| v0.5 | 14–22 | Two resumable lessons cover Kül Tigin, Irk Bitig and comparison sources. Complete named editorial review before assessment. |
 | v0.6 | 20–31 | Two ungraded passages now support saved first attempts, retries and a seven-day delay. Verify with an independent reader and a real delayed attempt. |
 | v0.7 | 27–42 | Compare event and evidence dates across sources, maps and word histories. |
 | v0.8 | 32–50 | Read an Arabic and an Ottoman witness with the same controls. |

@@ -1,9 +1,11 @@
-import { steps, skills, type Skill, type Step } from './courseData.ts'
+import { steps, continuation, type Step } from './courseData.ts'
 import { findObject } from './facsimiles.ts'
-import { compareReading, defaultLine, wordById } from './linePractice.ts'
+import { compareReading, lines, wordById } from './linePractice.ts'
 
 export const courseKey = 'ya.course.stone-paper.v1'
-export const byId = (id: string) => steps.find((s) => s.id === id)!
+export const continuationKey = 'ya.course.continuation.v1'
+const all = [...steps, ...continuation]
+export const byId = (id: string) => all.find((s) => s.id === id)!
 export function witness(path: string) {
   const [object, region] = path.split('/')
   const o = findObject(object)!
@@ -18,12 +20,14 @@ export type Session = {
   answers: Response[]
   first: Response[]
 }
-export function startCourse(): Session {
-  return { queue: steps.map((s) => s.id), cursor: 0, hint: false, draft: '', answers: [], first: [] }
+const packFor = (s: Session) => (continuation.includes(byId(s.queue[0])) ? continuation : steps)
+export function startCourse(pack: Step[] = steps): Session {
+  return { queue: pack.map((s) => s.id), cursor: 0, hint: false, draft: '', answers: [], first: [] }
 }
 export function match(step: Step, input: string) {
   if (step.kind === 'type') {
-    const word = wordById(defaultLine, witness(step.target).r.id)
+    const { o, r } = witness(step.target)
+    const word = wordById(lines.find((l) => l.o.id === o.id)!, r.id)
     const result = compareReading(input, word)
     return result === 'exact' || result === 'keyboard'
   }
@@ -33,8 +37,9 @@ export function match(step: Step, input: string) {
 export const revisit = (item: Response) => item.hint || !match(byId(item.id), item.input)
 export function skillReport(state: Session) {
   const rows = state.first.length ? state.first : state.answers
-  return (Object.keys(skills) as Skill[]).map((skill) => {
-    const members = steps.filter((s) => s.skill === skill)
+  const pack = packFor(state)
+  return [...new Set(pack.map((x) => x.skill))].map((skill) => {
+    const members = pack.filter((s) => s.skill === skill)
     const attempts = rows.filter((a) => byId(a.id).skill === skill)
     return {
       skill,
@@ -68,10 +73,12 @@ export type Action =
 export function courseReducer(s: Session, action: Action): Session {
   const step = byId(s.queue[s.cursor])
   if (!step) {
-    if (action.type === 'new') return startCourse()
+    if (action.type === 'new') return startCourse(packFor(s))
     if (action.type !== 'retry') return s
     const queue = s.answers.filter(revisit).map((a) => a.id)
-    return queue.length ? { ...startCourse(), queue, first: s.first.length ? s.first : s.answers } : s
+    return queue.length
+      ? { ...startCourse(packFor(s)), queue, first: s.first.length ? s.first : s.answers }
+      : s
   }
   if (s.answers[s.cursor]) {
     return action.type === 'next' ? { ...s, cursor: s.cursor + 1, draft: '', hint: false } : s
@@ -84,8 +91,8 @@ export function courseReducer(s: Session, action: Action): Session {
   return { ...s, draft: '', answers: [...s.answers, item] }
 }
 
-export function restoreCourse(raw: string | null): Session {
-  const initial = startCourse()
+export function restoreCourse(raw: string | null, pack: Step[] = steps): Session {
+  const initial = startCourse(pack)
   if (!raw || raw.length > 12000) return initial
   try {
     const s = JSON.parse(raw)
@@ -107,21 +114,22 @@ export function restoreCourse(raw: string | null): Session {
       return initial
     if (s.first.length) {
       if (
-        s.first.length !== steps.length ||
-        !s.first.every((a: Response, i: number) => valid(a, steps[i].id))
+        s.first.length !== pack.length ||
+        !s.first.every((a: Response, i: number) => valid(a, pack[i].id))
       )
         return initial
       const pending = s.first.filter(revisit).map((a: Response) => a.id)
       if (
         !s.queue.every(
           (id: string, i: number) =>
-            pending.includes(id) && (i === 0 || pending.indexOf(id) > pending.indexOf(s.queue[i - 1])),
+            pending.includes(id) &&
+            (i === 0 || pending.indexOf(id) > pending.indexOf(s.queue[i - 1])),
         )
       )
         return initial
     } else if (
-      s.queue.length !== steps.length ||
-      !s.queue.every((id: string, i: number) => id === steps[i].id)
+      s.queue.length !== pack.length ||
+      !s.queue.every((id: string, i: number) => id === pack[i].id)
     )
       return initial
     if (!s.answers.every((a: Response, i: number) => valid(a, s.queue[i]))) return initial

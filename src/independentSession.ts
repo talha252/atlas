@@ -1,4 +1,4 @@
-import { samples } from './independentData.ts'
+import { samples, verdict } from './independentData.ts'
 
 export const key = 'ya.independent.v1'
 export const week = 7 * 24 * 60 * 60 * 1000
@@ -10,6 +10,7 @@ type Draft = {
   readings: string[]
   hint: boolean
   sealed: boolean
+  sense?: { revision: number; choice: number }
 }
 export type Attempt = Draft & { choice: number; at: number }
 export type Round = { first?: Attempt; latest?: Attempt; draft?: Draft }
@@ -40,6 +41,7 @@ export type Event =
   | { type: 'start'; index: number }
   | { type: 'input'; index: number; value: string }
   | { type: 'familiar' | 'hint' | 'seal' | 'retry' | 'cancel' }
+  | { type: 'sense'; choice: number }
   | { type: 'finish'; choice: number; now: number }
 
 const isIndex = (value: number, length: number) =>
@@ -76,12 +78,20 @@ export function update(s: Session, event: Event): Session {
   }
   if (!draft.sealed) {
     if (event.type === 'hint') return save({ hint: true })
-    if (event.type === 'input' && isIndex(event.index, sample.words.length) && isText(event.value)) {
+    if (
+      event.type === 'input' &&
+      isIndex(event.index, sample.words.length) &&
+      isText(event.value)
+    ) {
       return save({ readings: draft.readings.map((v, j) => (j === event.index ? event.value : v)) })
     }
     if (event.type === 'seal')
       return save({ sealed: true, readings: draft.readings.map((v) => v.trim()) })
     return s
+  }
+  if (!draft.sense) {
+    if (event.type !== 'sense' || !isIndex(event.choice, sample.sense.options.length + 1)) return s
+    return save({ sense: { revision: sample.sense.revision, choice: event.choice } })
   }
   if (
     event.type !== 'finish' ||
@@ -92,6 +102,58 @@ export function update(s: Session, event: Event): Session {
   if (event.now < (round.latest?.at ?? round.first?.at ?? (i === 1 ? dueAt(s) : 0) ?? 0)) return s
   const result: Attempt = { ...draft, choice: event.choice, at: event.now }
   return put(i, round.first ? { first: round.first, latest: result } : { first: result })
+}
+
+// Compare only submitted answers. A draft must never expose the second passage.
+export function evidence(s: Session) {
+  return {
+    schema: 1,
+    graded: false,
+    dueAt: dueAt(s),
+    passages: s.rounds.flatMap((round, i) => {
+      if (!round.first) return []
+      const p = samples[i]
+      function describe(a: Attempt, retry: boolean) {
+        const readings = p.words.map((w, j) => ({
+          word: j + 1,
+          answer: a.readings[j],
+          result: verdict(a.readings[j], w),
+        }))
+        return {
+          occurrence: a.occurrence,
+          revision: a.revision,
+          at: a.at,
+          retry,
+          familiar: !!round.first!.familiar,
+          typesetHint: a.hint,
+          unaidedFirst: !retry && !a.familiar && !a.hint,
+          skills: {
+            direction: { index: a.start, matched: a.start === 0 },
+            readings,
+            meaning: a.sense
+              ? {
+                  revision: a.sense.revision,
+                  choice: a.sense.choice,
+                  skipped: a.sense.choice === p.sense.options.length,
+                  matched: a.sense.choice === p.sense.correct,
+                }
+              : null,
+            suppliedVowel: {
+              choice: a.choice,
+              skipped: a.choice === p.choices.length,
+              matched: a.choice === p.correct,
+            },
+          },
+        }
+      }
+      return [
+        {
+          first: describe(round.first, false),
+          latestRetry: round.latest ? describe(round.latest, true) : null,
+        },
+      ]
+    }),
+  }
 }
 
 export function restore(raw: string | null): Session {
@@ -106,6 +168,10 @@ export function restore(raw: string | null): Session {
         d.revision === p.revision &&
         typeof d.familiar === 'boolean' &&
         typeof d.sealed === 'boolean' &&
+        (d.sense === undefined ||
+          (d.sealed &&
+            d.sense?.revision === p.sense.revision &&
+            isIndex(d.sense.choice, p.sense.options.length + 1))) &&
         typeof d.hint === 'boolean' &&
         Array.isArray(d.readings) &&
         d.readings.length === p.words.length &&

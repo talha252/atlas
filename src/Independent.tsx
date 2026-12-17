@@ -18,6 +18,7 @@ import { samples, verdict, type Sample, type ReadingWord } from './independentDa
 import {
   available,
   dueAt,
+  evidence,
   key,
   restore,
   update,
@@ -46,7 +47,9 @@ function Crop({ p, w }: { p: Sample; w?: ReadingWord }) {
   return (
     <svg
       viewBox={[x, p.top, right - x, p.height].join(' ')}
-      style={w ? { maxWidth: 'calc(var(--crop-height) * ' + (right - x) / p.height + ')' } : undefined}
+      style={
+        w ? { maxWidth: 'calc(var(--crop-height) * ' + (right - x) / p.height + ')' } : undefined
+      }
       aria-hidden="true"
       focusable="false"
     >
@@ -144,6 +147,16 @@ function Report({ p, round, lang, send }: Exercise) {
     reveal: t('Boş', 'Skipped'),
   }
   const read = p.words.map((w, i) => verdict(a.readings[i], w))
+  const review =
+    a.start !== 0
+      ? ['#/course', t('Okuma yönü', 'Reading direction')]
+      : read.some((v) => v === 'different' || v === 'reveal')
+        ? ['#/practice/orkhon', t('Sözcük okuma', 'Reading words')]
+        : a.choice !== p.correct
+          ? ['#/course', t('Eksik ünlüler', 'Supplied vowels')]
+          : a.sense && a.sense.choice !== p.sense.correct
+            ? ['#/course/continuation', t('Bağlam ve anlam', 'Meaning in context')]
+            : null
   const count = read.filter((v) => v !== 'different' && v !== 'reveal').length
   return (
     <section className="solo-report">
@@ -198,7 +211,24 @@ function Report({ p, round, lang, send }: Exercise) {
                 : t('Yeniden incele', 'Revisit')}
           </b>
         </div>
+        <div>
+          <span>{t('Anlam', 'Meaning')}</span>
+          <b>
+            {!a.sense
+              ? t('Sorulmadı', 'Not asked')
+              : a.sense.choice === p.sense.correct
+                ? labels.exact
+                : a.sense.choice === p.sense.options.length
+                  ? labels.reveal
+                  : t('Yeniden incele', 'Revisit')}
+          </b>
+        </div>
       </div>
+      {review && (
+        <a className="course-deep" href={review[0]}>
+          {t('Alıştırmaya git', 'Practice')} · {review[1]} →
+        </a>
+      )}
       <p className="solo-note">{p.note[lang]}</p>
       <h3>{t('Sözcükleri incele', 'Inspect each word')}</h3>
       <p className="solo-meta">
@@ -235,6 +265,16 @@ function Report({ p, round, lang, send }: Exercise) {
           </div>
         ))}
       </div>
+      {a.sense && (
+        <div className="solo-reason">
+          <h3>{p.sense.prompt[lang]}</h3>
+          <p>
+            {t('Yanıtın', 'Your answer')} ·{' '}
+            {p.sense.options[a.sense.choice]?.[lang] ?? labels.reveal}
+          </p>
+          <p>{p.sense.reason[lang]}</p>
+        </div>
+      )}
       <div className="solo-reason">
         <h3>{p.question[lang]}</h3>
         <p>
@@ -272,6 +312,7 @@ function Prompt({ p, round, lang, send }: Exercise) {
   const [focus, setFocus] = useState(0)
   const fields = useRef<(HTMLInputElement | null)[]>([])
   const direction = d.start === null
+  const meaning = d.sealed && !d.sense
   const zoom = d.sealed ? p.focus : focus
   const jump = (index: number) => {
     if (direction) {
@@ -285,7 +326,7 @@ function Prompt({ p, round, lang, send }: Exercise) {
     <section className="solo-task">
       <div className="solo-flex">
         <span className="course-overline">
-          {t('Adım', 'Step')} {direction ? 1 : d.sealed ? 3 : 2} / 3
+          {t('Adım', 'Step')} {direction ? 1 : meaning ? 3 : d.sealed ? 4 : 2} / 4
         </span>
         {round.first ? (
           <button className="solo-text" onClick={() => send({ type: 'cancel' })}>
@@ -298,15 +339,17 @@ function Prompt({ p, round, lang, send }: Exercise) {
       <h2>
         {direction
           ? t('Hangi sözcükle başlarsın?', 'Which word comes first?')
-          : d.sealed
-            ? p.question[lang]
-            : t('Satırı Latin harfleriyle oku', 'Read the line in Latin letters')}
+          : meaning
+            ? p.sense.prompt[lang]
+            : d.sealed
+              ? p.question[lang]
+              : t('Satırı Latin harfleriyle oku', 'Read the line in Latin letters')}
       </h2>
       {direction ? (
         <p>
           {t(
-            'İlk okuyacağın sözcüğe levha üzerinde dokun. Yanıtları üçüncü adımın sonunda göreceksin.',
-            'Tap the first word you would read on the plate. You’ll see the answers after step three.',
+            'İlk okuyacağın sözcüğe levha üzerinde dokun. Yanıtları dördüncü adımın sonunda göreceksin.',
+            'Tap the first word you would read on the plate. You’ll see the answers after step four.',
           )}
         </p>
       ) : !d.sealed ? (
@@ -317,12 +360,20 @@ function Prompt({ p, round, lang, send }: Exercise) {
           )}
         </p>
       ) : null}
-      <Strip {...{ p, lang }} active={direction ? -1 : zoom} pick={d.sealed ? undefined : jump} />
+      <Strip
+        {...{ p, lang }}
+        active={direction || meaning ? -1 : zoom}
+        pick={d.sealed ? undefined : jump}
+      />
       {direction ? (
         <div className="solo-start">
           {!round.first && (
             <label>
-              <input type="checkbox" checked={d.familiar} onChange={() => send({ type: 'familiar' })} />
+              <input
+                type="checkbox"
+                checked={d.familiar}
+                onChange={() => send({ type: 'familiar' })}
+              />
               {t('Bu parçayı daha önce okudum.', 'I’ve read this passage before.')}
             </label>
           )}
@@ -333,6 +384,24 @@ function Prompt({ p, round, lang, send }: Exercise) {
               'The frames approximate word groups. Plate XVIII is an enhanced reproduction of an impression.',
             )}
           </p>
+        </div>
+      ) : meaning ? (
+        <div className="solo-sense">
+          <p dir="ltr">
+            {d.readings.map((v, i) => (
+              <bdi key={i}>{v || '…'} </bdi>
+            ))}
+          </p>
+          <div className="course-choices">
+            {p.sense.options.map((o, i) => (
+              <button key={i} onClick={() => send({ type: 'sense', choice: i })}>
+                {o[lang]}
+              </button>
+            ))}
+            <button onClick={() => send({ type: 'sense', choice: p.sense.options.length })}>
+              {t('Boş bırak', 'Skip')}
+            </button>
+          </div>
         </div>
       ) : (
         <div className="solo-panel">
@@ -360,7 +429,10 @@ function Prompt({ p, round, lang, send }: Exercise) {
           {d.sealed ? (
             <div className="course-choices solo-options">
               {p.choices.map((c, i) => (
-                <button key={i} onClick={() => send({ type: 'finish', choice: i, now: Date.now() })}>
+                <button
+                  key={i}
+                  onClick={() => send({ type: 'finish', choice: i, now: Date.now() })}
+                >
                   {c[lang]}
                 </button>
               ))}
@@ -395,7 +467,11 @@ function Prompt({ p, round, lang, send }: Exercise) {
                     onFocus={() => setFocus(i)}
                     enterKeyHint={i === p.words.length - 1 ? 'done' : 'next'}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter' && !e.nativeEvent.isComposing && i < p.words.length - 1) {
+                      if (
+                        e.key === 'Enter' &&
+                        !e.nativeEvent.isComposing &&
+                        i < p.words.length - 1
+                      ) {
                         e.preventDefault()
                         jump(i + 1)
                       }
@@ -486,7 +562,9 @@ export default function Independent({ lang }: Local) {
     <article className="course solo">
       <header className="course-header">
         <div>
-          <div className="course-overline">{t('Eski Türkçe · Puansız', 'Old Turkic · Ungraded')}</div>
+          <div className="course-overline">
+            {t('Eski Türkçe · Puansız', 'Old Turkic · Ungraded')}
+          </div>
           <h1 ref={heading} tabIndex={-1}>
             {t('Bağımsız okuma', 'Independent reading')}
           </h1>
@@ -531,7 +609,9 @@ export default function Independent({ lang }: Local) {
                 <ScanText size={20} />
               )}
               <span>
-                <b>{i === 0 ? t('İlk parça', 'First passage') : t('İkinci parça', 'Second passage')}</b>
+                <b>
+                  {i === 0 ? t('İlk parça', 'First passage') : t('İkinci parça', 'Second passage')}
+                </b>
                 <small>
                   {locked
                     ? due
@@ -570,6 +650,18 @@ export default function Independent({ lang }: Local) {
             </span>
           )}
         </div>
+      )}
+      {round.first && !round.draft && (
+        <a
+          className="course-deep solo-export"
+          href={
+            'data:application/json;charset=utf-8,' +
+            encodeURIComponent(JSON.stringify(evidence(s), null, 2))
+          }
+          download="atlas-reading-record.json"
+        >
+          {t('Tamamlanan okumaları indir', 'Download completed readings')} · JSON
+        </a>
       )}
       <footer>
         {t(

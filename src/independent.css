@@ -272,8 +272,20 @@
   color: var(--cream);
   font-size: 1.68rem;
 }
+.solo-sense {
+  max-width: 680px;
+  margin: 22px auto;
+}
+.solo-sense p {
+  overflow-wrap: anywhere;
+  color: var(--aqua);
+  font-size: 1.18rem;
+}
+.solo-export {
+  margin-block: 20px;
+}
 .solo-skills {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
 }
 .solo-skills span {
   font-size: 0.95rem;
