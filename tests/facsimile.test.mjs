@@ -283,7 +283,7 @@ test('the sky word has four right-to-left signs on paper and both stone plates',
         right = parseFloat(box.left)
       }
       assert.equal(right, 0)
-      assert.equal(signBounds(image, o.regions[0], 1), undefined)
+      if (image !== 'orkhon') assert.equal(signBounds(image, o.regions[0], 1), undefined)
     }
   }
 })

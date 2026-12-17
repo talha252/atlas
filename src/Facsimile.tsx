@@ -41,6 +41,8 @@ import {
   type Region,
 } from './facsimiles'
 import Surface from './Surface'
+import { PracticeLink } from './Practice'
+import { lines } from './linePractice'
 import './facsimile.css'
 const small = (o: Artifact) => media('/' + o.id + '-sm.webp')
 function readLocation() {
@@ -278,6 +280,8 @@ function Desk({
   const focusSign = tab === 'reading' && !testing && showLatin ? sign : -1
   const selected = signs[focusSign]
   const aligned = !!signBounds(o.pages[layer].image, r, 0)
+  const line = lines.find((l) => l.object === o.id)
+  const unit = line?.words.find((w) => w.id === r.id)?.chunks[sign]
   const gap = Array.from(r.glyph).indexOf(' ')
   const returnToImage = () => {
     const el = stage.current
@@ -285,10 +289,7 @@ function Desk({
       el.scrollIntoView({ block: 'start' })
   }
   const passages: Record<string, string> = {
-    orkhon: t(
-      'Yukarıda mavi gök, aşağıda yağız yer yaratılınca, bu ikisinin arasında insan yaratılmış.',
-      'When the blue sky above and the dark earth below came into being, humankind was created between them.',
-    ),
+    ...(line ? { [o.id]: line.translation[lang] } : {}),
     birmingham: t(
       'Rabbinin kitabından sana vahyedileni oku. O’nun sözlerini değiştirecek kimse yoktur.',
       'Recite what has been revealed to you from your Lord’s book. No one can change His words.',
@@ -334,6 +335,7 @@ function Desk({
     if (testing) return
     try {
       localStorage.setItem('ya.facsimile', readingUrl(o, r, layer, sign).replace('#/item/', 'ms/'))
+      localStorage.setItem('ya.lastView', '#/home')
     } catch {}
   }, [o, r, layer, sign, testing])
   useEffect(() => setCopy(''), [key, focusSign])
@@ -442,6 +444,7 @@ function Desk({
           </button>
         </div>
       </div>
+      {!testing && (line || o.id === 'irk') && <PracticeLink line={line} lang={lang} />}
       <div className="ms-layout">
         <div className="ms-stage" ref={stage}>
           {testing && (
@@ -661,7 +664,7 @@ function Desk({
                       <div className="sky-info">
                         <div className="sign-heading">
                           <b>
-                            {selected.value && selected.value + ' · '}
+                            {(selected.value || unit) && (selected.value || unit) + ' · '}
                             {selected.code}
                           </b>
                           <button onClick={() => copyText(selected.glyph, 'sign')}>
@@ -673,11 +676,25 @@ function Desk({
                         </div>
                         <small>{selected.name}</small>
                         {aligned
-                          ? signNotes[sign]
+                          ? r.id === 'sky'
+                            ? signNotes[sign]
+                            : t(
+                                'Çerçeve yaklaşık konumu gösterir.',
+                                'The frame marks an approximate position.',
+                              )
                           : t(
                               'Görüntüdeki çerçeve sözcüğün tamamını gösterir.',
                               'The image frame marks the whole word.',
                             )}
+                        {unit?.includes('(') && (
+                          <p>
+                            {unit} ·{' '}
+                            {t(
+                              'Parantezdeki ünlü okurken eklenir.',
+                              'The vowel in parentheses is supplied when reading.',
+                            )}
+                          </p>
+                        )}
                         {sameSign && pair && compare && (
                           <a
                             className="ms-compare sign-compare"

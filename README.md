@@ -2,13 +2,24 @@
 
 A Turkish-first, bilingual reading atlas. Explore 11 records with 12 image views and 68 selections, then connect the evidence to four short lessons, a word network and a map. Switch to English with **EN**.
 
+## Read the opening sentence
+
+New readers start with the twelve words of Kül Tigin D1. To resume the exercise, open **Oku** or **Read** and choose the Kül Tigin practice link, or visit `#/practice/orkhon`.
+
+1. Read the framed word from right to left. Use the zoom control to see its surroundings. Compare the enhanced reproduction on XVIII with the impression on XVII. A dashed frame warns of a worn area.
+2. Type a reading in Latin letters. The first hint shows the normalized signs. The second adds the meaning. Choose **Yanıtı göster** or **Reveal** to study a word before retrying it.
+3. Compare the answer with Tekin’s reading. Common keyboard substitutions, including *tengri* for *teŋri*, are displayed alongside it. An alternative from another edition is labeled separately. A vowel in parentheses has no separate sign. Select a sign to locate it, then open the reader to inspect its Unicode name.
+4. At the end, hide the reading and reread the whole sentence. The review round repeats words with hints, revealed answers, unmatched readings and attempts on heavily worn areas. The first round stays available until a new full reading begins.
+
+This is ungraded practice. The current word, draft, hints, plate, selected sign and attempts are stored locally in this browser. They are separate from the notebook backup and image recognition schedule. A browser that blocks local storage will show a warning. See [the reading notes](research/FACSIMILES.md) for editorial choices.
+
 ## Try one sign
 
 The *Irk Bitig* viewer uses a low-resolution preview. Open the full manuscript from the link under the image to inspect the ink.
 
 Open `#/item/orkhon/sky/p2/s4` in the running app. The final sign of *teŋri* is 𐰃 (U+10C03), at the left of the word. Copy the sign, switch between plates XVII and XVIII, then reload. Follow **Aynı işaret** or **Same sign** to see its counterpart on paper in *Irk Bitig*. The back button returns to the selected plate.
 
-All 22 Old Turkic selections support character inspection. Positions count written signs from the right. The three views of *teŋri* and *täŋri* have approximate sign boundaries. Other frames mark the entire word or group. A Unicode name identifies a character. A reading appears only when supplied in the data.
+All 22 Old Turkic selections support character inspection. Positions count written signs from the right. Plate XVIII has approximate frames for all 44 sign occurrences in the opening sentence. Plate XVII and the *Irk Bitig* preview have individual frames only for *teŋri* and *täŋri*. Other frames there mark the entire word or group.
 
 **Source edition.** Nine records include local images. The two Birmingham records use edited Arabic text with links to the originals. All 68 selections keep their original IDs, including 17 text-only selections. See [image sources and reuse](research/FACSIMILES.md). Never commit private-study originals, personal journals or an old release archive.
 

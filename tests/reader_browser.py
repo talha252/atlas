@@ -20,6 +20,80 @@ class Static(SimpleHTTPRequestHandler):
             pass
 
 
+def practice(page, root, mobile):
+    page.goto(root)
+    field = page.locator("#line-input")
+    expect(field).to_be_visible()
+    if not mobile:
+        page.get_by_role("button", name="EN", exact=True).click()
+    expect(page.locator(".line-plate")).to_be_visible()
+    expect(page.locator(".line-hint,.line-verdict,.line-signs")).to_have_count(0)
+    assert not page.get_by_text("üze", exact=True).count()
+    page.locator(".line-switch button").nth(1).click()
+    expect(page.locator(".line-worn")).to_be_visible()
+    page.locator(".line-switch button").first.click()
+    page.locator(".line-help button").first.click()
+    expect(page.locator(".line-hint")).to_contain_text("𐰇𐰔𐰀")
+    page.locator(".line-help button").first.click()
+    field.fill("uz")
+    page.reload()
+    expect(field).to_have_value("uz")
+    expect(page.locator(".line-hint")).to_contain_text("yukarıda" if mobile else "above")
+    for i, value in enumerate(["uze", "kök", "tengri", "asra", "yagiz", "", "kilindukda",
+                               "ikin", "ara", "kisi", "ogli", "kilinmis"]):
+        if value:
+            field.fill(value)
+            field.press("Enter")
+        else:
+            page.locator(".line-help button").last.click()
+        expect(page.locator(".line-verdict")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        if i == 2:
+            expect(page.locator(".line-reading")).to_contain_text("tengri")
+            expect(page.locator(".line-reading strong")).to_have_text("teŋri")
+            page.locator(".line-signs button").last.click()
+            page.locator(".line-switch button").nth(1).click()
+            page.reload()
+            expect(page.locator(".line-crop [data-sign='3']")).to_be_visible()
+            page.locator(".line-answer .line-detail").click()
+            expect(page).to_have_url(root + "#/item/orkhon/sky/p2/s4")
+            expect(page.locator(".sky-info")).to_contain_text("U+10C03")
+            page.locator(".line-link").click()
+            expect(page.locator(".line-crop [data-sign='3']")).to_be_visible()
+        if i == 6:
+            expect(page.locator(".line-alt")).to_contain_text("kılındukda")
+            expect(page.locator(".line-signs button")).to_have_count(7)
+        page.locator(".line-next").click()
+    expect(page.locator(".line-row")).to_have_count(12)
+    expect(page.locator(".line-script a")).to_have_count(12)
+    expect(page.locator(".line-script a").nth(2)).to_have_attribute("href", "#/item/orkhon/sky")
+    assert page.locator(".line-script a").nth(0).bounding_box()["x"] > page.locator(
+        ".line-script a").nth(1).bounding_box()["x"]
+    page.locator(".line-reread button").click()
+    expect(page.locator(".line-summary h2,.line-row")).to_have_count(0)
+    expect(page.locator(".line-script a").first).to_have_text("𐰇𐰔𐰀")
+    assert "teŋri" not in page.locator(".line-summary").inner_text()
+    page.locator(".line-reread button").click()
+    expect(page.locator(".line-actions .primary")).to_contain_text("2")
+    page.locator(".line-actions .primary").click()
+    expect(page.locator(".line-step")).to_contain_text("1 / 2")
+    expect(page.locator(".line-hint")).to_have_count(0)
+    for word in ("üze", "yer"):
+        field.fill(word)
+        field.press("Enter")
+        expect(page.locator(".line-verdict")).to_be_visible()
+        page.locator(".line-next").click()
+    expect(page.locator(".line-row")).to_have_count(2)
+    expect(page.locator(".line-actions .primary")).to_have_count(0)
+    page.locator(".line-actions .line-detail").click()
+    expect(page.locator(".line-row")).to_have_count(12)
+    page.locator(".line-actions .ghost").click()
+    expect(page.locator(".line-step")).to_contain_text("1 / 12")
+    expect(field).to_have_value("")
+    page.locator(".line-keys button").first.click()
+    expect(field).to_have_value("ŋ")
+
+
 def verify(browser, root, width):
     mobile = width < 600
     context = browser.new_context(
@@ -33,9 +107,8 @@ def verify(browser, root, width):
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
+    practice(page, root, mobile)
     page.goto(root + "#/item/orkhon/sky")
-    if not mobile:
-        page.get_by_role("button", name="EN", exact=True).click()
     page.locator(".sky-signs button").nth(3).click()
     info = page.locator(".sky-info")
     expect(info).to_contain_text("U+10C03")
@@ -66,9 +139,11 @@ def verify(browser, root, width):
     expect(info).to_contain_text("U+10C03")
     expect(page.locator(".sheet img")).to_have_attribute("src", "/orkhon-ink.webp")
 
-    # Repeated letters keep independent positions. Missing alignments stay word-level.
+    # Repeated letters keep independent positions on XVIII. XVII stays word-level here.
     page.goto(root + "#/item/orkhon/blue/p1/s3")
     expect(page.locator(".sky-signs button").nth(2)).to_have_attribute("aria-pressed", "true")
+    expect(page.locator(".sign-location")).to_be_visible()
+    page.locator(".film-mode button").nth(1).click()
     expect(page.locator(".sign-location")).to_have_count(0)
     page.goto(root + "#/item/orkhon/when")
     expect(page.locator(".sky-signs button")).to_have_count(7)
