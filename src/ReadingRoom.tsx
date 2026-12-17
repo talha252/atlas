@@ -22,7 +22,7 @@ import { resumeUrl, preference, remember } from './readingPlace'
 import { rotation } from './leaves'
 import { continuation, steps } from './courseData'
 import { restoreCourse, courseKey, continuationKey } from './courseSession'
-import { restore, key as soloKey, dueAt, available } from './independentSession'
+import { restore, key as soloKey, dueAt, studyTarget } from './independentSession'
 import { lineUrl, lines } from './linePractice'
 import { PracticeLink } from './Practice'
 import { inventory } from './leafPhotos'
@@ -384,6 +384,40 @@ function savedItem(key: string) {
     return null
   }
 }
+function InscriptionLink({ lang }: Props) {
+  const t = tr(lang)
+  const saved = stripPlace(preference('strip.last'))
+  const { href, line, index, layer } = saved ?? stripPlace(resumeStrip())!
+  const word = line.words[index]
+  const page = line.o.pages[layer]
+  const [x, y, w, h] = word.r.boxes[layer].map((n, i) => n * (i % 2 ? page.height : page.width))
+  const width = Math.max(w * 1.14, h * 2)
+  return (
+    <div className="study-lines">
+      <a href={href}>
+        <svg
+          aria-hidden="true"
+          viewBox={[x - (width - w) / 2, y - h * 0.12, width, h * 1.24].join(' ')}
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <image href={media('/' + page.image + '.webp')} width={page.width} height={page.height} />
+        </svg>
+        <span>
+          <b>Kül Tigin</b>
+          <small>
+            {line.o.unit[lang]} · {index + 1} / {line.words.length}
+          </small>
+          <span>
+            <BookOpen size={17} />
+            {saved
+              ? t('Yazıta dön', 'Resume inscription')
+              : t('Yazıtı oku', 'Read the inscription')}
+          </span>
+        </span>
+      </a>
+    </div>
+  )
+}
 export function Study({ lang }: Props) {
   const t = tr(lang)
   const [now, tick] = useState(Date.now)
@@ -405,6 +439,11 @@ export function Study({ lang }: Props) {
   function progress(i: number) {
     const l = lessons[i]
     if (l.cursor === l.queue.length) return t('Özet', 'Summary')
+    if (!l.cursor && !l.answers.length && !l.draft && !l.hint && !l.first.length)
+      return t(
+        'Ders ' + (i + 1) + ' · ' + l.queue.length + ' adım',
+        'Lesson ' + (i + 1) + ' · ' + l.queue.length + ' steps',
+      )
     return [
       l.first.length ? t('Tekrar', 'Review') : t('Ders', 'Lesson') + ' ' + (i + 1),
       l.cursor + 1 + ' / ' + l.queue.length,
@@ -412,26 +451,32 @@ export function Study({ lang }: Props) {
   }
   const solo = restore(savedItem(soloKey)),
     due = dueAt(solo)
-  const ready = available(solo, now)
-  const label = solo.rounds[1].first
-    ? t('Sonuçlar', 'Results')
-    : ready
-      ? t('İkinci parça hazır', 'Second passage ready')
-      : due
-        ? t('İkinci parça', 'Next') +
-          ' · ' +
-          new Date(due).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-GB', {
-            month: 'short',
-            day: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-          })
-        : solo.rounds[0].draft?.start != null
-          ? t('Devam et', 'Resume')
-          : t('İpucu olmadan dene', 'Read without hints')
+  const target = studyTarget(solo, now)
+  const next = solo.rounds[target]
+  const label =
+    next.draft && (next.first || next.draft.start !== null || next.draft.familiar)
+      ? [
+          target === 0 ? t('İlk parça', 'First passage') : t('İkinci parça', 'Second passage'),
+          next.first ? t('Tekrara dön', 'Resume retry') : t('Devam et', 'Resume'),
+        ].join(' · ')
+      : solo.rounds[1].first
+        ? t('Sonuçlar', 'Results')
+        : target === 1
+          ? t('İkinci parça hazır', 'Second passage ready')
+          : due
+            ? t('İkinci parça', 'Next') +
+              ' · ' +
+              new Date(due).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-GB', {
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+              })
+            : t('İpucu olmadan dene', 'Read without hints')
   return (
     <section className="room study">
       <h1>{t('Alıştırmalar', 'Practice')}</h1>
+      <InscriptionLink lang={lang} />
       <div className="study-options">
         <a href="#/course">
           <GraduationCap />
@@ -447,7 +492,7 @@ export function Study({ lang }: Props) {
             <small>{progress(1)}</small>
           </span>
         </a>
-        <a href="#/independent">
+        <a href={target === solo.active ? '#/independent' : '#/independent/resume'}>
           <TextSearch />
           <span>
             {t('Bağımsız okuma', 'Independent reading')}
@@ -462,13 +507,7 @@ export function Study({ lang }: Props) {
           </span>
         </a>
       </div>
-      <div className="study-lines">
-        <h2>{t('Orhun’dan satırlar', 'Lines from Orkhon')}</h2>
-        <a href={resumeStrip()}>
-          <BookOpen size={18} />
-          {t('Yazıtı oku', 'Read the inscription')}
-        </a>
-      </div>
+      <h2>{t('Orhun’dan satırlar', 'Lines from Orkhon')}</h2>
       {lines.map((line) => (
         <PracticeLink key={line.id} line={line} lang={lang} />
       ))}

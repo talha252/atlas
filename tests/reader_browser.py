@@ -126,6 +126,14 @@ def course(page, root, mobile):
     expect(page.locator(".course-stats b").first).to_have_text("0 / 1")
     expect(retry).to_have_count(0)
     expect(page.locator(".course-buttons a")).to_have_attribute("href", "#/practice/orkhon")
+    expect(page.locator(".course-end details")).to_have_count(1)
+    page.locator(".review-switch button").click()
+    expect(page.locator(".course-end details")).to_have_count(9)
+    page.locator(".course-end details summary").nth(2).click()
+    expect(page.locator(".review-answer").nth(2)).to_contain_text("tengri")
+    expect(page.locator(".review-answer").nth(2)).to_contain_text("teŋri")
+    page.locator(".review-switch button").click()
+    expect(page.locator(".course-end details")).to_have_count(1)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
     page.locator(".course .solo-cta").click()
@@ -299,7 +307,22 @@ def independent(page, root, mobile):
     page.locator(".solo-sense button").last.click()
     page.locator(".solo-options button").last.click()
     expect(page.locator(".solo-skills")).to_contain_text("0 / 5")
+    drills = page.locator(".practice-skill")
+    expect(drills).to_have_count(4)
     page.locator(".solo-report .solo-flex button").click()
+    expect(drills).to_have_count(1)
+    saved = "() => Object.entries(localStorage).filter(([k]) => k.startsWith('ya.course.') || k.startsWith('ya.independent.')).sort()"
+    baseline = page.evaluate(saved)
+    drills.first.click()
+    modal = page.locator("dialog.skill-review")
+    expect(modal).to_be_visible()
+    modal.locator("input").fill("kagan")
+    modal.locator("input").press("Enter")
+    expect(modal.locator(".course-feedback strong")).to_have_text("kağan")
+    assert modal.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+    modal.locator(".course-action").click()
+    expect(modal).to_have_count(0)
+    assert page.evaluate(saved) == baseline
     expect(page.locator(".solo-skills")).to_contain_text("4 / 5")
     page.clock.set_fixed_time(initial + timedelta(days=7) - timedelta(seconds=1))
     page.reload()
@@ -307,7 +330,9 @@ def independent(page, root, mobile):
     page.clock.set_fixed_time(initial + timedelta(days=7))
     page.reload()
     expect(second).to_be_enabled()
-    second.click()
+    page.goto(root + "#/read")
+    page.locator(".study-options a[href='#/independent/resume']").click()
+    expect(second).to_have_attribute("aria-pressed","true")
     expect(buttons).to_have_count(4)
     buttons.last.click()
     for i, value in enumerate(["begleri", "boduni", "tuzsuz", "ucun"]):
@@ -663,6 +688,28 @@ def continuous_reader(page, root):
     expect(page.locator(".strip-inspect")).to_contain_text("U+10C03")
     page.locator(".strip-plates button").last.click()
     expect(page.locator(".strip-image image")).to_have_attribute("href", "/orkhon-ink.webp")
+    zoom = page.locator(".strip-zoom")
+    before = page.locator(".strip-image").bounding_box()["width"]
+    zoom.click()
+    expect(zoom).to_have_attribute("aria-pressed", "true")
+    assert page.locator(".strip-image").bounding_box()["width"] > before * 1.6
+    expect(page.locator(".strip-inspect")).to_contain_text("U+10C03")
+    page.locator(".strip-rail").evaluate("el => el.scrollLeft = 0")
+    page.locator(".strip-return").click()
+    expect(page.locator(".strip-return")).to_have_count(0)
+    signs.last.press("ArrowRight")
+    expect(signs.nth(2)).to_have_attribute("aria-pressed", "true")
+    signs.nth(2).press("ArrowLeft")
+    expect(signs.last).to_have_attribute("aria-pressed", "true")
+    zoom.click()
+    expect(zoom).to_have_attribute("aria-pressed", "false")
+    page.locator(".strip-next").click()
+    expect(text.nth(3)).to_have_attribute("aria-pressed","true")
+    expect(page.locator(".strip-inspect")).to_have_count(0)
+    page.locator(".strip-prev").click()
+    expect(text.nth(2)).to_have_attribute("aria-pressed","true")
+    signs.last.click()
+    expect(page.locator(".strip-inspect")).to_contain_text("U+10C03")
     page.locator(".strip-marks").click()
     expect(page.locator(".strip-selected")).to_have_count(0)
     expect(check).to_be_visible()
@@ -684,7 +731,36 @@ def continuous_reader(page, root):
     page.goto(root + "#/line/orkhon-e3/wise/p1/s5")
     expect(page.locator(".work-shelf a")).to_have_count(32)
     assert page.evaluate(saved) == previous
-    print("Verified four continuous passages, 26 word positions, sign and plate resume")
+    print("Verified four continuous passages, zoom, recenter, RTL navigation, sign and plate resume")
+
+
+def phone_controls(page, root):
+    original = page.viewport_size
+    for width, height in [(320, 640), (360, 740), (390, 844)]:
+        page.set_viewport_size({"width":width, "height":height})
+        page.goto(root + "#/line/orkhon/when/p1/s4")
+        expect(page.locator(".strip-inspect")).to_contain_text("U+10C26")
+        page.locator(".strip-zoom").tap()
+        expect(page.locator(".strip-zoom")).to_have_attribute("aria-pressed","true")
+        page.locator(".strip-signs button").last.tap()
+        expect(page.locator(".strip-inspect")).to_contain_text("U+10C00")
+        assert page.evaluate("""() => {
+            const box = sel => document.querySelector(sel).getBoundingClientRect()
+            const rail = box('.strip-rail'), sign = box('.strip-selected')
+            const buttons = [...document.querySelectorAll('.strip-signs button, .strip-nav button,.strip-zoom,.strip-marks')]
+            return document.documentElement.scrollWidth <= innerWidth &&
+                sign.left >= rail.left - 1 && sign.right <= rail.right + 1 &&
+                box('.strip-inspect').bottom <= box('.mobile-nav').top + 1 &&
+                buttons.every(el => el.offsetWidth >= 44 && el.offsetHeight >= 44)
+        }""")
+        page.locator(".strip-zoom").tap()
+        page.goto(root + "#/read")
+        resume = page.locator(".study-lines a")
+        expect(resume).to_have_attribute("href", "#/line/orkhon/when/p1/s7")
+        resume.tap()
+        expect(page.locator(".strip-inspect")).to_contain_text("U+10C00")
+    page.set_viewport_size(original)
+    print("Verified phone controls at 320, 360 and 390 pixels")
 
 
 def check_paste(page, root):
@@ -1021,6 +1097,8 @@ def verify(browser, root, width):
     browse_periods(page, root, mobile)
     check_closeup_links(page, root)
     continuous_reader(page, root)
+    if mobile:
+        phone_controls(page, root)
     check_paste(page, root)
     assert not errors, errors
     context.close()

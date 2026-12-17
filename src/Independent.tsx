@@ -11,6 +11,7 @@ import {
   ScanText,
 } from 'lucide-react'
 import { tr, type Lang } from './data'
+import { SkillReview, type DrillId } from './Course'
 import { names } from './facsimiles'
 import { media } from './media'
 import { defaultLine } from './linePractice'
@@ -18,6 +19,7 @@ import { samples, verdict, type Sample, type ReadingWord } from './independentDa
 import {
   available,
   dueAt,
+  studyTarget,
   evidence,
   key,
   restore,
@@ -147,17 +149,19 @@ function Report({ p, round, lang, send }: Exercise) {
     reveal: t('Boş', 'Skipped'),
   }
   const read = p.words.map((w, i) => verdict(a.readings[i], w))
-  const review =
-    a.start !== 0
-      ? ['#/course', t('Okuma yönü', 'Reading direction')]
-      : read.some((v) => v === 'different' || v === 'reveal')
-        ? ['#/practice/orkhon', t('Sözcük okuma', 'Reading words')]
-        : a.choice !== p.correct
-          ? ['#/course', t('Eksik ünlüler', 'Supplied vowels')]
-          : a.sense && a.sense.choice !== p.sense.correct
-            ? ['#/course/continuation', t('Bağlam ve anlam', 'Meaning in context')]
-            : null
+  const [drill, practice] = useState<DrillId | null>(null)
   const count = read.filter((v) => v !== 'different' && v !== 'reveal').length
+  function practiceButton(id: DrillId, label: string) {
+    return (
+      <button
+        className="solo-text practice-skill"
+        aria-label={t('Çalış', 'Practice') + ' · ' + label}
+        onClick={() => practice(id)}
+      >
+        {t('Çalış', 'Practice')}
+      </button>
+    )
+  }
   return (
     <section className="solo-report">
       <div className="solo-flex">
@@ -193,6 +197,7 @@ function Report({ p, round, lang, send }: Exercise) {
               ? t('Sağ uçtan başladın', 'Right edge selected')
               : t('Sağ uçtan başla', 'Start on the right')}
           </b>
+          {a.start !== 0 && practiceButton('start', t('Okuma yönü', 'Reading direction'))}
         </div>
         <div>
           <span>{t('Eşleşen okumalar', 'Readings matched')}</span>
@@ -200,6 +205,7 @@ function Report({ p, round, lang, send }: Exercise) {
             {count} / {p.words.length}
             {a.hint ? ' · ' + t('İpucuyla', 'With hint') : ''}
           </b>
+          {count < p.words.length && practiceButton('ruler', t('Sözcük okuma', 'Reading words'))}
         </div>
         <div>
           <span>{t('Eksik ünlü', 'Supplied vowel')}</span>
@@ -210,6 +216,7 @@ function Report({ p, round, lang, send }: Exercise) {
                 ? t('Boş', 'Skipped')
                 : t('Yeniden incele', 'Revisit')}
           </b>
+          {a.choice !== p.correct && practiceButton('supply', t('Eksik ünlü', 'Supplied vowel'))}
         </div>
         <div>
           <span>{t('Anlam', 'Meaning')}</span>
@@ -222,13 +229,12 @@ function Report({ p, round, lang, send }: Exercise) {
                   ? labels.reveal
                   : t('Yeniden incele', 'Revisit')}
           </b>
+          {a.sense &&
+            a.sense.choice !== p.sense.correct &&
+            practiceButton('phrase', t('Anlam', 'Meaning'))}
         </div>
       </div>
-      {review && (
-        <a className="course-deep" href={review[0]}>
-          {t('Alıştırmaya git', 'Practice')} · {review[1]} →
-        </a>
-      )}
+      {drill && <SkillReview id={drill} lang={lang} onClose={() => practice(null)} />}
       <p className="solo-note">{p.note[lang]}</p>
       <h3>{t('Sözcükleri incele', 'Inspect each word')}</h3>
       <p className="solo-meta">
@@ -508,7 +514,7 @@ function load() {
   }
 }
 
-export default function Independent({ lang }: Local) {
+export default function Independent({ lang, resume = false }: Local & { resume?: boolean }) {
   const t = tr(lang)
   const [s, set] = useState(load)
   const [now, setNow] = useState(Date.now)
@@ -526,6 +532,11 @@ export default function Independent({ lang }: Local) {
         set(restore(ev.newValue))
         tick()
       }
+    }
+    if (resume) {
+      const now = Date.now()
+      send({ type: 'open', index: studyTarget(s, now), now })
+      history.replaceState(history.state, '', '#/independent')
     }
     try {
       localStorage.setItem('ya.lastView', '#/independent')

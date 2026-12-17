@@ -8,6 +8,8 @@ A Turkish-first atlas of historical writing. Switch to English with **EN**. The 
 
 Choose **Alıştırma → Yazıtı oku / Practice → Read the inscription**. The full transcription and translation appear with the plate. Tap a word in either place to bring it into view. Scroll the image horizontally to inspect its neighbours. In a selected word, tap a framed sign or the corresponding character below for its reading, value and Unicode name. The frame control hides the guides.
 
+The first link in Practice shows a crop of the last selected word. It reopens the same plate and sign. Use the magnifier for a closer view. If you pan past the selection, tap the word that appears at the edge to return. The left chevron advances in reading order. The right chevron goes back. With a sign key focused, Left and Right move between signs. Where only the word is mapped, magnification stays on the group.
+
 - `#/line/orkhon/above` opens the twelve-word sentence on D1. Switch between XVIII and XVII while keeping the selected sign.
 - `#/line/orkhon-e3/wise` opens D3. The two occurrences of *kağan* have separate frames. **Aynı sözcük / Same word** also links to D5. The supplied *g* in *bil⟨g⟩e* has no sign position.
 - `#/line/orkhon-e4/kergek` opens D4. Its final ellipsis marks where the excerpt ends. Compare *bolmış* with the occurrence on D5.
@@ -55,7 +57,7 @@ Try `#/focus/irk/evening/2` for the second sign of *kečä*. **Tam görünüm / 
 
 Open **Alıştırma / Practice** and choose **Taştan kâğıda / From stone to paper** at `#/course`. Nine ungraded exercises connect Kül Tigin D1 to *Irk Bitig* 02. Select a sign on a plate or use the typeset buttons, try a Latin reading, compare two forms of *r* and assemble a verb. Finally, compare two spellings and decide what the word means in each passage.
 
-After each attempt, select the Latin reading below the image to inspect the original in context. Return to the lesson to resume. The summary keeps first-round results by skill. Review repeats only missed or assisted questions. Starting a new round clears these results. Progress lives in the current browser, separately from the notebook and the twelve-word exercise.
+After each attempt, select the Latin reading below the image to inspect the original in context. Return to the lesson to resume. The summary keeps first-round results by skill. Review repeats only missed or assisted questions. Switch between first and latest answers in the summary to compare your spelling with the reading. Starting a new round clears these results. Progress lives in the current browser, separately from the notebook and the twelve-word exercise.
 
 ## Rulers and people
 
@@ -69,6 +71,8 @@ Open **Kağanlar ve halk / Rulers and people** at `#/course/continuation`. Seven
 Choose **Bağımsız okuma** or **Independent reading** on the course page, or open `#/independent`. Find the first word of a fresh passage on the plate, enter a reading for each group, choose the meaning of the clause and explain a supplied vowel. Select a frame to magnify a word. The typeset hint records help. Blank fields count as skipped. After submission, expand a word to compare your input, transcription, gloss and Unicode sign names.
 
 The first attempt stays available alongside the latest retry. A second passage unlocks 168 hours after the first submission, using the device clock. The same browser remembers both passages, hints and local dates under `ya.independent.v1`. Clearing browser storage removes this history. It is separate from notebook exports and the image recognition schedule. Both readings remain ungraded. This is a local study exercise and its sources are visible in the code.
+
+Each skill that needs work opens a short practice question in place. Closing it returns to the same result without changing either lesson or the independent record. Practice resumes unfinished readings before opening a newly available second passage.
 
 The results page can download a local JSON record of submitted responses. It includes typed answers, skill comparisons, passage and revision IDs, help flags, retries and device timestamps in milliseconds. The extra meaning question has its own revision. Older answers show “Not asked” and keep the original retest date. Drafts and unattempted passages stay out of the export. This record is for review only. A clean first attempt means the learner reported no prior exposure and did not use the typeset hint. It cannot certify prior knowledge or elapsed time.
 

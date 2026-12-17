@@ -1,5 +1,15 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { BookOpen, Scan, ScanLine, EyeOff } from 'lucide-react'
+import {
+  BookOpen,
+  Scan,
+  ScanLine,
+  EyeOff,
+  ChevronLeft,
+  ChevronRight,
+  ZoomIn,
+  ZoomOut,
+  LocateFixed,
+} from 'lucide-react'
 import { type Lang, tr } from './data'
 import { media } from './media'
 import { readingUrl } from './facsimiles'
@@ -11,6 +21,7 @@ import {
   plateStrip,
   resumeStrip,
   stripUrl,
+  stripViewport,
   transcription,
   type StripPlace,
 } from './inscription'
@@ -27,6 +38,7 @@ function Panorama({
   choose,
   lang,
   label,
+  close,
 }: {
   strip: Strip
   index: number
@@ -35,33 +47,42 @@ function Panorama({
   choose: Select
   lang: Lang
   label: string
+  close: boolean
 }) {
   const t = tr(lang),
     rail = useRef<HTMLDivElement>(null)
   const [failed, fail] = useState(false)
   const { page, x, y, width, height, boxes } = strip
-  const active = boxes[index]
-  // Scale the entire plate uniformly. Even the widest word must fit on a phone.
+  const [away, setAway] = useState<'' | 'left' | 'right'>('')
+  const [reset, centre] = useState(0)
   useLayoutEffect(() => {
     const el = rail.current
     if (!el) return
     const inner = el.firstElementChild as HTMLElement
-    const widest = Math.max(...boxes.map((b) => b.width))
-    function centre() {
-      if (!el || !el.clientWidth) return
-      const available = el.clientWidth
-      const scale = Math.max(
-        available / width,
-        Math.min((available - 26) / widest, (150 + available * 0.085) / height),
-      )
-      inner.style.width = width * scale + 'px'
-      el.scrollLeft = (active.x - x + active.width / 2) * scale - available / 2
+    let anchor = 0
+    const moved = () => {
+      const at = anchor - el.scrollLeft
+      setAway(at < 0 ? 'left' : at > el.clientWidth ? 'right' : '')
     }
-    centre()
-    const observer = new ResizeObserver(centre)
+    const fit = () => {
+      if (!el.clientWidth) return
+      const v = stripViewport(strip, index, sign, el.clientWidth, close)
+      anchor = v.anchor
+      inner.style.width = v.width + 'px'
+      el.style.height = v.height + 'px'
+      el.scrollTop = v.top
+      el.scrollLeft = v.left
+      moved()
+    }
+    fit()
+    const observer = new ResizeObserver(fit)
     observer.observe(el)
-    return () => observer.disconnect()
-  }, [strip, active, sign, boxes, width, x, height, failed])
+    el.addEventListener('scroll', moved, { passive: true })
+    return () => {
+      observer.disconnect()
+      el.removeEventListener('scroll', moved)
+    }
+  }, [strip, index, sign, close, reset, failed])
   if (failed)
     return (
       <p role="alert">
@@ -72,45 +93,61 @@ function Panorama({
       </p>
     )
   return (
-    <div ref={rail} className="strip-rail" dir="ltr" role="group" aria-label={label}>
-      <div className="strip-image" style={{ aspectRatio: width + '/' + height }} data-marks={marks}>
-        <svg viewBox={[x, y, width, height].join(' ')} aria-hidden="true">
-          <image
-            href={media('/' + page.image + '.webp')}
-            width={page.width}
-            height={page.height}
-            onError={() => fail(true)}
-          />
-        </svg>
-        {boxes.map((b, i) => (
-          <button
-            className="strip-target"
-            key={b.word.id}
-            aria-label={i + 1 + ' · ' + (b.word.editorial ?? b.word.r.latin)}
-            aria-pressed={i === index}
-            style={b.style}
-            data-worn={b.worn}
-            onClick={(e) => {
-              const position = (e.target as HTMLElement).dataset.position
-              choose(i, position === undefined ? -1 : Number(position))
-            }}
-          >
-            {i === index &&
-              marks &&
-              b.signs.map(
-                (s) =>
-                  s.bounds && (
-                    <span
-                      key={s.index}
-                      data-position={s.index}
-                      style={s.bounds}
-                      className={s.index === sign ? 'strip-selected' : ''}
-                    />
-                  ),
-              )}
-          </button>
-        ))}
+    <div className="strip-stage">
+      <div ref={rail} className="strip-rail" dir="ltr" role="group" aria-label={label}>
+        <div
+          className="strip-image"
+          style={{ aspectRatio: width + '/' + height }}
+          data-marks={marks}
+        >
+          <svg viewBox={[x, y, width, height].join(' ')} aria-hidden="true">
+            <image
+              href={media('/' + page.image + '.webp')}
+              width={page.width}
+              height={page.height}
+              onError={() => fail(true)}
+            />
+          </svg>
+          {boxes.map((b, i) => (
+            <button
+              className="strip-target"
+              key={b.word.id}
+              aria-label={i + 1 + ' · ' + (b.word.editorial ?? b.word.r.latin)}
+              aria-pressed={i === index}
+              style={b.style}
+              data-worn={b.worn}
+              onClick={(e) => {
+                const position = (e.target as HTMLElement).dataset.position
+                choose(i, position === undefined ? -1 : Number(position))
+              }}
+            >
+              {i === index &&
+                marks &&
+                b.signs.map(
+                  (s) =>
+                    s.bounds && (
+                      <span
+                        key={s.index}
+                        data-position={s.index}
+                        style={s.bounds}
+                        className={s.index === sign ? 'strip-selected' : ''}
+                      />
+                    ),
+                )}
+            </button>
+          ))}
+        </div>
       </div>
+      {away && (
+        <button
+          className={'strip-return ' + away}
+          onClick={() => centre((n) => n + 1)}
+          aria-label={t('Seçime dön', 'Return to selection')}
+        >
+          <LocateFixed size={19} />
+          {boxes[index].word.editorial ?? boxes[index].word.r.latin}
+        </button>
+      )}
     </div>
   )
 }
@@ -130,6 +167,8 @@ export default function Inscription({
 }) {
   const t = tr(lang)
   const [marks, setMarks] = useState(true)
+  const [close, zoom] = useState(false)
+  const controls = useRef<HTMLDivElement>(null)
   const { line, index, layer, sign, href } = place
   const strip = useMemo(() => plateStrip(line, layer), [line, layer])
   const box = strip.boxes[index],
@@ -152,12 +191,25 @@ export default function Inscription({
     } catch {}
     document.title = line.title[lang] + ' · Yazı Atlası'
   }, [href, line, lang])
+  useLayoutEffect(() => {
+    // A selection made lower in the transcript may put the plate above the viewport.
+    const el = controls.current
+    if (!el || !window.matchMedia('(max-width: 850px)').matches) return
+    const nav = document.querySelector('.mobile-nav')?.getBoundingClientRect()
+    const bottom = nav?.height ? Math.min(nav.top, window.innerHeight) : window.innerHeight
+    const rect = el.getBoundingClientRect()
+    if (rect.top < 0) window.scrollBy(0, rect.top - 6)
+    else if (selected && rect.bottom > bottom)
+      window.scrollBy(0, Math.max(0, Math.min(rect.top - 6, rect.bottom - bottom + 8)))
+  }, [href, selected, close, lang])
   const text = word.editorial ?? word.r.latin
   return (
     <article className="inscription">
       <header className="folio-head">
         <div>
-          <span className="folio-meta">{line.o.unit[lang]}</span>
+          <span className="folio-meta">
+            {line.o.unit[lang]} · {t('Sağdan sola', 'Right to left')}
+          </span>
           <h1>{line.title[lang]}</h1>
         </div>
         <div className="strip-tabs" role="navigation" aria-label={t('Metin seç', 'Choose passage')}>
@@ -190,103 +242,148 @@ export default function Inscription({
           )}
           <span>{plate.caption[lang]}</span>
         </div>
-        <button
-          className="strip-marks"
-          aria-pressed={marks}
-          onClick={() => setMarks(!marks)}
-          title={t('Çerçeveler', 'Frames')}
-          aria-label={t('Çerçeveler', 'Frames')}
-        >
-          {marks ? <ScanLine size={20} /> : <EyeOff size={20} />}
-        </button>
-      </div>
-      <Panorama
-        key={strip.page.image}
-        strip={strip}
-        index={index}
-        sign={sign}
-        marks={marks}
-        choose={choose}
-        lang={lang}
-        label={label}
-      />
-      <div className="strip-nav">
-        <button onClick={() => choose(index + 1)} disabled={index === line.words.length - 1}>
-          {t('Sonraki', 'Next')}
-        </button>
-        <span>
-          {t('Sağdan sola', 'Right to left')} · {index + 1} / {line.words.length}
-        </span>
-        <button onClick={() => choose(index - 1)} disabled={index === 0}>
-          {t('Önceki', 'Previous')}
-        </button>
-      </div>
-      <div
-        className="strip-text"
-        lang="otk-Latn"
-        role="group"
-        aria-label={t('Çevriyazı', 'Transcription')}
-      >
-        {transcription(line).map(({ word: w, text, mark }, i) => (
-          <button key={w.id} aria-pressed={i === index} onClick={() => choose(i)}>
-            {text}
-            {mark}
+        <div className="strip-utilities">
+          <button
+            className="strip-zoom"
+            onClick={() => zoom(!close)}
+            aria-pressed={close}
+            title={close ? t('Sözcüğe sığdır', 'Fit word') : t('Yakınlaştır', 'Zoom in')}
+            aria-label={close ? t('Sözcüğe sığdır', 'Fit word') : t('Yakınlaştır', 'Zoom in')}
+          >
+            {close ? <ZoomOut size={21} /> : <ZoomIn size={21} />}
           </button>
-        ))}
+          <button
+            className="strip-marks"
+            aria-pressed={marks}
+            onClick={() => setMarks(!marks)}
+            title={t('Çerçeveler', 'Frames')}
+            aria-label={t('Çerçeveler', 'Frames')}
+          >
+            {marks ? <ScanLine size={20} /> : <EyeOff size={20} />}
+          </button>
+        </div>
       </div>
-      <p className="strip-translation">{line.translation[lang]}</p>
-      <section className="strip-detail">
-        <div className="strip-meaning" aria-live="polite">
-          <h2>{text}</h2>
-          <p>{word.r.gloss[lang]}</p>
-        </div>
-        <div className="strip-study">
-          <div dir="rtl" className="strip-signs" role="group" aria-label={t('İşaretler', 'Signs')}>
-            {signs.map((s) => (
-              <button
-                key={s.index}
-                aria-pressed={s.index === sign}
-                aria-label={[s.index + 1, s.reading, s.code].join(' · ')}
-                onClick={() => choose(index, s.index === sign ? -1 : s.index)}
-              >
-                {missing ? <span>{s.code}</span> : <bdi lang="otk">{s.glyph}</bdi>}
-                <bdi dir="ltr">{s.reading}</bdi>
-              </button>
-            ))}
+      <div className="strip-workbench" ref={controls}>
+        <Panorama
+          close={close}
+          key={strip.page.image}
+          strip={strip}
+          index={index}
+          sign={sign}
+          marks={marks}
+          choose={choose}
+          lang={lang}
+          label={label}
+        />
+        <div className="strip-nav">
+          <button
+            className="strip-next"
+            onClick={() => choose(index + 1)}
+            disabled={index === line.words.length - 1}
+            aria-label={t('Sonraki sözcük', 'Next word')}
+            title={t('Sonraki sözcük', 'Next word')}
+          >
+            <ChevronLeft size={24} />
+            <span>{t('Sonraki', 'Next')}</span>
+          </button>
+          <div className="strip-meaning" aria-live="polite">
+            <h2>{text}</h2>
+            <span>
+              {index + 1} / {line.words.length}
+            </span>
+            <p>{word.r.gloss[lang]}</p>
           </div>
-          {selected && (
-            <div className="strip-inspect" aria-live="polite">
-              <div>
-                <strong>{selected.reading}</strong>
-                <span>
-                  {t('İşaret değeri', 'Sign value')} <b>{selected.value}</b> · {selected.code}
-                </span>
-                <small>{selected.name}</small>
-              </div>
-              <CopySign key={href} glyph={selected.glyph} lang={lang} />
-            </div>
-          )}
-          {word.editorial ? (
-            <p className="strip-note">{word.r.explain[lang]}</p>
-          ) : word.caution ? (
-            <p className="strip-note">{word.caution[lang]}</p>
-          ) : box.worn ? (
-            <p className="strip-note">
-              {t(
-                'Aşınmış bölüm. Çerçeve yaklaşık konumu gösterir.',
-                'Worn area. The frame marks an approximate location.',
-              )}
-            </p>
-          ) : null}
-          {selected && !selected.bounds && (
-            <p className="strip-note">
-              {t(
-                'Bu levhada yalnızca sözcüğün yeri işaretli.',
-                'Only the word is located on this plate.',
-              )}
-            </p>
-          )}
+          <button
+            className="strip-prev"
+            onClick={() => choose(index - 1)}
+            disabled={index === 0}
+            aria-label={t('Önceki sözcük', 'Previous word')}
+            title={t('Önceki sözcük', 'Previous word')}
+          >
+            <span>{t('Önceki', 'Previous')}</span>
+            <ChevronRight size={24} />
+          </button>
         </div>
+        <div
+          dir="rtl"
+          className="strip-signs"
+          role="group"
+          aria-label={t('İşaretler · sağdan sola', 'Signs · right to left')}
+        >
+          {signs.map((s) => (
+            <button
+              key={s.index}
+              aria-pressed={s.index === sign}
+              aria-label={[s.index + 1, s.reading, s.code].join(' · ')}
+              onClick={() => choose(index, s.index === sign ? -1 : s.index)}
+              onKeyDown={(ev) => {
+                if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return
+                const delta = ev.key === 'ArrowLeft' ? 1 : ev.key === 'ArrowRight' ? -1 : 0
+                const next = s.index + delta
+                if (!delta || !signs[next]) return
+                ev.preventDefault()
+                const target = ev.currentTarget.parentElement?.children[next]
+                if (target instanceof HTMLButtonElement) target.focus({ preventScroll: true })
+                choose(index, next)
+              }}
+            >
+              {missing ? (
+                <span className="strip-fallback">{s.code}</span>
+              ) : (
+                <bdi lang="otk">{s.glyph}</bdi>
+              )}
+              <bdi dir="ltr">{s.reading}</bdi>
+            </button>
+          ))}
+        </div>
+        {selected && (
+          <div className="strip-inspect" aria-live="polite">
+            <div>
+              <strong>{selected.reading}</strong>
+              <span>
+                {t('İşaret değeri', 'Sign value')} <b>{selected.value}</b> · {selected.code}
+              </span>
+              <small>{selected.name}</small>
+              {!selected.bounds && (
+                <small className="strip-note">
+                  {t(
+                    'Bu levhada yalnızca sözcüğün yeri biliniyor.',
+                    'Only the word is located on this plate.',
+                  )}
+                </small>
+              )}
+            </div>
+            <CopySign key={href} glyph={selected.glyph} lang={lang} />
+          </div>
+        )}
+      </div>
+      <section className="strip-reading">
+        <div
+          className="strip-text"
+          lang="otk-Latn"
+          role="group"
+          aria-label={t('Çevriyazı', 'Transcription')}
+        >
+          {transcription(line).map(({ word: w, text, mark }, i) => (
+            <button key={w.id} aria-pressed={i === index} onClick={() => choose(i)}>
+              {text}
+              {mark}
+            </button>
+          ))}
+        </div>
+        <p className="strip-translation">{line.translation[lang]}</p>
+        {word.editorial ? (
+          <p className="strip-note">{word.r.explain[lang]}</p>
+        ) : word.caution ? (
+          <p className="strip-note">{word.caution[lang]}</p>
+        ) : box.worn ? (
+          <p className="strip-note">
+            {t(
+              'Aşınmış bölüm. Çerçeve yaklaşık konumu gösterir.',
+              'Worn area. The frame marks an approximate location.',
+            )}
+          </p>
+        ) : null}
       </section>
       {peers.length > 0 && (
         <div className="strip-peers">
@@ -316,8 +413,8 @@ export default function Inscription({
         <p>{line.o.warning[lang]}</p>
         <small>
           {t(
-            'Çerçeveler yaklaşık konumu gösterir. Parantez içindeki ünlüler ayrıca yazılmaz.',
-            'Frames are approximate. Vowels in parentheses have no separate written sign.',
+            'Yazıt sağdan sola okunur. Çerçeveler yaklaşık konumu gösterir. Parantez içindeki ünlüler ayrıca yazılmaz.',
+            'Read the inscription from right to left. Frames are approximate. Vowels in parentheses have no separate written sign.',
           )}
         </small>
         <div>

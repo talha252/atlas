@@ -1053,18 +1053,48 @@
   }
 }
 
-.study-lines {
+.study-lines a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 5px 12px;
-  margin-bottom: 10px;
+  gap: clamp(12px, 3vw, 26px);
+  margin: 20px 0 0;
+  padding: 10px 0;
 }
-.study-lines h2 {
-  margin: 0;
+.study-lines a > svg {
+  background: var(--panel);
+  border-radius: 9px;
+  width: clamp(96px, 32%, 235px);
+  height: clamp(84px, 17vw, 115px);
 }
-.study-lines a,
+.study-lines b {
+  font: 570 1.55rem/1.15 var(--serif);
+}
+.study-lines small {
+  display: block;
+  color: var(--muted);
+  margin: 4px 0;
+  font-size: 0.96rem;
+}
+.study-lines a span span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+  font-weight: 550;
+}
+.study-lines a:hover b {
+  color: var(--accent);
+}
+@media (max-width: 900px) {
+  .study-lines a {
+    margin: 12px 0 0;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 17px;
+  }
+  .study .study-options {
+    margin: 0 0 28px;
+  }
+}
 .passage-tabs a.passage-read {
   display: inline-flex;
   gap: 7px;
@@ -1072,4 +1102,30 @@
   min-height: 44px;
   color: var(--accent);
   font-weight: 550;
+}
+
+@media (max-width: 850px) {
+  .navwrap .language button,
+  .navwrap .search-btn {
+    min-width: 44px;
+    height: 44px;
+  }
+  .navwrap .language button + button:before {
+    top: 16px;
+  }
+  .navwrap .utility,
+  .navwrap {
+    gap: 4px;
+  }
+}
+@media (max-width: 350px) {
+  .navwrap .brand {
+    font-size: 1.2rem;
+    gap: 4px;
+  }
+  .navwrap .utility,
+  .navwrap .language {
+    gap: 0;
+    padding: 0;
+  }
 }

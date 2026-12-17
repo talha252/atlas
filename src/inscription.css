@@ -77,8 +77,53 @@
   overscroll-behavior-x: contain;
   border-radius: 10px;
   background: #1a232e;
-  scrollbar-width: thin;
-  scrollbar-color: #be966e #17202e;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.strip-rail::-webkit-scrollbar {
+  display: none;
+}
+.strip-stage {
+  position: relative;
+}
+.strip-utilities {
+  display: flex;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.strip-zoom,
+.strip-marks,
+.strip-return {
+  display: flex;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 9px;
+  color: #c9d3df;
+}
+.strip-zoom[aria-pressed='true'] {
+  color: var(--accent);
+  background: #3d3027;
+}
+.strip-return {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ffdeb9;
+  padding: 0 13px;
+  background: #10161df5;
+  border: 1px solid #b48b5c;
+  box-shadow: 0 2px 10px #0006;
+}
+.strip-return.left {
+  left: 6px;
+}
+.strip-return.right {
+  right: 6px;
+}
+.strip-workbench {
+  container-type: inline-size;
+  overflow-anchor: none;
 }
 .strip-image {
   position: relative;
@@ -126,11 +171,56 @@
   outline-offset: 2px;
 }
 .strip-nav {
-  margin-block: 2px 10px;
+  display: grid;
+  grid-template-columns: minmax(48px, 1fr) minmax(0, 4fr) minmax(48px, 1fr);
+  margin: 8px 0;
   font-variant-numeric: tabular-nums;
 }
 .strip-nav button {
-  padding: 0 4px;
+  display: flex;
+  padding: 0 8px;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 12px;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  touch-action: manipulation;
+}
+.strip-next {
+  justify-self: start;
+}
+.strip-prev {
+  justify-self: end;
+}
+.strip-nav button:active:not(:disabled),
+.strip-signs button:active {
+  background: #3d3027;
+}
+.strip-nav button:disabled {
+  opacity: 0.36;
+}
+.strip-meaning {
+  text-align: center;
+  line-height: 1.22;
+}
+.strip-meaning h2 {
+  display: inline;
+  color: var(--accent);
+  font-size: 1.65rem;
+}
+.strip-meaning span {
+  margin-left: 10px;
+  white-space: nowrap;
+}
+.strip-meaning p {
+  font-size: 1.05rem;
+  margin-top: 2px;
+  text-wrap: balance;
+}
+.strip-reading {
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+  margin-top: 15px;
 }
 .strip-text {
   display: flex;
@@ -151,25 +241,11 @@
 }
 .strip-translation {
   font-size: clamp(1.07rem, 1.6vw, 1.28rem);
-  margin-block: 10px 24px;
+  margin-top: 8px;
   max-width: 84ch;
 }
-.strip-detail {
-  display: grid;
-  grid-template-columns: minmax(190px, 1fr) minmax(0, 2fr);
-  gap: 18px;
-  border-block: 1px solid var(--line);
-  padding-block: 22px;
-}
-.strip-meaning h2 {
-  color: var(--accent);
-}
-.strip-meaning p {
-  margin-top: 6px;
-  font-size: 1.1rem;
-}
 .strip-signs {
-  justify-content: end;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 6px;
 }
@@ -187,24 +263,49 @@
     1.85rem/1.25 'Noto Sans Old Turkic',
     sans-serif;
 }
+.strip-fallback {
+  font-size: 0.875rem;
+  direction: ltr;
+}
 .strip-signs button[aria-pressed='true'] {
+  background: #3d3027;
+  box-shadow: inset 0 -2px var(--accent);
   color: #ffd7ab;
   border-color: var(--accent);
 }
 .strip-inspect {
-  margin-top: 14px;
-  justify-content: space-between;
-  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin: 12px auto 0;
+  line-height: 1.2;
+}
+.strip-inspect > div {
+  min-width: 0;
+}
+.strip-inspect .strip-note {
+  color: #f1ceab;
 }
 .strip-inspect strong {
-  font: 560 1.6rem/1.2 var(--serif);
-  margin-right: 16px;
+  font: 560 1.48rem/1.15 var(--serif);
+  margin-right: 12px;
+  color: #ffdeb9;
+}
+.strip-inspect span {
+  white-space: nowrap;
 }
 .strip-inspect small {
   display: block;
-  margin-top: 4px;
+  margin-top: 3px;
+  font-size: 0.9rem;
   color: var(--muted);
-  font-size: 0.91rem;
+  overflow-wrap: anywhere;
+}
+.strip-inspect .detail-copy {
+  margin: 0;
+  flex: none;
+}
+.strip-inspect:has(.detail-manual) {
+  flex-wrap: wrap;
 }
 .strip-note {
   color: #f1ceab;
@@ -259,47 +360,104 @@
   .strip-tabs a {
     flex: 1;
   }
-  .strip-nav {
-    margin-bottom: 5px;
+  .inscription {
+    margin-top: 10px;
   }
-  .strip-plates span,
-  .strip-nav span {
-    font-size: 0.9rem;
+  .inscription .folio-head {
+    gap: 9px;
+    margin-bottom: 3px;
   }
-  .strip-plates span {
-    line-height: 1.1;
+  .inscription .folio-meta {
+    display: none;
   }
-  .strip-translation {
-    margin-block: 7px 17px;
-  }
-  .strip-text button {
-    font-size: 1.35rem;
-  }
-  .strip-detail {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding-block: 16px;
-  }
-  .strip-meaning {
-    display: flex;
-    gap: 6px 14px;
-    align-items: baseline;
-    flex-wrap: wrap;
-  }
-  .strip-meaning p {
+  .inscription .folio-head h1 {
+    font-size: 1.42rem;
     margin: 0;
   }
-  .strip-signs {
+  .strip-tools {
+    padding: 2px 0;
+    border-top: 0;
     gap: 4px;
+  }
+  .strip-plates {
+    gap: 1px;
+  }
+  .strip-plates button {
+    padding: 0 5px;
+  }
+  .strip-plates span {
+    margin-inline-start: 4px;
+    line-height: 1.07;
+    font-size: 0.875rem;
+  }
+  .strip-nav {
+    gap: 5px;
+  }
+  .strip-nav button {
+    padding: 0;
+  }
+  .strip-nav button span {
+    display: none;
+  }
+  .strip-nav .strip-meaning h2 {
+    font-size: 1.44rem;
+  }
+  .strip-meaning p {
+    font-size: 1rem;
+  }
+  .strip-signs {
+    gap: 3px;
   }
   .strip-signs button {
     min-width: 44px;
-    padding: 6px 7px;
+    padding: 3px 5px 5px;
+    touch-action: manipulation;
+    font-size: 1rem;
+    line-height: 1.16;
+  }
+  .strip-signs bdi[lang='otk'] {
+    font-size: 1.65rem;
+  }
+  .strip-inspect {
+    margin-top: 9px;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .strip-inspect span {
+    font-size: 0.95rem;
   }
   .strip-inspect strong {
-    margin-right: 10px;
+    margin-right: 7px;
+  }
+  .strip-text button {
+    font-size: 1.25rem;
+    padding-inline: 4px;
+    min-width: 44px;
+  }
+  .strip-translation {
+    margin-top: 4px;
+    font-size: 1.03rem;
+  }
+  .strip-reading {
+    padding: 7px 0 14px;
+    margin-top: 12px;
   }
   .strip-peers {
     gap: 0 14px;
+  }
+}
+
+/* Use the page gutters for the longest group. If space is too tight for
+   seven touch targets, break the group into two balanced RTL rows. */
+@container (min-width: 314px) and (max-width: 331px) {
+  .strip-signs:has(button:nth-child(7)) {
+    margin-inline: -7px;
+    gap: 2px;
+  }
+}
+@container (max-width: 313px) {
+  .strip-signs:has(button:nth-child(7)) {
+    max-width: 210px;
+    margin-inline: auto;
   }
 }

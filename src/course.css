@@ -556,6 +556,65 @@
     width: 39px;
   }
   .mobile-nav nav a {
-    font-size: 0.8rem;
+    font-size: 0.875rem;
+  }
+}
+
+.review-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.review-switch button,
+.return-report,
+.solo .practice-skill {
+  min-height: 44px;
+}
+.course-end .review-answer {
+  overflow-wrap: anywhere;
+}
+.review-answer bdi {
+  color: var(--cream);
+  font-weight: 600;
+}
+.review-answer bdi:lang(otk) {
+  font-family: 'Noto Sans Old Turkic', sans-serif;
+}
+dialog.skill-review {
+  background: #10161d;
+  color: var(--ink);
+  margin: auto;
+  width: min(96%, 1024px);
+  max-width: 100%;
+  max-height: 92dvh;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 0 clamp(10px, 2vw, 24px) 16px;
+  overscroll-behavior: contain;
+}
+dialog.skill-review::backdrop {
+  background: #050910d9;
+}
+body:has(dialog.skill-review[open]) {
+  overflow: hidden;
+}
+.skill-review .return-report {
+  margin: 4px 0;
+}
+@media (max-width: 570px) {
+  .skill-review .course-challenge {
+    padding: 14px;
+  }
+  .skill-review .course-choices button {
+    font-size: 1rem;
+    min-height: 46px;
+  }
+  .skill-review .course-strip {
+    padding-inline: 9px;
+  }
+  .skill-review .course-signs button {
+    min-width: 44px;
   }
 }
