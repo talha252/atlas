@@ -40,6 +40,8 @@ import Course from './Course'
 import Independent from './Independent'
 import { lines, defaultLine } from './linePractice'
 import { findRegions, urlOf, findObject } from './facsimiles'
+import { readCursor } from './focusWords'
+const Focus = lazy(() => import('./Focus'))
 const Explore = lazy(() => import('./Explore'))
 const Words = lazy(() => import('./Words'))
 const Atlas = lazy(() => import('./Atlas'))
@@ -88,6 +90,7 @@ function App() {
   const evidence = useScope()
   const [last, setLast] = useState(memory('last'))
   const isDesk = ['home', 'item', 'test'].includes(page)
+  const cursor = page === 'focus' ? readCursor(hash) : undefined
   const leaf = page === 'leaf' ? leafById(id) : undefined
   const activeNav =
     page === 'notes'
@@ -138,6 +141,7 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = lang
     persist('lang', lang)
+    if (page === 'focus' && cursor) return
     document.title =
       (leaf
         ? leaf.title[lang] + ' · '
@@ -246,9 +250,13 @@ function App() {
         )}
         {page === 'start' ? (
           <Start lang={lang} last={memory('lastView')} saved={memory('facsimile')} />
+        ) : cursor ? (
+          <Suspense fallback={<p>…</p>}>
+            <Focus key={hash} initial={cursor} lang={lang} />
+          </Suspense>
         ) : leaf ? (
           <LeafReader key={hash} lang={lang} d={leaf} position={focus} />
-        ) : page === 'collection' || page === 'leaf' ? (
+        ) : page === 'collection' || page === 'leaf' || page === 'focus' ? (
           <Collection lang={lang} filter={id} />
         ) : page === 'read' && !id ? (
           <Study lang={lang} />

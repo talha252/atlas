@@ -93,7 +93,7 @@ export default function SignReader({
         role="group"
         aria-label={direction}
       >
-        {signs.map(({ glyph, code, index, gap, display }) => {
+        {signs.map(({ glyph, code, index, gap, display, reading }) => {
           const field = (
             <>
               {vertical && <span className="sign-ordinal">{index + 1}</span>}
@@ -104,7 +104,7 @@ export default function SignReader({
               )}
               {vertical && !masked && (
                 <bdi className="sign-reading" dir="ltr">
-                  {display}
+                  {reading || display}
                 </bdi>
               )}
               {vertical && !missing && !masked && <span className="sign-code">{code}</span>}
@@ -125,7 +125,12 @@ export default function SignReader({
               key={index}
               style={style}
               aria-pressed={selected === index}
-              aria-label={[index + 1, missing ? '' : glyph, display, display === code ? '' : code]
+              aria-label={[
+                index + 1,
+                missing ? '' : glyph,
+                reading || display,
+                display === code ? '' : code,
+              ]
                 .filter(Boolean)
                 .join(' · ')}
               onClick={() => select(selected === index ? -1 : index)}

@@ -14,6 +14,7 @@ import {
 import { tr, type Lang, type Text } from './data'
 import { localPhoto } from './leafPhotos'
 import { media } from './media'
+import { readCursor, resumeFocus } from './focusWords'
 import { objects, collectionId, findObject } from './facsimiles'
 import { resumeUrl, preference, remember } from './readingPlace'
 import { leafUrl, leaves, rotation } from './leaves'
@@ -40,7 +41,7 @@ function works(): Work[] {
     .map((o) => ({
       ...o,
       date: o.period,
-      href: resumeUrl(o),
+      href: ['irk','orkhon'].includes(o.id)?resumeFocus(o.id).href:resumeUrl(o),
       kind: ['orkhon', 'nippur', 'grain'].includes(o.id)
         ? 'stone'
         : ['irk', 'birmingham', 'taha'].includes(o.id)
@@ -120,6 +121,8 @@ function Shelf({ list, lang }: Props & { list: Work[] }) {
 function lastReading(all: Work[], last: string, saved: string) {
   const find = (id: string) => all.find((w) => w.id === id)
   const line = lines.find((l) => lineUrl(l) === last)
+  const focus=readCursor(last)
+  if(focus)return {...find(focus.word.o.id)!,href:focus.href}
   const stone = find('orkhon')!
   if (line) return { ...stone, href: lineUrl(line), title: line.title }
   if (last === '#/course' || last === '#/independent')

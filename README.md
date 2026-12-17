@@ -26,6 +26,12 @@ Open **Koleksiyon / Collection** and select the Gudea cone, or visit `#/discover
 
 **Metin arşivi / Text archive** at `#/discover/archive` searches 101 source samples in the compact build. See [the corpus guide](research/CORPUS.md) for the six pinned inputs, how to build the 224,366-record collection and how to interpret the evidence.
 
+## Read a single sign
+
+Start at `#/focus/orkhon/sky/1`. Select a mark on the image or a button below it. The first sign in *teŋri* reads **t(e)** here. Its sign value **t²**, code **U+10C45** and Unicode name appear below. Choose **Aynısını bul / Find a match** and look for the same sign in *Irk Bitig*. There it reads **t(ä)**. Parentheses mark a supplied vowel.
+
+Try `#/focus/irk/evening/2` for the second sign of *kečä*. **Tam görünüm / Full viewer** opens the same sign on the page. **Devam et / Continue** on the home screen resumes the last view in this browser. Matching is ungraded. See [sources, conventions and image limits](research/FOCUS.md).
+
 ## From stone to paper
 
 Open **Alıştırma / Practice** and choose **Rehberli ders / Guided lesson** at `#/course`. Nine ungraded exercises connect Kül Tigin D1 to *Irk Bitig* 02. Select a sign on a plate or use the typeset buttons, try a Latin reading, compare two forms of *r* and assemble a verb. Finally, compare two spellings and decide what the word means in each passage.

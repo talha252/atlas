@@ -8,7 +8,7 @@ Keep one active change. Fix a failed check on main first. Work through the ready
 
 ## Ready queue for v0.4
 
-1. **Reader verification.** Check the column and row layouts with and without the Old Turkic font. Verify the 22 selections and the distinction between a manuscript sign value and a supplied vowel in the inscription.
+1. **Reader verification.** [Source and alignment checks](research/FOCUS.md) cover 22 selections. A human reader still needs to confirm the approximate frames against the originals.
 2. **P02 · check the reader.** Walk 12 words on both plates in both directions. Test the last sign of *teŋri* and vocalized Arabic on a physical Android device. Browser emulation covers layout only.
 3. **Second passage review.** Check the [Kül Tigin D3 study alignment](research/KT-E3.md) with a human reader, particularly the supplied g and the last verb. Keep the passage ungraded.
 
@@ -22,6 +22,8 @@ Changing the application version and root lock metadata to 0.3.1 left all 81 pub
 
 | Task | State | Reproducible result or gap |
 | --- | --- | --- |
+| Old Turkic close-ups | Ungraded preview | [Readings and geometry](research/FOCUS.md) for 76 positions across 22 groups. Includes all 32 positions on the manuscript and a comparison for 16 signs shared by both sources. |
+| Reading home | Passed in Chrome | [A rotating home and 20 collection entries](https://github.com/talha252/atlas/pull/13), including five new readings. [Checks at 360 and 1366 px](https://github.com/talha252/atlas/actions/runs/50055154514). |
 | Books and tablets | Ungraded preview | [Source checks](research/BOOKS.md). 11 PDF volumes, a blackletter heading and three more tablets. Sign comparison and 23 unframed word positions use the existing plate. No notebook changes. |
 | Reading expansion | Ungraded preview | [Corpus and alignment record](research/CORPUS.md). Four Kül Tigin passages with 85 framed positions, plus a six-region Sumerian reading. The 224,366 source records are separate from the lesson and notebook counts. |
 | T33 · D3 | Trial loaded | [Six-word excerpt and bundle comparison](research/KT-E3.md). With the shared reader fixed, changing one JSON file adds 1,898 compressed JavaScript bytes and no assets. Separate AI source check completed. Human review pending. |

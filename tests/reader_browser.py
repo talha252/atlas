@@ -439,6 +439,50 @@ def resume_reader(page, root, mobile):
     print("Verified sign, plate, zoom, filter, masked reading and quiz isolation")
 
 
+def closeups(page, root, mobile):
+    page.goto(root + "#/collection")
+    page.locator(".work-shelf a[href^='#/focus/orkhon/']").click()
+    expect(page.locator(".detail-unit strong")).to_have_text("t(e)")
+    expect(page.locator(".detail-value")).to_contain_text("t²")
+    first = page.locator(".detail-study")
+    expect(first.locator("rect")).to_have_count(4)
+    first.locator("rect").last.click()
+    expect(page.locator(".detail-value")).to_contain_text("U+10C03")
+    page.reload()
+    expect(first.locator("button[aria-pressed=true]")).to_have_count(1)
+    expect(first.locator(".detail-foot a")).to_have_attribute("href", "#/item/orkhon/sky/p1/s4")
+    first.locator(".detail-foot button").click()
+    second = page.locator(".detail-match")
+    expect(second.locator("h2")).to_have_text("Irk Bitig")
+    second.locator(".detail-signs button").first.click()
+    expect(second.locator("rect.miss")).to_have_count(1)
+    expect(second.locator(".match-result h3")).to_have_count(0)
+    second.locator("rect").last.click()
+    expect(second.locator(".match-result h3")).to_contain_text("täŋri")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    second.locator(".link").click()
+    expect(page).to_have_url(root + "#/focus/irk/sky/4")
+    first.locator(".detail-signs button").first.click()
+    expect(page.locator(".detail-unit strong")).to_have_text("t(ä)")
+    page.locator(".detail-words select").select_option("#/focus/irk/evening")
+    first.locator("rect").nth(1).click()
+    expect(page.locator(".detail-unit strong")).to_have_text("e")
+    expect(page.locator(".detail-value b")).to_have_text("i")
+    page.locator(".brand").click()
+    expect(page.locator(".room-resume")).to_have_attribute("href", "#/focus/irk/evening/2")
+    page.locator(".room-resume").click()
+    first.locator(".detail-foot a").click()
+    expect(page.locator(".sign-heading b")).to_contain_text("e · U+10C03")
+    expect(page.locator(".sign-location")).to_be_visible()
+    page.goto(root + "#/focus/orkhon/when/4")
+    expect(first.locator(".detail-signs button")).to_have_count(7)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    expect(first.locator(".detail-foot button")).to_have_count(0)
+    page.goto(root + "#/focus/irk/sky/99")
+    expect(page.locator(".work-shelf a")).to_have_count(20)
+    print("Verified close-ups, image matching, reading vs sign value and exact resume")
+
+
 def check_sign_layout(page, root, mobile):
     address = root + "#/item/orkhon/sky/p2/s4"
     page.goto(address)
@@ -648,6 +692,10 @@ def missing_font(browser, root, width):
         expect(page.locator(".sign-reading, .ms-gloss")).to_have_count(0)
         expect(page.locator(".silent-sign").last).to_contain_text("U+10C03")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.goto(root + "#/focus/irk/evening/2")
+        expect(page.locator(".detail-signs small").nth(1)).to_have_text("U+10C03")
+        expect(page.locator(".detail-unit strong")).to_have_text("e")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         print("Verified code fallback with both Old Turkic font formats blocked")
 
 
@@ -725,6 +773,7 @@ def verify(browser, root, width):
     second_passage(page, root, mobile)
     discoveries(page, root, mobile)
     independent(page, root, mobile)
+    closeups(page, root, mobile)
     assert not errors, errors
     context.close()
     with browser.new_context(viewport={"width": width, "height": 850}, is_mobile=mobile, has_touch=mobile) as fresh:
