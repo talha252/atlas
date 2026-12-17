@@ -18,6 +18,7 @@ import {
   BookOpenText,
   History,
   LibraryBig,
+  GraduationCap,
 } from 'lucide-react'
 import '@fontsource-variable/source-serif-4'
 import '@fontsource-variable/source-sans-3'
@@ -36,11 +37,13 @@ import Reader from './Reader'
 import Notebook from './Notebook'
 import Facsimile from './Facsimile'
 import Practice, { PracticeLink } from './Practice'
+import Course from './Course'
 import { lines, defaultLine } from './linePractice'
 import { findRegions, urlOf, findObject } from './facsimiles'
 const Words = lazy(() => import('./Words'))
 const Atlas = lazy(() => import('./Atlas'))
 const groups = [
+  ['course', GraduationCap, 'Ders', 'Course'],
   ['home', ScanText, 'Eserler', 'Objects'],
   ['read', BookOpen, 'Oku', 'Read'],
   ['words', Network, 'Kökler', 'Roots'],
@@ -78,9 +81,7 @@ function App() {
     t = tr(lang)
   const [hash, setHash] = useState(location.hash),
     [search, setSearch] = useState(false)
-  const [initial] = useState(
-    () => memory('lastView') || (memory('facsimile') ? '#/home' : '#/practice'),
-  )
+  const [initial] = useState(() => memory('lastView') || (memory('facsimile') ? '#/home' : '#/course'))
   const [page = 'home', id = '', focus = '', ...position] = (hash || initial)
     .replace(/^#\//, '')
     .split('/')
@@ -126,15 +127,17 @@ function App() {
     document.documentElement.lang = lang
     persist('lang', lang)
     document.title =
-      (page === 'practice'
-        ? practiceLine.title[lang] + ' · '
-        : page === 'item' && findObject(id)
-          ? findObject(id)!.title[lang] + ' · '
-          : page === 'words'
-            ? t('Kelime ağı', 'Word network') + ' · '
-            : page === 'read' && id
-              ? getCase(id).title[lang] + ' · '
-              : '') + 'Yazı Atlası'
+      (page === 'course'
+        ? t('Taştan kâğıda', 'From stone to paper') + ' · '
+        : page === 'practice'
+          ? practiceLine.title[lang] + ' · '
+          : page === 'item' && findObject(id)
+            ? findObject(id)!.title[lang] + ' · '
+            : page === 'words'
+              ? t('Kelime ağı', 'Word network') + ' · '
+              : page === 'read' && id
+                ? getCase(id).title[lang] + ' · '
+                : '') + 'Yazı Atlası'
   }, [lang, page, id])
   useEffect(() => {
     if (page === 'read' && id && cases.some((e) => e.id === id)) {
@@ -221,7 +224,9 @@ function App() {
             )}
           </p>
         )}
-        {page === 'practice' ? (
+        {page === 'course' ? (
+          <Course lang={lang} />
+        ) : page === 'practice' ? (
           <Practice line={practiceLine} key={practiceLine.id} lang={lang} />
         ) : isDesk ? (
           <Facsimile

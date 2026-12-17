@@ -2,9 +2,15 @@
 
 A Turkish-first, bilingual reading atlas. Explore 11 records with 12 image views and 68 selections, then connect the evidence to four short lessons, a word network and a map. Switch to English with **EN**.
 
+## From stone to paper
+
+Start with **Ders** or **Course** at `#/course`. Nine ungraded exercises connect Kül Tigin D1 to *Irk Bitig* 02. Select a sign on a plate or use the typeset buttons, try a Latin reading, compare two forms of *r* and assemble a verb. Finally, compare two spellings and decide what the word means in each passage.
+
+After each attempt, select the Latin reading below the image to inspect the original in context. Return to **Ders** to resume. The summary keeps first-round results by skill. Review repeats only missed or assisted questions. Starting a new round clears these results. Progress lives in the current browser, separately from the notebook and the twelve-word exercise.
+
 ## Read the opening sentence
 
-New readers start with the twelve words of Kül Tigin D1. To resume the exercise, open **Oku** or **Read** and choose the Kül Tigin practice link, or visit `#/practice/orkhon`.
+Choose **Cümleyi oku** or **Read the line** for the twelve words of Kül Tigin D1. You can also reach the exercise from **Oku** or **Read**, or visit `#/practice/orkhon`.
 
 1. Read the framed word from right to left. Use the zoom control to see its surroundings. Compare the enhanced reproduction on XVIII with the impression on XVII. A dashed frame warns of a worn area.
 2. Type a reading in Latin letters. The first hint shows the normalized signs. The second adds the meaning. Choose **Yanıtı göster** or **Reveal** to study a word before retrying it.

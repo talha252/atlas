@@ -41,3 +41,9 @@ The [alignment file](KT-E1-alignment.json) gives the IIIF source URLs, SHA-256 h
 | `public/orkhon-ink.webp` | [XVII · Penn p. 77](https://iiif-images.library.upenn.edu/iiif/3/857d9aa6-b91d-4b16-a5bd-fc2ce133deca/full/!2400,2400/0/default.jpg) | 1350 × 2400 | 4140, 2650 | 90° clockwise |
 
 Subtract the crop origin from each source box’s top left. For XVII, convert crop-relative `(x, y, w, h)` to `(2400 − y − h, x, h, w)`. Divide horizontal values by the displayed image width and vertical values by its height to recover the catalogue’s fractional coordinates.
+
+## Guided comparison
+
+The lesson uses Tekin’s D1 reading above. For paired consonants, the combined *nt* sign and the temporal construction, see [Tekin, A Grammar of Orkhon Turkic (1968)](https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_A%20Grammar%20of%20Orkhon%20Turkic%201968.pdf). The division *kılın-tuk-da* is a teaching aid. The 𐰦 sign spans the stem and ending. The pieces are not separate frames on the plate.
+
+Compare D1 word 3 with [VATEC, Irk 02, 06(l):03](https://altaica.c4.starlingdb.org/LIBRARY/runic/Irk_Bitig.htm). VATEC prints *t(ä)ŋri* in the road deity’s speech. The comparison uses two normalized sign sequences. The first vowel is supplied in both readings, so the contrast between *e* and *ä* alone cannot prove a change in pronunciation. Use the linked original to check the pen strokes. All nine prompts remain provisional and ungraded.
