@@ -1,4 +1,5 @@
 """Exercise the built app in a fresh Chromium profile using only local files."""
+import json
 import os
 import threading
 from datetime import datetime, timedelta, timezone
@@ -233,6 +234,94 @@ def independent(page, root, mobile):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
+def recovery(page, root):
+    page.goto(root + "#/notes")
+    picker = page.locator(".jn-backup input[type=file]")
+    expect(picker).to_have_count(1)
+    sample = {
+        "format": "yazi-atlasi", "version": 1, "collection": "0.1.0",
+        "notes": [{"id": "ms/birmingham/book", "text": "كِتَابِ"}],
+        "bookmarks": ["ms/orkhon/sky"],
+        "attempts": [
+            {"uid": "sample-" + str(i), "id": key, "checkIndex": 0, "correct": i == 1,
+             "assisted": i == 0, "at": 1790000000000 + i}
+            for i, key in enumerate(["aga", "ms/orkhon/sky"])
+        ],
+    }
+
+    def upload(data):
+        picker.set_input_files({
+            "name": "synthetic.json", "mimeType": "application/json",
+            "buffer": json.dumps(data).encode(),
+        })
+
+    def stored():
+        return page.evaluate("""async () => {
+          const db = await new Promise((resolve,reject)=>{
+            const r = indexedDB.open('keyval-store')
+            r.onsuccess=()=>resolve(r.result)
+            r.onerror=()=>reject(r.error)
+          })
+          const store=db.transaction('keyval').objectStore('keyval')
+          const result=await Promise.all(['','/rollback'].map(suffix=>new Promise((resolve,reject)=>{
+            const r=store.get('yazi-atlasi/journal/v1'+suffix)
+            r.onsuccess=()=>resolve(r.result??null)
+            r.onerror=()=>reject(r.error)
+          })))
+          db.close()
+          return result
+        }""")
+
+    def restore(data, fail=False):
+        previous = stored()
+        upload(data)
+        confirm = page.locator(".jn-preview .jn-confirm")
+        expect(confirm).to_be_visible()
+        assert stored() == previous
+        confirm.click()
+        expect(page.locator(".jn-backup .jn-alert" if fail else ".jn-ok")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.reload()
+        expect(picker).to_have_count(1)
+
+    assert stored() == [None, None]
+    empty = {**sample, "notes": [], "bookmarks": [], "attempts": []}
+    for _ in range(2):
+        restore(sample)
+        assert stored() == [sample, empty]
+        expect(page.locator(".jn-note p")).to_have_text(["كِتَابِ"])
+    page.locator('.jn-record a[href="#/item/orkhon/sky"]').first.click()
+    expect(page.locator(".sky-signs button")).to_have_count(4)
+    page.goto(root + "#/notes")
+    conflict = {**sample, "notes": [{"id": "ms/birmingham/book", "text": "كتاب · 𐰃"}]}
+    restore(conflict)
+    merged = {**sample, "notes": sample["notes"] + conflict["notes"]}
+    assert stored() == [merged, sample]
+    expect(page.locator(".jn-note p")).to_have_text(["كِتَابِ", "كتاب · 𐰃"])
+    with page.expect_download() as download:
+        page.locator(".jn-rollback").click()
+    assert json.loads(download.value.path().read_text()) == sample
+    upload({**sample, "version": 42})
+    expect(page.locator(".jn-backup .jn-alert")).to_be_visible()
+    assert stored() == [merged, sample]
+    # Abort after writing the snapshot, then simulate a mismatched readback.
+    # Each reload removes the temporary interception from this clean profile.
+    for mode in ("abort", "mismatch"):
+        page.evaluate("""mode=>{
+          const put=IDBObjectStore.prototype.put
+          IDBObjectStore.prototype.put=function(value,key) {
+            if (key==='yazi-atlasi/journal/v1') {
+              if(mode==='abort') { this.transaction.abort(); return }
+              value={...value,notes:[]}
+            }
+            return put.call(this,value,key)
+          }
+        }""", mode)
+        restore({**sample, "bookmarks": ["tengri"]}, fail=True)
+        assert stored() == [merged, sample]
+    print("Verified two restores, conflict, download, invalid input, abort and mismatched write")
+
+
 def verify(browser, root, width):
     mobile = width < 600
     context = browser.new_context(
@@ -303,6 +392,13 @@ def verify(browser, root, width):
     independent(page, root, mobile)
     assert not errors, errors
     context.close()
+    with browser.new_context(viewport={"width": width, "height": 850}, is_mobile=mobile, has_touch=mobile) as fresh:
+        notebook = fresh.new_page()
+        notebook.set_default_timeout(5000)
+        notebook.on("pageerror", lambda e: errors.append(str(e)))
+        notebook.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
+        recovery(notebook, root)
+        assert not errors, errors
     print(f"Passed reader checks at {width}px")
 
 
