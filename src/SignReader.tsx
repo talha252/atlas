@@ -1,0 +1,148 @@
+import { useEffect, useState } from 'react'
+import { Columns2, Rows3 } from 'lucide-react'
+import { tr, type Lang } from './data'
+import type { InspectedSign } from './signReading'
+import { preference, remember } from './readingPlace'
+import './signReader.css'
+
+export function useScriptFont(sample?: string) {
+  const [missing, setMissing] = useState(false)
+  const active = !!sample
+  useEffect(() => {
+    if (!sample) return
+    let current = true
+    async function load() {
+      try {
+        const matches = await document.fonts.load('400 32px "Noto Sans Old Turkic"', sample)
+        if (current) setMissing(!matches.length)
+      } catch {
+        if (current) setMissing(true)
+      }
+    }
+    void load()
+    return () => {
+      current = false
+    }
+  }, [sample])
+  return active && missing
+}
+
+type Props = {
+  signs: InspectedSign[]
+  documentId: string
+  lang: Lang
+  selected: number
+  select: (index: number) => void
+  missing: boolean
+  masked: boolean
+}
+
+export default function SignReader({
+  signs,
+  documentId,
+  lang,
+  selected,
+  select,
+  missing,
+  masked,
+}: Props) {
+  const t = tr(lang)
+  const key = 'vertical.' + documentId
+  const [vertical, setVertical] = useState(() => preference(key) === '1')
+  function choose(next: boolean) {
+    setVertical(next)
+    remember(key, next ? '1' : '')
+  }
+  const direction = vertical
+    ? t('Yukarıdan aşağı', 'Top to bottom')
+    : t('Sağdan sola', 'Right to left')
+  return (
+    <div className="sign-reader">
+      <div className="sign-reader-bar">
+        <span>{direction}</span>
+        <div className="sign-layout" role="group" aria-label={t('İşaret düzeni', 'Sign layout')}>
+          <button aria-pressed={!vertical} onClick={() => choose(false)}>
+            <Columns2 aria-hidden="true" />
+            {t('Yatay', 'Row')}
+          </button>
+          <button aria-pressed={vertical} onClick={() => choose(true)}>
+            <Rows3 aria-hidden="true" />
+            {t('Dikey', 'Column')}
+          </button>
+        </div>
+      </div>
+      {missing && (
+        <span role="status" className="font-warning">
+          {t(
+            'Yazı tipi yüklenemedi. İşaretler Unicode kodlarıyla gösteriliyor.',
+            'The font failed to load. Unicode codes stand in for the signs.',
+          )}
+        </span>
+      )}
+      {vertical && !masked && (
+        <div className="sign-columns" aria-hidden="true">
+          <span>#</span>
+          <span>{t('İşaret', 'Sign')}</span>
+          <span>{t('Okuma', 'Reading')}</span>
+          <span>Unicode</span>
+        </div>
+      )}
+      <div
+        className={'sky-signs' + (vertical ? ' sign-stack' : '') + (missing ? ' sign-codes' : '')}
+        dir={vertical ? 'ltr' : 'rtl'}
+        role="group"
+        aria-label={direction}
+      >
+        {signs.map(({ glyph, code, index, gap, display }) => {
+          const field = (
+            <>
+              {vertical && <span className="sign-ordinal">{index + 1}</span>}
+              {missing ? (
+                <span className="sign-code">{code}</span>
+              ) : (
+                <bdi className={'entry-glyph f-' + documentId}>{glyph}</bdi>
+              )}
+              {vertical && !masked && (
+                <bdi className="sign-reading" dir="ltr">
+                  {display}
+                </bdi>
+              )}
+              {vertical && !missing && !masked && <span className="sign-code">{code}</span>}
+            </>
+          )
+          const style = gap
+            ? vertical
+              ? { marginBlockStart: 10 }
+              : { marginInlineStart: 12 }
+            : undefined
+          return masked ? (
+            <span className="silent-sign" key={index} style={style}>
+              {field}
+            </span>
+          ) : (
+            <button
+              type="button"
+              key={index}
+              style={style}
+              aria-pressed={selected === index}
+              aria-label={[index + 1, missing ? '' : glyph, display, display === code ? '' : code]
+                .filter(Boolean)
+                .join(' · ')}
+              onClick={() => select(selected === index ? -1 : index)}
+            >
+              {field}
+            </button>
+          )
+        })}
+      </div>
+      {vertical && (
+        <small className="sign-caption">
+          {t(
+            'Çalışma düzeni. Belgedeki konumu görmek için görsele bak.',
+            'Study layout. Check the image for the original arrangement.',
+          )}
+        </small>
+      )}
+    </div>
+  )
+}
