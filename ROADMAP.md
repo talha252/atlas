@@ -1,6 +1,6 @@
 # Yazı Atlası development targets
 
-**Active release · v0.4** — [Current work, evidence and next task](STATUS.md). Work through the active release before taking another feature. The checked-in product version stays at the last accepted baseline until a release decision.
+**Active release · v0.4** — [Current work, evidence and next task](STATUS.md). Work through the active release before taking another feature. Keep the build at **v0.4.0-rc.1** until the physical Android check and human reading review both pass.
 
 The accepted app version is v0.3.1. The source edition stays at v0.3.0. Prioritize reading historical documents. Use one active developer and one release at a time. Choose a small change that can be tested in 30–90 minutes. Run a focused check, then `npm run check`. Continue immediately after success. Fix failures before integrating the change.
 

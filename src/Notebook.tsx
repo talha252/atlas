@@ -1,3 +1,4 @@
+import { version } from '../package.json'
 import { linksInNote, word, lookup } from './roots'
 import { media } from './media'
 import { resumeUrl } from './readingPlace'
@@ -173,7 +174,11 @@ function Backup({ journal, lang }: Omit<Props, 'open'>) {
         <Download size={18} />
         {t('Yedeği indir', 'Download backup')}
       </button>
-      <button type="button" disabled={busy || journal.warning} onClick={() => file.current?.click()}>
+      <button
+        type="button"
+        disabled={busy || journal.warning}
+        onClick={() => file.current?.click()}
+      >
         <Upload size={18} />
         {t('Yedek yükle', 'Import backup')}
       </button>
@@ -189,7 +194,11 @@ function Backup({ journal, lang }: Omit<Props, 'open'>) {
           if (selected) void prepare(selected)
         }}
       />
-      <button type="button" disabled={empty} onClick={() => download(markdown(lang, journal), 'md')}>
+      <button
+        type="button"
+        disabled={empty}
+        onClick={() => download(markdown(lang, journal), 'md')}
+      >
         <FileText size={18} />
         {t('Markdown olarak indir', 'Download Markdown')}
       </button>
@@ -375,7 +384,9 @@ function RecordCard({ item, open, journal, lang }: Props & { item: Item }) {
   const [draft, setDraft] = useState('')
   const solved = entry ? journal.completed(id) : 0
   const openText = () => open(id)
-  const markLabel = marked ? t('Yer imini kaldır', 'Remove bookmark') : t('Yer imi ekle', 'Bookmark')
+  const markLabel = marked
+    ? t('Yer imini kaldır', 'Remove bookmark')
+    : t('Yer imi ekle', 'Bookmark')
   const label = region
     ? [region.o.title[lang], region.r.latin, region.r.loc[lang]].join(' · ')
     : entry.title[lang]
@@ -514,7 +525,10 @@ function RecordCard({ item, open, journal, lang }: Props & { item: Item }) {
             <div key={a.uid}>
               {a.correct ? <CircleCheck size={17} /> : <RotateCcw size={17} />}
               <span>
-                {region ? t('Alıştırma', 'Practice') : t('Soru', 'Check') + ' ' + (a.checkIndex + 1)} ·{' '}
+                {region
+                  ? t('Alıştırma', 'Practice')
+                  : t('Soru', 'Check') + ' ' + (a.checkIndex + 1)}{' '}
+                ·{' '}
                 {a.correct
                   ? a.assisted
                     ? t('İpuçlu doğru', 'Correct with help')
@@ -636,6 +650,9 @@ export default function Notebook(props: Props) {
           )}
         </>
       )}
+      <a className="device-version" href="#/check">
+        Yazı Atlası · v{version} · {t('Cihaz kontrolü', 'Device check')}
+      </a>
     </section>
   )
 }

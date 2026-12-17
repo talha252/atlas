@@ -2,6 +2,8 @@
 
 A Turkish-first atlas of historical writing. Switch to English with **EN**. The home screen at `#/start` rotates the featured object on each visit. **Devam et / Continue** returns to the last object or exercise on this device. Old links to the detailed viewer at `#/home` still work.
 
+**v0.4.0-rc.1** is the current candidate. Open **Defter → Cihaz kontrolü / Notebook → Device check** at `#/check` to compare a pasted sign and a vocalized Arabic word. Each title opens the full viewer in a new tab. The check compares exact text locally and discards it. Results disappear on reload. See the [two checks required for acceptance](STATUS.md).
+
 ## Reading with images
 
 Choose a period on the home screen or open **Koleksiyon / Collection** for all 32 readings, earliest first. The timeline combines 20 illustrated entries, a blackletter heading and 11 featured editions. Dates follow each object's label or source edition. The two Birmingham entries carry the date range of the parchment. The 1496 heading is shown through an 1880 facsimile.
@@ -52,7 +54,7 @@ The first attempt stays available alongside the latest retry. A second passage u
 
 ## Compare two descriptions of earlier rulers
 
-Open **Alıştırma / Practice** and choose **Kül Tigin · İki niteleme / Two descriptions**, or go to `#/practice/orkhon-e3`. Read six words on plate XVIII, then compare the two occurrences of *kağan* and *ermiş*. Select a sign in the first *kağan* and follow **Aynı işaret / Same sign** to its counterpart.
+Open **Alıştırma / Practice** and choose **Kül Tigin · İki niteleme / Two descriptions**, or go to `#/practice/orkhon-e3`. The comparison accepts both *bil⟨g⟩e* and *bilge*. Entering *bile* or *BILE* identifies just the visible traces. Read six words on plate XVIII, then compare the two occurrences of *kağan* and *ermiş*. Select a sign in the first *kağan* and follow **Aynı işaret / Same sign** to its counterpart.
 
 The brackets in *bil⟨g⟩e* mark a restored letter. Enter either *bile* or *bilge* to see the distinction. No sign frame is assigned to the supplied g. The last verb is uncertain on the plate and excluded from automatic retries. See [the alignment and source notes](research/KT-E3.md).
 
@@ -81,7 +83,7 @@ Open `#/item/orkhon/sky/p2/s4` in the running app. The final sign of *teŋri* is
 
 **Hide the reading.** Check yourself before revealing the Latin text. If the Old Turkic font fails to load, Unicode codes keep the positions selectable in the reader. Copying still uses the original character.
 
-All 22 Old Turkic selections support character inspection. Positions count written signs from the right. Plate XVIII has approximate frames for all 44 sign occurrences in the opening sentence. Plate XVII and the *Irk Bitig* preview have individual frames only for *teŋri* and *täŋri*. Other frames there mark the entire word or group.
+All 22 Old Turkic selections support character inspection. Positions count written signs from the right. Plate XVIII has approximate frames for all 44 sign occurrences in the opening sentence. The *Irk Bitig* close-ups have approximate frames for all 32 positions. On plate XVII only *teŋri* has individual frames. The other frames on that plate mark whole words.
 
 **Source edition.** Nine records include local images. The two Birmingham records use edited Arabic text with links to the originals. All 68 selections keep their original IDs, including 17 text-only selections. See [image sources](research/FACSIMILES.md) and [the public media register](research/MEDIA.md). Never commit private-study originals, personal journals or an old release archive.
 

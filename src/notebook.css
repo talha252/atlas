@@ -398,3 +398,57 @@
     column-gap: 1rem;
   }
 }
+
+.device-version,
+.device-link,
+.device-check .jn-meta,
+.device-result {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.device-version {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-top: 2rem;
+}
+.device-version:hover,
+.device-link {
+  color: var(--accent);
+}
+.device-check {
+  margin-inline: auto;
+  max-width: 37rem;
+}
+.device-check h1 {
+  margin: 0.5rem 0;
+}
+.device-check .jn-record {
+  margin-top: 1.3rem;
+  padding-bottom: 0.25rem;
+}
+.device-check label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.device-check bdi {
+  min-width: 4.5rem;
+  font:
+    1.9rem 'Noto Sans Old Turkic',
+    'Noto Naskh Arabic',
+    sans-serif;
+  text-align: center;
+}
+.device-check input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.device-result {
+  color: var(--ink);
+}

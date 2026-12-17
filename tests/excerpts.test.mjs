@@ -95,6 +95,27 @@ test('E3 records the editorial g outside its four typeset positions and qualifie
   }
 })
 
+test('D3 accepts the printed restoration and distinguishes just the written traces', () => {
+  const [wise] = line.words
+  for (const [input, expected] of [
+    ['bil⟨g⟩e', 'exact'],
+    [' BIL⟨G⟩E ', 'keyboard'],
+    ['BILE', 'surface'],
+    ['bile', 'surface'],
+    ['bil⟨k⟩e', 'different'],
+    ['bil⟨g⟩ge', 'different'],
+    ['bile!', 'different'],
+  ]) {
+    assert.equal(compareReading(input, wise), expected, input)
+    assert.equal(
+      needsReview({ id: wise.id, input, plate: 0, hints: 0 }, line),
+      expected === 'different',
+      input,
+    )
+  }
+  assert.equal(compareReading('bil⟨g⟩e', line.words[1]), 'different')
+})
+
 test('repeated words keep distinct attempts, overlays, cross-links and independent local progress', () => {
   for (const i of [1, 2]) {
     const a = line.words[i].r,

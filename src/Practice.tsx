@@ -401,7 +401,7 @@ function Summary({
                 {w.r.glyph}
               </bdi>
               <span>
-                {a.input && a.input !== w.r.latin && (
+                {a.input && kind !== 'exact' && (
                   <>
                     <bdi>{a.input}</bdi> →{' '}
                   </>

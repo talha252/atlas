@@ -1,16 +1,19 @@
 # Yazı Atlası · release register
 
-**17 December 2026 · v0.4 active · v0.3.1 accepted for the owner-only pilot**
+**17 December 2026 · v0.4.0-rc.1 · v0.3.1 remains the accepted owner-only pilot**
 
 [Release order](ROADMAP.md) · [Validation runs](https://github.com/talha252/atlas/actions) · [Open changes](https://github.com/talha252/atlas/pulls)
 
-Keep one active change. Fix a failed check on main first. Work through the ready queue in order. Record evidence with each implementation change. A preview, a scheduled run or a green PR alone cannot close a release.
+Keep one active change. Fix a failed check on main first. Record evidence with each implementation change. A preview, a scheduled run or a green PR alone cannot close a release.
 
-## Ready queue for v0.4
+## v0.4.0-rc.1 · two checks remain
 
-1. **Reader verification.** [Source and alignment checks](research/FOCUS.md) cover 22 selections. A human reader still needs to confirm the approximate frames against the originals.
-2. **P02 · check the reader.** Walk 12 words on both plates in both directions. Test the last sign of *teŋri* and vocalized Arabic on a physical Android device. Browser emulation covers layout only.
-3. **Second passage review.** Check the [Kül Tigin D3 study alignment](research/KT-E3.md) with a human reader, particularly the supplied g and the last verb. Keep the passage ungraded.
+Keep this label until both checks pass. Record the build, date, result and any corrections. The second passage remains ungraded.
+
+1. **Physical Android · P02.** On a phone open `#/check` from Notebook. With the last sign of *teŋri* selected, switch to plate XVII, change language and reload. Confirm the same plate, fourth sign and U+10C03 remain. Copy the sign and return to paste it in the first field. Repeat with the Birmingham word **كِتَابِ** and all vowel marks in the second field. Verify two exact matches. Record phone, Android version and browser. The page never records a pass.
+2. **Human reading review.** Check the [22 close-up selections](research/FOCUS.md) against the source plates and manuscript, including repeated letters. Verify the [six-word D3 passage](research/KT-E3.md) at `#/practice/orkhon-e3`, particularly the supplied *g* in *bil⟨g⟩e* and the uncertain final verb. Record any frame or reading that needs correction.
+
+The public and owner builds passed 85 and 80 local tests respectively. Two public builds matched across 87 files and the portable export verified all 26 images. [Browser tests](tests/reader_browser.py) cover both directions on two plates, 76 sign links and clipboard round trips. Browser results cannot establish touch behavior on a physical device or the accuracy of the reading.
 
 ## v0.3.1 decision · 17 December 2026
 

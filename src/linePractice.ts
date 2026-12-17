@@ -43,7 +43,13 @@ function keyboardMatches(input: string, target: string) {
   return new RegExp('^' + pattern.join('') + '$', 'u').test(input)
 }
 export function compareReading(typed: string, word: Word) {
-  if (word.editorial && lower(typed) === word.editorial.replace(/⟨[^⟩]+⟩/gu, '')) return 'surface'
+  if (word.editorial) {
+    const restored = compareLatin(typed, word.editorial)
+    if (restored === 'exact' || restored === 'keyboard') return restored
+    // Remove supplied letters only from the edition, never from the learner's answer.
+    const surface = compareLatin(typed, word.editorial.replace(/⟨[^⟩]+⟩/gu, ''))
+    if (surface === 'exact' || surface === 'keyboard') return 'surface'
+  }
   return compareLatin(typed, word.r.latin, word.variant)
 }
 export function compareLatin(typed: string, reading: string, variant?: string) {
