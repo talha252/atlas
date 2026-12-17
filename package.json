@@ -14,7 +14,7 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "preview": "vite preview",
     "portable": "node tools/portable.mjs",
-    "check": "python -B tools/verify.py && npm test && npm run build",
+    "check": "python -B tools/verify.py && npm test && npm run build && node tools/recheck.mjs",
     "prebuild": "node tools/check-media.mjs",
     "preportable": "node tools/check-media.mjs"
   },
