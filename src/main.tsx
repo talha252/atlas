@@ -293,7 +293,9 @@ function App() {
                 </button>
               )}
             </div>
-            <PracticeLink lang={lang} />
+            {lines.map((line) => (
+              <PracticeLink key={line.id} line={line} lang={lang} />
+            ))}
             <div className="flex-between collectionbar">
               <h2>
                 {page === 'read'

@@ -15,6 +15,8 @@ import {
 import {
   bounds,
   dimensions,
+  excerptWord,
+  collectionId,
   fitArea,
   firstView,
   readingUrl,
@@ -393,8 +395,9 @@ export default function Surface({
               const [x, y, w, h] = item.boxes[layer]
               const chosen = item.id === r.id && (!testing || !!answer || hint),
                 wrong = testing && answer === item.id && !chosen
+              const extra = excerptWord(item)
               const action =
-                testing || masked ? t('Bölge ', 'Area ') + (i + 1) : item.latin + ' · ' + item.loc[lang]
+                testing || masked ? t('Bölge ', 'Area ') + (i + 1) : (extra?.editorial ?? item.latin) + ' · ' + item.loc[lang]
               return (
                 <button
                   type="button"
@@ -408,6 +411,7 @@ export default function Surface({
                     (testing ? ' finding' : '')
                   }
                   style={{
+                    borderStyle: extra?.caution ? 'dashed' : undefined,
                     left: x * 100 + '%',
                     top: y * 100 + '%',
                     width: w * 100 + '%',
@@ -439,7 +443,7 @@ export default function Surface({
         {o.pages.length > 1 ? (
           <div className="film-mode">
             <Layers2 size={16} />
-            {(o.id === 'orkhon'
+            {(collectionId(o) === 'orkhon'
               ? ['XVIII', 'XVII']
               : [t('Fotoğraf', 'Photo'), t('Çizim', 'Drawing')]
             ).map((l, i) => (
@@ -455,7 +459,7 @@ export default function Surface({
         ) : (
           <span>{o.ref}</span>
         )}
-        <span>{full && !testing && !masked ? r.latin : o.unit[lang]}</span>
+        <span>{full && !testing && !masked ? (excerptWord(r)?.editorial ?? r.latin) : o.unit[lang]}</span>
       </div>
     </section>
   )

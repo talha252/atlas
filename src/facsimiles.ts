@@ -1,5 +1,6 @@
 import archive from '../content/facsimiles.json' with { type: 'json' }
 import passages from '../content/passages.json' with { type: 'json' }
+import extra from '../content/excerpts.json' with { type: 'json' }
 import { normalize } from './search.ts'
 
 export const { objects, edition } = archive
@@ -12,11 +13,56 @@ export const regionKey = (o: string, r: string) => 'ms/' + o + '/' + r
 export const entries = objects.flatMap((o) =>
   o.regions.map((r) => ({ o, r, id: regionKey(o.id, r.id) })),
 )
-export const findObject = (id: string) => objects.find((o) => o.id === id)
+// A passage borrows a catalogued image, never the parent's notebook IDs.
+// Regions are owned by the passage so two occurrences can share a spelling.
+type Text = { tr: string; en: string }
+type Excerpt = Omit<(typeof passages.lines)[number], 'words'> & {
+  parent: string
+  images: string[]
+  unit: Text
+  overview: Text
+  warning: Text
+  guidance: Text
+  comparisonUrl: string
+  words: (Region & {
+    units: string
+    edges?: Record<string, number[]>
+    editorial?: string
+    caution?: Text
+  })[]
+}
+export const excerpts: Excerpt[] = extra
+const views = excerpts.map((e): Artifact => {
+  const parent = objects.find((o) => o.id === e.parent)!
+  return {
+    ...parent,
+    id: e.object,
+    ref: e.reference,
+    unit: e.unit,
+    overview: e.overview,
+    warning: e.warning,
+    pages: e.images.map((image) => parent.pages.find((p) => p.image === image)!),
+    first: e.words[0].id,
+    regions: e.words,
+    links: [
+      ...parent.links.filter((link) => link.url !== e.comparisonUrl),
+      { label: e.comparison, url: e.comparisonUrl },
+    ],
+  }
+})
+export const collectionId = (o: Artifact) => excerpts.find((e) => e.object === o.id)?.parent ?? o.id
+export const studyOnly = (o: Artifact) => collectionId(o) !== o.id
+export const findObject = (id: string) =>
+  objects.find((o) => o.id === id) ?? views.find((o) => o.id === id)
 export const regionOf = (o: Artifact, id?: string) =>
   o.regions.find((r) => r.id === id) ?? o.regions.find((r) => r.id === o.first)!
 export const urlOf = (o: Artifact, r?: Region, testing = false) =>
-  '#/' + (testing && hasScan(o) ? 'test' : 'item') + '/' + o.id + '/' + (r?.id ?? o.first)
+  '#/' +
+  (testing && hasScan(o) && !studyOnly(o) ? 'test' : 'item') +
+  '/' +
+  o.id +
+  '/' +
+  (r?.id ?? o.first)
 // Sign positions count Unicode code points in reading order, excluding word gaps.
 // Values come only from the edition. A Unicode letter name is not a reading.
 export function turkicSigns(r: Region) {
@@ -176,8 +222,13 @@ export function fitArea(view: Frame, base: Frame, boxes: number[][], maxZoom = 1
 
 // Percentages run from the left edge of each word. Indices follow logical reading order.
 const ink: Record<string, Record<string, number[]>> = passages.signEdges
+const excerptWords = new Map<Region, Excerpt['words'][number]>(
+  excerpts.flatMap((e) => e.words.map((w) => [w, w] as const)),
+)
+export const excerptWord = (r: Region) => excerptWords.get(r)
 export function signBounds(image: string, r: Region, index: number) {
-  const edges = ink[image]?.[r.id]
+  const extra = excerptWord(r)
+  const edges = extra ? extra.edges?.[image] : ink[image]?.[r.id]
   if (!edges || !Number.isInteger(index) || index < 0 || index >= edges.length - 1) return
   const i = edges.length - 2 - index
   return {
@@ -197,14 +248,14 @@ export function firstView(
     view,
     base,
     o.regions.map((a) => a.boxes[layer]),
-    layer && o.id !== 'orkhon' ? 1.3 : o.zoom,
+    layer && collectionId(o) !== 'orkhon' ? 1.3 : o.zoom,
     0.82,
   )
   if (testing) return all
   // Leave enough neighbouring text to follow the line. Full spreads are one click away.
-  const minWidth = o.id === 'orkhon' ? 1620 : isDictionary(o) ? 800 : 0
+  const minWidth = collectionId(o) === 'orkhon' ? 1620 : isDictionary(o) ? 800 : 0
   if (minWidth && base.width * all.z < minWidth) {
-    const z = Math.min(minWidth / base.width, o.id === 'orkhon' ? 4.6 : 6)
+    const z = Math.min(minWidth / base.width, collectionId(o) === 'orkhon' ? 4.6 : 6)
     return fitArea(view, base, [r.boxes[layer]], Math.max(z, all.z), 0.78)
   }
   return all

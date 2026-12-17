@@ -35,7 +35,9 @@ test('every word is backed by an edition, the image records and one chunk per wr
     assert.equal(l.o.pages.length, l.plates.length)
     for (const w of l.words) {
       assert.equal(w.chunks.length, Array.from(w.r.glyph).length)
-      assert.equal(w.units.replace(/[ ()]/g, ''), w.r.latin)
+      const surface = w.editorial?.replace(/⟨[^⟩]+⟩/gu, '') ?? w.r.latin
+      assert.equal(w.units.replace(/[ ()]/g, ''), surface)
+      if (w.editorial) assert.equal(w.editorial.replace(/[⟨⟩]/gu, ''), w.r.latin)
       assert.equal(compareReading(w.r.latin, w), 'exact')
       if (w.variant) assert.equal(compareReading(w.variant, w), 'variant')
     }

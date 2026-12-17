@@ -23,6 +23,9 @@ import { media } from './media'
 import { Save, Modal, type Shared } from './common'
 import {
   findObject,
+  collectionId,
+  excerptWord,
+  studyOnly,
   hasScan,
   objects,
   names,
@@ -44,10 +47,10 @@ import Surface from './Surface'
 import SignReader, { useScriptFont } from './SignReader'
 import { inspectSigns } from './signReading'
 import { preference, readingPlace, remember, resumeUrl } from './readingPlace'
-import { PracticeLink } from './Practice'
+import { PassageTabs, PracticeLink } from './Practice'
 import { lines } from './linePractice'
 import './facsimile.css'
-const small = (o: Artifact) => media('/' + o.id + '-sm.webp')
+const small = (o: Artifact) => media('/' + collectionId(o) + '-sm.webp')
 function readLocation() {
   try {
     return localStorage.getItem('ya.facsimile') || ''
@@ -117,7 +120,9 @@ function CharacterTable({
             {missing ? (
               <span>{i + 1}</span>
             ) : (
-              <bdi className={'entry-glyph f-' + o.id}>{/\p{M}/u.test(ch) ? '◌' + ch : ch}</bdi>
+              <bdi className={'entry-glyph f-' + collectionId(o)}>
+                {/\p{M}/u.test(ch) ? '◌' + ch : ch}
+              </bdi>
             )}
             <span>
               {r.values[i] && <b>{r.values[i]} · </b>}U+
@@ -299,7 +304,7 @@ export default function Facsimile(props: Props) {
       key={location.o.id}
       {...props}
       {...location}
-      testing={props.testing && hasScan(location.o)}
+      testing={props.testing && hasScan(location.o) && !studyOnly(location.o)}
     />
   )
 }
@@ -338,6 +343,9 @@ function Desk({
   }
   const stage = useRef<HTMLDivElement>(null)
   const line = lines.find((l) => l.object === o.id)
+  const word = excerptWord(r)
+  const parent = findObject(collectionId(o))!
+  const canRecord = !studyOnly(o)
   const signs = inspectSigns(r, line)
   const missing = useScriptFont(signs[0]?.glyph)
   const interactive = signs.length > 0
@@ -453,7 +461,7 @@ function Desk({
     setTab(i === 0 ? 'reading' : 'source')
   }
   const graph = wordBySource[o.id]
-  const styleClass = 'entry-glyph f-' + o.id
+  const styleClass = 'entry-glyph f-' + parent.id
   return (
     <div className="ms-page" data-object={o.id}>
       <div className="ms-head">
@@ -496,6 +504,7 @@ function Desk({
           </button>
         </div>
       </div>
+      {!testing && line && <PassageTabs line={line} lang={lang} reader />}
       {!testing && (line || o.id === 'irk') && <PracticeLink line={line} lang={lang} />}
       <div className="ms-layout">
         <div className="ms-stage" ref={stage}>
@@ -561,7 +570,7 @@ function Desk({
         <aside className="ms-side">
           <div className="ms-tabs">
             {[BookOpen, ScanSearch, Library].map((Icon, i) =>
-              i === 1 && !hasScan(o) ? null : (
+              i === 1 && (!hasScan(o) || !canRecord) ? null : (
                 <button
                   key={i}
                   onClick={() => chooseTab(i)}
@@ -667,7 +676,7 @@ function Desk({
                   <div className="ms-word">
                     {interactive ? (
                       <SignReader
-                        documentId={o.id}
+                        documentId={parent.id}
                         signs={signs}
                         selected={focusSign}
                         lang={lang}
@@ -701,9 +710,12 @@ function Desk({
                       >
                         {copy === 'word' ? <Check size={18} /> : <Copy size={17} />}
                       </button>
-                      <Save lang={lang} id={key} journal={journal} />
+                      {canRecord && <Save lang={lang} id={key} journal={journal} />}
                     </div>
                   </div>
+                  {word?.caution && (
+                    <span className="ms-caution worn-word">{word.caution[lang]}</span>
+                  )}
                   {worn && (
                     <span className="ms-caution worn-word">
                       {t(
@@ -763,7 +775,8 @@ function Desk({
                             href={readingUrl(pair, compare, 0, focusSign)}
                           >
                             <Layers size={16} />
-                            {t('Aynı işaret', 'Same sign')} · {pair.title[lang]}
+                            {t('Aynı işaret', 'Same sign')} ·{' '}
+                            {pair === o ? compare.loc[lang] : pair.title[lang]}
                           </a>
                         )}
                       </div>
@@ -785,7 +798,7 @@ function Desk({
                       <div className="ms-gloss">
                         {r.glyph && (
                           <>
-                            <bdi>{r.latin}</bdi>
+                            <bdi>{word?.editorial ?? r.latin}</bdi>
                             <span>·</span>
                           </>
                         )}
@@ -817,7 +830,7 @@ function Desk({
                     <button key={a.id} aria-pressed={r === a} onClick={() => pick(a)}>
                       <span>{i + 1}</span>
                       {showLatin ? (
-                        a.latin
+                        (excerptWord(a)?.editorial ?? a.latin)
                       ) : a.glyph ? (
                         missing ? (
                           <bdi className="code-sequence" dir="ltr">
@@ -869,25 +882,27 @@ function Desk({
                   </span>
                 )}
               </div>
-              <div className="ms-bottom">
-                <button
-                  className="btn ghost"
-                  disabled={!journal.ready}
-                  onClick={() => {
-                    setDraft(journal.note(key))
-                    setModal('note')
-                  }}
-                >
-                  <NotebookPen />
-                  {journal.note(key) ? t('Notum', 'My note') : t('Not al', 'Add note')}
-                </button>
-                {hasScan(o) && (
-                  <button className="btn primary" onClick={goTest} disabled={!journal.ready}>
-                    <ScanSearch />
-                    {t('Kendini dene', 'Practice')}
+              {canRecord && (
+                <div className="ms-bottom">
+                  <button
+                    className="btn ghost"
+                    disabled={!journal.ready}
+                    onClick={() => {
+                      setDraft(journal.note(key))
+                      setModal('note')
+                    }}
+                  >
+                    <NotebookPen />
+                    {journal.note(key) ? t('Notum', 'My note') : t('Not al', 'Add note')}
                   </button>
-                )}
-              </div>
+                  {hasScan(o) && (
+                    <button className="btn primary" onClick={goTest} disabled={!journal.ready}>
+                      <ScanSearch />
+                      {t('Kendini dene', 'Practice')}
+                    </button>
+                  )}
+                </div>
+              )}
             </>
           ) : (
             <div className="ms-info ms-sources">
@@ -913,8 +928,8 @@ function Desk({
           )}
         </aside>
       </div>
-      <Filmstrip o={o} current={readingTarget} lang={lang} browse={() => setModal('browse')} />
-      {modal === 'browse' && <Browse o={o} lang={lang} close={() => setModal('')} />}
+      <Filmstrip o={parent} current={readingTarget} lang={lang} browse={() => setModal('browse')} />
+      {modal === 'browse' && <Browse o={parent} lang={lang} close={() => setModal('')} />}
       {modal === 'note' && (
         <Modal title={t('Bölge notu', 'Region note')} onClose={() => setModal('')}>
           <p>

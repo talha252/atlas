@@ -15,7 +15,8 @@ import {
 } from 'lucide-react'
 import { tr, type Lang } from './data'
 import { media } from './media'
-import { readingUrl, signBounds } from './facsimiles'
+import { collectionId, readingUrl, signBounds } from './facsimiles'
+import { resumeUrl } from './readingPlace'
 import {
   advance,
   answer,
@@ -23,6 +24,7 @@ import {
   compareReading,
   defaultLine,
   lineUrl,
+  lines,
   needsReview,
   progressKey,
   restoreProgress,
@@ -41,6 +43,25 @@ function loadProgress(line: Line) {
   } catch {
     return begin(line)
   }
+}
+
+export function PassageTabs({ lang, line, reader = false }: Props & { reader?: boolean }) {
+  const choices = lines.filter((l) => collectionId(l.o) === collectionId(line.o))
+  if (choices.length < 2) return null
+  const t = tr(lang)
+  return (
+    <div role="navigation" className="passage-tabs" aria-label={t('Metin seç', 'Choose passage')}>
+      {choices.map((l) => (
+        <a
+          key={l.id}
+          aria-current={l === line ? 'page' : undefined}
+          href={l === line ? undefined : reader ? resumeUrl(l.o) : lineUrl(l)}
+        >
+          {l.o.unit[lang]}
+        </a>
+      ))}
+    </div>
+  )
 }
 
 export function PracticeLink({ lang, line = defaultLine }: { lang: Lang; line?: Line }) {
@@ -89,20 +110,24 @@ function Plate({
   return (
     <div className="line-plate">
       <div className="line-options">
-        <div className="line-switch" aria-label={t('Levha', 'Plate')} role="group">
-          {line.plates.map((p, i) => (
-            <button
-              key={p.label}
-              aria-pressed={i === layer}
-              onClick={() => {
-                setFailed(false)
-                change(i)
-              }}
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
+        {line.plates.length === 1 ? (
+          <strong>{plate.label}</strong>
+        ) : (
+          <div className="line-switch" aria-label={t('Levha', 'Plate')} role="group">
+            {line.plates.map((p, i) => (
+              <button
+                key={p.label}
+                aria-pressed={i === layer}
+                onClick={() => {
+                  setFailed(false)
+                  change(i)
+                }}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+        )}
         <span>{plate.caption[lang]}</span>
         <button
           className="line-zoom"
@@ -158,7 +183,7 @@ function Plate({
           fill="none"
           stroke="#ffbd80"
           strokeWidth="2"
-          strokeDasharray={worn ? '6 4' : undefined}
+          strokeDasharray={worn || word.caution ? '6 4' : undefined}
         />
         {edge && (
           <rect
@@ -177,7 +202,12 @@ function Plate({
       </svg>
       {failed && (
         <p role="alert">
-          {t('Görüntü yüklenemedi. Diğer levhayı aç.', 'Image unavailable. Try the other plate.')}
+          {line.plates.length > 1
+            ? t('Görüntü yüklenemedi. Diğer levhayı aç.', 'Image unavailable. Try the other plate.')
+            : t(
+                'Görüntü yüklenemedi. Kaynak bağlantısını aç.',
+                'Image unavailable. Open the source link.',
+              )}
         </p>
       )}
       <div className="line-caption">
@@ -187,6 +217,7 @@ function Plate({
         </span>
         <span>Radloff · 1892 · {plate.label}</span>
       </div>
+      {word.caution && <p className="line-worn">{word.caution[lang]}</p>}
       {worn && (
         <p className="line-worn">
           {t(
@@ -221,6 +252,7 @@ function Result({
   const outcome = compareReading(attempt.input, word)
   const feedback = {
     exact: t('Okuma eşleşti', 'Reading matched'),
+    surface: t('Tamamlama olmadan okudun', 'Read without the restoration'),
     keyboard: t('Klavye yazımı kabul edildi', 'Keyboard spelling accepted'),
     variant: t('Başka bir yayındaki okuma', 'Reading in another edition'),
     different: t('Okumaları karşılaştır', 'Compare readings'),
@@ -229,7 +261,7 @@ function Result({
   return (
     <div className="line-answer">
       <div role="status" className="line-verdict">
-        <b>{feedback[outcome]}</b>
+        <b>{word.caution ? t('Yayındaki okuma', 'Edition reading') : feedback[outcome]}</b>
         {attempt.hints > 0 && <span>{t('İpucuyla', 'With help')}</span>}
       </div>
       <div className="line-reading">
@@ -239,7 +271,7 @@ function Result({
             <ArrowRight size={18} />
           </>
         )}
-        <strong>{r.latin}</strong>
+        <strong>{word.editorial ?? r.latin}</strong>
         <span>{r.gloss[lang]}</span>
       </div>
       {word.variant && (
@@ -254,7 +286,7 @@ function Result({
         className="line-signs"
         dir="rtl"
         role="group"
-        aria-label={t('Levhadaki işaretler', 'Signs on the plate')}
+        aria-label={t('Dizilmiş işaretler', 'Typeset signs')}
       >
         {Array.from(r.glyph).map((ch, i) => (
           <button key={i} aria-pressed={sign === i} onClick={() => setSign(i === sign ? -1 : i)}>
@@ -319,9 +351,13 @@ function Summary({
       {visible && (
         <>
           <h2>
-            {line.words.map((w, i) => w.r.latin + (line.breaks.includes(i + 1) ? ',' : '')).join(' ')}.
+            {line.words
+              .map((w, i) => (w.editorial ?? w.r.latin) + (line.breaks.includes(i + 1) ? ',' : ''))
+              .join(' ')}
+            .
           </h2>
           <p>{line.translation[lang]}</p>
+          {line.guidance && <p className="line-guidance">{line.guidance[lang]}</p>}
         </>
       )}
       <div className="line-actions">
@@ -366,22 +402,26 @@ function Summary({
                     <bdi>{a.input}</bdi> →{' '}
                   </>
                 )}
-                <b>{w.r.latin}</b>
+                <b>{w.editorial ?? w.r.latin}</b>
               </span>
               <small>
-                {kind === 'reveal'
-                  ? t('Gösterildi', 'Revealed')
-                  : kind === 'different'
-                    ? t('Karşılaştır', 'Compare')
-                    : a.hints
-                      ? t('İpucuyla', 'With help')
-                      : line.plates[a.plate].worn.includes(a.id)
-                        ? t('Aşınmış', 'Worn')
-                        : kind === 'variant'
-                          ? t('Başka okuma', 'Variant')
-                          : kind === 'keyboard'
-                            ? t('Klavye', 'Keyboard')
-                            : t('Eşleşti', 'Matched')}
+                {w.caution
+                  ? t('Yayın', 'Edition')
+                  : kind === 'surface'
+                    ? t('İzler', 'Traces')
+                    : kind === 'reveal'
+                      ? t('Gösterildi', 'Revealed')
+                      : kind === 'different'
+                        ? t('Karşılaştır', 'Compare')
+                        : a.hints
+                          ? t('İpucuyla', 'With help')
+                          : line.plates[a.plate].worn.includes(a.id)
+                            ? t('Aşınmış', 'Worn')
+                            : kind === 'variant'
+                              ? t('Başka okuma', 'Variant')
+                              : kind === 'keyboard'
+                                ? t('Klavye', 'Keyboard')
+                                : t('Eşleşti', 'Matched')}
               </small>
               <ChevronRight size={16} />
             </a>
@@ -428,7 +468,9 @@ export default function Practice({ line, lang }: Props) {
         <div>
           <div className="line-eyebrow">
             {line.reference} ·{' '}
-            {session.first.length ? t('Tekrar', 'Review') : t('Okuma alıştırması', 'Reading practice')}
+            {session.first.length
+              ? t('Tekrar', 'Review')
+              : t('Okuma alıştırması', 'Reading practice')}
           </div>
           <h1 ref={heading} tabIndex={-1}>
             {line.title[lang]}
@@ -439,6 +481,7 @@ export default function Practice({ line, lang }: Props) {
           {t('Eseri aç', 'Open reader')}
         </a>
       </div>
+      <PassageTabs line={line} lang={lang} />
       {!saved && (
         <p role="alert">
           {t('İlerleme bu tarayıcıda kaydedilemiyor.', 'This browser cannot save your progress.')}
@@ -487,7 +530,9 @@ export default function Practice({ line, lang }: Props) {
                     setSign={setSign}
                   />
                   <button className="btn primary line-next" onClick={() => move(advance(session))}>
-                    {final ? t('Cümleyi gör', 'See the sentence') : t('Sonraki sözcük', 'Next word')}
+                    {final
+                      ? t('Cümleyi gör', 'See the sentence')
+                      : t('Sonraki sözcük', 'Next word')}
                     <ArrowRight />
                   </button>
                 </>
@@ -498,7 +543,9 @@ export default function Practice({ line, lang }: Props) {
                     if (draft.trim()) move(answer(session))
                   }}
                 >
-                  <label htmlFor="line-input">{t('Nasıl okursun?', 'How would you read it?')}</label>
+                  <label htmlFor="line-input">
+                    {t('Nasıl okursun?', 'How would you read it?')}
+                  </label>
                   {hints > 0 && (
                     <div className="line-hint" role="status">
                       <bdi dir="rtl" lang="otk">
@@ -542,7 +589,10 @@ export default function Practice({ line, lang }: Props) {
                     ))}
                   </div>
                   <p className="line-tip">
-                    {t('ŋ için ng, ı için i yazabilirsin.', 'You can type ng for ŋ and i for ı.')}
+                    {t(
+                      'ŋ → ng, ı → i, ğ → g, ş → s yazabilirsin.',
+                      'Keyboard shortcuts include ŋ → ng, ı → i, ğ → g and ş → s.',
+                    )}
                   </p>
                   <button disabled={!draft.trim()} className="btn primary line-next">
                     {t('Okumamı karşılaştır', 'Check my reading')}
@@ -550,7 +600,10 @@ export default function Practice({ line, lang }: Props) {
                   </button>
                   <div className="line-help">
                     {hints < 2 ? (
-                      <button type="button" onClick={() => update({ ...session, hints: hints + 1 })}>
+                      <button
+                        type="button"
+                        onClick={() => update({ ...session, hints: hints + 1 })}
+                      >
                         <Lightbulb size={17} />
                         {hints ? t('Anlam ipucu', 'Meaning hint') : t('İşaret ipucu', 'Show signs')}
                       </button>
@@ -576,6 +629,10 @@ export default function Practice({ line, lang }: Props) {
         </span>
         <a href={line.source.url} rel="noreferrer" target="_blank">
           {line.source.label}
+          <ExternalLink size={14} />
+        </a>
+        <a href={line.other.url} rel="noreferrer" target="_blank">
+          {line.other.label}
           <ExternalLink size={14} />
         </a>
         <a href={line.o.links[0].url} rel="noreferrer" target="_blank">

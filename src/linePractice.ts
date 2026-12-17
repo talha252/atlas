@@ -1,7 +1,13 @@
 import data from '../content/passages.json' with { type: 'json' }
-import { findObject } from './facsimiles.ts'
+import { excerpts, findObject } from './facsimiles.ts'
 
-export const lines = data.lines.map((line) => {
+type Text = { tr: string; en: string }
+type Definition = Omit<(typeof data.lines)[number], 'words'> & {
+  guidance?: Text
+  words: { id: string; units: string; variant?: string; editorial?: string; caution?: Text }[]
+}
+const definitions: Definition[] = [...data.lines, ...excerpts]
+export const lines = definitions.map((line) => {
   const o = findObject(line.object)!
   const link = (label: string) => o.links.find((x) => x.label === label)!
   return {
@@ -35,6 +41,7 @@ function keyboardMatches(input: string, target: string) {
   return new RegExp('^' + pattern.join('') + '$', 'u').test(input)
 }
 export function compareReading(typed: string, word: Word) {
+  if (word.editorial && lower(typed) === word.editorial.replace(/⟨[^⟩]+⟩/gu, '')) return 'surface'
   return compareLatin(typed, word.r.latin, word.variant)
 }
 export function compareLatin(typed: string, reading: string, variant?: string) {
@@ -73,7 +80,11 @@ export function begin(line: Line): Progress {
 }
 export const wordById = (line: Line, id: string) => line.words.find((w) => w.id === id)!
 export function answer(s: Progress, reveal = false): Progress {
-  if (s.position !== s.attempts.length || s.position >= s.order.length || (!reveal && !s.draft.trim()))
+  if (
+    s.position !== s.attempts.length ||
+    s.position >= s.order.length ||
+    (!reveal && !s.draft.trim())
+  )
     return s
   const attempt = {
     id: s.order[s.position],
@@ -90,9 +101,14 @@ export function advance(s: Progress): Progress {
 }
 export function needsReview(a: Attempt, line: Line) {
   const word = wordById(line, a.id)
+  // A comparison with the edition cannot establish recognition on an unclear surface.
+  if (word.caution) return false
   const kind = compareReading(a.input, word)
   return (
-    a.hints > 0 || kind === 'different' || kind === 'reveal' || line.plates[a.plate].worn.includes(a.id)
+    a.hints > 0 ||
+    kind === 'different' ||
+    kind === 'reveal' ||
+    line.plates[a.plate].worn.includes(a.id)
   )
 }
 export function retry(s: Progress, line: Line): Progress {
@@ -108,7 +124,8 @@ export function restoreProgress(raw: string | null, line: Line): Progress {
   if (!raw || raw.length > 16000) return initial
   try {
     const v = JSON.parse(raw)
-    const index = (n: unknown, max: number) => Number.isInteger(n) && Number(n) >= 0 && Number(n) < max
+    const index = (n: unknown, max: number) =>
+      Number.isInteger(n) && Number(n) >= 0 && Number(n) < max
     const text = (s: unknown) => typeof s === 'string' && s.length <= 48
     const check = (a: Attempt) =>
       text(a.input) && index(a.hints, 3) && index(a.plate, line.plates.length)

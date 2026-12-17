@@ -14,6 +14,14 @@ Choose **Bağımsız okuma** or **Independent reading** on the course page, or o
 
 The first attempt stays available alongside the latest retry. A second passage unlocks 168 hours after the first submission, using the device clock. The same browser remembers both passages, hints and local dates under `ya.independent.v1`. Clearing browser storage removes this history. It is separate from notebook exports and the image recognition schedule. Both readings remain ungraded. This is a local study exercise and its sources are visible in the code.
 
+## Compare two descriptions of earlier rulers
+
+Open **Oku / Read** and choose **Kül Tigin · İki niteleme / Two descriptions**, or go to `#/practice/orkhon-e3`. Read six words on plate XVIII, then compare the two occurrences of *kağan* and *ermiş*. Select a sign in the first *kağan* and follow **Aynı işaret / Same sign** to its counterpart.
+
+The brackets in *bil⟨g⟩e* mark a restored letter. Enter either *bile* or *bilge* to see the distinction. No sign frame is assigned to the supplied g. The last verb is uncertain on the plate and excluded from automatic retries. See [the alignment and source notes](research/KT-E3.md).
+
+Use the east-face line selector in the reader or practice to switch between D1 and D3. Each remembers its own position in the current browser. The additional excerpt leaves the original 68 notebook selections unchanged.
+
 ## Read the opening sentence
 
 Choose **Cümleyi oku** or **Read the line** for the twelve words of Kül Tigin D1. You can also reach the exercise from **Oku** or **Read**, or visit `#/practice/orkhon`.

@@ -10,7 +10,7 @@ Keep one active change. Fix a failed check on main first. Work through the ready
 
 1. **Reader verification.** Check the column and row layouts with and without the Old Turkic font. Verify the 22 selections and the distinction between a manuscript sign value and a supplied vowel in the inscription.
 2. **P02 · check the reader.** Walk 12 words on both plates in both directions. Test the last sign of *teŋri* and vocalized Arabic on a physical Android device. Browser emulation covers layout only.
-3. **Second passage.** Independently review a trial passage, load it using data only and record the bundle diff. Keep the exercises ungraded.
+3. **Second passage review.** Check the [Kül Tigin D3 study alignment](research/KT-E3.md) with a human reader, particularly the supplied g and the last verb. Keep the passage ungraded.
 
 ## v0.3.1 decision · 17 December 2026
 
@@ -22,6 +22,7 @@ Changing the application version and root lock metadata to 0.3.1 left all 81 pub
 
 | Task | State | Reproducible result or gap |
 | --- | --- | --- |
+| T33 · D3 | Trial loaded | [Six-word excerpt and bundle comparison](research/KT-E3.md). With the shared reader fixed, changing one JSON file adds 1,898 compressed JavaScript bytes and no assets. Separate AI source check completed. Human review pending. |
 | T01 / T02 / T32 | Baseline verified | Clean export of [0a8d435](https://github.com/talha252/atlas/commit/0a8d435fc62250636bf935fd648528748d54c2ca), tree `f4db345`. Isolated install, 47 tests, build and portable export passed with 37 approved public files. |
 | T03 / T05 | Passed | The reviewed public manifest began with `34057c4b`, the owner manifest with `e704c853`. Two 0.3.1 builds matched. Public release manifest SHA-256 `9e120b186a9408956a26f995d01ab551dc7df43be92da2659c560411d009cc2f`. The rebuilt owner manifest began with `f70862d0`. |
 | T31 | Passed | 72 frozen IDs. Tests cover reordering, changed answers, retired regions, retained notes and attempts excluded from current scores. |
