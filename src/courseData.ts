@@ -263,8 +263,8 @@ export const continuation: Step[] = [
     cite: 'edition',
     title: t('Taşta ne görünüyor?', 'What can you see on the plate?'),
     question: t(
-      'Tekin’in bil⟨g⟩e okumasında köşeli ayraçlar neyi anlatıyor?',
-      'What do the angle brackets mark in the reading bil⟨g⟩e?',
+      'bil⟨g⟩e okumasında ayraçlar neyi gösteriyor?',
+      'In bil⟨g⟩e, what do the angle brackets mark?',
     ),
     hint: t(
       'Levhayı incele. 𐰏 için ayrı bir iz seçebiliyor musun?',
