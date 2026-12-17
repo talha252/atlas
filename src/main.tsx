@@ -2,20 +2,15 @@ import { media } from './media'
 import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  ScanText,
   BookOpen,
-  Map,
   NotebookPen,
   Search,
-  ChevronLeft,
   ChevronRight,
-  MapPin,
   Network,
   X,
   Grid2X2,
   List,
   SlidersHorizontal,
-  BookOpenText,
   History,
   LibraryBig,
   GraduationCap,
@@ -37,20 +32,21 @@ import Reader from './Reader'
 import Notebook from './Notebook'
 import Facsimile from './Facsimile'
 import './explore.css'
-import Practice, { PracticeLink } from './Practice'
+import Practice from './Practice'
+import { Start, Collection, Study } from './ReadingRoom'
+import { leafById, leafResults } from './leaves'
+import LeafReader from './LeafReader'
 import Course from './Course'
 import Independent from './Independent'
 import { lines, defaultLine } from './linePractice'
 import { findRegions, urlOf, findObject } from './facsimiles'
-const Explore = lazy(()=>import('./Explore'))
+const Explore = lazy(() => import('./Explore'))
 const Words = lazy(() => import('./Words'))
 const Atlas = lazy(() => import('./Atlas'))
 const groups = [
-  ['course', GraduationCap, 'Ders', 'Course'],
-  ['home', ScanText, 'Eserler', 'Objects'],
-  ['read', BookOpen, 'Oku', 'Read'],
-  ['words', Network, 'Kökler', 'Roots'],
-  ['atlas', Map, 'Atlas', 'Atlas'],
+  ['start', BookOpen, 'Oku', 'Read'],
+  ['collection', LibraryBig, 'Koleksiyon', 'Collection'],
+  ['read', GraduationCap, 'Alıştırma', 'Practice'],
   ['notes', NotebookPen, 'Defter', 'Notebook'],
 ] as const
 const filters = [
@@ -84,8 +80,7 @@ function App() {
     t = tr(lang)
   const [hash, setHash] = useState(location.hash),
     [search, setSearch] = useState(false)
-  const [initial] = useState(() => memory('lastView') || (memory('facsimile') ? '#/home' : '#/course'))
-  const [page = 'home', id = '', focus = '', ...position] = (hash || initial)
+  const [page = 'start', id = '', focus = '', ...position] = hash
     .replace(/^#\//, '')
     .split('/')
     .filter(Boolean)
@@ -93,13 +88,17 @@ function App() {
   const evidence = useScope()
   const [last, setLast] = useState(memory('last'))
   const isDesk = ['home', 'item', 'test'].includes(page)
-  const activeNav = isDesk
-    ? 'home'
-    : page === 'practice' || page === 'discover'
-      ? 'read'
-      : page === 'independent'
-        ? 'course'
-        : page
+  const leaf = page === 'leaf' ? leafById(id) : undefined
+  const activeNav =
+    page === 'notes'
+      ? 'notes'
+      : ['course', 'independent', 'practice'].includes(page) ||
+          (page === 'read' && !id) ||
+          (page === 'discover' && id === 'signs')
+        ? 'read'
+        : page === 'start'
+          ? 'start'
+          : 'collection'
   const practiceLine = lines.find((l) => l.id === id) ?? defaultLine
   const [filter, setFilter] = useState('all')
   const [asList, setAsList] = useState(false)
@@ -110,8 +109,12 @@ function App() {
       setSearch(false)
       const keep =
         location.hash.startsWith('#/item/') &&
-        document.querySelector('.ms-page')?.getAttribute('data-object') === location.hash.split('/')[2]
-      if (!keep && (!location.hash.startsWith('#/words/') || !document.querySelector('.word-screen')))
+        document.querySelector('.ms-page')?.getAttribute('data-object') ===
+          location.hash.split('/')[2]
+      if (
+        !keep &&
+        (!location.hash.startsWith('#/words/') || !document.querySelector('.word-screen'))
+      )
         window.scrollTo(0, 0)
     }
     function shortcut(e: KeyboardEvent) {
@@ -136,19 +139,25 @@ function App() {
     document.documentElement.lang = lang
     persist('lang', lang)
     document.title =
-      (page === 'independent'
-        ? t('Bağımsız okuma', 'Independent reading') + ' · '
-        : page === 'course'
-          ? t('Taştan kâğıda', 'From stone to paper') + ' · '
-          : page === 'practice'
-            ? practiceLine.title[lang] + ' · '
-            : page === 'item' && findObject(id)
-              ? findObject(id)!.title[lang] + ' · '
-              : page === 'words'
-                ? t('Kelime ağı', 'Word network') + ' · '
-                : page === 'read' && id
-                  ? getCase(id).title[lang] + ' · '
-                  : '') + 'Yazı Atlası'
+      (leaf
+        ? leaf.title[lang] + ' · '
+        : page === 'collection'
+          ? t('Koleksiyon', 'Collection') + ' · '
+          : page === 'read' && !id
+            ? t('Alıştırmalar', 'Practice') + ' · '
+            : page === 'independent'
+              ? t('Bağımsız okuma', 'Independent reading') + ' · '
+              : page === 'course'
+                ? t('Taştan kâğıda', 'From stone to paper') + ' · '
+                : page === 'practice'
+                  ? practiceLine.title[lang] + ' · '
+                  : page === 'item' && findObject(id)
+                    ? findObject(id)!.title[lang] + ' · '
+                    : page === 'words'
+                      ? t('Kelime ağı', 'Word network') + ' · '
+                      : page === 'read' && id
+                        ? getCase(id).title[lang] + ' · '
+                        : '') + 'Yazı Atlası'
   }, [lang, page, id])
   useEffect(() => {
     if (page === 'read' && id && cases.some((e) => e.id === id)) {
@@ -178,7 +187,7 @@ function App() {
           key={k}
           aria-current={activeNav === k ? 'page' : undefined}
           onClick={() => {
-            if (k === 'home' || k === 'read') {
+            if (k === 'collection') {
               setFilter('all')
             }
           }}
@@ -196,7 +205,7 @@ function App() {
         <div className="wrap navwrap">
           <a
             className="brand"
-            href="#/home"
+            href="#/start"
             onClick={() => {
               setFilter('all')
             }}
@@ -235,9 +244,19 @@ function App() {
             )}
           </p>
         )}
-        {page==='discover'?(
-          <Suspense fallback={<p>…</p>}><Explore lang={lang} section={id} focus={focus} position={position[0]}/></Suspense>
-        ):page === 'independent' ? (
+        {page === 'start' ? (
+          <Start lang={lang} last={memory('lastView')} saved={memory('facsimile')} />
+        ) : leaf ? (
+          <LeafReader key={hash} lang={lang} d={leaf} position={focus} />
+        ) : page === 'collection' || page === 'leaf' ? (
+          <Collection lang={lang} filter={id} />
+        ) : page === 'read' && !id ? (
+          <Study lang={lang} />
+        ) : page === 'discover' ? (
+          <Suspense fallback={<p>…</p>}>
+            <Explore lang={lang} section={id} focus={focus} position={position[0]} />
+          </Suspense>
+        ) : page === 'independent' ? (
           <Independent lang={lang} />
         ) : page === 'course' ? (
           <Course lang={lang} />
@@ -257,7 +276,7 @@ function App() {
             graphOrigin={validTarget(focus) ? focus : ''}
             entry={getCase(id)}
             {...shared}
-            home={() => jump('home')}
+            home={() => jump('texts')}
             atlas={(p) => {
               jump('atlas/' + p + '/' + id)
             }}
@@ -285,11 +304,7 @@ function App() {
         ) : (
           <>
             <div className="sectionTop">
-              <div className="eyebrow">
-                <LibraryBig size={16} />
-                {t('Okuma odası', 'Reading room')}
-              </div>
-              <h1>{t('Metinler', 'Texts')}</h1>
+              <h1>{t('Metin incelemeleri', 'Text studies')}</h1>
               {last && (
                 <button className="btn primary" onClick={() => open(last)}>
                   <History />
@@ -297,15 +312,6 @@ function App() {
                 </button>
               )}
             </div>
-            <div className="discover-links">
-              <a className="btn primary" href="#/discover">{t('Kil üzerine yazı · Sümerce','Sumerian on clay')}</a>
-              <a className="btn ghost" href="#/discover/signs">{t('İşareti tanı','Recognize signs')}</a>
-              <a className="btn ghost" href="#/discover/books">{t('Eski kitaplar','Early books')}</a>
-              <a className="btn ghost" href="#/discover/archive">{t('Metin arşivi','Text archive')}</a>
-            </div>
-            {lines.map((line) => (
-              <PracticeLink key={line.id} line={line} lang={lang} />
-            ))}
             <div className="flex-between collectionbar">
               <h2>
                 {page === 'read'
@@ -376,20 +382,6 @@ function App() {
                 'Dates refer to copies, parchment, dedication and publication respectively. The artwork is illustrative.',
               )}
             </p>
-            {filter === 'all' && (
-              <button className="root-promo" onClick={() => roots('mektep')}>
-                <span className="root-medal" dir="rtl">
-                  ك ت ب
-                </span>
-                <span>
-                  <b>{t('Kitap ve mektep nasıl bağlantılı?', 'How are kitap and mektep connected?')}</b>
-                  <small>
-                    {t('K–T–B kökünden dört Türkçe sözcüğe', 'Follow K–T–B into four Turkish words')}
-                  </small>
-                </span>
-                <ChevronRight size={22} />
-              </button>
-            )}
           </>
         )}
       </main>
@@ -412,14 +404,15 @@ function Find({
   const t = tr(lang),
     [q, set] = useState(''),
     input = useRef<HTMLInputElement>(null)
-  const found = matches(cases, q)
-  const regions = findRegions(q).slice(0, 10)
+  const found = q.trim() ? matches(cases, q) : []
+  const readings = leafResults(q)
+  const regions = q.trim() ? findRegions(q).slice(0, 10) : []
   function chooseRegion(i: number) {
     const { o, r } = regions[i]
     close()
     jump(urlOf(o, r).slice(2))
   }
-  const terms = searchWords(q).slice(0, 8)
+  const terms = q.trim() ? searchWords(q).slice(0, 8) : []
   useEffect(() => {
     const frame = requestAnimationFrame(() => input.current?.focus())
     return () => cancelAnimationFrame(frame)
@@ -435,7 +428,10 @@ function Find({
           onChange={(ev) => set(ev.target.value)}
           onKeyDown={(ev) => {
             if (ev.key === 'Enter') {
-              if (regions.length) chooseRegion(0)
+              if (readings[0]) {
+                close()
+                jump(readings[0].href.slice(2))
+              } else if (regions.length) chooseRegion(0)
               else if (terms[0]) roots(terms[0].id)
               else if (found[0]) open(found[0].id)
             }
@@ -443,16 +439,34 @@ function Find({
           placeholder={t('Sözcük, dil, metin veya işaret', 'Word, language, reading or sign')}
         />
       </label>
-      <a className="link" href="#/discover/books" onClick={close}>{t('Eski kitaplarda ara','Search early books')}</a>
-      <a className="link" href="#/discover/archive" onClick={close}>{t('Metin arşivini aç','Open the text archive')}</a>
-      <div className="pills">
-        {['K–T–B', 'כתב', '𒆠', 'Kiş', 'مكتب', '𐱅𐰭𐰼𐰃', 'U+10C03'].map((s) => (
-          <button key={s} onClick={() => set(s)}>
-            {s}
-          </button>
-        ))}
+      <div className="find-links">
+        <a href="#/discover/books" onClick={close}>
+          {t('Eski kitaplar', 'Early books')}
+        </a>
+        <a href="#/discover/archive" onClick={close}>
+          {t('Metin arşivi', 'Text archive')}
+        </a>
       </div>
       <div className="results">
+        {readings.map(({ d, href }) => (
+          <button
+            key={d.id}
+            onClick={() => {
+              close()
+              jump(href.slice(2))
+            }}
+          >
+            <i className="root-hit">
+              <BookOpen size={21} />
+            </i>
+            <span>
+              <b>{d.title[lang]}</b>
+              <small>
+                {d.language[lang]} · {d.date[lang]}
+              </small>
+            </span>
+          </button>
+        ))}
         {regions.map(({ o, r, id }, i) => (
           <button key={id} onClick={() => chooseRegion(i)}>
             <img src={media('/' + o.id + '-sm.webp')} alt="" />
@@ -494,13 +508,8 @@ function Find({
           </button>
         ))}
       </div>
-      {!found.length && !terms.length && !regions.length && (
-        <p>
-          {t(
-            'Koleksiyonda eşleşme yok. Örnek sözcüklerden birini dene.',
-            'No results in this collection. Try one of the examples.',
-          )}
-        </p>
+      {q.trim() && !readings.length && !found.length && !terms.length && !regions.length && (
+        <p>{t('Koleksiyonda eşleşme yok.', 'No results in this collection.')}</p>
       )}
     </Modal>
   )

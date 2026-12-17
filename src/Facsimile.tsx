@@ -467,7 +467,7 @@ function Desk({
       <div className="ms-head">
         <div>
           <div className="ms-kicker">
-            {o.language[lang]} <span>·</span> {o.medium[lang]}
+            {o.language[lang]}
           </div>
           <div className="ms-title">
             <h1>{o.title[lang]}</h1>
@@ -488,21 +488,12 @@ function Desk({
           </div>
         </div>
         <div className="ms-actions">
-          {!testing && <a className="btn ghost more-study" href="#/discover">{t('Yeni okumalar','More readings')}</a>}
           {due.length > 0 && !testing && (
             <a className="btn ghost" href={urlOf(due[0].o, due[0].r, true)}>
               <History />
               {t('Tekrar', 'Review')} · {due.length}
             </a>
           )}
-          <button
-            className="btn ghost"
-            aria-label={t('Tüm eserler', 'All objects')}
-            onClick={() => setModal('browse')}
-          >
-            <Grid2X2 />
-            <span>{t('Tüm eserler', 'All objects')}</span>
-          </button>
         </div>
       </div>
       {!testing && line && <PassageTabs line={line} lang={lang} reader />}
@@ -805,7 +796,7 @@ function Desk({
                         )}
                         {r.gloss[lang]}
                       </div>
-                      <p>{r.explain[lang]}</p>
+                      <details className="reading-note" key={r.id}><summary>{t('Okuma notu','Reading note')}</summary><p>{r.explain[lang]}</p></details>
                     </>
                   )}
                 </div>
@@ -910,6 +901,7 @@ function Desk({
               <div className="ms-kicker">{o.ref}</div>
               <h2>{o.title[lang]}</h2>
               <p>{o.overview[lang]}</p>
+              <p>{o.medium[lang]}</p>
               <p className="ms-caution">{o.warning[lang]}</p>
               <div className="ms-credit">
                 {o.credit}

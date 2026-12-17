@@ -27,3 +27,4 @@ coverage/
 *.sqlite
 *.sqlite-journal
 /public/press/
+/public/leaves/

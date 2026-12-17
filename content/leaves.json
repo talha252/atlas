@@ -1,0 +1,341 @@
+[
+  {
+    "id": "rosetta",
+    "title": {
+      "tr": "Rosetta Taşı",
+      "en": "The Rosetta Stone"
+    },
+    "language": {
+      "tr": "Eski Yunanca",
+      "en": "Ancient Greek"
+    },
+    "date": {
+      "tr": "MÖ 196",
+      "en": "196 BCE"
+    },
+    "location": {
+      "tr": "Reşid, Mısır",
+      "en": "Rashid, Egypt"
+    },
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/a/af/Greek_Script_from_Rosetta_Stone_(36140199340).jpg",
+    "width": 5184,
+    "height": 3456,
+    "view": "0 0 5184 1320",
+    "attribution": "Gary Todd, Greek Script from Rosetta Stone (2017) · Wikimedia Commons · CC0 1.0 · British Museum EA24",
+    "source": "https://epigraphy.packhum.org/text/219002",
+    "catalog": "https://www.britishmuseum.org/collection/object/Y_EA24",
+    "reading": "παραλαβόντος τὴν βασιλείαν",
+    "meaning": {
+      "tr": "krallığı devralan",
+      "en": "having received the kingship"
+    },
+    "note": {
+      "tr": "Yunanca metnin ilk satırında sözcükler bitişik. İki uzun sözcüğün arasındaki ΤΗΝ’i bul. Ortadaki Η, Latin harfleriyle ē yazılır.",
+      "en": "The first Greek line has no spaces between words. Find ΤΗΝ between the two longer words. Its middle letter Η is eta, written ē in transliteration."
+    },
+    "words": [
+      {
+        "box": [500, 432, 2316, 243],
+        "glyph": "ΠΑΡΑΛΑΒΟΝΤΟΣ",
+        "latin": "paralabontos",
+        "tr": "devralan",
+        "en": "having received"
+      },
+      {
+        "box": [2820, 432, 640, 243],
+        "glyph": "ΤΗΝ",
+        "latin": "tēn",
+        "tr": "belirli tanımlık",
+        "en": "the"
+      },
+      {
+        "box": [3464, 432, 1576, 243],
+        "glyph": "ΒΑΣΙΛΕΙΑΝ",
+        "latin": "basileian",
+        "tr": "krallığı",
+        "en": "kingship"
+      }
+    ]
+  },
+  {
+    "id": "greek",
+    "title": {
+      "tr": "St. Gallen 48",
+      "en": "Codex Sangallensis 48"
+    },
+    "language": {
+      "tr": "Koinē Yunancası",
+      "en": "Koine Greek"
+    },
+    "date": {
+      "tr": "9. yüzyıl",
+      "en": "9th century"
+    },
+    "location": {
+      "tr": "St. Gallen Manastır Kütüphanesi",
+      "en": "Abbey Library of St Gall"
+    },
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Codex_Sangallensis_48_318.jpg",
+    "width": 2942,
+    "height": 3687,
+    "view": "200 414 1198 360",
+    "attribution": "St. Gallen, Stiftsbibliothek, Cod. Sang. 48, p. 318 · John 1:1 · Wikimedia Commons · Public Domain Mark 1.0",
+    "source": "https://biblehub.com/text/john/1-1.htm",
+    "catalog": "https://commons.wikimedia.org/wiki/File:Codex_Sangallensis_48_318.jpg",
+    "reading": "Ἐν ἀρχῇ ἦν ὁ λόγος",
+    "meaning": {
+      "tr": "Başlangıçta Söz vardı.",
+      "en": "In the beginning was the Word."
+    },
+    "note": {
+      "tr": "Büyük harfler Yunanca. ΛΟΓΟϹ’un hemen üstünde Latince karşılığı uerbum yazıyor. Sondaki Ϲ, sigmanın bir biçimi.",
+      "en": "Read the large Greek letters. Just above ΛΟΓΟϹ is its Latin translation, uerbum. The final Ϲ is a form of sigma."
+    },
+    "words": [
+      {
+        "box": [242, 484, 309, 248],
+        "glyph": "ΕΝ",
+        "latin": "en",
+        "tr": "-da, -de",
+        "en": "in"
+      },
+      {
+        "box": [594, 521, 233, 95],
+        "glyph": "ΑΡΧΗ",
+        "latin": "archēi",
+        "tr": "başlangıç",
+        "en": "beginning"
+      },
+      {
+        "box": [855, 522, 113, 70],
+        "glyph": "ΗΝ",
+        "latin": "ēn",
+        "tr": "vardı",
+        "en": "was"
+      },
+      {
+        "box": [1004, 518, 67, 70],
+        "glyph": "Ο",
+        "latin": "ho",
+        "tr": "belirli tanımlık",
+        "en": "the"
+      },
+      {
+        "box": [1109, 512, 256, 77],
+        "glyph": "ΛΟΓΟϹ",
+        "latin": "logos",
+        "tr": "söz",
+        "en": "word"
+      }
+    ]
+  },
+  {
+    "id": "dinar",
+    "title": {
+      "tr": "Emevî dinarı",
+      "en": "Umayyad dinar"
+    },
+    "language": {
+      "tr": "Arapça",
+      "en": "Arabic"
+    },
+    "date": {
+      "tr": "H 98 · 716–717",
+      "en": "AH 98 · 716–717"
+    },
+    "location": {
+      "tr": "American Numismatic Society, New York",
+      "en": "American Numismatic Society, New York"
+    },
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/5/56/Gold_dinar_of_Sulayman_ibn_Abd_al-Malik.jpg",
+    "width": 1365,
+    "height": 708,
+    "view": "59 117 551 460",
+    "attribution": "American Numismatic Society · 1971.49.292 · Wikimedia Commons · CC0 1.0",
+    "source": "https://hcr.ashmus.ox.ac.uk/coin/hcr10023",
+    "catalog": "https://commons.wikimedia.org/wiki/File:Gold_dinar_of_Sulayman_ibn_Abd_al-Malik.jpg",
+    "reading": "لا إله إلا الله وحده لا شريك له",
+    "meaning": {
+      "tr": "Allah’tan başka ilah yoktur. O tektir, ortağı yoktur.",
+      "en": "There is no god but God alone. He has no partner."
+    },
+    "note": {
+      "tr": "Ön yüzdeki üç satırı sağdan sola oku. İlk ve son satır لا ile başlıyor. Okumada noktalar ve hemzeler tamamlandı. Oxford’daki aynı tarihli dinar karşılaştırma içindir.",
+      "en": "Read each central line on the obverse from right to left. The first and last start with لا. Dots and hamzas are supplied. The Oxford coin is a parallel from the same year."
+    },
+    "words": [
+      {
+        "box": [198, 162, 271, 129],
+        "glyph": "لا إله إلا",
+        "latin": "lā ilāha illā",
+        "tr": "… dışında ilah yoktur",
+        "en": "there is no god except"
+      },
+      {
+        "box": [180, 299, 310, 99],
+        "glyph": "الله وحده",
+        "latin": "Allāh waḥdahu",
+        "tr": "yalnız Allah",
+        "en": "God alone"
+      },
+      {
+        "box": [180, 400, 343, 98],
+        "glyph": "لا شريك له",
+        "latin": "lā sharīka lahu",
+        "tr": "O’nun ortağı yoktur",
+        "en": "He has no partner"
+      }
+    ]
+  },
+  {
+    "id": "ottoman",
+    "title": {
+      "tr": "İstiklâl Marşı",
+      "en": "İstiklâl Marşı"
+    },
+    "language": {
+      "tr": "Osmanlı Türkçesi",
+      "en": "Ottoman Turkish"
+    },
+    "date": {
+      "tr": "21 Mart 1921",
+      "en": "21 March 1921"
+    },
+    "location": {
+      "tr": "Ankara",
+      "en": "Ankara"
+    },
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/9/97/%C4%B0stikl%C3%A2l_Mar%C5%9F%C4%B1_%28Cer%C3%AEde-i_Resmiye%29_matbu.png",
+    "width": 933,
+    "height": 1159,
+    "view": "519 345 353 110",
+    "attribution": "Mehmet Âkif Ersoy · Cerîde-i Resmiye 7 · Wikimedia Commons · Public domain",
+    "source": "https://cdn.tbmm.gov.tr/TbmmWeb/Yayinlar/Dosya/e5d15802-b732-4491-830d-90386450550d.pdf#page=10",
+    "catalog": "https://commons.wikimedia.org/wiki/File:%C4%B0stikl%C3%A2l_Mar%C5%9F%C4%B1_(Cer%C3%AEde-i_Resmiye)_matbu.png",
+    "reading": "Korkma, sönmez bu şafaklarda yüzen al sancak",
+    "meaning": {
+      "tr": "Korkma, gökte dalgalanan kırmızı bayrak sönmeyecek.",
+      "en": "Fear not, the red banner floating in these skies will never fade."
+    },
+    "note": {
+      "tr": "İlk dize sağdan sola akıyor. بو sözcüğündeki و, u sesini verir. Aynı harfi sönmez ve yüzen sözcüklerinde bul. Burada ö ve ü seslerini gösterir.",
+      "en": "Read the opening line from right to left. The letter و stands for u in bu. Find it again in sönmez and yüzen, where it represents ö and ü."
+    },
+    "words": [
+      {
+        "box": [799, 380, 39, 28],
+        "glyph": "قورقما",
+        "latin": "Korkma",
+        "tr": "korkuya kapılma",
+        "en": "fear not"
+      },
+      {
+        "box": [747, 380, 41, 28],
+        "glyph": "سونمز",
+        "latin": "sönmez",
+        "tr": "sönmeyecek",
+        "en": "will not fade"
+      },
+      {
+        "box": [731, 380, 15, 28],
+        "glyph": "بو",
+        "latin": "bu",
+        "tr": "yakındaki şeyi gösterir",
+        "en": "this"
+      },
+      {
+        "box": [681, 380, 49, 28],
+        "glyph": "شفقلرده",
+        "latin": "şafaklarda",
+        "tr": "şafak vakitlerinde",
+        "en": "in the dawn skies"
+      },
+      {
+        "box": [638, 380, 42, 28],
+        "glyph": "یوزن",
+        "latin": "yüzen",
+        "tr": "dalgalanan",
+        "en": "floating"
+      },
+      {
+        "box": [613, 380, 24, 28],
+        "glyph": "آل",
+        "latin": "al",
+        "tr": "kırmızı",
+        "en": "scarlet"
+      },
+      {
+        "box": [567, 380, 45, 28],
+        "glyph": "سنجاق",
+        "latin": "sancak",
+        "tr": "bayrak",
+        "en": "banner"
+      }
+    ]
+  },
+  {
+    "id": "latin",
+    "title": {
+      "tr": "Aziz Cuthbert İncili",
+      "en": "St Cuthbert Gospel"
+    },
+    "language": {
+      "tr": "Latince",
+      "en": "Latin"
+    },
+    "date": {
+      "tr": "8. yüzyıl başı",
+      "en": "Early 8th century"
+    },
+    "location": {
+      "tr": "British Library, Londra",
+      "en": "British Library, London"
+    },
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/5/57/St_Cuthbert_Gospel_-_f.1.jpg",
+    "width": 990,
+    "height": 1480,
+    "view": "94 151 682 207",
+    "attribution": "British Library, Add MS 89000, f. 1r · John 1:1 · Wikimedia Commons · Public Domain Mark 1.0",
+    "source": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-ioannem_lt.html",
+    "catalog": "https://searcharchives.bl.uk/catalog/032-002226193",
+    "reading": "In principio erat Verbum",
+    "meaning": {
+      "tr": "Başlangıçta Söz vardı.",
+      "en": "In the beginning was the Word."
+    },
+    "note": {
+      "tr": "Kırmızı IN ile başla. İlk satırın sonundaki UERBUM bugün verbum diye yazılır. Hemen alttaki satırda aynı sözcüğü bul.",
+      "en": "Start at the red IN. The first line ends with UERBUM, now spelled verbum. Find the same word again on the next line."
+    },
+    "words": [
+      {
+        "box": [132, 180, 79, 138],
+        "glyph": "IN",
+        "latin": "in",
+        "tr": "-da, -de",
+        "en": "in"
+      },
+      {
+        "box": [211, 198, 216, 55],
+        "glyph": "PRINCIPIO",
+        "latin": "principio",
+        "tr": "başlangıç",
+        "en": "beginning"
+      },
+      {
+        "box": [429, 198, 108, 47],
+        "glyph": "ERAT",
+        "latin": "erat",
+        "tr": "vardı",
+        "en": "was"
+      },
+      {
+        "box": [540, 200, 196, 44],
+        "glyph": "UERBUM",
+        "latin": "verbum",
+        "tr": "söz",
+        "en": "word"
+      }
+    ]
+  }
+]

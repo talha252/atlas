@@ -296,11 +296,6 @@ export default function Course({ lang }: Local) {
           </h1>
         </div>
         <div className="reading-links">
-          <a className="course-jump" href="#/discover">{t('Yeni okumalar','More readings')}</a>
-          <a className="course-jump" href={lineUrl(defaultLine)}>
-            <BookOpen size={18} />
-            {t('Cümleyi oku', 'Read the line')}
-          </a>
           <a className="course-jump solo-link" href="#/independent">
             <ScanText size={18} />
             {t('Bağımsız okuma', 'Independent reading')}
@@ -360,15 +355,6 @@ export default function Course({ lang }: Local) {
               </div>
               <h2>{step.title[lang]}</h2>
               <p>{step.question[lang]}</p>
-              {step.kind === 'sign' && !attempt && (
-                <div className="course-instruction">
-                  <ScanText size={18} />
-                  {t(
-                    'Görselden veya harflerden birini seç.',
-                    'Choose on the image or use the letters.',
-                  )}
-                </div>
-              )}
               {step.kind === 'choice' && (
                 <div className="course-choices">
                   {step.options.map((option, i) => (
@@ -487,11 +473,6 @@ export default function Course({ lang }: Local) {
             </section>
           </div>
           <Sources step={step} lang={lang} />
-          <p className="course-storage">
-            {saved
-              ? t('Bu tarayıcıda kaldığın yer saklanır.', 'This browser remembers your place.')
-              : t('Geçici oturum', 'Temporary session')}
-          </p>
         </>
       )}
     </article>
