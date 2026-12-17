@@ -22,6 +22,7 @@ Changing the application version and root lock metadata to 0.3.1 left all 81 pub
 
 | Task | State | Reproducible result or gap |
 | --- | --- | --- |
+| Browsing by period | Reader navigation | [Tests](tests/library.test.mjs) check all 32 dated readings, installation-specific counts, search links and mixed filters. The timeline uses source dates, with separate access to the book catalogue and text archive. No new assets or notebook changes. |
 | Old Turkic close-ups | Ungraded preview | [Readings and geometry](research/FOCUS.md) for 76 positions across 22 groups. Includes all 32 positions on the manuscript and a comparison for 16 signs shared by both sources. |
 | Reading home | Passed in Chrome | [A rotating home and 20 collection entries](https://github.com/talha252/atlas/pull/13), including five new readings. [Checks at 360 and 1366 px](https://github.com/talha252/atlas/actions/runs/50055154514). |
 | Books and tablets | Ungraded preview | [Source checks](research/BOOKS.md). 11 PDF volumes, a blackletter heading and three more tablets. Sign comparison and 23 unframed word positions use the existing plate. No notebook changes. |

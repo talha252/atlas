@@ -380,6 +380,354 @@
   display: none;
 }
 
+/* The reading selection, Gutenberg catalogue and source archive have different units. */
+.stacks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+}
+.stacks a {
+  gap: 14px;
+  padding: 5px 24px;
+  min-width: 0;
+  color: var(--ink);
+  line-height: 1.25;
+  font-weight: 570;
+  font-size: 1.1rem;
+  min-height: 50px;
+}
+.stacks a svg {
+  color: var(--accent);
+}
+.stacks small {
+  font-size: 0.94rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 3px;
+  display: block;
+}
+.stacks a + a {
+  border-left: 1px solid var(--line);
+}
+.stacks a:last-child {
+  padding-right: 0;
+}
+.stacks a:first-child {
+  padding-left: 0;
+}
+.room > .stacks {
+  margin-top: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.room > .room-resume + .stacks {
+  margin-top: 0;
+  border-top: 1px solid var(--line);
+}
+.room > .stacks a {
+  justify-content: center;
+  font-size: 1.25rem;
+}
+.room > .stacks a span {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.room > .stacks small {
+  font-size: 1.03rem;
+}
+.stacks + .shelf-title {
+  margin-top: 24px;
+}
+.period-covers a,
+.era-section .work-shelf a {
+  min-width: 0;
+}
+.period-covers h3 {
+  font-variant-numeric: lining-nums;
+}
+.browse-controls {
+  display: flex;
+  gap: 16px 28px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 24px 0;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.browse-controls .findinput {
+  flex: 1;
+  min-width: 0;
+  max-width: 410px;
+  gap: 10px;
+  border-radius: 6px;
+}
+.browse-controls input::placeholder {
+  color: var(--muted);
+}
+.browse-controls .library-filters {
+  margin: 0;
+  gap: 0 clamp(12px, 1.6vw, 24px);
+  border: 0;
+}
+.chronology {
+  display: grid;
+  grid-template-columns: 175px minmax(0, 1fr);
+  gap: 34px;
+  align-items: start;
+}
+.era-index {
+  display: grid;
+  position: sticky;
+  top: 24px;
+}
+.era-index a {
+  color: var(--muted);
+  padding: 12px 0 12px 20px;
+  position: relative;
+  font-size: 1.04rem;
+}
+.era-index a:before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  height: 100%;
+  top: 0;
+  border-left: 1px solid #465362;
+}
+.era-index a:first-child:before {
+  top: 50%;
+  height: 50%;
+}
+.era-index a:last-child:before {
+  height: 50%;
+}
+.era-index a:after {
+  content: '';
+  position: absolute;
+  background: var(--bg);
+  border: 1px solid #82909d;
+  border-radius: 50%;
+  left: -2px;
+  top: calc(50% - 5px);
+  width: 8px;
+  height: 8px;
+}
+.era-index a:hover,
+.era-index a[aria-current],
+.browse-count a {
+  color: var(--accent);
+}
+.era-index a[aria-current]:after {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.browse-count {
+  display: flex;
+  gap: 14px;
+  float: right;
+  align-items: baseline;
+  min-height: 32px;
+  padding-top: 5px;
+  color: var(--muted);
+}
+.era-section {
+  clear: both;
+}
+.browse-count + .era-section {
+  clear: none;
+}
+.era-section h2 {
+  font-weight: 500;
+  margin-bottom: 18px;
+  font-size: clamp(1.57rem, 2.2vw, 2rem);
+}
+.era-section + .era-section {
+  margin-top: 40px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.era-section .work-shelf {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.era-section .work-shelf h3 {
+  margin: 4px 0 6px;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.16rem, 1.67vw, 1.4rem);
+}
+.era-section .work-date {
+  color: var(--accent);
+  margin-top: 12px;
+  font-size: 0.95rem;
+}
+.era-section [class*='art-book-'] img {
+  object-position: center 16%;
+}
+.era-section [class*='art-book-'] bdi {
+  font: 500 1.25rem var(--serif);
+}
+.no-reading {
+  padding: 26px 0 35px;
+  clear: both;
+}
+.no-reading h2 {
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+.medium-select {
+  display: none;
+}
+.side-studies {
+  margin: 36px 0 0;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 980px) {
+  .browse-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding-bottom: 0;
+  }
+  .browse-controls .findinput {
+    max-width: none;
+  }
+  .browse-controls .library-filters {
+    gap: 0 20px;
+  }
+  .chronology {
+    grid-template-columns: 145px minmax(0, 1fr);
+    gap: 18px;
+  }
+  .era-section .work-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .room > .stacks a span {
+    display: block;
+  }
+}
+@media (max-width: 700px) {
+  .chronology {
+    display: block;
+  }
+  .library-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .room .stacks {
+    padding: 10px 0;
+    border-block: 1px solid var(--line);
+    width: 100%;
+  }
+  .room > .stacks {
+    margin-top: 16px;
+    border-top: none;
+  }
+  .room .stacks a {
+    padding-block: 4px;
+    gap: 9px;
+    font-size: 1.03rem;
+    justify-content: flex-start;
+  }
+  .room .stacks a:last-child {
+    padding-left: 15px;
+  }
+  .room .stacks a:first-child {
+    padding-right: 7px;
+  }
+  .room .stacks small {
+    font-size: 0.9rem;
+  }
+  .room .stacks svg {
+    width: 21px;
+  }
+  .browse-controls {
+    margin: 14px 0 4px;
+    gap: 8px;
+    grid-template-columns: minmax(0, 1fr) minmax(110px, 36%);
+    border-bottom: none;
+  }
+  .browse-controls .findinput {
+    padding-inline: 9px;
+    gap: 6px;
+  }
+  .browse-controls .library-filters {
+    display: none;
+  }
+  .medium-select {
+    display: flex;
+    align-items: center;
+    position: relative;
+    min-width: 0;
+  }
+  .medium-select svg {
+    position: absolute;
+    right: 7px;
+    pointer-events: none;
+  }
+  .medium-select select {
+    appearance: none;
+    border: 1px solid #34445a;
+    background: var(--bg);
+    border-radius: 6px;
+    width: 100%;
+    height: 100%;
+    padding: 0 24px 0 8px;
+    text-overflow: ellipsis;
+    font-size: 0.94rem;
+  }
+  .era-index {
+    display: flex;
+    position: static;
+    flex-wrap: wrap;
+    gap: 0 15px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+  }
+  .era-index a {
+    padding: 9px 0;
+    min-height: 42px;
+    font-size: 0.98rem;
+  }
+  .era-index a:before,
+  .era-index a:after {
+    display: none;
+  }
+  .era-index a[aria-current] {
+    font-weight: 650;
+  }
+  .browse-count {
+    float: none;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    padding: 12px 0;
+  }
+  .era-section .work-date {
+    font-size: 0.9rem;
+  }
+  .era-section h2 {
+    margin-bottom: 14px;
+  }
+  .side-studies {
+    gap: 4px 14px;
+  }
+}
+@media (max-width: 410px) {
+  .room .stacks a {
+    gap: 6px;
+    font-size: 1rem;
+  }
+  .room .stacks a:last-child {
+    padding-left: 10px;
+  }
+  .room .stacks svg {
+    width: 18px;
+  }
+  .period-covers h3 {
+    font-size: 1.06rem;
+  }
+}
+
 /* Keep the text and its physical position together when the reader changes scale. */
 .folio-view {
   max-width: 920px;

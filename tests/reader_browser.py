@@ -43,8 +43,12 @@ def course(page, root, mobile):
     page.reload()
     expect(page.locator(".room-feature")).to_have_attribute("href", "#/leaf/greek/1")
     page.locator(".shelf-title a").click()
-    expect(page.locator(".work-shelf a")).to_have_count(20)
-    page.locator(".library-filters a[href='#/collection/ms']").click()
+    expect(page.locator(".work-shelf a")).to_have_count(32)
+    expect(page.locator(".work-shelf a:not([data-work^='book-'])")).to_have_count(20)
+    if mobile:
+        page.locator(".medium-select select").select_option("ms")
+    else:
+        page.locator(".library-filters a[href='#/collection/ms']").click()
     page.locator(".work-shelf a[href^='#/leaf/greek/']").click()
     page.locator(".folio-tokens button").last.click()
     page.locator(".folio-translation a").click()
@@ -439,6 +443,50 @@ def resume_reader(page, root, mobile):
     print("Verified sign, plate, zoom, filter, masked reading and quiz isolation")
 
 
+def browse_periods(page, root, mobile):
+    page.goto(root + "#/start")
+    expect(page.locator(".stacks a")).to_have_count(2)
+    expect(page.locator(".period-covers a")).to_have_count(4)
+    page.locator(".period-covers a").first.click()
+    cards = page.locator(".era-section [data-work]")
+    expect(cards).to_have_count(7)
+    expect(cards.first).to_have_attribute("data-work", "grain")
+    expect(cards.last).to_have_attribute("data-work", "rosetta")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    field = page.locator(".browse-controls input")
+    field.fill("Newton")
+    expect(cards).to_have_count(0)
+    page.locator(".no-reading a").click()
+    expect(cards).to_have_count(1)
+    expect(cards).to_have_attribute("data-work", "book-28233")
+    cards.click()
+    expect(page.locator(".volume h2").first).to_contain_text("Principia")
+    page.go_back()
+    expect(field).to_have_value("Newton")
+    field.fill("P233915")
+    page.locator(".stacks a").last.click()
+    expect(page.locator(".archive-grid")).to_contain_text("P233915", timeout=15000)
+    expect(page.locator(".archive input")).to_have_value("P233915")
+    page.go_back()
+    expect(field).to_have_value("P233915")
+    field.fill("31935")
+    page.locator(".stacks a").first.click()
+    expect(page.locator(".press-archive input")).to_have_value("31935")
+    expect(page.locator(".press-archive .archive-entry")).to_contain_text("Sumerian Liturgies", timeout=15000)
+    page.goto(root + "#/collection")
+    expect(cards).to_have_count(32)
+    expect(cards.last).to_have_attribute("data-work", "ottoman")
+    expect(page.locator(".era-section")).to_have_count(4)
+    page.locator(".era-index a").nth(2).click()
+    field.fill("Eski Turkce")
+    expect(cards).to_have_count(2)
+    page.reload()
+    expect(field).to_have_value("Eski Turkce")
+    expect(cards).to_have_count(2)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    print("Verified dates, filters, empty results, Back, scoped archive and book search")
+
+
 def closeups(page, root, mobile):
     page.goto(root + "#/collection")
     page.locator(".work-shelf a[href^='#/focus/orkhon/']").click()
@@ -479,7 +527,7 @@ def closeups(page, root, mobile):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     expect(first.locator(".detail-foot button")).to_have_count(0)
     page.goto(root + "#/focus/irk/sky/99")
-    expect(page.locator(".work-shelf a")).to_have_count(20)
+    expect(page.locator(".work-shelf a")).to_have_count(32)
     print("Verified close-ups, image matching, reading vs sign value and exact resume")
 
 
@@ -774,6 +822,7 @@ def verify(browser, root, width):
     discoveries(page, root, mobile)
     independent(page, root, mobile)
     closeups(page, root, mobile)
+    browse_periods(page, root, mobile)
     assert not errors, errors
     context.close()
     with browser.new_context(viewport={"width": width, "height": 850}, is_mobile=mobile, has_touch=mobile) as fresh:
