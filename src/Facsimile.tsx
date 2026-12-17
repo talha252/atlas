@@ -488,6 +488,7 @@ function Desk({
           </div>
         </div>
         <div className="ms-actions">
+          {!testing && <a className="btn ghost more-study" href="#/discover">{t('Yeni okumalar','More readings')}</a>}
           {due.length > 0 && !testing && (
             <a className="btn ghost" href={urlOf(due[0].o, due[0].r, true)}>
               <History />

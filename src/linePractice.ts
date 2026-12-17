@@ -4,6 +4,8 @@ import { excerpts, findObject } from './facsimiles.ts'
 type Text = { tr: string; en: string }
 type Definition = Omit<(typeof data.lines)[number], 'words'> & {
   guidance?: Text
+  stops?: number[]
+  trailing?: string
   words: { id: string; units: string; variant?: string; editorial?: string; caution?: Text }[]
 }
 const definitions: Definition[] = [...data.lines, ...excerpts]

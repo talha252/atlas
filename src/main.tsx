@@ -36,11 +36,13 @@ import { useJournal } from './journal'
 import Reader from './Reader'
 import Notebook from './Notebook'
 import Facsimile from './Facsimile'
+import './explore.css'
 import Practice, { PracticeLink } from './Practice'
 import Course from './Course'
 import Independent from './Independent'
 import { lines, defaultLine } from './linePractice'
 import { findRegions, urlOf, findObject } from './facsimiles'
+const Explore = lazy(()=>import('./Explore'))
 const Words = lazy(() => import('./Words'))
 const Atlas = lazy(() => import('./Atlas'))
 const groups = [
@@ -93,7 +95,7 @@ function App() {
   const isDesk = ['home', 'item', 'test'].includes(page)
   const activeNav = isDesk
     ? 'home'
-    : page === 'practice'
+    : page === 'practice' || page === 'discover'
       ? 'read'
       : page === 'independent'
         ? 'course'
@@ -233,7 +235,9 @@ function App() {
             )}
           </p>
         )}
-        {page === 'independent' ? (
+        {page==='discover'?(
+          <Suspense fallback={<p>…</p>}><Explore lang={lang} section={id}/></Suspense>
+        ):page === 'independent' ? (
           <Independent lang={lang} />
         ) : page === 'course' ? (
           <Course lang={lang} />
@@ -292,6 +296,11 @@ function App() {
                   {t('Devam et', 'Resume')} · {getCase(last).title[lang]}
                 </button>
               )}
+            </div>
+            <div className="discover-links">
+              <a className="btn primary" href="#/discover">{t('Gudea konisi · Sümerce','Gudea’s cone · Sumerian')}</a>
+              <a className="btn ghost" href="#/discover/signs">{t('İşareti tanı','Recognize signs')}</a>
+              <a className="btn ghost" href="#/discover/archive">{t('Metin arşivi','Text archive')}</a>
             </div>
             {lines.map((line) => (
               <PracticeLink key={line.id} line={line} lang={lang} />
@@ -433,6 +442,7 @@ function Find({
           placeholder={t('Sözcük, dil, metin veya işaret', 'Word, language, reading or sign')}
         />
       </label>
+      <a className="link" href="#/discover/archive" onClick={close}>{t('Metin arşivini aç','Open the text archive')}</a>
       <div className="pills">
         {['K–T–B', 'כתב', '𒆠', 'Kiş', 'مكتب', '𐱅𐰭𐰼𐰃', 'U+10C03'].map((s) => (
           <button key={s} onClick={() => set(s)}>

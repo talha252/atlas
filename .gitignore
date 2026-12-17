@@ -22,3 +22,7 @@ coverage/
 *.tar.gz
 /.openai/
 *.backup.json
+/public/shelf/
+/public/gudea.webp
+*.sqlite
+*.sqlite-journal
