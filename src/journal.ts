@@ -137,6 +137,15 @@ function commitImport(stage: Stage) {
     (store) =>
       new Promise<void>((resolve, reject) => {
         const tx = store.transaction
+        const abort = () => {
+          try {
+            tx.abort()
+          } catch (error) {
+            // An external cancellation can finish the transaction before
+            // the next request. Its abort event still rejects this promise.
+            if (!(error instanceof DOMException && error.name === 'InvalidStateError')) throw error
+          }
+        }
         tx.oncomplete = () => resolve()
         tx.onabort = () => reject(tx.error ?? new Error('Notebook import aborted'))
         const read = store.get(KEY)
@@ -156,12 +165,12 @@ function commitImport(stage: Stage) {
                 try {
                   valid(equal(parseBackup(saved.result), expected))
                 } catch {
-                  tx.abort()
+                  abort()
                 }
               }
             }
           } catch {
-            tx.abort()
+            abort()
           }
         }
       }),
