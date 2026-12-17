@@ -1,3 +1,4 @@
+import { clay, clayUrl, sourceTerms } from './clay'
 import { useState, useRef, useEffect } from 'react'
 import { ExternalLink, Search } from 'lucide-react'
 import { type Lang, tr } from './data'
@@ -24,6 +25,7 @@ const initial = [catalog.find((row) => row.ref === 'P233915')!, ...samples]
 function Card({ item, lang }: { item: Reading; lang: Lang }) {
   const t = tr(lang)
   const [open, toggle] = useState(false)
+  const plate = clay.find((c) => c.pid === item.ref && item.source === 'CDLI')
   const rtl = ['Hebrew', 'Aramaic', 'Hebrew/Aramaic', 'ar', 'he'].includes(item.lang)
   const label = [item.source, item.ref, item.lang].filter(Boolean).join(' · ')
   return (
@@ -70,16 +72,22 @@ function Card({ item, lang }: { item: Reading; lang: Lang }) {
         <button aria-expanded={open} onClick={() => toggle(!open)}>
           {open ? t('Kapat', 'Close') : t('Metin ve kaynak', 'Text and source')}
         </button>
-        {item.ref === 'P233915' && (
-          <a href="#/discover">{t('Görselden oku', 'Read on the image')}</a>
-        )}
+        {plate && <a href={clayUrl(plate)}>{t('Görselden oku', 'Read on the image')}</a>}
       </div>
     </article>
   )
 }
 
 type Cursor = { group: string; query: string; part: number; offset: number }
-export default function Archive({ lang, visible }: { lang: Lang; visible: boolean }) {
+export default function Archive({
+  lang,
+  visible,
+  seed,
+}: {
+  lang: Lang
+  visible: boolean
+  seed: string
+}) {
   const t = tr(lang)
   const numbers = (n: number) => n.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US')
   const [group, pick] = useState('all')
@@ -168,6 +176,19 @@ export default function Archive({ lang, visible }: { lang: Lang; visible: boolea
     }
   }
   const start = (key = group, query = q) => run({ group: key, query, part: 0, offset: 0 })
+  useEffect(() => {
+    if (!visible || !seed) return
+    let term: string
+    try {
+      term = decodeURIComponent(seed)
+    } catch {
+      return
+    }
+    if (!clay.some((o) => o.pid === term) && !Object.values(sourceTerms).includes(term)) return
+    type(term)
+    pick('sux')
+    void start('sux', term)
+  }, [seed, visible])
   const title = tag
     ? (groups.find((g) => g.key === tag.group)?.[lang] ?? t('Tümü', 'All'))
     : t('Seçme metinler', 'Featured texts')

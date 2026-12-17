@@ -8,7 +8,9 @@ Open **Yeni okumalar / More readings** or `#/discover` to study six regions on t
 
 **İşareti tanı / Recognize signs** at `#/discover/signs` uses 85 approximate image positions from Kül Tigin D1, D3, D4 and D5. Identify a sign, inspect its Unicode name, then follow it into the full inscription. The reading room also includes two short passages on mourning and succession.
 
-**Metin arşivi / Text archive** at `#/discover/archive` searches 98 source samples in the compact build. See [the corpus guide](research/CORPUS.md) for the six pinned inputs, how to build the 224,366-record collection and how to interpret the evidence.
+**Eski kitaplar / Early books** at `#/discover/books` adds a 1496 heading and a catalogue with eleven featured PDF editions. See [Books and tablets](research/BOOKS.md) for sources, access and page indexing. The clay reader now covers three Drehem accounts alongside the cone. Whole-word practice and the sign comparison strip are also ungraded.
+
+**Metin arşivi / Text archive** at `#/discover/archive` searches 101 source samples in the compact build. See [the corpus guide](research/CORPUS.md) for the six pinned inputs, how to build the 224,366-record collection and how to interpret the evidence.
 
 ## From stone to paper
 

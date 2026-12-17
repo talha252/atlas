@@ -22,6 +22,7 @@ Changing the application version and root lock metadata to 0.3.1 left all 81 pub
 
 | Task | State | Reproducible result or gap |
 | --- | --- | --- |
+| Books and tablets | Ungraded preview | [Source checks](research/BOOKS.md). 11 PDF volumes, a blackletter heading and three more tablets. Sign comparison and 23 unframed word positions use the existing plate. No notebook changes. |
 | Reading expansion | Ungraded preview | [Corpus and alignment record](research/CORPUS.md). Four Kül Tigin passages with 85 framed positions, plus a six-region Sumerian reading. The 224,366 source records are separate from the lesson and notebook counts. |
 | T33 · D3 | Trial loaded | [Six-word excerpt and bundle comparison](research/KT-E3.md). With the shared reader fixed, changing one JSON file adds 1,898 compressed JavaScript bytes and no assets. Separate AI source check completed. Human review pending. |
 | T01 / T02 / T32 | Baseline verified | Clean export of [0a8d435](https://github.com/talha252/atlas/commit/0a8d435fc62250636bf935fd648528748d54c2ca), tree `f4db345`. Isolated install, 47 tests, build and portable export passed with 37 approved public files. |

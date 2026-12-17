@@ -26,3 +26,4 @@ coverage/
 /public/gudea.webp
 *.sqlite
 *.sqlite-journal
+/public/press/

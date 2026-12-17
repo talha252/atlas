@@ -75,7 +75,7 @@ def build(dbdir, out, full):
                 bucket = catalog[k]
                 bucket["count"] += 1
                 # Prefer short, readable examples in the portable preview. Keep the full text intact.
-                if ref in {"P233915", "Gen.1.1"} or (k == "ar" and ref == "1000281") or (len(bucket["sample"]) < 8 and
+                if ref in {"P233915", "P108698", "P108702", "P108704", "Gen.1.1"} or (k == "ar" and ref == "1000281") or (len(bucket["sample"]) < 8 and
                         14 <= len(reading) <= 320 and len(trans) < 360 and
                         sum(c.isalpha() for c in reading) >= 10 and reading.count("[…]") < 5):
                     bucket["sample"].append(item)
