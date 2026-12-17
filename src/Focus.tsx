@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ScanSearch, Scan, ChevronDown, Check, BookOpen, RotateCcw } from 'lucide-react'
+import { ScanSearch, Scan, ChevronDown, Check, Copy, BookOpen, RotateCcw } from 'lucide-react'
 import { type Lang, tr } from './data'
 import { media } from './media'
 import { useScriptFont } from './SignReader'
@@ -196,6 +196,38 @@ function Match({
   )
 }
 
+function CopySign({ glyph, lang }: { glyph: string; lang: Lang }) {
+  const [state, setState] = useState<'ready' | 'copied' | 'manual'>('ready')
+  const t = tr(lang)
+  const label = state === 'copied' ? t('Kopyalandı', 'Copied') : t('İşareti kopyala', 'Copy sign')
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(glyph)
+      setState('copied')
+    } catch {
+      setState('manual')
+    }
+  }
+  return state === 'manual' ? (
+    <label className="detail-manual">
+      {t('Seç ve kopyala', 'Select and copy')}
+      <input
+        autoFocus
+        readOnly
+        dir="rtl"
+        lang="otk"
+        value={glyph}
+        onFocus={(e) => e.currentTarget.select()}
+        onClick={(e) => e.currentTarget.select()}
+      />
+    </label>
+  ) : (
+    <button className="detail-copy" aria-label={label} title={label} onClick={copy}>
+      {state === 'copied' ? <Check size={19} /> : <Copy size={19} />}
+    </button>
+  )
+}
+
 export default function Focus({ initial, lang }: { initial: Cursor; lang: Lang }) {
   const t = tr(lang)
   const [cursor, set] = useState(initial)
@@ -297,6 +329,7 @@ export default function Focus({ initial, lang }: { initial: Cursor; lang: Lang }
             <div className="detail-unit">
               {!missing && <bdi>{sign.glyph}</bdi>}
               <strong>{sign.reading}</strong>
+              <CopySign key={href} glyph={sign.glyph} lang={lang} />
             </div>
             <div className="detail-value">
               {sign.value && (

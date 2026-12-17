@@ -531,6 +531,70 @@ def closeups(page, root, mobile):
     print("Verified close-ups, image matching, reading vs sign value and exact resume")
 
 
+def check_closeup_links(page, root):
+    objects = json.loads((Path(__file__).resolve().parents[1] / "content/facsimiles.json").read_text())["objects"]
+    groups = positions = 0
+    for obj in objects:
+        if obj["id"] not in ("orkhon", "irk"):
+            continue
+        for region in obj["regions"]:
+            key = obj["id"] + "/" + region["id"]
+            page.goto(root + "#/focus/" + key + "/1")
+            groups += 1
+            signs = "".join(region["glyph"].split())
+            expect(page.locator(".detail-study .detail-signs button")).to_have_count(len(signs))
+            for i, glyph in enumerate(signs, 1):
+                target = f"#/item/{key}/p1/s{i}"
+                page.locator(".detail-study .detail-signs button").nth(i - 1).click()
+                expect(page.locator(".detail-foot a")).to_have_attribute("href", target)
+                expect(page.locator(".detail-value")).to_contain_text(f"U+{ord(glyph):04X}")
+                expect(page.locator(".detail-unit bdi")).to_have_text(glyph)
+                positions += 1
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert (groups, positions) == (22, 76)
+    print(f"Verified {positions} selected signs and source links across {groups} groups")
+
+
+def check_paste(page, root):
+    page.goto(root + "#/notes")
+    version = json.loads((Path(__file__).resolve().parents[1] / "package.json").read_text())["version"]
+    expect(page.locator(".device-version")).to_contain_text("v" + version)
+    page.locator(".device-version").click()
+    expect(page).to_have_url(root + "#/check")
+    samples = page.locator(".device-check article")
+    for i, path in enumerate(["#/item/orkhon/sky/p1/s4", "#/item/birmingham/book"]):
+        expect(samples.nth(i).locator("a")).to_have_attribute("href", path)
+    page.goto(root + "#/focus/orkhon/sky/4")
+    page.locator(".detail-copy").click()
+    expect(page.locator(".detail-copy svg.lucide-check")).to_have_count(1)
+    assert page.evaluate("navigator.clipboard.readText()") == "𐰃"
+    page.goto(root + "#/check")
+    samples.first.locator("input").press("Control+v")
+    expect(samples.first.locator("[role=status] svg")).to_have_count(1)
+    expect(samples.first.locator("input")).to_have_value("")
+    samples.last.locator("input").press("Control+v")
+    expect(samples.last.locator("[role=status]")).not_to_be_empty()
+    expect(samples.last.locator("[role=status] svg")).to_have_count(0)
+    page.goto(root + "#/item/birmingham/book")
+    page.locator(".ms-edit .iconbtn").click()
+    expect(page.locator(".ms-edit .iconbtn svg.lucide-check")).to_have_count(1)
+    page.goto(root + "#/check")
+    samples.last.locator("input").press("Control+v")
+    expect(samples.last.locator("[role=status] svg")).to_have_count(1)
+    expect(samples.last.locator("input")).to_have_value("")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.reload()
+    expect(samples.locator("[role=status] svg")).to_have_count(0)
+    page.goto(root + "#/focus/orkhon/sky/4")
+    page.evaluate("Object.defineProperty(navigator, 'clipboard', {value: undefined, configurable: true})")
+    page.locator(".detail-copy").click()
+    expect(page.locator(".detail-manual input")).to_have_value("𐰃")
+    page.locator(".detail-signs button").first.click()
+    expect(page.locator(".detail-manual")).to_have_count(0)
+    expect(page.locator(".detail-copy")).to_be_visible()
+    print("Verified sign and vocalized Arabic paste, mismatch, reset and manual copy")
+
+
 def check_sign_layout(page, root, mobile):
     address = root + "#/item/orkhon/sky/p2/s4"
     page.goto(address)
@@ -823,6 +887,8 @@ def verify(browser, root, width):
     independent(page, root, mobile)
     closeups(page, root, mobile)
     browse_periods(page, root, mobile)
+    check_closeup_links(page, root)
+    check_paste(page, root)
     assert not errors, errors
     context.close()
     with browser.new_context(viewport={"width": width, "height": 850}, is_mobile=mobile, has_touch=mobile) as fresh:

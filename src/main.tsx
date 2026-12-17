@@ -30,6 +30,7 @@ import { Card, Modal, type Shared } from './common'
 import { useJournal } from './journal'
 import Reader from './Reader'
 import Notebook from './Notebook'
+import DeviceCheck from './DeviceCheck'
 import Facsimile from './Facsimile'
 import './explore.css'
 import Practice from './Practice'
@@ -94,7 +95,7 @@ function App() {
   const cursor = page === 'focus' ? readCursor(hash) : undefined
   const leaf = page === 'leaf' ? leafById(id) : undefined
   const activeNav =
-    page === 'notes'
+    page === 'notes' || page === 'check'
       ? 'notes'
       : ['course', 'independent', 'practice'].includes(page) ||
           (page === 'read' && !id) ||
@@ -143,6 +144,10 @@ function App() {
     document.documentElement.lang = lang
     persist('lang', lang)
     if (page === 'focus' && cursor) return
+    if (page === 'check') {
+      document.title = t('Cihaz kontrolü', 'Device check') + ' · Yazı Atlası'
+      return
+    }
     document.title =
       (leaf
         ? leaf.title[lang] + ' · '
@@ -300,6 +305,8 @@ function App() {
               {...shared}
             />
           </Suspense>
+        ) : page === 'check' ? (
+          <DeviceCheck lang={lang} />
         ) : page === 'notes' ? (
           <Notebook lang={lang} journal={journal} open={open} />
         ) : page === 'atlas' ? (
