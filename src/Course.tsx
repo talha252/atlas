@@ -295,10 +295,16 @@ export default function Course({ lang }: Local) {
             {t('Taştan kâğıda', 'From stone to paper')}
           </h1>
         </div>
-        <a className="course-jump" href={lineUrl(defaultLine)}>
-          <BookOpen size={18} />
-          {t('Cümleyi oku', 'Read the line')}
-        </a>
+        <div className="reading-links">
+          <a className="course-jump" href={lineUrl(defaultLine)}>
+            <BookOpen size={18} />
+            {t('Cümleyi oku', 'Read the line')}
+          </a>
+          <a className="course-jump solo-link" href="#/independent">
+            <ScanText size={18} />
+            {t('Bağımsız okuma', 'Independent reading')}
+          </a>
+        </div>
       </header>
       {!saved && (
         <p role="alert">
@@ -306,7 +312,13 @@ export default function Course({ lang }: Local) {
         </p>
       )}
       {!step ? (
-        <Summary s={s} lang={lang} retry={() => change('retry')} restart={() => change('new')} />
+        <>
+          <a className="solo-cta" href="#/independent">
+            <ScanText />
+            {t('Öğrendiklerini yeni bir satırda dene', 'Try a new line on your own')} →
+          </a>
+          <Summary s={s} lang={lang} retry={() => change('retry')} restart={() => change('new')} />
+        </>
       ) : (
         <>
           <div className="course-path">

@@ -9,7 +9,7 @@ The preview covers the Kül Tigin opening sentence and nine guided exercises end
 | v0.3.1 | 3–5 | Restore a synthetic notebook twice, filter exports and verify access controls. |
 | v0.4 | 9–14 | Reopen one selected Kül Tigin sign after reload in the first preview, then read the opening sentence. Verify another passage and physical Android behavior. |
 | v0.5 | 14–22 | Complete a guided path from Kül Tigin to Irk Bitig with reviewed exercises and unseen transfer examples. |
-| v0.6 | 20–31 | Measure independent reading, including a second test after seven calendar days. |
+| v0.6 | 20–31 | Two ungraded passages now support saved first attempts, retries and a seven-day delay. Verify with an independent reader and a real delayed attempt. |
 | v0.7–v1.0 | 42–66 through v1.0 | Add historical comparison, Arabic and Ottoman sources and clay, then check all release requirements on one build. |
 
 Count cumulative engineering days from the start of work. The first sign preview targets day 4 if recovery and access checks pass by day 3. Targets assume editorial preparation in parallel. Reassess at v0.4 and v0.6. Keep provisional readings ungraded until independently checked.

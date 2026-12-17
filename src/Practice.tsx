@@ -334,6 +334,10 @@ function Summary({
         <button className="btn ghost" onClick={() => update(begin(line))}>
           {t('Cümleyi baştan oku', 'Read again')}
         </button>
+        <a className="btn solo-link" href="#/independent">
+          <ScanText size={18} />
+          {t('Bağımsız okuma', 'Independent reading')}
+        </a>
         {visible && session.first.length > 0 && (
           <button className="line-detail" onClick={() => showInitial(!initial)}>
             {initial ? t('Son tur', 'Last round') : t('İlk tur', 'First round')}

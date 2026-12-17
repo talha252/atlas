@@ -8,6 +8,12 @@ Start with **Ders** or **Course** at `#/course`. Nine ungraded exercises connect
 
 After each attempt, select the Latin reading below the image to inspect the original in context. Return to **Ders** to resume. The summary keeps first-round results by skill. Review repeats only missed or assisted questions. Starting a new round clears these results. Progress lives in the current browser, separately from the notebook and the twelve-word exercise.
 
+## Read independently
+
+Choose **Bağımsız okuma** or **Independent reading** on the course page, or open `#/independent`. Find the first word of a fresh passage on the plate, enter a reading for each group and explain a supplied vowel. Select a frame to magnify a word. The typeset hint records help. Blank fields count as skipped. After submission, expand a word to compare your input, transcription, gloss and Unicode sign names.
+
+The first attempt stays available alongside the latest retry. A second passage unlocks 168 hours after the first submission, using the device clock. The same browser remembers both passages, hints and local dates under `ya.independent.v1`. Clearing browser storage removes this history. It is separate from notebook exports and the image recognition schedule. Both readings remain ungraded. This is a local study exercise and its sources are visible in the code.
+
 ## Read the opening sentence
 
 Choose **Cümleyi oku** or **Read the line** for the twelve words of Kül Tigin D1. You can also reach the exercise from **Oku** or **Read**, or visit `#/practice/orkhon`.
