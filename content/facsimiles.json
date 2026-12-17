@@ -91,8 +91,8 @@
       },
       "credit": "British Library · Or.8212/161",
       "rights": {
-        "tr": "Kamu malı · Wikimedia Commons",
-        "en": "Public domain · Wikimedia Commons"
+        "tr": "Commons · PD-scan. British Library kaydındaki hak bilgileri güncelleniyor. Yeniden kullanım için IDP koşullarına bak.",
+        "en": "Commons · PD-scan. The British Library record is updating its rights information. Check IDP terms before reuse."
       },
       "overview": {
         "tr": "Mogao Mağaraları’nda bulunan fal kitabının bu açılımında ilk iki fal başlıyor. Sağda ikişer, solda dörder kırmızı nokta görüyorsun. Her iki sayfadaki satırları sağdan sola oku.",
@@ -114,6 +114,10 @@
         {
           "label": "Türk Bitig · 1–2",
           "url": "https://www.turkbitig.com/irkbitig/metin.html"
+        },
+        {
+          "label": "International Dunhuang Programme · Copyright",
+          "url": "https://idp.bl.uk/copyright/"
         },
         {
           "label": "Wikimedia Commons · Irk bitig 06",
@@ -476,8 +480,8 @@
       },
       "credit": "W. Radloff · Atlas der Alterthümer der Mongolei I, XVII–XVIII · Provided by the University of Pennsylvania Libraries.",
       "rights": {
-        "tr": "Tarihî levhadan ayrıntı · 1892",
-        "en": "Detail from historical plate · 1892"
+        "tr": "Penn Libraries · NoC-US (ABD’de telif koruması yok) · 1892",
+        "en": "Penn Libraries · NoC-US (no copyright in the US) · 1892"
       },
       "overview": {
         "tr": "Açılış cümlesi göğün, yerin ve ikisi arasında insanın yaratılışını anlatır. Sağdan sola oku. Tekin’in çevriyazısındaki teŋri ile Irk Bitig’deki täŋri aynı işaret dizisidir.",
@@ -2169,8 +2173,8 @@
       },
       "credit": "J. W. Redhouse · Librairie du Liban · Internet Archive, n1969",
       "rights": {
-        "tr": "Kamu malı · Internet Archive",
-        "en": "Public domain · Internet Archive"
+        "tr": "Internet Archive · Kamu malı işareti (PDM)",
+        "en": "Internet Archive · Public Domain Mark (PDM)"
       },
       "overview": {
         "tr": "Sağ sütunda aynı harflerle başlayan iki madde var. İlkinde bir okul, ikincisinde yazı öğreten bir kişi anlatılıyor. Latin harfli okumayı yanındaki yazıyla karşılaştır.",
@@ -2373,8 +2377,8 @@
       },
       "credit": "J. W. Redhouse · Librairie du Liban · Internet Archive, n1539",
       "rights": {
-        "tr": "Kamu malı · Internet Archive",
-        "en": "Public domain · Internet Archive"
+        "tr": "Internet Archive · Kamu malı işareti (PDM)",
+        "en": "Internet Archive · Public Domain Mark (PDM)"
       },
       "overview": {
         "tr": "Elif bu kez t harfinden sonra gelir. Aşağıdaki ikinci maddede aynı harflere farklı ünlüler verilir.",
@@ -2546,8 +2550,8 @@
       },
       "credit": "J. W. Redhouse · Librairie du Liban · Internet Archive, n1529",
       "rights": {
-        "tr": "Kamu malı · Internet Archive",
-        "en": "Public domain · Internet Archive"
+        "tr": "Internet Archive · Kamu malı işareti (PDM)",
+        "en": "Internet Archive · Public Domain Mark (PDM)"
       },
       "overview": {
         "tr": "Elifin kâftan hemen sonra geldiğini gör. Kitâb maddesinde yeri değişir.",
@@ -2719,8 +2723,8 @@
       },
       "credit": "J. W. Redhouse · Librairie du Liban · Internet Archive, n1970",
       "rights": {
-        "tr": "Kamu malı · Internet Archive",
-        "en": "Public domain · Internet Archive"
+        "tr": "Internet Archive · Kamu malı işareti (PDM)",
+        "en": "Internet Archive · Public Domain Mark (PDM)"
       },
       "overview": {
         "tr": "Uzun ū için kullanılan vavı bul. Redhouse bu biçimi önce sıfat olarak açıklar.",

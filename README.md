@@ -31,9 +31,11 @@ The *Irk Bitig* viewer uses a low-resolution preview. Open the full manuscript f
 
 Open `#/item/orkhon/sky/p2/s4` in the running app. The final sign of *teŋri* is 𐰃 (U+10C03), at the left of the word. Copy the sign, switch between plates XVII and XVIII, then reload. Follow **Aynı işaret** or **Same sign** to see its counterpart on paper in *Irk Bitig*. The back button returns to the selected plate.
 
+**Resume a document.** Choose **Tüm eserler** or **All objects**. The **Devam et** or **Resume** label shows the last region and selected sign for each document. Returning from image practice restores the reading view. The collection filter, plate, manual pan and zoom, and hidden readings stay in this browser. They are separate from notebook backups. Opening another bookmark takes you to the requested word.
+
 All 22 Old Turkic selections support character inspection. Positions count written signs from the right. Plate XVIII has approximate frames for all 44 sign occurrences in the opening sentence. Plate XVII and the *Irk Bitig* preview have individual frames only for *teŋri* and *täŋri*. Other frames there mark the entire word or group.
 
-**Source edition.** Nine records include local images. The two Birmingham records use edited Arabic text with links to the originals. All 68 selections keep their original IDs, including 17 text-only selections. See [image sources and reuse](research/FACSIMILES.md). Never commit private-study originals, personal journals or an old release archive.
+**Source edition.** Nine records include local images. The two Birmingham records use edited Arabic text with links to the originals. All 68 selections keep their original IDs, including 17 text-only selections. See [image sources](research/FACSIMILES.md) and [the public media register](research/MEDIA.md). Never commit private-study originals, personal journals or an old release archive.
 
 ## Development cycle
 

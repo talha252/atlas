@@ -1,5 +1,6 @@
 import { linksInNote, word, lookup } from './roots'
 import { media } from './media'
+import { resumeUrl } from './readingPlace'
 import { edition, entries, reviewState, urlOf, hasScan } from './facsimiles'
 import { useRef, useState } from 'react'
 import {
@@ -330,7 +331,7 @@ function RegionHeader({ region, lang }: { region: NonNullable<Item['region']>; l
   const { o, r, schedule } = region
   const [fallback, setFallback] = useState(false)
   return (
-    <a className="jn-region" href={urlOf(o, r)}>
+    <a className="jn-region" href={resumeUrl(o, r)}>
       <img
         src={media('/' + (fallback ? o.pages[0].image : o.id + '-sm') + '.webp')}
         onError={() => setFallback(true)}
@@ -473,7 +474,7 @@ function RecordCard({ item, open, journal, lang }: Props & { item: Item }) {
       <div className="jn-actions">
         {region ? (
           <>
-            <a href={urlOf(region.o, region.r)}>
+            <a href={resumeUrl(region.o, region.r)}>
               <ScanSearch size={17} />
               {hasScan(region.o) ? t('Görüntüde aç', 'Open on image') : t('Metni aç', 'Open text')}
             </a>

@@ -8,9 +8,9 @@ Keep one active change. Fix a failed check on main first. Work through the ready
 
 ## Ready queue for v0.3.1
 
-1. **T16 · check candidate access and usage rights.** Repeat the signed-out index, content, release manifest, script, thumbnail and image checks on the exact hosted candidate. Confirm the public file inventory against the documented source rights.
-2. **T17 · verify the private candidate.** Repeat the synthetic restore in a clean owner-only profile. Confirm an interrupted write leaves the previous data and the downloadable backup intact. Verify old and revised notebooks on a compatible build. Keep personal data out of tests.
-3. **Release review.** Attach the private candidate’s own access, rollback and source-use evidence. Keep v0.3.1 open until reviewed. Do not start another version or publish a deployment automatically.
+1. **Candidate review.** Repeat the signed-out resource checks and isolated restore for the exact build selected for release. The results below apply to the sixth private build only.
+2. **Source review.** Check the [media register](research/MEDIA.md), especially the limited manuscript preview and the scope of NoC-US. Retain the current exclusions.
+3. **Release decision.** Keep v0.3.1 open until the candidate evidence has been reviewed.
 
 ## Evidence
 
@@ -19,8 +19,9 @@ Keep one active change. Fix a failed check on main first. Work through the ready
 | T01 / T02 / T32 | Baseline verified | Clean export of [0a8d435](https://github.com/talha252/atlas/commit/0a8d435fc62250636bf935fd648528748d54c2ca), tree `f4db345`. Isolated install, 47 tests, build and portable export passed with 37 approved public files. |
 | T03 / T05 | In review | Two local builds produced identical `dist/release.json` with SHA-256 `04bb3522e922815335f633b920290a0ce0e9717aee6dcbdf826d8df820d95755`. The manifest includes dependencies, content, output files, compatibility and schema versions. Confirm usage rights separately. |
 | T31 | In review | The notebook stays at format v1. 72 reading and region IDs are frozen. Test coverage includes question reorder, changed answers, withdrawn regions and preserved notes. Unmatched attempts are retained outside current scores. |
-| T17 / P07 | In review | 54 local tests passed. The Chrome job checks clean import, repeat import, conflicting notes, invalid file, interrupted writes, failed readback and a downloadable prior copy at 360 and 1366 px. [Recovery CI](https://github.com/talha252/atlas/actions/runs/50026902381) and [merged baseline CI](https://github.com/talha252/atlas/actions/runs/50027156442) passed. The private candidate still needs review. |
-| T16 / P06 | In review | The previous owner-only deployment denied 41 of 41 signed-out requests with HTTP 401, including the index, scripts, 30 image URLs and six content paths. Repeat against the candidate. The proposed ZIP, build and local source history passed exclusion checks. All 26 embedded portable images matched approved digests. |
+| T17 / P07 | Build 6 rehearsed | In an isolated Chrome profile using the private application bundles, imported a synthetic notebook twice, preserved conflicting notes and rejected an incompatible file. After an aborted transaction the original data survived reload and the downloadable rollback matched the earlier JSON. Reopened the journal in build 5 and then 6. No live journal changes. [Public recovery CI](https://github.com/talha252/atlas/actions/runs/50026902381). |
+| T16 / P06 | Build 6 checked | The hosted access list had one owner. All 43 signed-out requests returned HTTP 401, covering the root, index, release manifest, 3 scripts, 30 images and 7 content paths. The public file register accounts for 26 images and 11 notices. The public build now also rejects the restricted filenames if mistakenly added to its inventory. |
+| Reader recovery | In review | Reopen the same sign, plate and manual crop after switching documents. Practice stays separate. The local suite passed 58 tests and two builds matched across 81 output files. The portable export matched all 26 image hashes. Run the browser check at 360 and 1366 px. |
 | T33 / P02 | Preview | [Reader](https://github.com/talha252/atlas/pull/1) covers the Kül Tigin opening sentence. A physical Android check and editorial verification remain. |
 | T34 | Preview | [Nine exercises](https://github.com/talha252/atlas/pull/2) lead to Irk Bitig. Reserve and independently review unseen examples. |
 | T35 | Preview | [Independent reading](https://github.com/talha252/atlas/pull/3) has two ungraded passages. A real seven-day retest is outstanding. |

@@ -41,6 +41,7 @@ import {
   type Region,
 } from './facsimiles'
 import Surface from './Surface'
+import { preference, readingPlace, remember, resumeUrl } from './readingPlace'
 import { PracticeLink } from './Practice'
 import { lines } from './linePractice'
 import './facsimile.css'
@@ -133,9 +134,25 @@ function dateSort(o: Artifact) {
     'mektub',
   ].indexOf(o.id)
 }
+function ResumeLabel({ item, lang }: { item: Artifact; lang: Lang }) {
+  const saved = readingPlace(item)
+  if (!saved) return null
+  const t = tr(lang)
+  const ordinal = item.regions.indexOf(saved.r) + 1
+  return (
+    <small className="ms-resume">
+      <History size={14} aria-hidden="true" />
+      {t('Devam et', 'Resume')} · {ordinal}/{item.regions.length}
+      {saved.sign >= 0 && ' · ' + t('İşaret ', 'Sign ') + (saved.sign + 1)}
+    </small>
+  )
+}
 function Browse({ o, lang, close }: { o: Artifact; lang: Lang; close: () => void }) {
   const t = tr(lang),
-    [filter, setFilter] = useState(0)
+    [filter, setFilter] = useState(() => {
+      const n = Number(preference('filter'))
+      return Number.isInteger(n) && n > 0 && n <= filters.length ? n : 0
+    })
   const group = [
     t('Tümü', 'All'),
     t('Eski Türkçe', 'Old Turkic'),
@@ -147,7 +164,14 @@ function Browse({ o, lang, close }: { o: Artifact; lang: Lang; close: () => void
     <Modal title={t('Eser koleksiyonu', 'Object collection')} onClose={close}>
       <div className="ms-filter">
         {group.map((label, i) => (
-          <button key={i} aria-pressed={i === filter} onClick={() => setFilter(i)}>
+          <button
+            key={i}
+            aria-pressed={i === filter}
+            onClick={() => {
+              setFilter(i)
+              remember('filter', String(i))
+            }}
+          >
             {label}
           </button>
         ))}
@@ -158,7 +182,7 @@ function Browse({ o, lang, close }: { o: Artifact; lang: Lang; close: () => void
           .sort((a, b) => dateSort(a) - dateSort(b))
           .map((item) => (
             <a
-              href={urlOf(item)}
+              href={resumeUrl(item)}
               onClick={close}
               key={item.id}
               aria-current={o === item ? 'page' : undefined}
@@ -172,6 +196,7 @@ function Browse({ o, lang, close }: { o: Artifact; lang: Lang; close: () => void
                 <small>
                   {item.regions.length} {t('bölge', 'regions')}
                 </small>
+                <ResumeLabel item={item} lang={lang} />
               </span>
             </a>
           ))}
@@ -179,7 +204,17 @@ function Browse({ o, lang, close }: { o: Artifact; lang: Lang; close: () => void
     </Modal>
   )
 }
-function Filmstrip({ o, lang, browse }: { o: Artifact; lang: Lang; browse: () => void }) {
+function Filmstrip({
+  o,
+  current,
+  lang,
+  browse,
+}: {
+  o: Artifact
+  current: string
+  lang: Lang
+  browse: () => void
+}) {
   const t = tr(lang)
   const rail = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -222,7 +257,7 @@ function Filmstrip({ o, lang, browse }: { o: Artifact; lang: Lang; browse: () =>
       </div>
       <div className="ms-strip" ref={rail}>
         {objects.map((a) => (
-          <a key={a.id} href={urlOf(a)} aria-current={o === a ? 'page' : undefined}>
+          <a key={a.id} href={o === a ? current : resumeUrl(a)} aria-current={o === a ? 'page' : undefined}>
             <img loading="lazy" src={small(a)} alt="" />
             <span>
               <strong>{a.title[lang]}</strong>
@@ -259,7 +294,7 @@ function Desk({
   const [tab, setTab] = useState<'reading' | 'source'>('reading')
   const [modal, setModal] = useState<'browse' | 'note' | ''>('')
   const [draft, setDraft] = useState(''),
-    [showLatin, revealLatin] = useState(true),
+    [showLatin, revealLatin] = useState(() => sign >= 0 || preference('hide.' + o.id) !== '1'),
     [copy, setCopy] = useState('')
   const [answer, setAnswer] = useState(''),
     [hint, setHint] = useState(false)
@@ -327,12 +362,15 @@ function Desk({
     compare = pair ? regionOf(pair, other[1]) : null
   const sameSign = selected && aligned && compare?.glyph === r.glyph
   const nextInOrder = (by: number) => o.regions[(idx + by + n) % n]
+  const readingTarget = testing ? readingPlace(o)?.href ?? urlOf(o, r) : readingUrl(o, r, layer, sign)
   const backToReading = () => {
     setTab('reading')
-    if (testing) location.hash = urlOf(o, r)
+    if (testing) location.hash = readingTarget
   }
   useEffect(() => {
     if (testing) return
+    remember(o.id, readingUrl(o, r, layer, sign))
+    if (sign >= 0) revealLatin(true)
     try {
       localStorage.setItem('ya.facsimile', readingUrl(o, r, layer, sign).replace('#/item/', 'ms/'))
       localStorage.setItem('ya.lastView', '#/home')
@@ -397,7 +435,7 @@ function Desk({
       if (!testing) goTest()
       return
     }
-    if (testing) location.hash = urlOf(o, r)
+    if (testing) location.hash = readingTarget
     setTab(i === 0 ? 'reading' : 'source')
   }
   const graph = wordBySource[o.id]
@@ -740,6 +778,7 @@ function Desk({
                   <button
                     onClick={() => {
                       revealLatin(!showLatin)
+                      remember('hide.' + o.id, showLatin ? '1' : '')
                       selectSign(-1)
                     }}
                     aria-pressed={showLatin}
@@ -835,7 +874,7 @@ function Desk({
           )}
         </aside>
       </div>
-      <Filmstrip o={o} lang={lang} browse={() => setModal('browse')} />
+      <Filmstrip o={o} current={readingTarget} lang={lang} browse={() => setModal('browse')} />
       {modal === 'browse' && <Browse o={o} lang={lang} close={() => setModal('')} />}
       {modal === 'note' && (
         <Modal title={t('Bölge notu', 'Region note')} onClose={() => setModal('')}>

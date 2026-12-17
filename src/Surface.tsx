@@ -17,12 +17,14 @@ import {
   dimensions,
   fitArea,
   firstView,
+  readingUrl,
   signBounds,
   type Camera,
   type Artifact,
   type Region,
 } from './facsimiles'
 import { media } from './media'
+import { packView, preference, remember, unpackView } from './readingPlace'
 import { tr, type Lang } from './data'
 type Props = {
   o: Artifact
@@ -67,15 +69,26 @@ export default function Surface({
   const [detail, setDetail] = useState(false)
   const page = o.pages[layer],
     base = dimensions(size, page)
+  const viewKey = 'view.' + o.id + '.' + page.image
+  const address = readingUrl(o, r, layer, sign)
+  const changed = useRef(false)
+  const pending = useRef<(() => void) | null>(null)
+  const forgetView = () => {
+    pending.current = null
+    changed.current = false
+    if (!testing) remember(viewKey, '')
+  }
   const pointers = useRef(new Map<number, Point>()),
     held = useRef(false),
     travel = useRef(0)
   const starting = () => firstView(size, base, o, layer, r, testing)
   const closeUp = () => fitArea(size, base, [r.boxes[layer]], 16, sign >= 0 ? 0.78 : 0.57)
   const fitted = () => {
+    forgetView()
     clearSign()
     setCamera(initial)
     setDetail(false)
+    if (!testing) remember(viewKey, packView(readingUrl(o, r, layer), base, initial))
   }
   const focused = signBounds(page.image, r, sign)
   const put = (p: Camera) => setCamera(bounds(size, base, p))
@@ -126,6 +139,37 @@ export default function Surface({
     if (testing && (answer || hint)) setCamera(closeUp())
   }, [answer, hint])
   useLayoutEffect(() => {
+    if (testing || size.width <= 1 || size.height <= 1) return
+    const saved = unpackView(preference(viewKey), address, size, base)
+    if (saved) setCamera(saved)
+    const flush = () => {
+      pending.current?.()
+      pending.current = null
+    }
+    window.addEventListener('pagehide', flush)
+    return () => {
+      flush()
+      window.removeEventListener('pagehide', flush)
+    }
+  }, [address, testing, viewKey, size.width, size.height])
+  // Persist only deliberate pan and zoom gestures. Auto-framing and quiz
+  // hints must never replace a reading view. Coalesce rapid pointer events.
+  useLayoutEffect(() => {
+    if (!changed.current) return
+    changed.current = false
+    if (testing || size.width <= 1 || size.height <= 1) return
+    const raw = packView(address, base, camera)
+    const save = () => remember(viewKey, raw)
+    pending.current = save
+    const timer = window.setTimeout(() => {
+      if (pending.current === save) {
+        save()
+        pending.current = null
+      }
+    }, 130)
+    return () => window.clearTimeout(timer)
+  }, [camera])
+  useLayoutEffect(() => {
     if (!full) return
     const esc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setFull(false)
@@ -139,6 +183,7 @@ export default function Surface({
     }
   }, [full])
   function zoom(mult: number, ax = 0, ay = 0, dx = 0, dy = 0) {
+    changed.current = !testing
     setCamera((p) => {
       const z = Math.max(1, Math.min(18, p.z * mult))
       return bounds(size, base, {
@@ -162,7 +207,7 @@ export default function Surface({
     }
     el.addEventListener('wheel', wheel, { passive: false })
     return () => el.removeEventListener('wheel', wheel)
-  }, [size, layer])
+  }, [size, layer, testing])
   function down(e: Pointer<HTMLDivElement>) {
     if (e.button !== 0) return
     if (!pointers.current.size) {
@@ -246,6 +291,7 @@ export default function Surface({
             toolbar(
               t('Seçimi büyüt', 'Magnify selection'),
               () => {
+                forgetView()
                 if (detail) clearSign()
                 setCamera(detail ? starting() : closeUp())
                 setDetail(!detail)
@@ -259,6 +305,7 @@ export default function Surface({
           {toolbar(
             t('Başlangıç görünümü', 'Reset view'),
             () => {
+              forgetView()
               clearSign()
               setCamera(starting())
               setDetail(false)
@@ -296,7 +343,7 @@ export default function Surface({
             '+': () => zoom(1.4),
             '=': () => zoom(1.4),
             '-': () => zoom(0.71),
-            '0': () => setCamera(initial),
+            '0': fitted,
             ArrowLeft: () => zoom(1, 0, 0, 52),
             ArrowRight: () => zoom(1, 0, 0, -52),
             ArrowUp: () => zoom(1, 0, 0, 0, 52),
@@ -401,12 +448,12 @@ export default function Surface({
               </button>
             ))}
           </div>
+        ) : page.image === 'irk-sm' ? (
+          <a className="link" target="_blank" rel="noopener noreferrer" href={o.links.at(-1)!.url}>
+            {t('Önizleme · Aslını aç ↗', 'Preview · Open original ↗')}
+          </a>
         ) : (
-          page.image === 'irk-sm' ? (
-            <a className="link" target="_blank" rel="noopener noreferrer" href={o.links.at(-1)!.url}>
-              {t('Önizleme · Aslını aç ↗', 'Preview · Open original ↗')}
-            </a>
-          ) : <span>{o.ref}</span>
+          <span>{o.ref}</span>
         )}
         <span>{full && !testing && !masked ? r.latin : o.unit[lang]}</span>
       </div>

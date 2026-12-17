@@ -725,6 +725,18 @@ body:has(.desk-wrap) .navwrap {
 .ms-shelf span {
   padding-block: 10px;
 }
+.ms-shelf .ms-resume {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent, #ffb777);
+  font-weight: 600;
+  margin-top: 4px;
+  font-size: 0.94rem;
+}
+.ms-resume svg {
+  flex-shrink: 0;
+}
 .ms-bridges {
   margin: 20px 0;
 }

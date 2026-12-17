@@ -7,6 +7,7 @@ import {
   cpSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -20,6 +21,13 @@ function isolated(t) {
   t.after(() => rmSync(dir, { recursive: true, force: true }))
   return dir
 }
+
+test('the public media register accounts for every pinned file exactly once', () => {
+  const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
+  const pinned = JSON.parse(read('../content/public-files.json'))
+  const listed = [...read('../research/MEDIA.md').matchAll(/`([^`]+\.(?:webp|svg|txt))`/g)]
+  assert.deepEqual(listed.map((m) => m[1]).sort(), Object.keys(pinned).sort())
+})
 
 test('a changed output invalidates a previously verified build', (t) => {
   const dir = isolated(t)
@@ -47,6 +55,20 @@ test('the media guard rejects unlisted, changed, nested, missing and linked asse
   }
   check(/Missing files/)
   writeFileSync(pic, 'sample')
+  check()
+  // Simulate an accidental allowlist update using only dummy bytes.
+  for (const file of ['irk.webp', 'Birmingham.webp', 'taha-sm.webp', 'licenses/irk.webp']) {
+    const dest = join(root, 'public', file)
+    mkdirSync(join(dest, '..'), { recursive: true })
+    writeFileSync(dest, 'sample')
+    writeFileSync(
+      join(root, 'content', 'public-files.json'),
+      JSON.stringify({ 'sample.webp': digest, [file]: digest }),
+    )
+    check(/Unapproved file/)
+    rmSync(dest)
+  }
+  writeFileSync(join(root, 'content', 'public-files.json'), JSON.stringify({ 'sample.webp': digest }))
   check()
   for (const file of ['extra.webp', 'licenses/extra.webp']) {
     const dest = join(root, 'public', file)

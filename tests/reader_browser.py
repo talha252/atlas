@@ -350,6 +350,59 @@ def recovery(page, root):
     print("Verified two-tab conflict, refusal, rollback preservation and successful retry")
 
 
+def resume_reader(page, root, mobile):
+    """Verify the actual viewer and its camera after switching documents."""
+    address = "#/item/orkhon/sky/p2/s4"
+    page.goto(root + address)
+    expect(page.locator(".sky-info")).to_contain_text("U+10C03")
+    viewport = page.locator(".glass")
+    pct = page.locator(".pct")
+    expect(pct).not_to_have_text("100%")
+    before = pct.inner_text()
+    viewport.press("-")
+    expect(pct).not_to_have_text(before)
+    viewport.press("ArrowLeft")
+    zoom = pct.inner_text()
+    page.wait_for_function("""() => {
+      const k=Object.keys(localStorage).find(x=>x.endsWith('.view.orkhon.orkhon-ink'))
+      return k && JSON.parse(localStorage[k]).address === location.hash
+    }""")
+    page.reload()
+    expect(pct).to_have_text(zoom)
+    expect(page.locator(".sky-info")).to_contain_text("U+10C03")
+    page.locator(".ms-strip a[href^='#/item/irk/']").click()
+    expect(page.locator(".ms-page")).to_have_attribute("data-object", "irk")
+    page.locator(".ms-title button").click()
+    page.locator(".ms-filter button").nth(1).click()
+    expect(page.locator(".ms-shelf a")).to_have_count(2)
+    target = page.locator('.ms-shelf a[href="' + address + '"]')
+    expect(target.locator(".ms-resume")).to_contain_text("İşaret 4" if mobile else "Sign 4")
+    target.click()
+    expect(page).to_have_url(root + address)
+    expect(pct).to_have_text(zoom)
+    page.locator(".ms-title button").click()
+    expect(page.locator(".ms-shelf a")).to_have_count(2)
+    page.keyboard.press("Escape")
+    expect(page.locator(".ms-shelf")).to_have_count(0)
+    page.goto(root + "#/test/orkhon/blue")
+    expect(page.locator(".ms-drill")).to_be_visible()
+    viewport.press("=")
+    page.locator(".ms-drill > button").last.click()
+    expect(page).to_have_url(root + address)
+    expect(pct).to_have_text(zoom)
+    page.goto(root + "#/home")
+    expect(page.locator(".sky-info")).to_contain_text("U+10C03")
+    expect(pct).to_have_text(zoom)
+    page.locator(".ms-sequence-title button").click()
+    expect(page.locator(".ms-gloss")).to_have_count(0)
+    expect(page).to_have_url(root + "#/item/orkhon/sky/p2")
+    page.reload()
+    expect(page.locator(".ms-sequence-title button")).to_have_attribute("aria-pressed", "false")
+    expect(page.locator(".ms-box").first).to_have_attribute("title", "Bölge 1" if mobile else "Area 1")
+    page.locator(".ms-sequence-title button").click()
+    print("Verified sign, plate, zoom, filter, masked reading and quiz isolation")
+
+
 def verify(browser, root, width):
     mobile = width < 600
     context = browser.new_context(
@@ -417,6 +470,7 @@ def verify(browser, root, width):
     page.goto(root + "#/test/birmingham/book")
     expect(page.locator(".text-witness")).to_be_visible()
     expect(page.locator(".ms-drill, .sheet img")).to_have_count(0)
+    resume_reader(page, root, mobile)
     independent(page, root, mobile)
     assert not errors, errors
     context.close()
