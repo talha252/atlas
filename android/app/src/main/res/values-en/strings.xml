@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Yazı Atlası</string>
+    <string name="collection">Collection</string>
+    <string name="practice">Practice</string>
+    <string name="notes">Notebook</string>
+    <string name="progress">Progress</string>
+    <string name="home">Home</string>
+    <string name="retry">Try again</string>
+    <string name="copy">Copy link</string>
+    <string name="copied">Link copied</string>
+    <string name="unavailable">Browser unavailable</string>
+    <string name="help">Enable a web browser on this phone, then try again or copy the address below.</string>
+    <string name="widget_description">Open the home page, collection, practice, notebook and progress.</string>
+</resources>

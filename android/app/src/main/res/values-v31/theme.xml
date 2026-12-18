@@ -1,0 +1,6 @@
+<resources>
+    <style name="Atlas" parent="BaseAtlas">
+        <item name="android:windowSplashScreenBackground">@color/navy</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/atlas</item>
+    </style>
+</resources>

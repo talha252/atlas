@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="$lang$">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$pagetitle$ · Yazı Atlası</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/docs/guide.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">$if(turkish)$İçeriğe geç$else$Skip to content$endif$</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="/docs/index.html"><img src="/mark.svg" width="34" height="34" alt=""> Yazı Atlası</a>
+      <a class="launch" href="/#/start">$if(turkish)$Uygulamaya dön$else$Open app$endif$ <span aria-hidden="true">↗</span></a>
+    </div>
+    <nav class="wrap chapters" aria-label="$if(turkish)$Rehberler$else$Documentation$endif$">
+      <a href="/docs/index.html"$if(developer)$ aria-current="page"$endif$>Developer guide</a>
+      <a href="/docs/handover.html"$if(handover)$ aria-current="page"$endif$>Handover</a>
+      <a href="/docs/quality.html"$if(quality)$ aria-current="page"$endif$>Quality checks</a>
+      <a href="/docs/owner.html"$if(owner)$ aria-current="page"$endif$>Phone checklist</a>
+      <a href="/docs/roadmap.html"$if(roadmap)$ aria-current="page"$endif$>Roadmap</a>
+      <a href="/docs/sources.html"$if(sources)$ aria-current="page"$endif$>Sources</a>
+      <a href="/docs/okuma.html" lang="tr"$if(turkish)$ aria-current="page"$endif$>Okuma rehberi</a>
+      <a href="/docs/reading.html" lang="en"$if(english)$ aria-current="page"$endif$>Reader guide</a>
+    </nav>
+  </header>
+  <div class="wrap layout">
+    <aside>
+      <details open>
+        <summary>$if(turkish)$İçindekiler$else$On this page$endif$</summary>
+        <nav aria-label="$if(turkish)$Bölümler$else$Sections$endif$">$table-of-contents$</nav>
+      </details>
+      <p>$if(turkish)$Herkese açık sürüm$else$Public source edition$endif$<br>v$appver$</p>
+    </aside>
+    <main id="main">
+      <div class="eyebrow">$heading$</div>
+      <h1>$pagetitle$</h1>
+      <details class="mobile">
+        <summary>$if(turkish)$İçindekiler$else$On this page$endif$</summary>
+        <nav aria-label="$if(turkish)$Bölümler$else$Sections$endif$">$table-of-contents$</nav>
+      </details>
+      $body$
+      <footer>
+        <a href="#top">$if(turkish)$Başa dön$else$Back to top$endif$ ↑</a>
+        <a href="/#/start">Yazı Atlası ↗</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

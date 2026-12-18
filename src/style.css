@@ -1144,3 +1144,20 @@ kbd {
     font-size: 0.875rem;
   }
 }
+
+.progress-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 46px;
+  margin: 0 0 16px;
+  color: var(--accent);
+}
+.progress-link span { color: var(--muted); font-size: .93rem; }
+.progress-link:hover b, .study-form-links a:hover { text-decoration: underline; }
+.room-resume + .progress-link { margin-top: -15px; }
+@media(max-width: 480px) {
+  .progress-link { gap: 7px; }
+  .progress-link span { font-size: .87rem; }
+}

@@ -1,0 +1,179 @@
+.morph {
+  --stem: #ffca9b;
+  --study: #98d9d1;
+  --study-bg: #163339;
+  container-type: inline-size;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 12px;
+}
+.morph[data-open=true] {
+  padding-bottom: 6px;
+}
+.morph button, .morph a {
+  min-height: 44px;
+  font-size: .96rem;
+}
+.morph-bar, .morph-parts, .morph-label, .morph-actions,
+.morph-refs, .morph-refs a, .morph-switch {
+  display: flex;
+  align-items: center;
+}
+.morph-bar {
+  padding-block: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.morph-bar > span {
+  flex: 1 0 auto;
+  color: var(--muted);
+  font-size: .92rem;
+}
+.morph-parts {
+  gap: 4px;
+}
+.morph-parts button {
+  min-width: 48px;
+  padding: 2px 12px;
+  border: 1px solid #39545e;
+  background: #12232e;
+  color: var(--study);
+  font: 570 1.2rem/1.2 var(--serif);
+  border-radius: 5px;
+}
+.morph-parts button:first-child {
+  color: var(--stem);
+  border-color: #5e4434;
+  background: #282121;
+}
+.morph-parts button[aria-pressed=true], .morph-phrase mark {
+  color: #08171b;
+  background: var(--study);
+}
+.morph-parts button:first-child[aria-pressed=true] { background: var(--stem); color: #1a1513 }
+.morph-close {
+  width: 44px;
+  margin-right: -6px;
+  color: var(--muted);
+}
+.morph .morph-return { color: var(--accent); padding: 2px; }
+.morph-body { padding: 4px 0; }
+.morph-label {
+  gap: 9px;
+  flex-wrap: wrap;
+  font-weight: 650;
+  font-size: 1.05rem;
+}
+.morph-label b { color: var(--study); font: 600 1.18rem/1.2 var(--serif); }
+.morph-label span, .morph .morph-worn { color: #f3bd8a; font-size: .9rem; }
+.morph-body p { margin-top: 4px; text-wrap: pretty; color: #d4deea; }
+.morph-context {
+  padding: 8px 12px 11px;
+  margin-block: 12px 9px;
+  background: var(--panel);
+  border-left: 2px solid #5fa59d;
+}
+.morph-context small { color: var(--study); font-weight: 580; }
+.morph-phrase {
+  display: block;
+  font: 440 1.12rem/1.55 var(--serif);
+  color: #dce1e8;
+  text-wrap: pretty;
+}
+.morph-phrase strong { color: var(--stem); font-weight: 620; }
+.morph-phrase mark { border-radius: 2px; background: var(--study-bg); color: #b1f0ed; text-decoration: underline; text-underline-offset: 3px; }
+.morph-phrase em { font-style: normal; text-decoration: underline dotted; color: #dfbea3; }
+.morph-refs { flex-wrap: wrap; gap: 0 15px; }
+.morph-refs a { gap: 6px; color: var(--muted); font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
+.morph .morph-worn { display: block; margin-bottom: 8px; }
+.morph-actions {
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 12px;
+}
+.morph-actions button {
+  flex: 1;
+  color: var(--stem);
+  padding: 6px 2px;
+  gap: 6px;
+  min-height: 46px;
+  border-bottom: 2px solid transparent;
+}
+.morph-actions button[aria-expanded=true] {
+  border-color: var(--accent);
+  background: #32251f;
+}
+.morph-question { padding: 10px 0; }
+.morph-question > p { font-size: 1.08rem; color: var(--ink); margin: 6px 0 10px; }
+.morph-question button {
+  justify-content: flex-start;
+  width: 100%;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.morph-question button[aria-pressed=true] { border-color: var(--stem); }
+.morph-question button[data-correct=true] { border-color: var(--study); background: var(--study-bg); }
+.morph-question [role=status] b { color: var(--study); display: block; margin: 6px 0 2px; }
+.morph-switch {
+  gap: 4px;
+  padding: 4px;
+  background: var(--panel);
+  margin: 6px 0 10px;
+  border-radius: 7px;
+}
+.morph-switch button {
+  flex: 1;
+  font-size: .92rem;
+  color: var(--muted);
+  border-radius: 5px;
+  padding: 2px;
+}
+.morph-switch button[aria-pressed=true] { color: var(--ink); background: #2a3c50; }
+.morph-compare > button {
+  width: 100%;
+  padding: 10px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 12px;
+  text-align: left;
+  color: var(--muted);
+  font-size: .93rem;
+}
+.morph-compare > button[aria-current=true] { background: var(--panel); }
+.morph-compare > button > :first-child { color: var(--accent); font-variant-numeric: tabular-nums; }
+.morph-compare > button > :nth-child(2) { text-align: right; color: var(--study); }
+.morph-compare .morph-phrase { grid-column: 1/-1; font-size: 1.04rem; }
+@media (hover:hover) {
+  .morph button:hover { box-shadow: inset 0 0 0 1px var(--study); }
+  .morph a:hover { color: var(--ink); }
+}
+@container (max-width: 370px) {
+  .morph-parts button { padding-inline: 8px; min-width: 44px; }
+  .morph-bar { gap: 5px; }
+  .morph-bar:has(.morph-parts button:nth-child(3)) > span { flex-basis: 100%; }
+  .morph-close { margin-left: auto; }
+}
+@container (max-width: 302px) {
+  .morph-bar > span { flex-basis: 100%; }
+  .morph-actions button svg { display: none; }
+}
+
+.morph-body[data-stem=true] .morph-label b,
+.morph-body[data-stem=true] .morph-phrase mark { color: var(--stem); }
+.morph-body[data-stem=true] .morph-phrase mark { background: #3b2e25; }
+@media (min-width: 961px) {
+  .document-source:has(.morph[data-open=true]) {
+    max-height: calc(100dvh - 12px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #42536c transparent;
+    padding-right: 12px;
+    overflow-anchor: none;
+  }
+}
+@media (hover:hover) {
+  .inscription .morph-parts button[aria-pressed=true]:hover { color: #09151c; }
+}

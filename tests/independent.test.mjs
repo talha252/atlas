@@ -3,6 +3,9 @@ import assert from 'node:assert/strict'
 import { samples, verdict } from '../src/independentData.ts'
 import {
   evidence,
+  d2SeenKey,
+  d6SeenKey,
+  flagExposure,
   studyTarget,
   update,
   begin,
@@ -13,7 +16,7 @@ import {
 } from '../src/independentSession.ts'
 import { entries, names } from '../src/facsimiles.ts'
 import { steps, continuation } from '../src/courseData.ts'
-import { defaultLine } from '../src/linePractice.ts'
+import { defaultLine, readingLines } from '../src/linePractice.ts'
 
 const at = Date.UTC(2026, 11, 17, 10)
 const roundtrip = (s) => restore(JSON.stringify(s))
@@ -25,12 +28,23 @@ const finish = (s, now = at, choice = 1) => update(s, { type: 'finish', choice, 
 const write = (s, index, value) => update(s, { type: 'input', index, value })
 const open = (s, now, index = 1) => update(s, { type: 'open', index, now })
 
-test('reserved examples stay out of the normal reader, search records and guided course', () => {
+test('practice and delayed passages retain distinct IDs and both openings match the reader', () => {
   assert.deepEqual(
     samples.map((x) => x.row),
     [39, 35],
   )
   assert.equal(new Set(samples.map((p) => p.id)).size, 2)
+  assert.equal(d2SeenKey, 'seen.' + samples[0].id)
+  const opening = readingLines.find((line) => line.object === 'orkhon-e2')
+  assert.deepEqual(
+    opening.words.slice(0, 5).map((w) => [w.r.latin, w.r.glyph]),
+    samples[0].words.map((w) => [w.latin, w.glyph]),
+  )
+  assert.equal(d6SeenKey, 'seen.' + samples[1].id)
+  assert.deepEqual(
+    readingLines.find((l) => l.id === 'orkhon-e6').words.slice(0, 4).map((w) => [w.r.latin, w.r.glyph]),
+    samples[1].words.map((w) => [w.latin, w.glyph]),
+  )
   for (const p of samples) {
     assert.ok(![...steps, ...continuation].some((step) => step.target.includes(p.id)))
     assert.ok(!entries.some((entry) => entry.id.includes(p.id)))
@@ -58,6 +72,92 @@ test('reserved examples stay out of the normal reader, search records and guided
     assert.ok(p.words[p.focus].units.includes('('))
     assert.ok(p.choices[p.correct])
   }
+})
+
+test('practice records browser exposure separately from self-report and typeset hints', () => {
+  for (const seen of [true, false]) {
+    for (const manual of [true, false]) {
+      let s = flagExposure(begin(), seen)
+      if (manual) s = update(s, { type: 'familiar' })
+      assert.equal(s.rounds[0].draft.seenInAtlas, seen)
+      assert.equal(s.rounds[0].draft.familiar, manual)
+      assert.equal(flagExposure(s, false), s)
+      assert.deepEqual(evidence(s).passages, [])
+      const done = finish(submit(start(roundtrip(s))))
+      const first = evidence(done).passages[0].first
+      assert.equal(first.activity, 'practice')
+      assert.equal(first.seenInAtlas, seen)
+      assert.equal(first.familiar, manual)
+      assert.equal(first.unaidedFirst, !manual && !seen)
+      assert.equal(first.typesetHint, false)
+      assert.equal(dueAt(done), at + week)
+    }
+  }
+})
+
+test('another tab can flag an in-progress reading up to submission, without unlocking sealed text', () => {
+  const partial = write(start(begin()), 2, 'kop')
+  for (const original of [partial, seal(partial), submit(partial)]) {
+    const s = flagExposure(roundtrip(original), true)
+    assert.notEqual(s, original)
+    assert.deepEqual(s.rounds[0].draft, { ...original.rounds[0].draft, seenInAtlas: true })
+    assert.equal(flagExposure(s, true), s)
+    assert.deepEqual(roundtrip(s), s)
+    assert.equal(update(s, { type: 'familiar' }), s)
+    if (original.rounds[0].draft.sealed) assert.equal(write(s, 2, 'changed'), s)
+    const done = finish(submit(s))
+    const first = evidence(done).passages[0].first
+    assert.equal(first.seenInAtlas, true)
+    assert.equal(first.unaidedFirst, false)
+    assert.equal(first.skills.readings[2].answer, 'kop')
+  }
+})
+
+test('prior exposure never rewrites a submission or moves the seven-day gate on retry', () => {
+  const first = finish(submit(start(begin())))
+  const prior = evidence(first).passages[0].first
+  assert.equal(flagExposure(first, true), first)
+  const retry = flagExposure(update(first, { type: 'retry' }), true)
+  assert.deepEqual(update(retry, { type: 'cancel' }), first)
+  const again = finish(submit(start(retry)), at + 1)
+  const row = evidence(again).passages[0]
+  assert.deepEqual(row.first, prior)
+  assert.equal(row.latestRetry.seenInAtlas, true)
+  assert.equal(row.latestRetry.unaidedFirst, false)
+  assert.equal(available(again, at + week - 1), false)
+  assert.equal(available(again, at + week), true)
+  assert.equal(update(roundtrip(again), { type: 'retry' }).rounds[0].draft.seenInAtlas, true)
+  const waiting = open(update(first, { type: 'retry' }), at + week)
+  const second = flagExposure(waiting, true)
+  assert.equal(second.active, 1)
+  assert.equal(second.rounds[0].draft.seenInAtlas, true)
+  assert.equal(second.rounds[1], waiting.rounds[1])
+  const submitted = finish(submit(start(second)), at + week)
+  const delayed = evidence(submitted).passages[1].first
+  assert.equal(delayed.unaidedFirst, true)
+  assert.equal(delayed.seenInAtlas, false)
+  assert.equal(delayed.activity, 'delayed')
+})
+
+test('legacy D2 answers retain manual familiarity and unknown browser exposure', () => {
+  const legacy = submit(start(update(begin(), { type: 'familiar' })))
+  delete legacy.rounds[0].draft.seenInAtlas
+  const submitted = finish(roundtrip(legacy))
+  const copy = roundtrip(submitted)
+  assert.deepEqual(copy, submitted)
+  const record = evidence(flagExposure(copy, true)).passages[0].first
+  assert.equal(record.familiar, true)
+  assert.equal(record.seenInAtlas, null)
+  assert.equal(record.unaidedFirst, false)
+  const upgraded = flagExposure(roundtrip(legacy), true)
+  assert.equal(upgraded.rounds[0].draft.familiar, true)
+  assert.equal(upgraded.rounds[0].draft.seenInAtlas, true)
+  const invalid = structuredClone(submitted)
+  invalid.rounds[0].first.seenInAtlas = 'false'
+  assert.deepEqual(roundtrip(invalid), begin())
+  const forged = open(submitted, at + week)
+  forged.rounds[1].draft.seenInAtlas = 'true'
+  assert.deepEqual(roundtrip(forged), begin())
 })
 
 test('keyboard forms, variant readings, blanks and mismatches are distinct', () => {
@@ -188,4 +288,44 @@ test('Practice resumes a draft ahead of the delayed passage and opens it only wh
   const retry2 = update(both, { type: 'retry' })
   assert.equal(studyTarget(open(retry2, at + week, 0), at + week), 1)
   assert.equal(studyTarget(open(both, at + week, 0), at + week), 0)
+})
+
+test('early E6 reading is independent of E2 and never advances the delayed exercise', () => {
+  const early = flagExposure(begin(), false, true)
+  assert.equal(early.rounds[0].draft.seenInAtlas, false)
+  assert.equal(early.rounds[1].draft, undefined)
+  const done = finish(submit(start(early)))
+  assert.equal(evidence(done).passages[0].first.unaidedFirst, true)
+  assert.equal(open(done, at + week - 1), done)
+  const delayed = open(done, at + week)
+  for (const draft of [delayed, start(delayed), seal(start(delayed)), submit(start(delayed))]) {
+    const seen = roundtrip(flagExposure(draft, false, true))
+    assert.equal(seen.rounds[1].draft.seenInAtlas, true)
+    assert.deepEqual(seen.rounds[0], done.rounds[0])
+    assert.equal(dueAt(seen), at + week)
+  }
+  const ready = flagExposure(submit(start(delayed)), false, true)
+  const submitted = finish(ready, at + week)
+  const saved = evidence(roundtrip(submitted)).passages[1].first
+  assert.equal(saved.seenInAtlas, true)
+  assert.equal(saved.familiar, false)
+  assert.equal(saved.unaidedFirst, false)
+  assert.equal(update(submitted, { type: 'retry' }).rounds[1].draft.seenInAtlas, true)
+})
+
+test('reading E6 after submission preserves original and legacy exposure data', () => {
+  const due = at + week
+  const second = open(finish(submit(start(begin()))), due)
+  for (const legacy of [true, false]) {
+    const done = finish(submit(start(second)), due)
+    if (legacy) delete done.rounds[1].first.seenInAtlas
+    const before = evidence(roundtrip(done)).passages[1].first
+    const first = flagExposure(roundtrip(done), true, true)
+    const retry = flagExposure(update(first, { type: 'retry' }), true, true)
+    const record = evidence(finish(submit(start(retry)), due + 10)).passages[1]
+    assert.deepEqual(record.first, before)
+    assert.equal(record.first.seenInAtlas, legacy ? null : false)
+    assert.equal(record.latestRetry.seenInAtlas, true)
+    assert.equal(record.latestRetry.unaidedFirst, false)
+  }
 })

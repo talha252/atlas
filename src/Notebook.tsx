@@ -1,3 +1,4 @@
+import { ProgressLink } from './ProgressLink'
 import { version } from '../package.json'
 import { linksInNote, word, lookup } from './roots'
 import { media } from './media'
@@ -131,7 +132,8 @@ function Backup({ journal, lang }: Omit<Props, 'open'>) {
   >('idle')
   const data = journal.data
   const busy = state === 'reading' || state === 'saving'
-  const empty = !(data.attempts.length || data.bookmarks.length || data.notes.length)
+  const noNotes = !(data.attempts.length || data.bookmarks.length || data.notes.length)
+  const empty = noNotes && !data.learning?.length
 
   async function prepare(input: File) {
     setPreview(null)
@@ -162,8 +164,8 @@ function Backup({ journal, lang }: Omit<Props, 'open'>) {
       <h2>{t('Defter yedeği', 'Notebook backup')}</h2>
       <p>
         {t(
-          'Kayıtların bu tarayıcıda tutulur. Başka bir cihaza aktarmak için JSON yedeğini kullan.',
-          'Your data stays in this browser. To move to another device, use a JSON backup.',
+          'JSON yedeği defteri, okuma geçmişini ve gönderdiğin yanıtları içerir. Taslaklar ve yedi günlük alıştırma takvimi bu tarayıcıda kalır.',
+          'The JSON backup includes your notebook, reading history and submitted answers. Drafts and the seven-day practice schedule stay in this browser.',
         )}
       </p>
       <button
@@ -196,7 +198,7 @@ function Backup({ journal, lang }: Omit<Props, 'open'>) {
       />
       <button
         type="button"
-        disabled={empty}
+        disabled={noNotes}
         onClick={() => download(markdown(lang, journal), 'md')}
       >
         <FileText size={18} />
@@ -249,6 +251,7 @@ function Backup({ journal, lang }: Omit<Props, 'open'>) {
             <p>
               {added.marks} {t('yer imi', 'bookmarks')} · {added.notes} {t('not', 'notes')} ·{' '}
               {added.attempts} {t('yanıt', 'answers')}
+              {added.learning !== undefined && <> · {added.learning} {t('öğrenme kaydı', 'learning records')}</>}
             </p>
             <p>
               {t(
@@ -567,6 +570,7 @@ export default function Notebook(props: Props) {
   return (
     <section className="journal">
       <h1>{t('Defterim', 'My notebook')}</h1>
+      <ProgressLink lang={lang} />
       {!journal.ready ? (
         <p role="status">{t('Defter açılıyor…', 'Opening notebook…')}</p>
       ) : (

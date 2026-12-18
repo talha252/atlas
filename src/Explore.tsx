@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, ExternalLink, ScanSearch, ZoomIn, ZoomOut } 
 import { tr, type Lang } from './data'
 import { media } from './media'
 import { decodeTerm } from './library'
-import { preference, remember } from './readingPlace'
+import { markDocument, preference, remember } from './readingPlace'
 import { alternatives, safeIndex, targets } from './discovery'
 import { compareLatin } from './linePractice'
 import { inventory } from './leafPhotos'
@@ -17,9 +17,7 @@ function Clay({ lang, focus, position }: Props & { focus: string; position?: str
   const cone = clay.find((c) => c.id === focus) ?? clay[0]
   const [draw, setDraw] = useState(false)
   useEffect(() => {
-    try {
-      localStorage.setItem('ya.lastView', clayUrl(cone))
-    } catch {}
+    markDocument(clayUrl(cone))
   }, [cone])
   const isDraw = draw || cone.id === 'mixed'
   const layer = draw && cone.drawing ? cone.drawing : cone

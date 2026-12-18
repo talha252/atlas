@@ -1,0 +1,55 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background" android:orientation="vertical"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/panel" android:paddingHorizontal="9dp"
+    android:paddingVertical="5dp" android:gravity="center_vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="45" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/home" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="match_parent" android:gravity="center_vertical"
+            android:fontFamily="serif" android:textStyle="bold" android:textColor="#F7F3EC"
+            android:paddingStart="7dp" android:textSize="20sp" android:maxLines="1"
+            android:drawableStart="@drawable/foreground_small" android:drawablePadding="7dp"
+            android:text="@string/app_name" android:contentDescription="@string/home"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="20sp"/>
+        <TextView android:id="@+id/progress" android:layout_width="wrap_content"
+            android:layout_height="match_parent" android:gravity="center_vertical"
+            android:text="@string/progress" android:paddingHorizontal="6dp" android:drawablePadding="5dp"
+            android:textColor="@color/copper" android:textSize="13sp" android:fontFamily="sans-serif-medium"
+            android:drawableStart="@drawable/progress" android:maxLines="1"/>
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="1dp" android:background="#304256"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:orientation="horizontal"
+        android:layout_weight="55" android:gravity="center_vertical" android:baselineAligned="false">
+        <LinearLayout android:id="@+id/collection" android:orientation="vertical"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+            android:contentDescription="@string/collection" android:gravity="center">
+            <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/collection"
+                android:importantForAccessibility="no"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/collection" android:textSize="13sp" android:textColor="#E3EBF5"
+                android:gravity="center" android:layout_marginTop="3dp" android:maxLines="1"
+                android:ellipsize="end" android:importantForAccessibility="no"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/practice" android:orientation="vertical"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+            android:contentDescription="@string/practice" android:gravity="center">
+            <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/practice"
+                android:importantForAccessibility="no"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/practice" android:textSize="13sp" android:textColor="#E3EBF5"
+                android:gravity="center" android:layout_marginTop="3dp" android:maxLines="1"
+                android:ellipsize="end" android:importantForAccessibility="no"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/notes" android:orientation="vertical"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+            android:contentDescription="@string/notes" android:gravity="center">
+            <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/notes"
+                android:importantForAccessibility="no"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/notes" android:textSize="13sp" android:textColor="#E3EBF5"
+                android:gravity="center" android:layout_marginTop="3dp" android:maxLines="1"
+                android:ellipsize="end" android:importantForAccessibility="no"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yazı Atlası roadmap · Yazı Atlası</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/docs/guide.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="/docs/index.html"><img src="/mark.svg" width="34" height="34" alt=""> Yazı Atlası</a>
+      <a class="launch" href="/#/start">Open app <span aria-hidden="true">↗</span></a>
+    </div>
+    <nav class="wrap chapters" aria-label="Documentation">
+      <a href="/docs/index.html">Developer guide</a>
+      <a href="/docs/handover.html">Handover</a>
+      <a href="/docs/quality.html">Quality checks</a>
+      <a href="/docs/owner.html">Phone checklist</a>
+      <a href="/docs/roadmap.html" aria-current="page">Roadmap</a>
+      <a href="/docs/sources.html">Sources</a>
+      <a href="/docs/okuma.html" lang="tr">Okuma rehberi</a>
+      <a href="/docs/reading.html" lang="en">Reader guide</a>
+    </nav>
+  </header>
+  <div class="wrap layout">
+    <aside>
+      <details open>
+        <summary>On this page</summary>
+        <nav aria-label="Sections"><ul>
+<li><a href="#next-two-builds">Next two builds</a></li>
+<li><a href="#build-27--complete-kül-tigin-d7">Build 27 · Complete Kül Tigin D7</a></li>
+<li><a href="#build-28--explain-endings-in-context">Build 28 · Explain endings in context</a></li>
+<li><a href="#build-29--read-d8-independently">Build 29 · Read D8 independently</a></li>
+<li><a href="#build-30--read-longer-rosetta-passages">Build 30 · Read longer Rosetta passages</a></li>
+<li><a href="#build-31--review-difficult-forms">Build 31 · Review difficult forms</a></li>
+<li><a href="#how-we-will-judge-progress">How we will judge progress</a></li>
+<li><a href="#later-backlog">Later backlog</a></li>
+<li><a href="#what-works-today">What works today</a></li>
+<li><a href="#checks-still-open">Checks still open</a></li>
+</ul></nav>
+      </details>
+      <p>Public source edition<br>v0.4.0-rc.1</p>
+    </aside>
+    <main id="main">
+      <div class="eyebrow">Project planning</div>
+      <h1>Yazı Atlası roadmap</h1>
+      <details class="mobile">
+        <summary>On this page</summary>
+        <nav aria-label="Sections"><ul>
+<li><a href="#next-two-builds">Next two builds</a></li>
+<li><a href="#build-27--complete-kül-tigin-d7">Build 27 · Complete Kül Tigin D7</a></li>
+<li><a href="#build-28--explain-endings-in-context">Build 28 · Explain endings in context</a></li>
+<li><a href="#build-29--read-d8-independently">Build 29 · Read D8 independently</a></li>
+<li><a href="#build-30--read-longer-rosetta-passages">Build 30 · Read longer Rosetta passages</a></li>
+<li><a href="#build-31--review-difficult-forms">Build 31 · Review difficult forms</a></li>
+<li><a href="#how-we-will-judge-progress">How we will judge progress</a></li>
+<li><a href="#later-backlog">Later backlog</a></li>
+<li><a href="#what-works-today">What works today</a></li>
+<li><a href="#checks-still-open">Checks still open</a></li>
+</ul></nav>
+      </details>
+      <p><strong>18 December 2026 · Build 29</strong> brings <a href="/#/start">Kül Tigin to the home page</a>. Choose an excerpt, select a word on the plate and inspect its analysis. The reader now covers eight lines, 244 groups and 113 dictionary headwords.</p>
+      <p><strong>Maintenance checkpoint</strong> · The <a href="/docs/handover.html">handover</a>, <a href="/docs/quality.html">quality review</a> and <a href="/docs/owner.html">owner checklist</a> are ready. Feature work is paused at Build 29. Publishing source does not update the hosted reader.</p>
+      <p><strong>Next task after the pause</strong> · Protect the twenty published Rosetta word numbers before inserting new words. The frozen fixture (<code>tests/fixtures/rosetta-addresses.json</code>) checks where each number leads. Then review how much continuous text is legible on both source images.</p>
+      <h2 id="next-two-builds">Next two builds</h2>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>Build</th>
+      <th>What you will be able to do</th>
+      <th>Target</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td><strong>30</strong></td>
+      <td data-label="What you will be able to do">Read longer Greek passages on the Rosetta Stone and compare their syntax.</td>
+      <td data-label="Target">Two connected stretches and at least 40 selectable word occurrences in total, up from 20.</td>
+      </tr>
+      <tr class="even">
+      <td><strong>31</strong></td>
+      <td data-label="What you will be able to do">Revisit difficult forms on the source image when another attempt can count.</td>
+      <td data-label="Target">A resumable session of up to five due forms with an explanation for each.</td>
+      </tr>
+      </tbody>
+      </table>
+      <p><strong>Effort budget across the five builds</strong> — 45% for new readings, 25% for linguistic analysis, 15% for research tools and interface work, and 15% for verification. These are planning weights. Each build includes checks on its own material.</p>
+      <p>Builds 27–30 expand the material available for close reading. Adaptive review starts with Old Turkic, which already has a record of answers by form. The reader remains the default. Research stays optional, the source remains visible and the four reading aids follow you across documents.</p>
+      <h2 id="build-27--complete-kül-tigin-d7">Build 27 · Complete Kül Tigin D7</h2>
+      <p><strong>Delivered.</strong> D7 adds 28 source frames, 118 sign positions and eight new headwords. Groups 189–216 connect to the dictionary, vocabulary history and printed row 34 in Research. <a href="/#/line/orkhon-e7/male-child">Compare the two spellings</a> of <em>oğlın</em> in groups 9 and 14. The last group points ahead to D8.</p>
+      <p><strong>Try the sentence</strong> uses eight word images to connect the D6 and D7 clauses. Opening it marks D6 as previously seen for <a href="/#/independent">reading practice</a>. Earlier attempts and the 168-hour schedule remain intact.</p>
+      <p><strong>Evidence still needed.</strong> The <a href="/docs/sources.html">source notes</a> document uncertain dividers and alternative readings. Physical Android and independent editorial checks remain open.</p>
+      <h2 id="build-28--explain-endings-in-context">Build 28 · Explain endings in context</h2>
+      <p><strong>Delivered.</strong> Tap a stem or ending for its explanation first. <strong>Try a question</strong> opens an optional, ungraded question with feedback. The Practice page links to the four starting points. Keep Grammar and Transliteration on to see the controls.</p>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>Study</th>
+      <th>Evidence already in the reader</th>
+      <th>What to compare</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>A place becomes a modifier</td>
+      <td data-label="Evidence already in the reader"><a href="/#/line/orkhon-e2/direction"><em>buluŋ</em></a> and <a href="/#/line/orkhon-e2/quarters"><em>buluŋ+da+kı</em></a> in D2</td>
+      <td data-label="What to compare">Separate the location ending from the ending that makes the phrase modify <em>bodun</em>.</td>
+      </tr>
+      <tr class="even">
+      <td>Absence</td>
+      <td data-label="Evidence already in the reader"><a href="/#/line/orkhon-e3/accord"><em>tüz</em></a> in D3 and <a href="/#/line/orkhon-e6/disobedient"><em>tüz+süz</em></a> in D6</td>
+      <td data-label="What to compare">Explain how adding <em>+süz</em> changes the relationship between the lords and the people.</td>
+      </tr>
+      <tr class="odd">
+      <td>Same form, different job</td>
+      <td data-label="Evidence already in the reader"><em>biliğ+siz</em> at <a href="/#/line/orkhon-e5/unwise-rulers">D5 group 19</a> and <a href="/#/line/orkhon-e5/unwise-commanders">group 29</a></td>
+      <td data-label="What to compare">Identify the modifier and the predicate. Inspect the supplied <em>⟨ermiş⟩</em> in the second reading.</td>
+      </tr>
+      <tr class="even">
+      <td>One noun in eight places</td>
+      <td data-label="Evidence already in the reader"><em>bodun</em> across D1–D6, starting with <a href="/#/line/orkhon-e1b/people">D1 group 25</a></td>
+      <td data-label="What to compare">Sort the examples by role and ending. Compare the competing analyses of D6 group 17.</td>
+      </tr>
+      </tbody>
+      </table>
+      <p><strong>Evidence and navigation.</strong> Each example connects to its original frame. Each segment has a bilingual function, a source and a certainty label for disputed analyses. Sentence roles depend on the occurrence. <strong>Compare</strong> and <strong>Return to start</strong> preserve the original word and sign. The eight <em>bodun</em> examples sort by line, ending or role. Both interpretations of D6 group 17 remain ungraded. Viewing examples from the D2 opening or D6 records prior exposure.</p>
+      <h2 id="build-29--read-d8-independently">Build 29 · Read D8 independently</h2>
+      <p><strong>Delivered.</strong> <a href="/#/line/orkhon-e8/submitted">D8</a> adds 28 groups, 124 normalized signs and eight new headwords. Its 22 headwords include 14 already seen on D1–D7. The first verb completes the sentence on D7. The final phrase continues into D9.</p>
+      <ol type="1">
+      <li><strong>Read from the plate.</strong> The home page opens on a D8 excerpt and offers one excerpt from each earlier line. Select a group on the image or in the transcription to inspect its meaning and analysis. Open the reader at that group to continue.</li>
+      <li><strong>Try the five groups.</strong> Start the ungraded D8 exercise from home or the reader. Groups 2–6 open without aids. The first reading, prior exposure, hint use and explanation stay in this browser. The exercise leaves the four reader preferences and scheduled D2/D6 pair unchanged.</li>
+      <li><strong>Follow the ending.</strong> Compare <a href="/#/line/orkhon-e7/to-khagan">D7 group 28</a> with <a href="/#/line/orkhon-e8/eastern-khagan">D8 group 11</a>. The same <em>+ka</em> marks allegiance to a ruler in the first phrase. With <em>teği</em> it marks how far the army went.</li>
+      <li><strong>Follow the verb.</strong> Compare <em>bir-</em> as the main verb at <a href="/#/line/orkhon-e8/gave">D8 group 6</a> with its auxiliary use at <a href="/#/line/orkhon-e8/served-east">D8 group 14</a> and <a href="/#/line/orkhon-e1b/governed">D1 group 29</a>. Follow each comparison back to the original group.</li>
+      </ol>
+      <p><strong>Evidence still needed.</strong> The <a href="/docs/sources.html">source notes</a> identify uncertain boundaries, especially at groups 2–5 and 26–28. Check these with an independent reader. On Android, try moving from <a href="/#/line/orkhon/sky"><em>teŋri</em> on stone</a> to the <a href="/#/focus/irk/sky/1"><em>Irk Bitig</em> manuscript</a> and back in both languages.</p>
+      <h2 id="build-30--read-longer-rosetta-passages">Build 30 · Read longer Rosetta passages</h2>
+      <p><strong>Reading goal</strong> — Explain why the same Greek form can occur in two different constructions. Compare <em>βασιλείαν</em> in G1 and G10, then use <em>ἔτους ἐνάτου</em> in G4 to practise agreement.</p>
+      <ol type="1">
+      <li>Check the boundaries of the <a href="/docs/sources.html">Greek detail photograph and historical plate</a> against the edition. Select two stretches of continuous text around the existing excerpts. Aim for at least 20 additional legible occurrences. Use another credited image or publish a smaller verified selection if the source runs out.</li>
+      <li>Keep the original 20 word addresses stable when inserting text between excerpts. Separate the address of a word from its position in reading order. Give each new word a frame, lemma, grammatical features, contextual meaning and bilingual note.</li>
+      <li>Add a clause translation and a question about syntax for each stretch. Extend the existing comparison view with links back to the relevant Greek selection. Identify approximate passage locations, restored readings and losses explicitly.</li>
+      </ol>
+      <p><strong>Ready when</strong> every new word opens at its own location, the original G4 bookmark at word 12 still selects <em>ἐνάτου</em>, and both questions can be answered from the highlighted evidence. Report actual coverage against the 40-word target. Keep Greek counts separate from the Old Turkic dictionary.</p>
+      <p>Before closing Build 30, compare G10 and <em>ἐνάτου</em> through header search and Collection. Resolve Q1 and Q4 in the <a href="/docs/quality.html">quality report</a>. The search result, selected word, saved position and URL must agree before and after reload.</p>
+      <h2 id="build-31--review-difficult-forms">Build 31 · Review difficult forms</h2>
+      <p>Resolve Q2 and Q3 in the <a href="/docs/quality.html">quality report</a> before using legacy exposure or alternate spelling as evidence of mastery. Test visible answers on home and D8 exposure across two tabs.</p>
+      <p><strong>Reading goal</strong> — Return to a form that caused trouble and read it independently in a second context where one is available.</p>
+      <ol type="1">
+      <li>Select up to five due Old Turkic forms from recent attempts. Show what made each due and when a response can count without showing the answer. If nothing is due, show the next eligible time.</li>
+      <li>Prefer a different legible occurrence of the same form. Keep <em>buluŋ</em> and <em>buluŋdakı</em> separate, while allowing the two D5 instances of <em>biliğsiz</em> to share a reading history. Exclude disputed and restored examples from independent scoring.</li>
+      <li>Save the current position, allow pause and resume, and show how each answer changes the next review. Preserve the existing rules for recent exposure, retries and hints. Keep sign-location reviews on their own schedule.</li>
+      </ol>
+      <p><strong>Ready when</strong> a reader can trace each suggestion to an earlier attempt, pause midway, finish once and return to an updated list. Test a recent lookup within 30 minutes, independent successes on days 0, 1 and 7 at least 24 hours apart, a missed answer and a repeated notebook import. Replaying an import must leave both the due list and attempt totals unchanged.</p>
+      <h2 id="how-we-will-judge-progress">How we will judge progress</h2>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>Measure</th>
+      <th>Build 25 baseline</th>
+      <th>End-of-cycle target</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>Continuous Kül Tigin reading</td>
+      <td data-label="Build 25 baseline">D1–D6, 188 groups, 97 headwords</td>
+      <td data-label="End-of-cycle target">Reached in Build 29. D1–D8 cover 244 groups and 113 headwords, up 56 groups and 16 headwords.</td>
+      </tr>
+      <tr class="even">
+      <td>Grammatical reasoning</td>
+      <td data-label="Build 25 baseline">Text explanations attached to words</td>
+      <td data-label="End-of-cycle target">Four interactive studies, two new comparisons and a first reading without aids.</td>
+      </tr>
+      <tr class="odd">
+      <td>Rosetta coverage</td>
+      <td data-label="Build 25 baseline">20 Greek word occurrences in six excerpts</td>
+      <td data-label="End-of-cycle target">At least 40 occurrences with two longer stretches, subject to legible evidence.</td>
+      </tr>
+      <tr class="even">
+      <td>Independent reading</td>
+      <td data-label="Build 25 baseline">Single-word checks and two scheduled passages</td>
+      <td data-label="End-of-cycle target">Explainable review sessions plus a separate real delayed reading when eligible.</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>For each release record the material added, unresolved readings, checks completed and evidence still missing. Compare first attempts, hints and corrected readings separately. A dictionary visit records interest. It cannot demonstrate mastery.</p>
+      <h2 id="later-backlog">Later backlog</h2>
+      <ul>
+      <li><strong>Historical dictionary.</strong> Build a dated list of attestations for one headword, starting with <em>teŋri</em>. Cite the source, spelling, interpretation and uncertainty for each. Keep alternative readings side by side.</li>
+      <li><strong>Research workspace.</strong> Let readers pin two source regions, compare transcriptions, annotate a difference and reopen both selections. Start with the inscription and manuscript pair.</li>
+      <li><strong>Script-specific courses.</strong> Expand Egyptian, Sumerian and Akkadian material one connected passage at a time. Each course needs a usable source image, a sign guide, a worked reading and a separate passage for practice.</li>
+      <li><strong>Linguistic maps.</strong> Begin with dated, located attestations from the historical dictionary. Show a proposed borrowing route only where a cited argument supports it. Allow uncertain dates and places.</li>
+      </ul>
+      <h2 id="what-works-today">What works today</h2>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>Area</th>
+      <th>Available</th>
+      <th>Remaining limit</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>Reading</td>
+      <td data-label="Available">Read all eight lines in sequence or open <a href="/#/line/orkhon-e8/submitted">D8</a> directly.</td>
+      <td data-label="Remaining limit">The sentence continues into D9.</td>
+      </tr>
+      <tr class="even">
+      <td>Dictionary</td>
+      <td data-label="Available">Search 244 groups across 113 headwords, including all 28 D8 groups. Compare <code>D3 tüz</code> and <code>D6 tüz</code>.</td>
+      <td data-label="Remaining limit">Coverage follows the Kül Tigin selection. Pronunciation support uses written syllables.</td>
+      </tr>
+      <tr class="odd">
+      <td>Grammar</td>
+      <td data-label="Available">Explore 14 uses across D1–D6. Select a segment, compare contexts and try a question.</td>
+      <td data-label="Remaining limit">Other words retain their dictionary notes. The interactive studies require Grammar and Transliteration.</td>
+      </tr>
+      <tr class="even">
+      <td>My progress</td>
+      <td data-label="Available">Review recurring difficulties by headword and form. Compare answers, help and retries, reopen the exact occurrence and practise from its plate.</td>
+      <td data-label="Remaining limit">Mastery requires three eligible successes spanning at least a week. Reading and dictionary visits alone show interest.</td>
+      </tr>
+      <tr class="odd">
+      <td>Reading aids</td>
+      <td data-label="Available">Set original script, transliteration, translation and grammar independently. The source stays visible. The same settings follow you across documents.</td>
+      <td data-label="Remaining limit">Preferences stay in this browser. Practice has its own hints and scoring.</td>
+      </tr>
+      <tr class="even">
+      <td>Linked documents</td>
+      <td data-label="Available">Follow <a href="/#/line/orkhon/sky"><em>teŋri</em></a> from stone to paper. Compare words related through K–T–B.</td>
+      <td data-label="Remaining limit">Links cover selected passages. A shared root alone cannot establish a route of borrowing.</td>
+      </tr>
+      <tr class="odd">
+      <td>Rosetta Stone</td>
+      <td data-label="Available">Read 20 Greek words in six excerpts. Inspect the whole stone in colour or on a high-contrast plate. Compare the succession, royal titles, the statue and the closing instruction.</td>
+      <td data-label="Remaining limit">The excerpts cover parts of G1, G2, G3, G4, G7 and G10. The three scripts are aligned by passage. The upper text has lost its beginning.</td>
+      </tr>
+      <tr class="even">
+      <td>Kül Tigin images</td>
+      <td data-label="Available">Explore all of Radloff XVIII and locate 244 groups in eight rows. The reader also offers XVII for the D1 opening.</td>
+      <td data-label="Remaining limit">Many regions can be located only at word level. An independent reader still needs to check the alignment.</td>
+      </tr>
+      <tr class="odd">
+      <td>Other research notes</td>
+      <td data-label="Available">Explore 23 notes across two Gospel manuscripts, an Umayyad dinar, an Ottoman print and Süleyman’s tughra.</td>
+      <td data-label="Remaining limit">A note refers to a word, coin legend line or calligraphic region. These units stay separate from the Kül Tigin vocabulary counts.</td>
+      </tr>
+      <tr class="even">
+      <td>Practice</td>
+      <td data-label="Available">The original four drills keep their prompts and saved attempts. <a href="/#/independent">Reading practice</a> records D2 and D6 exposure separately. The second exercise opens 168 hours after the first submission.</td>
+      <td data-label="Remaining limit">A real delayed reading is still pending. Early D6 reading is flagged on that attempt.</td>
+      </tr>
+      <tr class="odd">
+      <td>Notebook</td>
+      <td data-label="Available">v2 adds learning history to notes, bookmarks and attempts. Import accepts v1 and v2 with preview, duplicate checks and an exportable pre-merge copy.</td>
+      <td data-label="Remaining limit">Active sessions, drafts, positions, exposure flags, the exercise timer and D8’s first reading stay local. Passage reports have a separate download.</td>
+      </tr>
+      </tbody>
+      </table>
+      <h2 id="checks-still-open">Checks still open</h2>
+      <ul>
+      <li><strong>Editorial review · Builds 27–30.</strong> Have an independent reader check transcriptions, uncertain sign locations, morphology, translations and the alternative readings. Recheck the Rosetta frames against each image separately and distinguish surviving traces from editorial restorations.</li>
+      <li><strong>Physical device · Builds 27–30.</strong> Repeat copy and paste, enlarged text, screen reader navigation, rotation and resume on the target Android phone. A browser at phone width tests layout only.</li>
+      <li><strong>Learning evidence · ongoing.</strong> Complete the second passage after a real seven-day interval. A simulated clock verifies the exercise schedule only.</li>
+      <li><strong>Recovery · Builds 29 and 31.</strong> Rehearse interrupted writes and transfer to a fresh browser with synthetic data. Confirm that repeated imports keep unique attempts and distinct note versions.</li>
+      <li><strong>Access and media · every build.</strong> Check the public media register (<code>research/MEDIA.md</code>) before adding an asset. Keep private installations, study records and signing material separate from the public source.</li>
+      </ul>
+      <footer>
+        <a href="#top">Back to top ↑</a>
+        <a href="/#/start">Yazı Atlası ↗</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

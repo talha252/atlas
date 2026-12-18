@@ -5,11 +5,11 @@ import { checkPortable } from '../tools/check-portable.mjs'
 
 const digest = (text) => createHash('sha256').update(text).digest('hex')
 const inventory = {
-  'test.webp': digest('a'),
+  'plates/test.webp': digest('a'),
   'icon.svg': digest('b'),
   'licenses/test.txt': digest('doc'),
 }
-const first = '"/test.webp":"data:image/webp;base64,YQ=="'
+const first = '"/plates/test.webp":"data:image/webp;base64,YQ=="'
 const second = '"/icon.svg":"data:image/svg+xml;base64,Yg=="'
 const complete = '{' + first + ',' + second + '}'
 

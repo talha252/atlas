@@ -1,8 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { lines } from '../src/linePractice.ts'
+import { readingLines as lines } from '../src/linePractice.ts'
 import { readingUrl } from '../src/facsimiles.ts'
+import { remember } from '../src/readingPlace.ts'
 import {
+  documentPosition,
+  lastPlateForWord,
   plateStrip,
   stripPlace,
   stripViewport,
@@ -10,20 +13,70 @@ import {
   parallels,
   transcription,
   resumeStrip,
+  resumeTab,
 } from '../src/inscription.ts'
 
-test('all four transcripts retain restorations, stops and incomplete endings', () => {
+test('each of the 244 word groups has a reversible step, with explicit transitions and no wrap', () => {
+  const expected = lines.flatMap((l) => l.words.map((w) => stripUrl(l, w.r)))
+  assert.equal(expected.length, 244)
+  for (const [i, url] of expected.entries()) {
+    const place = stripPlace(url)
+    const entry = stripPlace(stripUrl(place.line, place.line.words[place.index].r, 0, 0))
+    const { number, total, next, previous } = documentPosition(entry)
+    assert.equal(number, i + 1)
+    assert.equal(total, 244)
+    assert.equal(next?.href, expected[i + 1])
+    assert.equal(previous?.href, expected[i - 1])
+    assert.equal(!!next?.crossing, [12, 31, 60, 99, 130, 163, 188, 216].includes(number))
+    assert.equal(!!previous?.crossing, [13, 32, 61, 100, 131, 164, 189, 217].includes(number))
+  }
+})
+
+test('steps ignore stale word offsets but restore the available plate on return', () => {
+  const old = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  const values = new Map()
+  try {
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      value: { getItem: (k) => values.get(k), setItem: (k, v) => values.set(k, v) },
+    })
+    remember('strip.orkhon', '#/line/orkhon/sky/p2/s4')
+    remember('strip.orkhon-e3', '#/line/orkhon-e3/ruler-2/p1/s2')
+    assert.equal(lastPlateForWord(lines[0], 'sky'), 1)
+    assert.equal(lastPlateForWord(lines[0], 'blue'), 0)
+    const end = '#/line/orkhon/created/p2'
+    const start = '#/line/orkhon-e1b/human'
+    assert.equal(documentPosition(stripPlace(end)).next.href, start)
+    assert.equal(documentPosition(stripPlace(start)).previous.href, end)
+    assert.equal(resumeStrip(lines[3]), '#/line/orkhon-e3/ruler-2/p1/s2')
+    const tabKey = 'strip.tab.' + lines[0].reference
+    remember(tabKey, '#/line/orkhon-e1b/ordered')
+    assert.equal(resumeTab(lines[0]), '#/line/orkhon-e1b/ordered')
+    remember(tabKey, '#/line/orkhon-e2/four')
+    assert.equal(resumeTab(lines[0]), '#/line/orkhon/sky/p2/s4')
+  } finally {
+    if (old) Object.defineProperty(globalThis, 'localStorage', old)
+    else delete globalThis.localStorage
+  }
+})
+
+test('eight complete lines retain editorial supplements, stops and cross-line sentences', () => {
   assert.deepEqual(
     lines.map((line) =>
       transcription(line)
-        .map(({ text, mark }) => text + mark)
+        .map(({ text, mark, supply }) => text + mark + (supply ? ' ' + supply.form : ''))
         .join(' '),
     ),
     [
       'üze kök teŋri asra yağız yer kılıntukda, ekin ara kişi oğlı kılınmış.',
-      'bil⟨g⟩e kağan ermiş, alp kağan ermiş.',
-      'kergek bolmış. yoğçı sığıtçı…',
-      'oğlıtı kağan bolmış erinç.',
+      'kişi oğlınta üze eçüm apam bumın kağan, iştemi kağan olurmış. olurupan, türük bodunıŋ ilin tör[üs]in tuta birmiş, iti birmiş.',
+      'tört buluŋ kop yağı ermiş. sü sülepen tört buluŋdakı bodunuğ kop almış, kop baz kılmış. başlığığ yüküntürmiş, tizliğiğ sökürmiş. ilgerü kadırkan yışka teği, kirü temir kapığka teği konturmış. ekin ara…',
+      'idi oksuz kök türük ⟨iti⟩ ança olurur ermiş. bil⟨g⟩e kağan ermiş, alp kağan ermiş. buyrukı yeme bilge ermiş erinç, alp ermiş erinç. beğleri yeme bodunı yeme tüz ermiş. anı üçün iliğ ança tutmış erinç, iliğ tutup törüğ itmiş. özi ança…',
+      'kergek bolmış. yoğçı sığıtçı öŋre, kün tuğsıkda bükli çöllüğ el, tabgaç, tüpüt, apar, purum, kırkız, üç kurıkan, otuz tatar, kıtañ, tatabı, bunça bodun kelipen sığtamış, yoğlamış. antağ külüğ kağan ermiş. anta kisre, inisi kağan…',
+      'bolmış erinç, oğlıtı kağan bolmış erinç. anta kisre inisi eçisin teğ kılınmaduk erinç, oğlı kaŋın teğ kılınmaduk erinç. biliğsiz kağan olurmış erinç, yablak kağan olurmış erinç. buyrukı yeme biliğsiz ⟨ermiş⟩ erinç, yablak ermiş erinç.',
+      'beğleri bodunı tüzsüz üçün, tabgaç bodun tebliğin kürlüğ⟨in⟩ üçün, armakçısın üçün, inili eçili kikşürtükin üçün, beğli bodunlığ yoŋaşurtukın üçün, türük bodun, illedük ilin ıçgınu ıdmış…',
+      'kağanladuk kağanın yitürü ıdmış. tabgaç bodunka, beğlik urı oğlın kul boltı, eşilik kız oğlın küŋ boltı. türük beğler türük atın ıttı; tabgaçgı beğler, tabgaç atın tutupan tabgaç kağanka…',
+      'körmiş. eliğ yıl işiğ küçüğ birmiş. ilgerü, kün tuğsıkda bükli kağanka teği süleyü birmiş, kurığaru temir kapığka teği süleyü birmiş; tabgaç kağanka ilin törüsin alı birmiş. türük kara kamağ…',
     ],
   )
   for (const l of lines) assert.ok(l.translation.tr && l.translation.en)
@@ -58,9 +111,14 @@ test('each strip preserves the original pixels and bounded right-to-left targets
   assert.deepEqual(totals, [
     [12, 44, 44],
     [12, 44, 4],
-    [6, 18, 11],
-    [4, 20, 14],
-    [4, 16, 16],
+    [19, 81, 0],
+    [29, 124, 0],
+    [39, 129, 11],
+    [31, 139, 14],
+    [33, 127, 16],
+    [25, 127, 0],
+    [28, 118, 0],
+    [28, 124, 0],
   ])
 })
 
@@ -77,7 +135,7 @@ test('each word and sign round-trips through the matching plate and full viewer'
         }
       }
     }
-  assert.equal(routes.size, 180)
+  assert.equal(routes.size, 1313)
   for (const broken of [
     '#/line/orkhon-e3/wise/p1/s5',
     '#/line/orkhon-e3/wise/p2/s1',
@@ -93,13 +151,21 @@ test('each word and sign round-trips through the matching plate and full viewer'
 })
 
 test('repeated words keep separate occurrences and never match a partial spelling', () => {
-  const [first, third, fourth, fifth] = lines
+  const [first, , , third, fourth, fifth] = lines
   const matches = (word) => parallels(word).map((x) => x.line.id + '/' + x.word.id)
-  assert.deepEqual(matches(first.words[10]), [])
-  assert.deepEqual(matches(third.words[1]), ['orkhon-e3/ruler-2', 'orkhon-e5/ruler'])
-  assert.deepEqual(matches(third.words[5]), ['orkhon-e3/were-1'])
-  assert.deepEqual(matches(fourth.words[1]), ['orkhon-e5/became'])
-  assert.deepEqual(matches(fifth.words[2]), ['orkhon-e4/became'])
+  assert.deepEqual(matches(first.words[10]), ['orkhon-e5/offspring'])
+  assert.deepEqual(matches(third.words[8]), [
+    'orkhon-e1b/first-khagan', 'orkhon-e1b/second-khagan', 'orkhon-e3/ruler-2',
+    'orkhon-e4/rulers', 'orkhon-e4/successor-title', 'orkhon-e5/ruler',
+    'orkhon-e5/khagans-unwise', 'orkhon-e5/khagans-bad',
+  ])
+  assert.deepEqual(matches(third.words[12]), [
+    'orkhon-e2/was', 'orkhon-e3/were-opening', 'orkhon-e3/were-1',
+    'orkhon-e3/were-wise', 'orkhon-e3/were-brave', 'orkhon-e3/were-united',
+    'orkhon-e4/were', 'orkhon-e5/were-end',
+  ])
+  assert.deepEqual(matches(fourth.words[1]), ['orkhon-e5/became-first', 'orkhon-e5/became'])
+  assert.deepEqual(matches(fifth.words[4]), ['orkhon-e4/became', 'orkhon-e5/became-first'])
 })
 
 test('narrow and wide viewports fit every word and zoom to each attested sign boundary', () => {

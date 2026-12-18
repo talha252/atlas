@@ -45,10 +45,17 @@ import {
 } from './facsimiles'
 import Surface from './Surface'
 import SignReader, { useScriptFont } from './SignReader'
+import ReadingAids, { useReadingAids } from './ReadingAids'
+import ReadingNote from './ReadingNote'
+import Connections from './Connections'
+import { useVisit } from './useLearning'
+import { sourceTitle } from './readingAids'
+import { hasConnection } from './connections'
 import { inspectSigns } from './signReading'
-import { preference, readingPlace, remember, resumeUrl } from './readingPlace'
+import { markDocument, preference, readingPlace, remember, resumeUrl } from './readingPlace'
 import { PassageTabs, PracticeLink } from './Practice'
-import { lines } from './linePractice'
+import { lines, readingLines } from './linePractice'
+import { inOpening, recordOpening, useOpeningVisibility } from './exposure'
 import { stripUrl } from './inscription'
 import './facsimile.css'
 const small = (o: Artifact) => media('/' + collectionId(o) + '-sm.webp')
@@ -59,7 +66,7 @@ function readLocation() {
     return ''
   }
 }
-export function SourceLinks({ lang, id }: { lang: Lang; id: string }) {
+export function SourceLinks({ lang, id, latin = true }: { lang: Lang; id: string; latin?: boolean }) {
   const t = tr(lang)
   return (
     <section className="ms-bridges">
@@ -84,9 +91,9 @@ export function SourceLinks({ lang, id }: { lang: Lang; id: string }) {
             <a href={urlOf(o, r)} key={path}>
               <img src={small(o)} alt="" />
               <span>
-                {o.title[lang]}
+                {sourceTitle(o, lang, latin)}
                 <small>
-                  {r.latin} · {o.ref}
+                  {latin && r.latin + ' · '}{o.ref}
                 </small>
               </span>
             </a>
@@ -326,8 +333,8 @@ function Desk({
     n = o.regions.length
   const [tab, setTab] = useState<'reading' | 'source'>('reading')
   const [modal, setModal] = useState<'browse' | 'note' | ''>('')
+  const [aids, toggle] = useReadingAids()
   const [draft, setDraft] = useState(''),
-    [showLatin, revealLatin] = useState(() => sign >= 0 || preference('hide.' + o.id) !== '1'),
     [copy, setCopy] = useState('')
   const [answer, setAnswer] = useState(''),
     [hint, setHint] = useState(false)
@@ -335,6 +342,7 @@ function Desk({
     [right, setRight] = useState(0)
   const [practiceLayer, setPracticeLayer] = useState(0)
   const layer = testing ? practiceLayer : savedLayer
+  useVisit(!testing && tab === 'reading' ? o.id + '/' + r.id : undefined, layer, sign, aids)
   function selectSign(index: number) {
     if (!testing && sign !== index) location.hash = readingUrl(o, r, layer, index)
   }
@@ -343,17 +351,25 @@ function Desk({
     else location.hash = readingUrl(o, r, next, sign)
   }
   const stage = useRef<HTMLDivElement>(null)
-  const line = lines.find((l) => l.object === o.id)
+  const line = readingLines.find((l) => l.object === o.id)
+  const drill = lines.find((l) => l.object === o.id)
+  const sequence = useRef<HTMLDivElement>(null)
+  useOpeningVisibility(sequence, [tab, testing, o.id, aids.latin, aids.script, aids.translation].join('/'))
+  useEffect(() => {
+    if (line && !testing) recordOpening(line, o.regions.indexOf(r))
+  }, [line, o, r, testing])
   const word = excerptWord(r)
   const parent = findObject(collectionId(o))!
   const canRecord = !studyOnly(o)
   const signs = inspectSigns(r, line)
   const missing = useScriptFont(signs[0]?.glyph)
   const interactive = signs.length > 0
-  const focusSign = tab === 'reading' && !testing && showLatin ? sign : -1
+  const focusSign = tab === 'reading' && !testing ? sign : -1
   const selected = signs[focusSign]
   const aligned = !!signBounds(o.pages[layer].image, r, 0)
   const unit = selected?.reading
+  const showForm = aids.latin && r.glyph && (aids.script || interactive)
+  const copyable = (aids.script && r.glyph) || (aids.latin && (word?.editorial ?? r.latin))
   const worn = line?.plates[layer]?.worn.includes(r.id)
   const returnToImage = () => {
     const el = stage.current
@@ -379,7 +395,8 @@ function Desk({
   const other = r.related.split('/'),
     pair = findObject(other[0]),
     compare = pair ? regionOf(pair, other[1]) : null
-  const sameSign = selected && aligned && compare?.glyph === r.glyph
+  const linked = pair && compare && hasConnection(o, r, pair, compare)
+  const sameSign = aids.script && aids.latin && !linked && selected && aligned && compare?.glyph === r.glyph
   const nextInOrder = (by: number) => o.regions[(idx + by + n) % n]
   const readingTarget = testing
     ? (readingPlace(o)?.href ?? urlOf(o, r))
@@ -391,13 +408,12 @@ function Desk({
   useEffect(() => {
     if (testing) return
     remember(o.id, readingUrl(o, r, layer, sign))
-    if (sign >= 0) revealLatin(true)
     try {
       localStorage.setItem('ya.facsimile', readingUrl(o, r, layer, sign).replace('#/item/', 'ms/'))
-      localStorage.setItem('ya.lastView', '#/home')
+      markDocument('#/home')
     } catch {}
   }, [o, r, layer, sign, testing])
-  useEffect(() => setCopy(''), [key, focusSign])
+  useEffect(() => setCopy(''), [key, focusSign, aids.script, aids.latin])
   useEffect(() => {
     setAnswer('')
     setHint(false)
@@ -471,7 +487,7 @@ function Desk({
             {o.language[lang]}
           </div>
           <div className="ms-title">
-            <h1>{o.title[lang]}</h1>
+            <h1>{sourceTitle(o, lang, testing || aids.latin)}</h1>
             <button
               title={t('Eser seç', 'Choose an object')}
               aria-label={t('Eser seç', 'Choose an object')}
@@ -500,7 +516,7 @@ function Desk({
       {!testing && line && (
         <PassageTabs line={line} lang={lang} reader strip={stripUrl(line, r, layer, sign)} />
       )}
-      {!testing && (line || o.id === 'irk') && <PracticeLink line={line} lang={lang} />}
+      {!testing && (drill || o.id === 'irk') && <PracticeLink line={drill} lang={lang} />}
       <div className="ms-layout">
         <div className="ms-stage" ref={stage}>
           {testing && (
@@ -526,7 +542,7 @@ function Desk({
               sign={focusSign}
               layer={layer}
               changeLayer={changeLayer}
-              masked={!showLatin}
+              masked={!aids.latin}
               clearSign={() => selectSign(-1)}
             />
           ) : (
@@ -541,9 +557,9 @@ function Desk({
                 )}
               </p>
               <div dir="rtl" lang="ar" className="text-witness-words">
-                {o.regions.map((item) => (
+                {o.regions.map((item, i) => (
                   <button key={item.id} aria-pressed={item.id === r.id} onClick={() => pick(item)}>
-                    {item.glyph}
+                    {aids.script ? item.glyph : i + 1}
                   </button>
                 ))}
               </div>
@@ -646,7 +662,8 @@ function Desk({
             </div>
           ) : tab === 'reading' ? (
             <>
-              <div className="ms-info">
+              <div className="ms-info" ref={sequence}>
+                <ReadingAids aids={aids} toggle={toggle} lang={lang} />
                 <div className="ms-counter">
                   <span>{r.loc[lang]}</span>
                   <div>
@@ -676,18 +693,19 @@ function Desk({
                         selected={focusSign}
                         lang={lang}
                         missing={missing}
-                        masked={!showLatin}
+                        script={aids.script}
+                        latin={aids.latin}
                         select={(index) => {
                           selectSign(index)
                           if (aligned && index >= 0) returnToImage()
                         }}
                       />
-                    ) : r.glyph ? (
+                    ) : aids.script && r.glyph ? (
                       <bdi dir={o.direction} className={styleClass}>
                         {r.glyph}
                       </bdi>
                     ) : (
-                      <strong>{showLatin ? r.latin : t('Bölge ', 'Area ') + (idx + 1)}</strong>
+                      <strong>{aids.latin ? r.latin : t('Bölge ', 'Area ') + (idx + 1)}</strong>
                     )}
                     {interactive && (
                       <span className="sign-position">
@@ -697,18 +715,18 @@ function Desk({
                       </span>
                     )}
                     <div className="ms-edit">
-                      <button
+                      {copyable && <button
                         className="iconbtn"
                         aria-label={t('Metni kopyala', 'Copy text')}
                         title={t('Metni kopyala', 'Copy text')}
-                        onClick={() => copyText(r.glyph || r.latin, 'word')}
+                        onClick={() => copyText(copyable, 'word')}
                       >
                         {copy === 'word' ? <Check size={18} /> : <Copy size={17} />}
-                      </button>
+                      </button>}
                       {canRecord && <Save lang={lang} id={key} journal={journal} />}
                     </div>
                   </div>
-                  {word?.caution && (
+                  {word?.caution && aids.latin && (
                     <span className="ms-caution worn-word">{word.caution[lang]}</span>
                   )}
                   {worn && (
@@ -719,36 +737,36 @@ function Desk({
                       )}
                     </span>
                   )}
-                  {copy.startsWith('manual-') && (
+                  {copyable && copy.startsWith('manual-') && (copy !== 'manual-sign' || aids.script) && (
                     <input
                       aria-label={t('Kopyalanacak metin', 'Text to copy')}
                       readOnly
-                      value={copy === 'manual-sign' ? selected?.glyph : r.glyph || r.latin}
+                      value={copy === 'manual-sign' ? selected?.glyph : copyable}
                       onFocus={(e) => e.target.select()}
                     />
                   )}
                   {interactive &&
-                    showLatin &&
+                    aids.latin &&
                     (selected ? (
                       <div className="sky-info">
                         <div className="sign-heading">
                           <b>
-                            {(unit || selected.value) && (unit || selected.value) + ' · '}
-                            {selected.code}
+                            {unit || selected.value}
+                            {aids.script && ' · ' + selected.code}
                           </b>
-                          <button onClick={() => copyText(selected.glyph, 'sign')}>
+                          {aids.script && <button onClick={() => copyText(selected.glyph, 'sign')}>
                             {copy === 'sign' ? <Check size={16} /> : <Copy size={16} />}
                             {copy === 'sign'
                               ? t('Kopyalandı', 'Copied')
                               : t('İşareti kopyala', 'Copy sign')}
-                          </button>
+                          </button>}
                         </div>
                         {selected.value && unit && selected.value !== unit && (
                           <small>{t('İşaret değeri', 'Sign value')} · {selected.value}</small>
                         )}
-                        <small>{selected.name}</small>
+                        {aids.script && <small>{selected.name}</small>}
                         {aligned
-                          ? selected.note
+                          ? selected.note && aids.script && aids.translation && aids.grammar
                             ? selected.note[lang]
                             : t(
                                 'Çerçeve yaklaşık konumu gösterir.',
@@ -758,7 +776,7 @@ function Desk({
                               'Görüntüdeki çerçeve sözcüğün tamamını gösterir.',
                               'The image frame marks the whole word.',
                             )}
-                        {unit?.includes('(') && (
+                        {aids.grammar && unit?.includes('(') && (
                           <p>
                             {unit} ·{' '}
                             {t(
@@ -791,45 +809,32 @@ function Desk({
                             )}
                       </span>
                     ))}
-                  {!showLatin ? null : (
-                    <>
-                      <div className="ms-gloss">
-                        {r.glyph && (
-                          <>
-                            <bdi>{word?.editorial ?? r.latin}</bdi>
-                            <span>·</span>
-                          </>
-                        )}
-                        {r.gloss[lang]}
-                      </div>
-                      <details className="reading-note" key={r.id}><summary>{t('Okuma notu','Reading note')}</summary><p>{r.explain[lang]}</p></details>
-                    </>
+                  {(showForm || aids.translation) && (
+                    <div className="ms-gloss">
+                      {showForm && (
+                        <>
+                          <bdi>{word?.editorial ?? r.latin}</bdi>
+                          {aids.translation && <span>·</span>}
+                        </>
+                      )}
+                      {aids.translation && r.gloss[lang]}
+                    </div>
                   )}
+                  <ReadingNote o={o} r={r} aids={aids} lang={lang} />
                 </div>
+                <Connections o={o} r={r} href={readingTarget} aids={aids} lang={lang} />
                 <div className="ms-sequence-title">
                   <b>
                     {passages[o.id] ? t('Okuma sırası', 'Reading order') : t('Bölgeler', 'Regions')}
                   </b>
-                  <button
-                    onClick={() => {
-                      revealLatin(!showLatin)
-                      remember('hide.' + o.id, showLatin ? '1' : '')
-                      selectSign(-1)
-                    }}
-                    aria-pressed={showLatin}
-                  >
-                    {showLatin
-                      ? t('Okumayı gizle', 'Hide reading')
-                      : t('Okumayı göster', 'Show reading')}
-                  </button>
                 </div>
                 <div className="ms-sequence">
                   {o.regions.map((a, i) => (
-                    <button key={a.id} aria-pressed={r === a} onClick={() => pick(a)}>
+                    <button key={a.id} data-opening={line && (aids.latin || aids.script) && inOpening(line, i)} aria-pressed={r === a} onClick={() => pick(a)}>
                       <span>{i + 1}</span>
-                      {showLatin ? (
+                      {aids.latin ? (
                         (excerptWord(a)?.editorial ?? a.latin)
-                      ) : a.glyph ? (
+                      ) : aids.script && a.glyph ? (
                         missing ? (
                           <bdi className="code-sequence" dir="ltr">
                             {turkicSigns(a)
@@ -843,13 +848,13 @@ function Desk({
                     </button>
                   ))}
                 </div>
-                {passages[o.id] && showLatin && (
-                  <blockquote className="ms-passage">{passages[o.id]}</blockquote>
+                {passages[o.id] && aids.translation && (
+                  <blockquote className="ms-passage" data-opening={line && (inOpening(line, 0) ?? inOpening(line, 1))}>{passages[o.id]}</blockquote>
                 )}
-                {showLatin && r.glyph && (
+                {aids.latin && aids.script && r.glyph && (
                   <CharacterTable r={r} o={o} lang={lang} key={key} missing={missing} />
                 )}
-                {showLatin && !sameSign && pair && compare && (
+                {!linked && !sameSign && pair && compare && (
                   <a
                     href={readingUrl(pair, compare, pair === o ? layer : 0)}
                     className="ms-compare"
@@ -857,12 +862,13 @@ function Desk({
                     <img src={small(pair)} alt="" />
                     <span>
                       <small>{t('Karşılaştır', 'Compare')}</small>
-                      {pair === o ? compare.loc[lang] : pair.title[lang]} · {compare.latin}
+                      {pair === o ? compare.loc[lang] : pair.title[lang]}
+                      {aids.latin && ' · ' + compare.latin}
                     </span>
                     <Layers size={17} />
                   </a>
                 )}
-                {graph && showLatin && (
+                {graph && aids.latin && aids.grammar && (
                   <button className="link" onClick={() => roots(graph)}>
                     <Network size={16} />
                     {t('K–T–B ağında incele', 'Explore the K–T–B network')}
@@ -932,7 +938,7 @@ function Desk({
       {modal === 'note' && (
         <Modal title={t('Bölge notu', 'Region note')} onClose={() => setModal('')}>
           <p>
-            {o.title[lang]} · {r.loc[lang]} · {r.latin}
+            {sourceTitle(o, lang, aids.latin)} · {r.loc[lang]}{aids.latin && ' · ' + r.latin}
           </p>
           <textarea
             className="mynote"

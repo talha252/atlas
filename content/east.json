@@ -1,0 +1,1744 @@
+[
+  {
+    "id": "orkhon-e1b",
+    "object": "orkhon-e1b",
+    "parent": "orkhon",
+    "images": [
+      "orkhon-east"
+    ],
+    "revision": 1,
+    "reference": "KT D1 · E1",
+    "unit": {
+      "tr": "Doğu yüzü · 1. satırın devamı",
+      "en": "East face · line 1 continued"
+    },
+    "title": {
+      "tr": "Kül Tigin · İlk kağanlar",
+      "en": "Kül Tigin · The first khagans"
+    },
+    "translation": {
+      "tr": "İnsanların başına atalarım Bumın Kağan ile İştemi Kağan geçmiş. Tahta oturunca Türk halkının ülkesini yönetmiş, töresini düzene koymuşlar.",
+      "en": "My ancestors Bumın Khagan and İştemi Khagan took the throne over humankind. Once enthroned, they governed the land of the Türk people and put its customary law in order."
+    },
+    "overview": {
+      "tr": "İlk cümlenin sonunda yaratılan insanoğlu, şimdi kağanların yönettiği topluluk olarak karşımıza çıkar.",
+      "en": "The people created in the opening sentence now appear as those over whom the khagans rule."
+    },
+    "guidance": {
+      "tr": "İlk cümledeki kişi oğlı ile buradaki kişi oğlınta üze öbeğini karşılaştır. Tekin’in köşeli ayraçları tör[üs]in içinde tamamladığı kısmı gösterir.",
+      "en": "Compare kişi oğlı in the first sentence with kişi oğlınta üze here. The brackets in tör[üs]in mark Tekin’s restoration."
+    },
+    "stops": [
+      10
+    ],
+    "breaks": [
+      7,
+      11,
+      17
+    ],
+    "warning": {
+      "tr": "XVIII. levha, basılı 40. sıra. Radloff izleri belirginleştirmiştir. Çerçeveler sözcüklerin yaklaşık yerini gösterir. Dizilmiş işaretler, Türk Bitig’in yazımını izler.",
+      "en": "Plate XVIII, printed row 40. Radloff enhanced the traces. The frames locate word groups approximately. Typeset signs follow Türk Bitig."
+    },
+    "edition": "Talat Tekin · Orhon Yazıtları, 1998, s. 38–39",
+    "comparison": "Türk Bitig · D1",
+    "comparisonUrl": "https://www.turkbitig.com/kultigin.html",
+    "plates": [
+      {
+        "label": "XVIII",
+        "caption": {
+          "tr": "Belirginleştirilmiş kopya",
+          "en": "Enhanced reproduction"
+        },
+        "worn": [
+          "customary-law"
+        ]
+      }
+    ],
+    "words": [
+      {
+        "id": "human",
+        "glyph": "𐰚𐰃𐰾𐰃",
+        "units": "k i ş i",
+        "latin": "kişi",
+        "gloss": {
+          "tr": "insan",
+          "en": "human"
+        },
+        "explain": {
+          "tr": "Önceki cümledeki kişi oğlı burada yeni bir görevle karşımıza çıkar. Bu kez kağanların kimin üzerinde hüküm sürdüğünü anlatır.",
+          "en": "The phrase kişi oğlı returns from the previous sentence. This time it identifies the people over whom the khagans ruled."
+        },
+        "values": [
+          "k²",
+          "ı/i",
+          "s²",
+          "ı/i"
+        ],
+        "boxes": [
+          [
+            0.642839506,
+            0.496428571,
+            0.019876543,
+            0.055952381
+          ]
+        ],
+        "loc": {
+          "tr": "D1 · 13. sözcük grubu",
+          "en": "E1 · word group 13"
+        },
+        "related": ""
+      },
+      {
+        "id": "mankind",
+        "glyph": "𐰆𐰍𐰞𐰃𐰦𐰀",
+        "units": "o ğ l ı nt a",
+        "latin": "oğlınta",
+        "variant": "oğlında",
+        "gloss": {
+          "tr": "insanoğlu sözünün ikinci öğesi",
+          "en": "second part of “humankind”"
+        },
+        "explain": {
+          "tr": "Kişi oğlınta üze sözünü bir bütün olarak “insanoğlunun üzerine” diye okuyabilirsin. Tek işaretle yazılan nt, Türk Bitig’de nd olarak okunur.",
+          "en": "Read kişi oğlınta üze together as “over humankind”. Türk Bitig reads the single sign for nt as nd."
+        },
+        "values": [
+          "o/u",
+          "ğ¹",
+          "l¹",
+          "ı/i",
+          "nt",
+          "a/ä"
+        ],
+        "boxes": [
+          [
+            0.595555556,
+            0.499404762,
+            0.043950617,
+            0.060119048
+          ]
+        ],
+        "loc": {
+          "tr": "D1 · 14. sözcük grubu",
+          "en": "E1 · word group 14"
+        },
+        "related": ""
+      },
+      {
+        "id": "over",
+        "glyph": "𐰇𐰔𐰀",
+        "units": "ü z e",
+        "latin": "üze",
+        "gloss": {
+          "tr": "üzerine",
+          "en": "over"
+        },
+        "explain": {
+          "tr": "Satırın başında üze göğün yerini gösterir. Burada ise iki kağanın insanoğlu üzerinde hüküm sürdüğünü anlatır.",
+          "en": "At the start of the line üze locates the sky above. Here it expresses the two khagans’ authority over humankind."
+        },
+        "values": [
+          "ö/ü",
+          "z",
+          "a/ä"
+        ],
+        "boxes": [
+          [
+            0.568024691,
+            0.507142857,
+            0.023580247,
+            0.061904762
+          ]
+        ],
+        "loc": {
+          "tr": "D1 · 15. sözcük grubu",
+          "en": "E1 · word group 15"
+        },
+        "related": ""
+      },
+      {
+        "id": "forebear",
+        "glyph": "𐰲𐰃𐰢",
+        "units": "(e)ç ü m",
+        "latin": "eçüm",
+        "variant": "eçim",
+        "gloss": {
+          "tr": "atam",
+          "en": "my forebear"
+        },
+        "explain": {
+          "tr": "Eçüm apam ikilemesi “atalarım” anlamındadır. Tekin ilk sözü eçüm, Türk Bitig ise eçim okur.",
+          "en": "Together, eçüm apam means “my ancestors”. Tekin reads the first word as eçüm and Türk Bitig as eçim."
+        },
+        "values": [
+          "č",
+          "ı/i",
+          "m"
+        ],
+        "boxes": [
+          [
+            0.543333333,
+            0.511904762,
+            0.022098765,
+            0.064285714
+          ]
+        ],
+        "loc": {
+          "tr": "D1 · 16. sözcük grubu",
+          "en": "E1 · word group 16"
+        },
+        "related": ""
+      },
+      {
+        "id": "ancestor",
+        "glyph": "𐰯𐰀𐰢",
+        "units": "(a)p a m",
+        "latin": "apam",
+        "gloss": {
+          "tr": "atam",
+          "en": "my ancestor"
+        },
+        "explain": {
+          "tr": "Anlatıcı eçüm apam dedikten sonra iki atasının adını verir. İki sözcüğü birlikte çeviririz.",
+          "en": "After eçüm apam, the speaker names two ancestors. The two kinship words work together as a pair."
+        },
+        "values": [
+          "p",
+          "a/ä",
+          "m"
+        ],
+        "boxes": [
+          [
+            0.523950617,
+            0.519047619,
+            0.019382716,
+            0.061309524
+          ]
+        ],
+        "loc": {
+          "tr": "D1 · 17. sözcük grubu",
+          "en": "E1 · word group 17"
+        },
+        "related": ""
+      },
+      {
+        "id": "bumin",
+        "glyph": "𐰉𐰆𐰢𐰣",
+        "units": "b u m(ı) n",
+        "latin": "bumın",
+        "gloss": {
+          "tr": "Bumın",
+          "en": "Bumın"
+        },
+        "explain": {
+          "tr": "Burada adı geçen iki kağandan ilki. Son hecedeki ı için ayrı bir işaret yoktur.",
+          "en": "The first of the two rulers named here. There is no separate sign for the ı in the last syllable."
+        },
+        "values": [
+          "b¹",
+          "o/u",
+          "m",
+          "n¹"
+        ],
+        "boxes": [
+          [
+            0.492592593,
+            0.521428571,
+            0.027407407,
+            0.067857143
+          ]
+        ],
+        "loc": {
+          "tr": "D1 · 18. sözcük grubu",
+          "en": "E1 · word group 18"
+        },
+        "related": ""
+      },
+      {
+        "id": "first-khagan",
+        "glyph": "𐰴𐰍𐰣",
+        "units": "k(a) ğ(a) n",
+        "latin": "kağan",
+        "gloss": {
+          "tr": "kağan, hükümdar",
+          "en": "khagan, ruler"
+        },
+        "explain": {
+          "tr": "Bumın’ın unvanıdır. Üç ünsüz işaretini okurken iki a sesini sen tamamlarsın.",
+          "en": "This is Bumın’s title. The reader supplies both a vowels between the three written consonants."
+        },
+        "values": [
+          "k¹",
+          "ğ¹",
+          "n¹"
+        ],
+        "boxes": [
+          [
+            0.474074074,
+            0.525,
+            0.018395062,
+            0.063095238
+          ]
+        ],
+        "loc": {
+          "tr": "D1 · 19. sözcük grubu",
+          "en": "E1 · word group 19"
+        },
+        "related": ""
+      },
+      {
+        "id": "istemi",
+        "glyph": "𐰃𐰾𐱅𐰢𐰃",
+        "units": "i ş t(e) m i",
+        "latin": "iştemi",
+        "variant": "istemi",
+        "gloss": {
+          "tr": "İstemi",
+          "en": "İstemi"
+        },
+        "explain": {
+          "tr": "İkinci kağanın adı. Tekin ikinci işareti ş, Türk Bitig ise s okur.",
+          "en": "The second ruler’s name. Tekin reads the second sign as ş and Türk Bitig as s."
+        },
+        "values": [
+          "ı/i",
+          "s²",
+          "t²",
+          "m",
+          "ı/i"
+        ],
+        "boxes": [
+          [
+            0.440864198,
+            0.529761905,
+            0.028518519,
+            0.058333333
+          ]
+        ],
+        "loc": {
+          "tr": "D1 · 20. sözcük grubu",
+          "en": "E1 · word group 20"
+        },
+        "related": ""
+      },
+      {
+        "id": "second-khagan",
+        "glyph": "𐰴𐰍𐰣",
+        "units": "k(a) ğ(a) n",
+        "latin": "kağan",
+        "gloss": {
+          "tr": "kağan, hükümdar",
+          "en": "khagan, ruler"
+        },
+        "explain": {
+          "tr": "Kağan unvanı bu kez İştemi’nin adından sonra gelir. İki hükümdarın adları burada tamamlanır.",
+          "en": "Here the title kağan follows İştemi. It closes the pair of names."
+        },
+        "values": [
+          "k¹",
+          "ğ¹",
+          "n¹"
+        ],
+        "boxes": [
+          [
+            0.418888889,
+            0.536309524,
+            0.020246914,
+            0.057738095
+          ]
+        ],
+        "loc": {
+          "tr": "D1 · 21. sözcük grubu",
+          "en": "E1 · word group 21"
+        },
+        "related": ""
+      },
+      {
+        "id": "enthroned",
+        "glyph": "𐰆𐰞𐰺𐰢𐱁",
+        "units": "o l(u) r m(ı) ş",
+        "latin": "olurmış",
+        "gloss": {
+          "tr": "tahta oturmuşlar",
+          "en": "they ascended the throne"
+        },
+        "explain": {
+          "tr": "Olur- burada hükümdarın tahta oturmasını anlatır. Eylemi birlikte gerçekleştirenler Bumın ve İştemi’dir.",
+          "en": "Olur- means “to sit”. With the two khagans as its subject it means “to take the throne”."
+        },
+        "values": [
+          "o/u",
+          "l¹",
+          "r¹",
+          "m",
+          "ş"
+        ],
+        "boxes": [
+          [
+            0.380740741,
+            0.536309524,
+            0.033950617,
+            0.053571429
+          ]
+        ],
+        "loc": {
+          "tr": "D1 · 22. sözcük grubu",
+          "en": "E1 · word group 22"
+        },
+        "related": ""
+      },
+      {
+        "id": "having-ascended",
+        "glyph": "𐰆𐰞𐰺𐰯𐰣",
+        "units": "o l(u) r(u) p(a) n",
+        "latin": "olurupan",
+        "variant": "olurıpan",
+        "gloss": {
+          "tr": "tahta oturup",
+          "en": "having taken the throne"
+        },
+        "explain": {
+          "tr": "Önceki cümleyi bitiren olur- fiili burada yeniden kullanılır. Anlatı artık kağanların tahta çıktıktan sonra yaptıklarına geçer.",
+          "en": "The verb that ended the previous sentence now opens the next one. The account turns to what the rulers did after taking the throne."
+        },
+        "values": [
+          "o/u",
+          "l¹",
+          "r¹",
+          "p",
+          "n¹"
+        ],
+        "boxes": [
+          [
+            0.345185185,
+            0.533928571,
+            0.030246914,
+            0.061904762
+          ]
+        ],
+        "loc": {
+          "tr": "D1 · 23. sözcük grubu",
+          "en": "E1 · word group 23"
+        },
+        "related": ""
+      },
+      {
+        "id": "turkic",
+        "glyph": "𐱅𐰇𐰼𐰜",
+        "units": "t ü r ük",
+        "latin": "türük",
+        "variant": "türk",
+        "gloss": {
+          "tr": "Türk",
+          "en": "Turkic"
+        },
+        "explain": {
+          "tr": "Son işaret ük olarak okununca iki heceli Türük biçimi ortaya çıkar. Türk Bitig aynı sözü Türk okur.",
+          "en": "Reading the last sign as ük gives the two syllables of Türük. Türk Bitig reads the word as Türk."
+        },
+        "values": [
+          "t²",
+          "ö/ü",
+          "r²",
+          "ök/ük"
+        ],
+        "boxes": [
+          [
+            0.308395062,
+            0.544642857,
+            0.031851852,
+            0.061904762
+          ]
+        ],
+        "loc": {
+          "tr": "D1 · 24. sözcük grubu",
+          "en": "E1 · word group 24"
+        },
+        "related": ""
+      },
+      {
+        "id": "people",
+        "glyph": "𐰉𐰆𐰑𐰣𐰭",
+        "units": "b o d(u) n(ı) ŋ",
+        "latin": "bodunıŋ",
+        "gloss": {
+          "tr": "halkının",
+          "en": "of the people"
+        },
+        "explain": {
+          "tr": "Türük bodunıŋ “Türk halkının” demektir. Arkasından gelen iki sözcük bu halka ait devleti ve töreyi anlatır.",
+          "en": "Türük bodunıŋ means “of the Turkic people”. The next two words name their state and their customary law."
+        },
+        "values": [
+          "b¹",
+          "o/u",
+          "d¹",
+          "n¹",
+          "ŋ"
+        ],
+        "boxes": [
+          [
+            0.265679012,
+            0.547619048,
+            0.037407407,
+            0.064285714
+          ]
+        ],
+        "loc": {
+          "tr": "D1 · 25. sözcük grubu",
+          "en": "E1 · word group 25"
+        },
+        "related": ""
+      },
+      {
+        "id": "realm",
+        "glyph": "𐰃𐰠𐰃𐰤",
+        "units": "i l i n",
+        "latin": "ilin",
+        "gloss": {
+          "tr": "devletini",
+          "en": "their realm"
+        },
+        "explain": {
+          "tr": "İl burada Türk halkının kurduğu siyasi düzeni anlatır. İlin tuta birmiş sözleri devletin yönetilmesini ifade eder.",
+          "en": "İl refers to the political community of the Turkic people. The phrase ilin tuta birmiş describes governing their realm."
+        },
+        "values": [
+          "ı/i",
+          "l²",
+          "ı/i",
+          "n²"
+        ],
+        "boxes": [
+          [
+            0.234567901,
+            0.553571429,
+            0.028148148,
+            0.064880952
+          ]
+        ],
+        "loc": {
+          "tr": "D1 · 26. sözcük grubu",
+          "en": "E1 · word group 26"
+        },
+        "related": ""
+      },
+      {
+        "id": "customary-law",
+        "glyph": "𐱅𐰇𐰼𐰇𐰾𐰃𐰤",
+        "units": "t ö r ü s i n",
+        "latin": "törüsin",
+        "editorial": "tör[üs]in",
+        "restored": [3, 4],
+        "gloss": {
+          "tr": "töresini",
+          "en": "their customary law"
+        },
+        "explain": {
+          "tr": "Törü, toplumu düzenleyen kuralları anlatır. Tekin’in tör[üs]in yazımındaki köşeli ayraçlar, yayında tamamlanan iki işareti gösterir.",
+          "en": "Törü refers to the rules governing the community. The brackets in Tekin’s tör[üs]in mark two signs restored by the editor."
+        },
+        "values": [
+          "t²",
+          "ö/ü",
+          "r²",
+          "ö/ü",
+          "s²",
+          "ı/i",
+          "n²"
+        ],
+        "boxes": [
+          [
+            0.175432099,
+            0.55952381,
+            0.055185185,
+            0.061904762
+          ]
+        ],
+        "loc": {
+          "tr": "D1 · 27. sözcük grubu",
+          "en": "E1 · word group 27"
+        },
+        "related": ""
+      },
+      {
+        "id": "governing",
+        "glyph": "𐱃𐰆𐱃𐰀",
+        "units": "t u t a",
+        "latin": "tuta",
+        "gloss": {
+          "tr": "yönetip",
+          "en": "governing"
+        },
+        "explain": {
+          "tr": "Tut- burada devleti elde tutmak ve yönetmek anlamındadır. Yargı sonraki birmiş sözcüğüyle tamamlanır.",
+          "en": "Here tut- means to hold and govern a realm. The following birmiş completes the predicate."
+        },
+        "values": [
+          "t¹",
+          "o/u",
+          "t¹",
+          "a/ä"
+        ],
+        "boxes": [
+          [
+            0.144938272,
+            0.567261905,
+            0.027654321,
+            0.066071429
+          ]
+        ],
+        "loc": {
+          "tr": "D1 · 28. sözcük grubu",
+          "en": "E1 · word group 28"
+        },
+        "related": ""
+      },
+      {
+        "id": "governed",
+        "glyph": "𐰋𐰃𐰼𐰢𐰾",
+        "units": "b i r m(i) ş",
+        "latin": "birmiş",
+        "gloss": {
+          "tr": "yönetmişler (tuta ile)",
+          "en": "they governed (with tuta)"
+        },
+        "explain": {
+          "tr": "Tuta birmiş birlikte “yönetmişler” diye çevrilebilir. Burada eylemin asıl anlamını tut- verir.",
+          "en": "Read tuta birmiş together as “they governed”. The main action comes from tut-."
+        },
+        "values": [
+          "b²",
+          "ı/i",
+          "r²",
+          "m",
+          "s²"
+        ],
+        "boxes": [
+          [
+            0.102716049,
+            0.575,
+            0.037777778,
+            0.066666667
+          ]
+        ],
+        "loc": {
+          "tr": "D1 · 29. sözcük grubu",
+          "en": "E1 · word group 29"
+        },
+        "related": ""
+      },
+      {
+        "id": "ordering",
+        "glyph": "𐰃𐱅𐰃",
+        "units": "i t i",
+        "latin": "iti",
+        "gloss": {
+          "tr": "düzene koyup",
+          "en": "putting in order"
+        },
+        "explain": {
+          "tr": "İt- burada düzenlemek anlamına gelir. İti birmiş, kağanların Türk halkının töresini düzene koyduklarını anlatır.",
+          "en": "Here it- means “to arrange”. İti birmiş describes how the rulers set the customary law of their people in order."
+        },
+        "values": [
+          "ı/i",
+          "t²",
+          "ı/i"
+        ],
+        "boxes": [
+          [
+            0.078765432,
+            0.577380952,
+            0.02037037,
+            0.067857143
+          ]
+        ],
+        "loc": {
+          "tr": "D1 · 30. sözcük grubu",
+          "en": "E1 · word group 30"
+        },
+        "related": ""
+      },
+      {
+        "id": "ordered",
+        "glyph": "𐰋𐰃𐰼𐰢𐰾",
+        "units": "b i r m(i) ş",
+        "latin": "birmiş",
+        "gloss": {
+          "tr": "düzenlemişler (iti ile)",
+          "en": "they set in order (with iti)"
+        },
+        "explain": {
+          "tr": "Satırda iki eylem yan yana gelir. Kağanlar devleti yönetmiş, töreyi düzene koymuşlar.",
+          "en": "The line pairs two actions. The khagans governed the realm and set its customary law in order."
+        },
+        "values": [
+          "b²",
+          "ı/i",
+          "r²",
+          "m",
+          "s²"
+        ],
+        "boxes": [
+          [
+            0.036419753,
+            0.583333333,
+            0.037530864,
+            0.067857143
+          ]
+        ],
+        "loc": {
+          "tr": "D1 · 31. sözcük grubu",
+          "en": "E1 · word group 31"
+        },
+        "related": ""
+      }
+    ]
+  },
+  {
+    "id": "orkhon-e2",
+    "object": "orkhon-e2",
+    "parent": "orkhon",
+    "images": [
+      "orkhon-east"
+    ],
+    "revision": 1,
+    "reference": "KT D2 · E2",
+    "unit": {
+      "tr": "Doğu yüzü · 2. satır",
+      "en": "East face · line 2"
+    },
+    "title": {
+      "tr": "Kül Tigin · Dört yön",
+      "en": "Kül Tigin · The four directions"
+    },
+    "translation": {
+      "tr": "Dört bir yandaki halklar düşmanmış. Kağanlar sefere çıkıp bu halkların hepsini yenmiş, hepsini kendilerine bağlamışlar. Başlılara baş eğdirmiş, dizlilere diz çöktürmüşler. Halklarını doğuda Kadırkan’ın ormanlık dağlarına, batıda Demir Kapı’ya dek yerleştirmişler. Bu ikisinin arasında…",
+      "en": "The peoples on all four sides were enemies. The khagans marched against them, conquered them all and made them subjects. They made those with heads bow and those with knees kneel. They settled their people as far as the wooded Kadırkan mountains in the east and the Iron Gate in the west. Between the two…"
+    },
+    "overview": {
+      "tr": "Kağanların seferleri dört yönle açılır. Ardından doğu ve batı sınırları iki yer adıyla belirtilir.",
+      "en": "The account opens with campaigns in four directions. Two place names then mark the eastern and western limits."
+    },
+    "guidance": {
+      "tr": "Temir Kapığka iki sözcükten oluşan tek yazı grubudur. Son iki sözcük, ekin ara, D3’te süren bir cümleyi başlatır.",
+      "en": "Temir Kapığka comprises two words in one written group. The final ekin ara begins a sentence that continues on E3."
+    },
+    "stops": [
+      5,
+      15,
+      19,
+      27
+    ],
+    "breaks": [
+      12,
+      17,
+      23
+    ],
+    "trailing": "…",
+    "warning": {
+      "tr": "XVIII. levha, basılı 39. sıra. Radloff izleri belirginleştirmiştir. Çerçeveler sözcüklerin yaklaşık yerini gösterir. Dizilmiş işaretler, Türk Bitig’in yazımını izler.",
+      "en": "Plate XVIII, printed row 39. Radloff enhanced the traces. The frames locate word groups approximately. Typeset signs follow Türk Bitig."
+    },
+    "edition": "Talat Tekin · Orhon Yazıtları, 1998, s. 38–39",
+    "comparison": "Türk Bitig · D2",
+    "comparisonUrl": "https://www.turkbitig.com/kultigin.html",
+    "plates": [
+      {
+        "label": "XVIII",
+        "caption": {
+          "tr": "Belirginleştirilmiş kopya",
+          "en": "Enhanced reproduction"
+        },
+        "worn": [
+          "direction",
+          "head",
+          "until-west",
+          "settled",
+          "two",
+          "between"
+        ]
+      }
+    ],
+    "words": [
+      {
+        "id": "four",
+        "glyph": "𐱅𐰇𐰼𐱅",
+        "units": "t ö r t",
+        "latin": "tört",
+        "gloss": {
+          "tr": "dört",
+          "en": "four"
+        },
+        "explain": {
+          "tr": "Tört buluŋ, dünyanın dört yönünü birlikte anlatır.",
+          "en": "Tört buluŋ refers to all four directions together."
+        },
+        "values": [
+          "t²",
+          "ö/ü",
+          "r²",
+          "t²"
+        ],
+        "boxes": [
+          [
+            0.942098765,
+            0.418452381,
+            0.028765432,
+            0.058928571
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 1. sözcük grubu",
+          "en": "E2 · word group 1"
+        },
+        "related": ""
+      },
+      {
+        "id": "direction",
+        "glyph": "𐰉𐰆𐰞𐰭",
+        "units": "b u l(u) ŋ",
+        "latin": "buluŋ",
+        "variant": "bolıŋ",
+        "gloss": {
+          "tr": "yön, bucak",
+          "en": "direction, quarter"
+        },
+        "explain": {
+          "tr": "Burada her yön, o yönde yaşayan halkları da temsil eder. Son işaret bu kopyada siliktir.",
+          "en": "Each direction stands for its inhabitants. The final sign is faint in this copy."
+        },
+        "values": [
+          "b¹",
+          "o/u",
+          "l¹",
+          "ŋ"
+        ],
+        "boxes": [
+          [
+            0.916296296,
+            0.419047619,
+            0.022592593,
+            0.055357143
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 2. sözcük grubu",
+          "en": "E2 · word group 2"
+        },
+        "related": ""
+      },
+      {
+        "id": "all",
+        "glyph": "𐰴𐰆𐰯",
+        "units": "k o p",
+        "latin": "kop",
+        "gloss": {
+          "tr": "hep, tümü",
+          "en": "all"
+        },
+        "explain": {
+          "tr": "Dört yandaki halkların tümünü kapsar.",
+          "en": "It includes the peoples on every side."
+        },
+        "values": [
+          "k¹",
+          "o/u",
+          "p"
+        ],
+        "boxes": [
+          [
+            0.890493827,
+            0.416666667,
+            0.021481481,
+            0.054166667
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 3. sözcük grubu",
+          "en": "E2 · word group 3"
+        },
+        "related": ""
+      },
+      {
+        "id": "enemy",
+        "glyph": "𐰖𐰍𐰃",
+        "units": "y(a) ğ ı",
+        "latin": "yağı",
+        "gloss": {
+          "tr": "düşman",
+          "en": "enemy"
+        },
+        "explain": {
+          "tr": "Yağı ermiş, bu halkların düşman olduğunu bildirir. İlk a yazıda gösterilmemiştir.",
+          "en": "Yağı ermiş describes these peoples as enemies. The first a is unwritten."
+        },
+        "values": [
+          "y¹",
+          "ğ¹",
+          "ı/i"
+        ],
+        "boxes": [
+          [
+            0.868024691,
+            0.413690476,
+            0.02,
+            0.054761905
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 4. sözcük grubu",
+          "en": "E2 · word group 4"
+        },
+        "related": ""
+      },
+      {
+        "id": "was",
+        "glyph": "𐰼𐰢𐰾",
+        "units": "(e)r m(i) ş",
+        "latin": "ermiş",
+        "gloss": {
+          "tr": "imiş",
+          "en": "reportedly was"
+        },
+        "explain": {
+          "tr": "Anlatıcı geçmişteki düşmanlığı aktarıyor.",
+          "en": "The narrator reports an earlier state of hostility."
+        },
+        "values": [
+          "r²",
+          "m",
+          "s²"
+        ],
+        "boxes": [
+          [
+            0.846419753,
+            0.410119048,
+            0.021358025,
+            0.057142857
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 5. sözcük grubu",
+          "en": "E2 · word group 5"
+        },
+        "related": ""
+      },
+      {
+        "id": "army",
+        "glyph": "𐰾𐰇",
+        "units": "s ü",
+        "latin": "sü",
+        "gloss": {
+          "tr": "ordu",
+          "en": "army"
+        },
+        "explain": {
+          "tr": "Sü sülepen sözünde önce ordu adı, ardından ondan türeyen fiil gelir.",
+          "en": "In sü sülepen the noun for an army is followed by a verb formed from it."
+        },
+        "values": [
+          "s²",
+          "ö/ü"
+        ],
+        "boxes": [
+          [
+            0.833209877,
+            0.4125,
+            0.013209877,
+            0.055952381
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 6. sözcük grubu",
+          "en": "E2 · word group 6"
+        },
+        "related": ""
+      },
+      {
+        "id": "campaign",
+        "glyph": "𐰾𐰇𐰠𐰯𐰤",
+        "units": "s ü l(e) p(e) n",
+        "latin": "sülepen",
+        "variant": "sülipen",
+        "gloss": {
+          "tr": "sefere çıkıp",
+          "en": "having gone on campaign"
+        },
+        "explain": {
+          "tr": "Sü sülepen, kağanların orduyla sefere çıktıklarını anlatır.",
+          "en": "Sü sülepen describes the khagans taking an army on campaign."
+        },
+        "values": [
+          "s²",
+          "ö/ü",
+          "l²",
+          "p",
+          "n²"
+        ],
+        "boxes": [
+          [
+            0.799753086,
+            0.411904762,
+            0.033333333,
+            0.0625
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 7. sözcük grubu",
+          "en": "E2 · word group 7"
+        },
+        "related": ""
+      },
+      {
+        "id": "four-again",
+        "glyph": "𐱅𐰇𐰼𐱅",
+        "units": "t ö r t",
+        "latin": "tört",
+        "gloss": {
+          "tr": "dört",
+          "en": "four"
+        },
+        "explain": {
+          "tr": "Açılıştaki dört yön bu kez seferin kapsamını gösterir.",
+          "en": "The four directions from the opening now describe the extent of the campaign."
+        },
+        "values": [
+          "t²",
+          "ö/ü",
+          "r²",
+          "t²"
+        ],
+        "boxes": [
+          [
+            0.768888889,
+            0.413095238,
+            0.028148148,
+            0.063095238
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 8. sözcük grubu",
+          "en": "E2 · word group 8"
+        },
+        "related": ""
+      },
+      {
+        "id": "quarters",
+        "glyph": "𐰉𐰆𐰞𐰭𐰑𐰴𐰃",
+        "units": "b u l(u) ŋ d(a) k ı",
+        "latin": "buluŋdakı",
+        "variant": "boluŋdakı",
+        "gloss": {
+          "tr": "yandaki, yöndeki",
+          "en": "in those quarters"
+        },
+        "explain": {
+          "tr": "Tört buluŋdakı bodun, dört yanda yaşayan halklardır.",
+          "en": "Tört buluŋdakı bodun means the peoples living in all four directions."
+        },
+        "values": [
+          "b¹",
+          "o/u",
+          "l¹",
+          "ŋ",
+          "d¹",
+          "k¹",
+          "ı/i"
+        ],
+        "boxes": [
+          [
+            0.72037037,
+            0.41547619,
+            0.045308642,
+            0.071428571
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 9. sözcük grubu",
+          "en": "E2 · word group 9"
+        },
+        "related": ""
+      },
+      {
+        "id": "peoples",
+        "glyph": "𐰉𐰆𐰑𐰣𐰍",
+        "units": "b o d(u) n(u) ğ",
+        "latin": "bodunuğ",
+        "variant": "bodunığ",
+        "gloss": {
+          "tr": "halkları",
+          "en": "the peoples"
+        },
+        "explain": {
+          "tr": "Bodun topluluk bildirir. Dört yönden söz edildiği için burada çoğul çevrilir.",
+          "en": "Bodun is collective. The reference to all four directions invites a plural translation."
+        },
+        "values": [
+          "b¹",
+          "o/u",
+          "d¹",
+          "n¹",
+          "ğ¹"
+        ],
+        "boxes": [
+          [
+            0.681975309,
+            0.423809524,
+            0.034814815,
+            0.066071429
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 10. sözcük grubu",
+          "en": "E2 · word group 10"
+        },
+        "related": ""
+      },
+      {
+        "id": "all-taken",
+        "glyph": "𐰴𐰆𐰯",
+        "units": "k o p",
+        "latin": "kop",
+        "gloss": {
+          "tr": "hepsini",
+          "en": "all of them"
+        },
+        "explain": {
+          "tr": "Kop, az önce anılan halkların bütününü kapsar.",
+          "en": "Kop takes in all the peoples just mentioned."
+        },
+        "values": [
+          "k¹",
+          "o/u",
+          "p"
+        ],
+        "boxes": [
+          [
+            0.660493827,
+            0.428571429,
+            0.017901235,
+            0.066071429
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 11. sözcük grubu",
+          "en": "E2 · word group 11"
+        },
+        "related": ""
+      },
+      {
+        "id": "took",
+        "glyph": "𐰞𐰢𐰾",
+        "units": "(a)l m(ı) ş",
+        "latin": "almış",
+        "gloss": {
+          "tr": "ele geçirmişler",
+          "en": "they conquered"
+        },
+        "explain": {
+          "tr": "Al- burada bir halk üzerinde egemenlik kurmayı anlatır.",
+          "en": "Here al- means to take control of a people."
+        },
+        "values": [
+          "l¹",
+          "m",
+          "s²"
+        ],
+        "boxes": [
+          [
+            0.642345679,
+            0.433333333,
+            0.018024691,
+            0.063690476
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 12. sözcük grubu",
+          "en": "E2 · word group 12"
+        },
+        "related": ""
+      },
+      {
+        "id": "all-subject",
+        "glyph": "𐰴𐰆𐰯",
+        "units": "k o p",
+        "latin": "kop",
+        "gloss": {
+          "tr": "hepsini",
+          "en": "all of them"
+        },
+        "explain": {
+          "tr": "Kop almış ile kop baz kılmış yan yana gelir. İkisi de aynı halkların tümünden söz eder.",
+          "en": "Kop almış and kop baz kılmış stand side by side. Both refer to the same peoples in their entirety."
+        },
+        "values": [
+          "k¹",
+          "o/u",
+          "p"
+        ],
+        "boxes": [
+          [
+            0.622469136,
+            0.438095238,
+            0.017530864,
+            0.058333333
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 13. sözcük grubu",
+          "en": "E2 · word group 13"
+        },
+        "related": ""
+      },
+      {
+        "id": "subject",
+        "glyph": "𐰉𐰔",
+        "units": "b(a) z",
+        "latin": "baz",
+        "gloss": {
+          "tr": "bağımlı, tâbi",
+          "en": "subject, subordinate"
+        },
+        "explain": {
+          "tr": "Baz kıl- ifadesinde halkların bir hükümdarın buyruğuna girmesini anlatır.",
+          "en": "In baz kıl- it describes a people coming under a ruler’s authority."
+        },
+        "values": [
+          "b¹",
+          "z"
+        ],
+        "boxes": [
+          [
+            0.604074074,
+            0.439880952,
+            0.018024691,
+            0.0625
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 14. sözcük grubu",
+          "en": "E2 · word group 14"
+        },
+        "related": ""
+      },
+      {
+        "id": "made",
+        "glyph": "𐰴𐰃𐰞𐰢𐰾",
+        "units": "k ı l m(ı) ş",
+        "latin": "kılmış",
+        "gloss": {
+          "tr": "kılmışlar",
+          "en": "they made"
+        },
+        "explain": {
+          "tr": "Baz kılmış, diğer halkları kendilerine bağladıklarını anlatır.",
+          "en": "Baz kılmış means they brought the other peoples under their rule."
+        },
+        "values": [
+          "k¹",
+          "ı/i",
+          "l¹",
+          "m",
+          "s²"
+        ],
+        "boxes": [
+          [
+            0.570987654,
+            0.446428571,
+            0.03037037,
+            0.060119048
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 15. sözcük grubu",
+          "en": "E2 · word group 15"
+        },
+        "related": ""
+      },
+      {
+        "id": "head",
+        "glyph": "𐰉𐱁𐰞𐰍𐰍",
+        "units": "b(a) ş l(ı) ğ(ı) ğ",
+        "latin": "başlığığ",
+        "gloss": {
+          "tr": "başı olanı",
+          "en": "anyone with a head"
+        },
+        "explain": {
+          "tr": "Baş eğmek, teslim olmanın ilk görüntüsüdür. Ardından diz çökmekten söz edilir.",
+          "en": "Everyone with a head must bow. The next image of bent knees reinforces the idea of submission."
+        },
+        "values": [
+          "b¹",
+          "ş",
+          "l¹",
+          "ğ¹",
+          "ğ¹"
+        ],
+        "boxes": [
+          [
+            0.532222222,
+            0.455357143,
+            0.035308642,
+            0.064880952
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 16. sözcük grubu",
+          "en": "E2 · word group 16"
+        },
+        "related": ""
+      },
+      {
+        "id": "bow",
+        "glyph": "𐰘𐰜𐰦𐰼𐰢𐰾",
+        "units": "y ük (ü)nt(ü) r m(i) ş",
+        "latin": "yüküntürmiş",
+        "variant": "yükündürmiş",
+        "gloss": {
+          "tr": "baş eğdirmişler",
+          "en": "they made them bow"
+        },
+        "explain": {
+          "tr": "Yükün- baş eğmek demektir. Burada kağanlar başkalarına baş eğdirir.",
+          "en": "Yükün- means to bow. Here the khagans make others bow."
+        },
+        "values": [
+          "y²",
+          "ök/ük",
+          "nt",
+          "r²",
+          "m",
+          "s²"
+        ],
+        "boxes": [
+          [
+            0.482839506,
+            0.458333333,
+            0.045061728,
+            0.066666667
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 17. sözcük grubu",
+          "en": "E2 · word group 17"
+        },
+        "related": ""
+      },
+      {
+        "id": "knee",
+        "glyph": "𐱅𐰃𐰔𐰠𐰏𐰏",
+        "units": "t i z l(i) ğ(i) ğ",
+        "latin": "tizliğiğ",
+        "variant": "tizligig",
+        "gloss": {
+          "tr": "dizi olanı",
+          "en": "anyone with knees"
+        },
+        "explain": {
+          "tr": "Başlığığ ile aynı kalıptadır. Önce baş, şimdi de diz anılır.",
+          "en": "This repeats the pattern of başlığığ, moving from the head to the knees."
+        },
+        "values": [
+          "t²",
+          "ı/i",
+          "z",
+          "l²",
+          "g²",
+          "g²"
+        ],
+        "boxes": [
+          [
+            0.432222222,
+            0.466666667,
+            0.04654321,
+            0.0625
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 18. sözcük grubu",
+          "en": "E2 · word group 18"
+        },
+        "related": ""
+      },
+      {
+        "id": "kneel",
+        "glyph": "𐰾𐰇𐰚𐰇𐰼𐰢𐰾",
+        "units": "s ö k ü r m(i) ş",
+        "latin": "sökürmiş",
+        "gloss": {
+          "tr": "diz çöktürmüşler",
+          "en": "they made them kneel"
+        },
+        "explain": {
+          "tr": "Diz çöktürmek, baş eğdirmekle birlikte yenilenlerin teslim oluşunu betimler.",
+          "en": "Forcing people to kneel, like making them bow, depicts the surrender of the defeated."
+        },
+        "values": [
+          "s²",
+          "ö/ü",
+          "k²",
+          "ö/ü",
+          "r²",
+          "m",
+          "s²"
+        ],
+        "boxes": [
+          [
+            0.374691358,
+            0.472619048,
+            0.053580247,
+            0.060714286
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 19. sözcük grubu",
+          "en": "E2 · word group 19"
+        },
+        "related": ""
+      },
+      {
+        "id": "east",
+        "glyph": "𐰃𐰠𐰏𐰼𐰇",
+        "units": "i l g(e) r ü",
+        "latin": "ilgerü",
+        "gloss": {
+          "tr": "doğuya doğru",
+          "en": "eastward"
+        },
+        "explain": {
+          "tr": "İleri yön, bu anlatıda güneşin doğduğu doğudur. Batı için biraz sonra kirü kullanılır.",
+          "en": "Here the forward direction is east, toward the sunrise. The west is called kirü just below."
+        },
+        "values": [
+          "ı/i",
+          "l²",
+          "g²",
+          "r²",
+          "ö/ü"
+        ],
+        "boxes": [
+          [
+            0.329259259,
+            0.476785714,
+            0.041234568,
+            0.063095238
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 20. sözcük grubu",
+          "en": "E2 · word group 20"
+        },
+        "related": ""
+      },
+      {
+        "id": "kadirkan",
+        "glyph": "𐰴𐰑𐰺𐰴𐰣",
+        "units": "k(a) d(ı) r k(a) n",
+        "latin": "kadırkan",
+        "gloss": {
+          "tr": "Kadırkan",
+          "en": "Kadırkan"
+        },
+        "explain": {
+          "tr": "Tekin, Kadırkan Yış’ı doğudaki Kingan Dağları ile ilişkilendirir.",
+          "en": "Tekin identifies Kadırkan Yış with the Khingan Mountains in the east."
+        },
+        "values": [
+          "k¹",
+          "d¹",
+          "r¹",
+          "k¹",
+          "n¹"
+        ],
+        "boxes": [
+          [
+            0.287777778,
+            0.485119048,
+            0.03691358,
+            0.064285714
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 21. sözcük grubu",
+          "en": "E2 · word group 21"
+        },
+        "related": ""
+      },
+      {
+        "id": "mountains",
+        "glyph": "𐰘𐰃𐱁𐰴𐰀",
+        "units": "y ı ş k a",
+        "latin": "yışka",
+        "variant": "yişka",
+        "gloss": {
+          "tr": "ormanlı dağlara",
+          "en": "to the wooded mountains"
+        },
+        "explain": {
+          "tr": "Yış ormanla kaplı dağlık araziyi anlatır. Kadırkan ile birlikte bir yer adıdır.",
+          "en": "Yış denotes wooded mountain country. Together with Kadırkan it names a place."
+        },
+        "values": [
+          "y²",
+          "ı/i",
+          "ş",
+          "k¹",
+          "a/ä"
+        ],
+        "boxes": [
+          [
+            0.241481481,
+            0.486904762,
+            0.040740741,
+            0.064880952
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 22. sözcük grubu",
+          "en": "E2 · word group 22"
+        },
+        "related": ""
+      },
+      {
+        "id": "until-east",
+        "glyph": "𐱅𐰏𐰃",
+        "units": "t(e) ğ i",
+        "latin": "teği",
+        "variant": "tegi",
+        "gloss": {
+          "tr": "kadar, değin",
+          "en": "as far as"
+        },
+        "explain": {
+          "tr": "Kadırkan yışka teği, doğudaki yerleşimin ulaştığı sınırı gösterir.",
+          "en": "Kadırkan yışka teği gives the eastern limit of settlement."
+        },
+        "values": [
+          "t²",
+          "g²",
+          "ı/i"
+        ],
+        "boxes": [
+          [
+            0.222345679,
+            0.49047619,
+            0.019012346,
+            0.060119048
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 23. sözcük grubu",
+          "en": "E2 · word group 23"
+        },
+        "related": ""
+      },
+      {
+        "id": "west",
+        "glyph": "𐰚𐰃𐰼𐰇",
+        "units": "k i r ü",
+        "latin": "kirü",
+        "gloss": {
+          "tr": "batıya doğru",
+          "en": "westward"
+        },
+        "explain": {
+          "tr": "Doğu ilerisi sayıldığından geri yön batıya karşılık gelir.",
+          "en": "With east understood as forward, the direction behind is west."
+        },
+        "values": [
+          "k²",
+          "ı/i",
+          "r²",
+          "ö/ü"
+        ],
+        "boxes": [
+          [
+            0.185185185,
+            0.497619048,
+            0.034074074,
+            0.070238095
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 24. sözcük grubu",
+          "en": "E2 · word group 24"
+        },
+        "related": ""
+      },
+      {
+        "id": "iron-gate",
+        "glyph": "𐱅𐰢𐰺𐰴𐰯𐰍𐰴𐰀",
+        "units": "t(e) m(i) r k(a) p(ı) ğ k a",
+        "latin": "temir kapığka",
+        "gloss": {
+          "tr": "Demir Kapı’ya",
+          "en": "to the Iron Gate"
+        },
+        "explain": {
+          "tr": "Temir ve kapığ, iki sözcüklü tek bir yer adı oluşturur. Yazıda aralarına ayırıcı konmamıştır.",
+          "en": "Temir and kapığ form one place name meaning Iron Gate. The two words have no divider between them here."
+        },
+        "values": [
+          "t²",
+          "m",
+          "r¹",
+          "k¹",
+          "p",
+          "ğ¹",
+          "k¹",
+          "a/ä"
+        ],
+        "boxes": [
+          [
+            0.121728395,
+            0.499404762,
+            0.060740741,
+            0.070238095
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 25. sözcük grubu",
+          "en": "E2 · word group 25"
+        },
+        "related": ""
+      },
+      {
+        "id": "until-west",
+        "glyph": "𐱅𐰏𐰃",
+        "units": "t(e) ğ i",
+        "latin": "teği",
+        "variant": "tegi",
+        "gloss": {
+          "tr": "kadar, değin",
+          "en": "as far as"
+        },
+        "explain": {
+          "tr": "Bu kez teği, batı sınırının Demir Kapı olduğunu bildirir.",
+          "en": "This time teği marks the Iron Gate as the western limit."
+        },
+        "values": [
+          "t²",
+          "g²",
+          "ı/i"
+        ],
+        "boxes": [
+          [
+            0.098148148,
+            0.510714286,
+            0.022592593,
+            0.064880952
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 26. sözcük grubu",
+          "en": "E2 · word group 26"
+        },
+        "related": ""
+      },
+      {
+        "id": "settled",
+        "glyph": "𐰸𐰆𐰦𐰺𐰢𐰾",
+        "units": "k o nt(u) r m(ı) ş",
+        "latin": "konturmış",
+        "variant": "kondurmış",
+        "gloss": {
+          "tr": "yerleştirmişler",
+          "en": "they settled people"
+        },
+        "explain": {
+          "tr": "İki yön ifadesi de bu fiile bağlanır. Kağanlar halkı doğuda ve batıda belirtilen sınırlara kadar yerleştirir.",
+          "en": "Both directions lead to this verb. The khagans settled people as far as the two named limits."
+        },
+        "values": [
+          "ok/uk",
+          "o/u",
+          "nt",
+          "r¹",
+          "m",
+          "s²"
+        ],
+        "boxes": [
+          [
+            0.057283951,
+            0.507142857,
+            0.040740741,
+            0.069642857
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 27. sözcük grubu",
+          "en": "E2 · word group 27"
+        },
+        "related": ""
+      },
+      {
+        "id": "two",
+        "glyph": "𐰚𐰃𐰤",
+        "units": "(e)k i n",
+        "latin": "ekin",
+        "variant": "ikin",
+        "gloss": {
+          "tr": "ikisi",
+          "en": "the two"
+        },
+        "explain": {
+          "tr": "D1’de gök ile yer anılmıştı. Burada ekin, doğu ve batı sınırlarına döner.",
+          "en": "In D1 the pair was sky and earth. Here ekin refers back to the eastern and western limits."
+        },
+        "values": [
+          "k²",
+          "ı/i",
+          "n²"
+        ],
+        "boxes": [
+          [
+            0.035432099,
+            0.517261905,
+            0.018765432,
+            0.0625
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 28. sözcük grubu",
+          "en": "E2 · word group 28"
+        },
+        "related": ""
+      },
+      {
+        "id": "between",
+        "glyph": "𐰺𐰀",
+        "units": "(a)r a",
+        "latin": "ara",
+        "gloss": {
+          "tr": "arasında",
+          "en": "between"
+        },
+        "explain": {
+          "tr": "Ekin ara yeni bir cümle başlatır. Cümlenin devamı D3 satırındadır.",
+          "en": "Ekin ara starts a new sentence. The rest of that sentence is on line D3."
+        },
+        "values": [
+          "r¹",
+          "a/ä"
+        ],
+        "boxes": [
+          [
+            0.03,
+            0.517261905,
+            0.005308642,
+            0.0625
+          ]
+        ],
+        "loc": {
+          "tr": "D2 · 29. sözcük grubu",
+          "en": "E2 · word group 29"
+        },
+        "related": ""
+      }
+    ]
+  }
+]

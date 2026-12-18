@@ -27,4 +27,12 @@ coverage/
 *.sqlite
 *.sqlite-journal
 /public/press/
-/public/leaves/
+/public/leaves/*
+!/public/leaves/rosetta.webp
+
+# Local Android signing material and outputs
+*.keystore
+*.jks
+*.p12
+*.apk
+.android-signing/

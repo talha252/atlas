@@ -12,6 +12,13 @@ import {
 
 // Reading preferences belong to this device, separate from notebook history.
 const prefix = 'ya.place.' + edition + '.'
+// Exercises may replace lastView without replacing the last source document.
+export function markDocument(path: string) {
+  remember('document', path)
+  try {
+    localStorage.setItem('ya.lastView', path)
+  } catch {}
+}
 export function preference(key: string) {
   try {
     return localStorage.getItem(prefix + key) || ''

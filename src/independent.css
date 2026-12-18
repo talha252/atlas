@@ -62,6 +62,13 @@
   flex-wrap: wrap;
   gap: 6px;
 }
+.solo .solo-exposure {
+  color: var(--accent);
+  border-inline-start: 2px solid currentColor;
+  padding-inline-start: 12px;
+  margin-top: 14px;
+  font-size: 1rem;
+}
 .solo-tabs,
 .solo-skills {
   display: grid;

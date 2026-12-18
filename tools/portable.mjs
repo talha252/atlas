@@ -10,7 +10,7 @@ const output =
   process.argv[2] ||
   '.artifacts/Yazi_Atlasi_v' + JSON.parse(await readFile('package.json', 'utf8')).version + '.html'
 const media = {}
-for (const name of await readdir('public')) {
+for (const name of Object.keys(JSON.parse(await readFile('content/public-files.json', 'utf8')))) {
   if (!/\.(webp|svg)$/.test(name)) continue
   const type = name.endsWith('.svg') ? 'svg+xml' : 'webp'
   media['/' + name] = 'data:image/' + type + ';base64,' + (await readFile('public/' + name, 'base64'))

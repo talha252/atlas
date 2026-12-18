@@ -84,8 +84,14 @@
 .sign-reader .sign-stack button:hover {
   border-color: var(--accent);
 }
-.sign-reader .sign-stack .silent-sign {
+.sign-reader .sign-stack .silent-sign,
+.sign-reader .sign-stack .latin-sign {
   grid-template-columns: 1.5rem 1fr;
+}
+.sign-reader .sky-signs:not(.sign-stack) .latin-sign {
+  width: auto;
+  min-width: 44px;
+  padding-inline: 8px;
 }
 .sign-reader .sign-stack.sign-codes .sign-code {
   grid-column: 2;

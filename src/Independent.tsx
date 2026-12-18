@@ -1,3 +1,5 @@
+import { useLearning } from './useLearning'
+import { passageEvents } from './learningEvents'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -15,10 +17,14 @@ import { SkillReview, type DrillId } from './Course'
 import { names } from './facsimiles'
 import { media } from './media'
 import { defaultLine } from './linePractice'
+import { preference } from './readingPlace'
 import { samples, verdict, type Sample, type ReadingWord } from './independentData'
 import {
   available,
+  d2SeenKey,
+  d6SeenKey,
   dueAt,
+  flagExposure,
   studyTarget,
   evidence,
   key,
@@ -27,6 +33,7 @@ import {
   type Attempt,
   type Event,
   type Round,
+  type Session,
 } from './independentSession'
 import './independent.css'
 
@@ -134,6 +141,18 @@ function SignInfo({ word: w, lang }: { word: ReadingWord } & Local) {
     </div>
   )
 }
+
+function ExposureNotice({ lang, line }: Local & { line: number }) {
+  return (
+    <p role="status" className="solo-exposure">
+      {tr(lang)(
+        'D' + line + ' bu tarayıcıda daha önce görüntülendi. Bu denemeye “önceden görüldü” notu eklendi.',
+        'E' + line + ' was displayed in this browser. This attempt is marked as previously seen.',
+      )}
+    </p>
+  )
+}
+
 function Report({ p, round, lang, send }: Exercise) {
   const t = tr(lang)
   const [first, setFirst] = useState(false)
@@ -176,16 +195,15 @@ function Report({ p, round, lang, send }: Exercise) {
       </div>
       <p className="solo-meta">
         {numberDate(a.at, lang)} ·{' '}
-        {!original
-          ? t('Tekrar', 'Retry')
-          : a.familiar
-            ? t('Daha önce görüldü', 'Previously seen')
-            : t('İlk tur', 'First round')}{' '}
+        {original ? t('İlk tur', 'First round') : t('Tekrar', 'Retry')}
+        {round.first?.familiar &&
+          t(' · Daha önce okuduğunu belirttin', ' · You reported reading this before')}{' '}
         ·{' '}
         {a.hint
           ? t('Dizgi yardımıyla', 'Typeset hint used')
           : t('Dizgi ipucu açılmadı', 'No typeset hint')}
       </p>
+      {a.seenInAtlas && <ExposureNotice lang={lang} line={p.line} />}
       <Strip {...{ p, lang }} active={focus} pick={setFocus} />
       <h3 className="solo-phrase">{p.words.map((w) => w.latin).join(' ')}</h3>
       <p>{p.translation[lang]}</p>
@@ -342,6 +360,7 @@ function Prompt({ p, round, lang, send }: Exercise) {
           <span className="solo-meta">{t('İlk deneme', 'First attempt')}</span>
         )}
       </div>
+      {d.seenInAtlas && <ExposureNotice lang={lang} line={p.line} />}
       <h2>
         {direction
           ? t('Hangi sözcükle başlarsın?', 'Which word comes first?')
@@ -506,16 +525,21 @@ function Prompt({ p, round, lang, send }: Exercise) {
   )
 }
 
+function checkExposure(s: Session) {
+  return flagExposure(s, preference(d2SeenKey) === '1', preference(d6SeenKey) === '1')
+}
+
 function load() {
   try {
-    return restore(localStorage.getItem(key))
+    return checkExposure(restore(localStorage.getItem(key)))
   } catch {
-    return restore(null)
+    return checkExposure(restore(null))
   }
 }
 
 export default function Independent({ lang, resume = false }: Local & { resume?: boolean }) {
   const t = tr(lang)
+  const journal = useLearning()
   const [s, set] = useState(load)
   const [now, setNow] = useState(Date.now)
   const [saved, save] = useState(true)
@@ -526,12 +550,13 @@ export default function Independent({ lang, resume = false }: Local & { resume?:
     p = samples[s.active]
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
-    const tick = () => setNow(Date.now())
+    const tick = () => {
+      setNow(Date.now())
+      set(checkExposure)
+    }
     const storage = (ev: StorageEvent) => {
-      if (ev.key === key) {
-        set(restore(ev.newValue))
-        tick()
-      }
+      if (ev.key === key || ev.key === null) set(load())
+      tick()
     }
     if (resume) {
       const now = Date.now()
@@ -553,9 +578,20 @@ export default function Independent({ lang, resume = false }: Local & { resume?:
     }
   }, [])
   function send(e: Event) {
-    const next = update(s, e)
-    error(e.type === 'finish' && next === s)
-    if (next === s) return
+    // Recheck before submission even if the storage event from a reader
+    // tab is still queued. Also cover a newly created retry after update.
+    const current = checkExposure(s)
+    const changed = update(current, e)
+    error(e.type === 'finish' && changed === current)
+    if (changed === current) {
+      if (current !== s) set(current)
+      return
+    }
+    const next = checkExposure(changed)
+    if (e.type === 'finish') {
+      const result = next.rounds[next.active]
+      journal?.learn(...passageEvents(next, next.active, result.latest ?? result.first!, !!result.latest))
+    }
     try {
       localStorage.setItem(key, JSON.stringify(next))
       save(true)
@@ -577,7 +613,7 @@ export default function Independent({ lang, resume = false }: Local & { resume?:
             {t('Eski Türkçe · Puansız', 'Old Turkic · Ungraded')}
           </div>
           <h1 ref={heading} tabIndex={-1}>
-            {t('Bağımsız okuma', 'Independent reading')}
+            {t('Okuma alıştırması', 'Reading practice')}
           </h1>
         </div>
         <a className="course-jump" href="#/course">
@@ -621,13 +657,13 @@ export default function Independent({ lang, resume = false }: Local & { resume?:
               )}
               <span>
                 <b>
-                  {i === 0 ? t('İlk parça', 'First passage') : t('İkinci parça', 'Second passage')}
+                  {i === 0 ? t('D2 · Alıştırma', 'E2 · Practice') : t('İkinci parça', 'Second passage')}
                 </b>
                 <small>
                   {locked
                     ? due
                       ? numberDate(due, lang)
-                      : t('İlk parçadan 7 gün sonra', '7 days after the first')
+                      : t('Alıştırmadan 7 gün sonra', '7 days after practice')
                     : r.first && !r.draft
                       ? t('Sonuçlar', 'Results')
                       : r.draft?.start != null
@@ -639,6 +675,14 @@ export default function Independent({ lang, resume = false }: Local & { resume?:
           )
         })}
       </div>
+      {s.active === 0 && !s.rounds[1].first && (
+        <p className="solo-meta">
+          {preference(d6SeenKey) === '1' || s.rounds[1].draft?.seenInAtlas
+            ? t('D6 önceden görüldü. İkinci parçanın tarihi değişmedi.', 'E6 was previously seen. The second passage keeps its original schedule.')
+            : t('D6’yı şimdi açarsan ikinci denemende “önceden görüldü” kaydı tutulur.', 'Opening E6 now will mark the second passage as previously seen.')}
+          {' '}<a className="link" href="#/line/orkhon-e6/lords">{t('D6’yı oku', 'Read E6')}</a>
+        </p>
+      )}
       {round.draft ? (
         <Prompt key={p.id} {...{ p, lang, round, send }} />
       ) : (
@@ -661,6 +705,11 @@ export default function Independent({ lang, resume = false }: Local & { resume?:
             </span>
           )}
         </div>
+      )}
+      {s.active === 1 && round.first && !round.draft && (
+        <a className="course-deep solo-export" href="#/line/orkhon-e6/lords">
+          {t('D6’yı sözlükle oku', 'Read E6 with the dictionary')}
+        </a>
       )}
       {round.first && !round.draft && (
         <a

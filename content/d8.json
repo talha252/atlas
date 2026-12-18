@@ -1,0 +1,1044 @@
+{
+  "id": "orkhon-e8",
+  "object": "orkhon-e8",
+  "parent": "orkhon",
+  "images": [
+    "orkhon-east"
+  ],
+  "revision": 1,
+  "reference": "KT D8 · E8",
+  "unit": {
+    "tr": "Doğu yüzü · 8. satır",
+    "en": "East face · line 8"
+  },
+  "title": {
+    "tr": "Kül Tigin · Elli yıllık hizmet",
+    "en": "Kül Tigin · Fifty years of service"
+  },
+  "overview": {
+    "tr": "Beylerin Tabgaç kağanına nasıl hizmet ettiğini anlatan bu satırda iki seferin yönü değişir, ama son üç sözcüğü aynıdır. Satırın sonunda anlatıcı sözü halka getirir.",
+    "en": "The narrator describes how the lords served the Tabgaç khagan. The campaigns go in opposite directions, yet their descriptions end in the same three words. The last phrase shifts the focus to the common people."
+  },
+  "warning": {
+    "tr": "16. grupta temir ve kapığka arasında ayırıcı yok. D2 ile karşılaştırırken temir sözünün son işaretine dikkat et. Bükli adının hangi ülkeye karşılık geldiği tartışmalıdır. 2–3 ve 4–5. grupların arasında belirgin ayırıcı yok. Son üç grubun sınırları yaklaşık.",
+    "en": "Group 16 has no divider between temir and kapığka. Compare the last sign of temir with its spelling in E2. The identification of Bükli is debated. No clear dividers separate groups 2–3 or 4–5. The last three frames are approximate."
+  },
+  "translation": {
+    "tr": "…boyun eğmişler. Elli yıl emek ve güç vermişler. Gün doğusuna, Bükli kağanına kadar, batıya da Demir Kapı’ya kadar sefer etmişler. Tabgaç kağanı adına ülkeler fethetmişler. Bütün Türk halkı…",
+    "en": "…submitted. They gave their labour and strength for fifty years. They campaigned eastward, where the sun rises, as far as the khagan of Bükli, and westward as far as the Iron Gate. They won lands and states for the Tabgaç khagan. All the common Turkic people…"
+  },
+  "guidance": {
+    "tr": "D7’nin sonundaki Tabgaç kağanka sözlerini körmiş ile tamamla. Sonra dört birmiş biçimini bul. İlkinde ne veriliyor? Diğer üçünde önceki fiili bul ve eylemin kimin adına yapıldığını düşün. Son söz öbeğinin baş adı bodun, D9’da gelir.",
+    "en": "Complete Tabgaç kağanka at the end of E7 with körmiş. Find all four instances of birmiş. What is given in the first? In the other three, identify the preceding verb and ask who benefits from the action. The head noun of the final phrase, bodun, comes on E9."
+  },
+  "edition": "Talat Tekin · Orhon Yazıtları, 1998, s. 40–41",
+  "comparison": "Türk Bitig · D8",
+  "comparisonUrl": "https://www.turkbitig.com/kultigin.html",
+  "plates": [
+    {
+      "label": "XVIII",
+      "caption": {
+        "tr": "Belirginleştirilmiş kopya",
+        "en": "Enhanced reproduction"
+      },
+      "worn": [
+        "submitted",
+        "fifty",
+        "years",
+        "labor",
+        "strength",
+        "until-east",
+        "served-east",
+        "iron-gate",
+        "won",
+        "turkic",
+        "common",
+        "all"
+      ]
+    }
+  ],
+  "breaks": [
+    7,
+    14
+  ],
+  "words": [
+    {
+      "id": "submitted",
+      "latin": "körmiş",
+      "units": "k ö r m(i) ş",
+      "glyph": "𐰚𐰇𐰼𐰢𐰾",
+      "values": [
+        "k²",
+        "ö/ü",
+        "r²",
+        "m",
+        "s²"
+      ],
+      "loc": {
+        "tr": "D8 · 1. sözcük grubu",
+        "en": "E8 · word group 1"
+      },
+      "related": "",
+      "gloss": {
+        "tr": "boyun eğmişler",
+        "en": "they submitted"
+      },
+      "explain": {
+        "tr": "D7’nin son iki sözcüğünü buraya bağla. Tabgaç kağanka körmiş, beylerin kime boyun eğdiğini söyler.",
+        "en": "Read the last two words of E7 with this verb. Tabgaç kağanka körmiş tells us whom the lords submitted to."
+      },
+      "caution": {
+        "tr": "Türk Bitig, körmiş sözünü “görmüş” diye karşılar. Burada Tekin’in bağlama dayalı yorumunu izliyoruz.",
+        "en": "Türk Bitig gives the literal “saw”. The translation here follows Tekin’s interpretation of the clause."
+      },
+      "boxes": [
+        [
+          0.934320988,
+          0.055357143,
+          0.039382716,
+          0.06547619
+        ]
+      ]
+    },
+    {
+      "id": "fifty",
+      "latin": "eliğ",
+      "units": "(e)l(i) ğ",
+      "glyph": "𐰠𐰏",
+      "values": [
+        "l²",
+        "g²"
+      ],
+      "loc": {
+        "tr": "D8 · 2. sözcük grubu",
+        "en": "E8 · word group 2"
+      },
+      "related": "",
+      "variant": "elig",
+      "gloss": {
+        "tr": "elli",
+        "en": "fifty"
+      },
+      "explain": {
+        "tr": "Yalnız iki işaret görüyorsun. Ardından gelen yıl, burada bir sayı araman gerektiğini gösteriyor.",
+        "en": "Only two signs are visible. The next word, yıl, is the clue that a number belongs here."
+      },
+      "boxes": [
+        [
+          0.915555556,
+          0.052380952,
+          0.015432099,
+          0.060714286
+        ]
+      ]
+    },
+    {
+      "id": "years",
+      "latin": "yıl",
+      "units": "y ı l",
+      "glyph": "𐰘𐰃𐰞",
+      "values": [
+        "y²",
+        "ı/i",
+        "l¹"
+      ],
+      "loc": {
+        "tr": "D8 · 3. sözcük grubu",
+        "en": "E8 · word group 3"
+      },
+      "related": "",
+      "gloss": {
+        "tr": "yıl",
+        "en": "year"
+      },
+      "explain": {
+        "tr": "“Ne kadar süre hizmet etmişler?” sorusunun yanıtını bu sözcükle bir önceki verir.",
+        "en": "How long did they serve? Read this word together with the one just before it."
+      },
+      "boxes": [
+        [
+          0.895185185,
+          0.053571429,
+          0.019012346,
+          0.060714286
+        ]
+      ]
+    },
+    {
+      "id": "labor",
+      "latin": "işiğ",
+      "units": "i ş(i) ğ",
+      "glyph": "𐰃𐰾𐰏",
+      "values": [
+        "ı/i",
+        "s²",
+        "g²"
+      ],
+      "loc": {
+        "tr": "D8 · 4. sözcük grubu",
+        "en": "E8 · word group 4"
+      },
+      "related": "",
+      "variant": "işig",
+      "gloss": {
+        "tr": "işi, emeği",
+        "en": "labour"
+      },
+      "explain": {
+        "tr": "İşiğ ile küçüğ arasında bağlaç yok. İki sözcüğü birlikte okuyunca “emek ve güç” anlamı ortaya çıkar.",
+        "en": "No conjunction separates işiğ and küçüğ. Read the two nouns as a pair, “labour and strength”."
+      },
+      "boxes": [
+        [
+          0.873209877,
+          0.048809524,
+          0.017160494,
+          0.0625
+        ]
+      ]
+    },
+    {
+      "id": "strength",
+      "latin": "küçüğ",
+      "units": "k ü ç(ü) ğ",
+      "glyph": "𐰚𐰇𐰲𐰏",
+      "values": [
+        "k²",
+        "ö/ü",
+        "č",
+        "g²"
+      ],
+      "loc": {
+        "tr": "D8 · 5. sözcük grubu",
+        "en": "E8 · word group 5"
+      },
+      "related": "",
+      "variant": "küçig",
+      "gloss": {
+        "tr": "gücü",
+        "en": "strength"
+      },
+      "explain": {
+        "tr": "İşiğ ve küçüğ aynı 𐰏 işaretiyle biter. Eklerin ünlülerini okurken iş ile küç köklerindeki i ve ü seslerine dikkat et.",
+        "en": "Both işiğ and küçüğ end in 𐰏. Compare the vowels in iş and küç as you supply the vowel in each ending."
+      },
+      "caution": {
+        "tr": "Ek ünlüsü ayrıca yazılmamış. Türk Bitig küçig, Tekin küçüğ okur.",
+        "en": "The suffix vowel has no separate sign. Türk Bitig reads küçig and Tekin reads küçüğ."
+      },
+      "boxes": [
+        [
+          0.847530864,
+          0.05,
+          0.024938272,
+          0.061309524
+        ]
+      ]
+    },
+    {
+      "id": "gave",
+      "latin": "birmiş",
+      "units": "b i r m(i) ş",
+      "glyph": "𐰋𐰃𐰼𐰢𐰾",
+      "values": [
+        "b²",
+        "ı/i",
+        "r²",
+        "m",
+        "s²"
+      ],
+      "loc": {
+        "tr": "D8 · 6. sözcük grubu",
+        "en": "E8 · word group 6"
+      },
+      "related": "",
+      "gloss": {
+        "tr": "vermişler, hizmet etmişler",
+        "en": "they gave, they served"
+      },
+      "explain": {
+        "tr": "Neyi vermişler? İşiğ küçüğ, yani emeklerini ve güçlerini. Bu iki nesne, birmiş sözünü 14. gruptaki eşinden ayırır.",
+        "en": "What did they give? İşiğ küçüğ, their labour and strength. These two objects distinguish this use of birmiş from the one in group 14."
+      },
+      "boxes": [
+        [
+          0.807407407,
+          0.047619048,
+          0.036296296,
+          0.064285714
+        ]
+      ]
+    },
+    {
+      "id": "east",
+      "latin": "ilgerü",
+      "units": "i l g(e) r ü",
+      "glyph": "𐰃𐰠𐰏𐰼𐰇",
+      "values": [
+        "ı/i",
+        "l²",
+        "g²",
+        "r²",
+        "ö/ü"
+      ],
+      "loc": {
+        "tr": "D8 · 7. sözcük grubu",
+        "en": "E8 · word group 7"
+      },
+      "related": "",
+      "gloss": {
+        "tr": "doğuya doğru",
+        "en": "eastwards"
+      },
+      "explain": {
+        "tr": "D2’de de doğu seferi ilgerü ile başlar. Bu satırda batı seferini başlatan karşılığı 15. grupta ara.",
+        "en": "İlgerü also introduces the eastward campaign in E2. Look for its western counterpart in group 15 here."
+      },
+      "boxes": [
+        [
+          0.769012346,
+          0.047619048,
+          0.036049383,
+          0.068452381
+        ]
+      ]
+    },
+    {
+      "id": "sun",
+      "latin": "kün",
+      "units": "k ü n",
+      "glyph": "𐰜𐰇𐰤",
+      "values": [
+        "k (ök/ük)",
+        "ö/ü",
+        "n²"
+      ],
+      "loc": {
+        "tr": "D8 · 8. sözcük grubu",
+        "en": "E8 · word group 8"
+      },
+      "related": "",
+      "gloss": {
+        "tr": "güneş",
+        "en": "sun"
+      },
+      "explain": {
+        "tr": "D4’te yasçıların geldiği yönü gösteren kün tuğsıkda sözü burada seferin yönünü tarif ediyor.",
+        "en": "In E4 kün tuğsıkda tells us where the mourners came from. Here it identifies the direction of a campaign."
+      },
+      "boxes": [
+        [
+          0.74382716,
+          0.052380952,
+          0.022716049,
+          0.068452381
+        ]
+      ]
+    },
+    {
+      "id": "sunrise",
+      "latin": "tuğsıkda",
+      "units": "t u ğ s(ı) k d a",
+      "glyph": "𐱃𐰆𐰍𐰽𐰴𐰑𐰀",
+      "values": [
+        "t¹",
+        "o/u",
+        "ğ¹",
+        "s¹",
+        "k¹",
+        "d¹",
+        "a/ä"
+      ],
+      "loc": {
+        "tr": "D8 · 9. sözcük grubu",
+        "en": "E8 · word group 9"
+      },
+      "related": "",
+      "variant": "togsukda",
+      "gloss": {
+        "tr": "doğduğu yerde, doğuda",
+        "en": "where it rises, in the east"
+      },
+      "explain": {
+        "tr": "İlgerü ile başlayan öbeği oku. Güneşin doğduğu yer, ordunun hangi yöne ilerlediğini anlatır. Türk Bitig togsukda, Tekin tuğsıkda okur. D4’teki aynı sözü de Tekin’in okuyuşuyla veriyoruz.",
+        "en": "Read back to ilgerü. The place where the sun rises tells us which way the army marched. Türk Bitig reads togsukda and Tekin reads tuğsıkda. The same expression in E4 also follows Tekin."
+      },
+      "boxes": [
+        [
+          0.688518519,
+          0.060119048,
+          0.051851852,
+          0.068452381
+        ]
+      ]
+    },
+    {
+      "id": "bukli",
+      "latin": "bükli",
+      "units": "b ü k l i",
+      "glyph": "𐰋𐰇𐰚𐰠𐰃",
+      "values": [
+        "b²",
+        "ö/ü",
+        "k²",
+        "l²",
+        "ı/i"
+      ],
+      "loc": {
+        "tr": "D8 · 10. sözcük grubu",
+        "en": "E8 · word group 10"
+      },
+      "related": "",
+      "variant": "bökli",
+      "gloss": {
+        "tr": "Bükli",
+        "en": "Bükli"
+      },
+      "explain": {
+        "tr": "D4’te Bükli’yi Çöllüğ el izler. Burada hemen ardından hükümdarın unvanı gelir. 𐰇 işareti hem ö hem ü için kullanılır. Türk Bitig Bökli, Tekin Bükli okur.",
+        "en": "In E4 Bükli is followed by Çöllüğ el. Here the next word is a ruler’s title. The sign 𐰇 can stand for either ö or ü. Türk Bitig reads Bökli and Tekin reads Bükli."
+      },
+      "boxes": [
+        [
+          0.647037037,
+          0.064880952,
+          0.037037037,
+          0.066071429
+        ]
+      ]
+    },
+    {
+      "id": "eastern-khagan",
+      "latin": "kağanka",
+      "units": "k(a) ğ(a) n k a",
+      "glyph": "𐰴𐰍𐰣𐰴𐰀",
+      "values": [
+        "k¹",
+        "ğ¹",
+        "n¹",
+        "k¹",
+        "a/ä"
+      ],
+      "loc": {
+        "tr": "D8 · 11. sözcük grubu",
+        "en": "E8 · word group 11"
+      },
+      "related": "",
+      "variant": "kaganka",
+      "gloss": {
+        "tr": "kağanına",
+        "en": "to the khagan"
+      },
+      "explain": {
+        "tr": "D7’nin sonundaki kağanka ile işaretler aynı. Bu kez yanındaki teği, “nereye kadar?” sorusunu akla getiriyor.",
+        "en": "The signs match kağanka at the end of E7. This time the next word, teği, prompts a different question. How far did they go?"
+      },
+      "boxes": [
+        [
+          0.607530864,
+          0.070238095,
+          0.037160494,
+          0.067857143
+        ]
+      ]
+    },
+    {
+      "id": "until-east",
+      "latin": "teği",
+      "units": "t(e) ğ i",
+      "glyph": "𐱅𐰏𐰃",
+      "values": [
+        "t²",
+        "g²",
+        "ı/i"
+      ],
+      "loc": {
+        "tr": "D8 · 12. sözcük grubu",
+        "en": "E8 · word group 12"
+      },
+      "related": "",
+      "variant": "tegi",
+      "gloss": {
+        "tr": "değin, kadar",
+        "en": "as far as"
+      },
+      "explain": {
+        "tr": "Önce Bükli kağanka teği öbeğini bul. Sonra 17. gruptaki teği sözünün önünde hangi yer adının geldiğine bak.",
+        "en": "Find Bükli kağanka teği. Then check which place name precedes the next teği in group 17."
+      },
+      "boxes": [
+        [
+          0.586049383,
+          0.075595238,
+          0.01962963,
+          0.066071429
+        ]
+      ]
+    },
+    {
+      "id": "campaign-east",
+      "latin": "süleyü",
+      "units": "s ü l(e) y ü",
+      "glyph": "𐰾𐰇𐰠𐰘𐰇",
+      "values": [
+        "s²",
+        "ö/ü",
+        "l²",
+        "y²",
+        "ö/ü"
+      ],
+      "loc": {
+        "tr": "D8 · 13. sözcük grubu",
+        "en": "E8 · word group 13"
+      },
+      "related": "",
+      "gloss": {
+        "tr": "sefere çıkıp",
+        "en": "going on campaign"
+      },
+      "explain": {
+        "tr": "D2’deki sülepen ile karşılaştır. İki biçimde de süle- gövdesini bul. Bu kez süleyü sözünü hangi fiil izliyor?",
+        "en": "Compare sülepen in E2. Locate the shared stem süle- and see which verb follows it here."
+      },
+      "boxes": [
+        [
+          0.551358025,
+          0.079166667,
+          0.031975309,
+          0.066666667
+        ]
+      ]
+    },
+    {
+      "id": "served-east",
+      "latin": "birmiş",
+      "units": "b i r m(i) ş",
+      "glyph": "𐰋𐰃𐰼𐰢𐰾",
+      "values": [
+        "b²",
+        "ı/i",
+        "r²",
+        "m",
+        "s²"
+      ],
+      "loc": {
+        "tr": "D8 · 14. sözcük grubu",
+        "en": "E8 · word group 14"
+      },
+      "related": "",
+      "gloss": {
+        "tr": "onun adına (süleyü ile)",
+        "en": "on his behalf (with süleyü)"
+      },
+      "explain": {
+        "tr": "6. grupta birmiş sözünden önce iki ad vardı. Burada süleyü eylemi bildirir. Seferin kimin adına yapıldığını anlamak için D7’nin sonuna dön.",
+        "en": "Two nouns preceded birmiş in group 6. Here süleyü supplies the action. Return to the end of E7 to see whose interests the campaign served."
+      },
+      "boxes": [
+        [
+          0.512345679,
+          0.083928571,
+          0.037407407,
+          0.067857143
+        ]
+      ]
+    },
+    {
+      "id": "west",
+      "latin": "kurığaru",
+      "units": "k u r(ı) ğ(a) r u",
+      "glyph": "𐰸𐰆𐰺𐰍𐰺𐰆",
+      "values": [
+        "k (ok/uk)",
+        "o/u",
+        "r¹",
+        "ğ¹",
+        "r¹",
+        "o/u"
+      ],
+      "loc": {
+        "tr": "D8 · 15. sözcük grubu",
+        "en": "E8 · word group 15"
+      },
+      "related": "",
+      "variant": "kurıgaru",
+      "gloss": {
+        "tr": "batıya doğru",
+        "en": "westward"
+      },
+      "explain": {
+        "tr": "İlgerü ile başlayan doğu seferinin ardından yön değişiyor. D2’de aynı hedefe giderken hangi yön sözü kullanılmıştı?",
+        "en": "The direction changes after the eastern campaign introduced by ilgerü. Which word for direction led to the same destination in E2?"
+      },
+      "boxes": [
+        [
+          0.464938272,
+          0.088095238,
+          0.043703704,
+          0.064880952
+        ]
+      ]
+    },
+    {
+      "id": "iron-gate",
+      "latin": "temir kapığka",
+      "units": "t(e) m(i) r k(a) p(ı) ğ k a",
+      "glyph": "𐱅𐰢𐰼𐰴𐰯𐰍𐰴𐰀",
+      "values": [
+        "t²",
+        "m",
+        "r²",
+        "k¹",
+        "p",
+        "ğ¹",
+        "k¹",
+        "a/ä"
+      ],
+      "loc": {
+        "tr": "D8 · 16. sözcük grubu",
+        "en": "E8 · word group 16"
+      },
+      "related": "",
+      "variant": "temirkapıgka",
+      "gloss": {
+        "tr": "Demir Kapı’ya",
+        "en": "to the Iron Gate"
+      },
+      "explain": {
+        "tr": "D2’deki Temir Kapığka yazımını burada da bulabilirsin. İki sözcüklü yer adının ortasında ayırıcı yok.",
+        "en": "Look for the same spelling of Temir Kapığka in E2. No divider separates the two words of the place name."
+      },
+      "boxes": [
+        [
+          0.404197531,
+          0.092261905,
+          0.058765432,
+          0.075595238
+        ]
+      ]
+    },
+    {
+      "id": "until-west",
+      "latin": "teği",
+      "units": "t(e) ğ i",
+      "glyph": "𐱅𐰏𐰃",
+      "values": [
+        "t²",
+        "g²",
+        "ı/i"
+      ],
+      "loc": {
+        "tr": "D8 · 17. sözcük grubu",
+        "en": "E8 · word group 17"
+      },
+      "related": "",
+      "variant": "tegi",
+      "gloss": {
+        "tr": "kadar, değin",
+        "en": "as far as"
+      },
+      "explain": {
+        "tr": "12. gruptaki teği ile karşılaştır. Doğudaki sınırı bir kağan, batıdakini bir yer adı belirtiyor.",
+        "en": "Compare teği in group 12. A ruler marks the eastern limit and a place name marks the western one."
+      },
+      "boxes": [
+        [
+          0.382345679,
+          0.092857143,
+          0.019259259,
+          0.069047619
+        ]
+      ]
+    },
+    {
+      "id": "campaign-west",
+      "latin": "süleyü",
+      "units": "s ü l(e) y ü",
+      "glyph": "𐰾𐰇𐰠𐰘𐰇",
+      "values": [
+        "s²",
+        "ö/ü",
+        "l²",
+        "y²",
+        "ö/ü"
+      ],
+      "loc": {
+        "tr": "D8 · 18. sözcük grubu",
+        "en": "E8 · word group 18"
+      },
+      "related": "",
+      "gloss": {
+        "tr": "sefere çıkıp",
+        "en": "campaigning"
+      },
+      "explain": {
+        "tr": "13. gruptaki süleyü burada yineleniyor. İki seferde de hemen ardından gelen fiili bul.",
+        "en": "Süleyü repeats group 13. Find the verb immediately after it in both accounts of the campaigns."
+      },
+      "boxes": [
+        [
+          0.348395062,
+          0.097619048,
+          0.031851852,
+          0.06547619
+        ]
+      ]
+    },
+    {
+      "id": "served-west",
+      "latin": "birmiş",
+      "units": "b i r m(i) ş",
+      "glyph": "𐰋𐰃𐰼𐰢𐰾",
+      "values": [
+        "b²",
+        "ı/i",
+        "r²",
+        "m",
+        "s²"
+      ],
+      "loc": {
+        "tr": "D8 · 19. sözcük grubu",
+        "en": "E8 · word group 19"
+      },
+      "related": "",
+      "gloss": {
+        "tr": "sefere çıkmışlar (süleyü ile)",
+        "en": "they campaigned (with süleyü)"
+      },
+      "explain": {
+        "tr": "13–14 ile 18–19. grupları yan yana oku. Doğuda da batıda da seferi aynı iki sözcük anlatıyor.",
+        "en": "Read groups 13–14 alongside 18–19. The same two words describe the campaigns in the east and the west."
+      },
+      "boxes": [
+        [
+          0.311481481,
+          0.101190476,
+          0.034444444,
+          0.068452381
+        ]
+      ]
+    },
+    {
+      "id": "tabgach",
+      "latin": "tabgaç",
+      "units": "t(a) b g(a) ç",
+      "glyph": "𐱃𐰉𐰍𐰲",
+      "values": [
+        "t¹",
+        "b¹",
+        "g¹",
+        "č"
+      ],
+      "loc": {
+        "tr": "D8 · 20. sözcük grubu",
+        "en": "E8 · word group 20"
+      },
+      "related": "",
+      "gloss": {
+        "tr": "Tabgaç",
+        "en": "Tabgaç"
+      },
+      "explain": {
+        "tr": "D7’nin son iki grubundaki Tabgaç kağanka burada yeniden karşına çıkıyor. Bu kez öbeği hangi fiil tamamlıyor?",
+        "en": "Tabgaç kağanka repeats the last two groups of E7. Which verb completes the phrase this time?"
+      },
+      "boxes": [
+        [
+          0.277530864,
+          0.104166667,
+          0.030246914,
+          0.067857143
+        ]
+      ]
+    },
+    {
+      "id": "to-khagan",
+      "latin": "kağanka",
+      "units": "k(a) ğ(a) n k a",
+      "glyph": "𐰴𐰍𐰣𐰴𐰀",
+      "values": [
+        "k¹",
+        "ğ¹",
+        "n¹",
+        "k¹",
+        "a/ä"
+      ],
+      "loc": {
+        "tr": "D8 · 21. sözcük grubu",
+        "en": "E8 · word group 21"
+      },
+      "related": "",
+      "variant": "kaganka",
+      "gloss": {
+        "tr": "kağanı için",
+        "en": "for the khagan"
+      },
+      "explain": {
+        "tr": "11. grupta kağanka sözünü teği izliyordu. Burada ardından ilin törüsin geliyor. Bu değişiklik +ka ekini nasıl yorumladığını etkiler.",
+        "en": "In group 11, teği followed kağanka. Here ilin törüsin follows it. The change affects how you read +ka."
+      },
+      "boxes": [
+        [
+          0.239135802,
+          0.107142857,
+          0.034814815,
+          0.067261905
+        ]
+      ]
+    },
+    {
+      "id": "realm",
+      "latin": "ilin",
+      "units": "i l i n",
+      "glyph": "𐰃𐰠𐰃𐰤",
+      "values": [
+        "ı/i",
+        "l²",
+        "ı/i",
+        "n²"
+      ],
+      "loc": {
+        "tr": "D8 · 22. sözcük grubu",
+        "en": "E8 · word group 22"
+      },
+      "related": "",
+      "gloss": {
+        "tr": "ülkesini",
+        "en": "the realm"
+      },
+      "explain": {
+        "tr": "D1’de ilin törüsin öbeğini tuta birmiş izliyordu. Burada aynı öbeğin arkasından hangi eylem geliyor?",
+        "en": "In E1, tuta birmiş followed the pair ilin törüsin. Which action follows the same pair here?"
+      },
+      "boxes": [
+        [
+          0.212098765,
+          0.107142857,
+          0.023950617,
+          0.066071429
+        ]
+      ]
+    },
+    {
+      "id": "customary-law",
+      "latin": "törüsin",
+      "units": "t ö r ü s i n",
+      "glyph": "𐱅𐰇𐰼𐰇𐰾𐰃𐰤",
+      "values": [
+        "t²",
+        "ö/ü",
+        "r²",
+        "ö/ü",
+        "s²",
+        "ı/i",
+        "n²"
+      ],
+      "loc": {
+        "tr": "D8 · 23. sözcük grubu",
+        "en": "E8 · word group 23"
+      },
+      "related": "",
+      "gloss": {
+        "tr": "töresini",
+        "en": "the customary law"
+      },
+      "explain": {
+        "tr": "İlin ile törüsin aynı n sesiyle bitiyor. İyelik ekinden önceki sesleri karşılaştır. İl ünsüzle, törü ünlüyle biter.",
+        "en": "İlin and törüsin both end in n. Compare the sounds before the possessive suffix. İl ends in a consonant and törü in a vowel."
+      },
+      "boxes": [
+        [
+          0.162962963,
+          0.104761905,
+          0.045802469,
+          0.075595238
+        ]
+      ]
+    },
+    {
+      "id": "taking",
+      "latin": "alı",
+      "units": "(a)l ı",
+      "glyph": "𐰞𐰃",
+      "values": [
+        "l¹",
+        "ı/i"
+      ],
+      "loc": {
+        "tr": "D8 · 24. sözcük grubu",
+        "en": "E8 · word group 24"
+      },
+      "related": "",
+      "gloss": {
+        "tr": "ele geçirip",
+        "en": "taking possession"
+      },
+      "explain": {
+        "tr": "D2’de almış biçiminde geçmiş zaman ekini al- taşıyordu. Burada aynı kökün ardından yalnızca ı geliyor. Zaman ekini sonraki grupta ara.",
+        "en": "In almış in E2 the past ending attached to al-. Here only ı follows the same stem. Look for the tense ending in the next group."
+      },
+      "boxes": [
+        [
+          0.149506173,
+          0.111309524,
+          0.010740741,
+          0.069047619
+        ]
+      ]
+    },
+    {
+      "id": "won",
+      "latin": "birmiş",
+      "units": "b i r m(i) ş",
+      "glyph": "𐰋𐰃𐰼𐰢𐰾",
+      "values": [
+        "b²",
+        "ı/i",
+        "r²",
+        "m",
+        "s²"
+      ],
+      "loc": {
+        "tr": "D8 · 25. sözcük grubu",
+        "en": "E8 · word group 25"
+      },
+      "related": "",
+      "gloss": {
+        "tr": "ele geçirmişler (alı ile)",
+        "en": "they conquered (with alı)"
+      },
+      "explain": {
+        "tr": "Satırdaki dördüncü birmiş. Önceki iki örnekte hemen önünde süleyü vardı. Burada onun yerini alı alıyor.",
+        "en": "This is the fourth birmiş on the line. Süleyü came just before the previous two instances. Here alı takes its place."
+      },
+      "boxes": [
+        [
+          0.112716049,
+          0.11547619,
+          0.03617284,
+          0.069642857
+        ]
+      ]
+    },
+    {
+      "id": "turkic",
+      "latin": "türük",
+      "units": "t ü r ük",
+      "glyph": "𐱅𐰇𐰼𐰜",
+      "values": [
+        "t²",
+        "ö/ü",
+        "r²",
+        "ök/ük"
+      ],
+      "loc": {
+        "tr": "D8 · 26. sözcük grubu",
+        "en": "E8 · word group 26"
+      },
+      "related": "",
+      "variant": "türk",
+      "gloss": {
+        "tr": "Türk",
+        "en": "Turkic"
+      },
+      "explain": {
+        "tr": "Burada yeni bir cümle başlıyor. D7’deki Türük beğler ile karşılaştır. Bu kez Türük sözünün nitelediği ad D9’un başında.",
+        "en": "A new sentence begins here. Compare Türük beğler in E7. This time the noun that Türük modifies comes at the start of E9."
+      },
+      "caution": {
+        "tr": "Levhanın sonundaki işaretler ve ayırıcılar yayımdaki dizilişle tam örtüşmüyor. Çerçeve yaklaşık konumu gösteriyor.",
+        "en": "The marks and dividers here do not match the edited sequence exactly. The frame gives an approximate position."
+      },
+      "boxes": [
+        [
+          0.076790123,
+          0.124404762,
+          0.03382716,
+          0.07202381
+        ]
+      ]
+    },
+    {
+      "id": "common",
+      "latin": "kara",
+      "units": "k(a) r a",
+      "glyph": "𐰴𐰺𐰀",
+      "values": [
+        "k¹",
+        "r¹",
+        "a/ä"
+      ],
+      "loc": {
+        "tr": "D8 · 27. sözcük grubu",
+        "en": "E8 · word group 27"
+      },
+      "related": "",
+      "gloss": {
+        "tr": "sıradan",
+        "en": "common"
+      },
+      "explain": {
+        "tr": "D7’de beylerden söz edilmişti. Burada kara, sözü alacak insanların toplumdaki yerini anlatıyor.",
+        "en": "E7 spoke of lords. Here kara describes the social standing of the people about to speak."
+      },
+      "caution": {
+        "tr": "Levhanın sonundaki işaretler ve ayırıcılar yayımdaki dizilişle tam örtüşmüyor. Çerçeve yaklaşık konumu gösteriyor.",
+        "en": "The marks and dividers here do not match the edited sequence exactly. The frame gives an approximate position."
+      },
+      "boxes": [
+        [
+          0.055802469,
+          0.128571429,
+          0.020493827,
+          0.060714286
+        ]
+      ]
+    },
+    {
+      "id": "all",
+      "latin": "kamağ",
+      "units": "k(a) m(a) ğ",
+      "glyph": "𐰴𐰢𐰍",
+      "values": [
+        "k¹",
+        "m",
+        "ğ¹"
+      ],
+      "loc": {
+        "tr": "D8 · 28. sözcük grubu",
+        "en": "E8 · word group 28"
+      },
+      "related": "",
+      "variant": "kamag",
+      "gloss": {
+        "tr": "bütün",
+        "en": "all"
+      },
+      "explain": {
+        "tr": "Satır bu sözcükle biterken ad öbeği sürüyor. D9’un ilk sözcüğü bodun ile birleştirerek oku.",
+        "en": "The line ends here while the noun phrase continues. Read on to bodun, the first word of E9."
+      },
+      "caution": {
+        "tr": "Levhanın sonundaki işaretler ve ayırıcılar yayımdaki dizilişle tam örtüşmüyor. Çerçeve yaklaşık konumu gösteriyor.",
+        "en": "The marks and dividers here do not match the edited sequence exactly. The frame gives an approximate position."
+      },
+      "boxes": [
+        [
+          0.024938272,
+          0.121428571,
+          0.028271605,
+          0.070833333
+        ]
+      ]
+    }
+  ],
+  "stops": [
+    1,
+    6,
+    25
+  ],
+  "trailing": "…",
+  "clauseBreaks": [
+    19
+  ]
+}

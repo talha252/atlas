@@ -1,0 +1,402 @@
+[
+  {
+    "line": 1,
+    "phrase": "παραλαβόντος τὴν βασιλείαν",
+    "meaning": {
+      "tr": "krallığı devralan",
+      "en": "having received the kingship"
+    },
+    "words": [
+      {
+        "box": [
+          208.333,
+          180.0,
+          965.0,
+          101.25
+        ],
+        "glyph": "ΠΑΡΑΛΑΒΟΝΤΟΣ",
+        "latin": "paralabontos",
+        "tr": "devralan",
+        "en": "having received",
+        "grammar": {
+          "tr": "παραλαμβάνω fiilinin etkin aorist ortacı. Eril tekil tamlayan biçiminde genç hükümdarı niteler.",
+          "en": "Aorist active participle of παραλαμβάνω. The masculine genitive singular describes the young ruler."
+        },
+        "lemma": "παραλαμβάνω"
+      },
+      {
+        "box": [
+          1175.0,
+          180.0,
+          266.667,
+          101.25
+        ],
+        "glyph": "ΤΗΝ",
+        "latin": "tēn",
+        "tr": "belirli tanımlık",
+        "en": "the",
+        "grammar": {
+          "tr": "Tanımlığın dişil tekil belirtme biçimi βασιλείαν ile uyumludur.",
+          "en": "Feminine singular accusative of the article ὁ. It agrees with βασιλείαν."
+        },
+        "lemma": "ὁ"
+      },
+      {
+        "box": [
+          1443.333,
+          180.0,
+          656.667,
+          101.25
+        ],
+        "glyph": "ΒΑΣΙΛΕΙΑΝ",
+        "latin": "basileian",
+        "tr": "krallığı",
+        "en": "kingship",
+        "grammar": {
+          "tr": "βασιλεία adının dişil tekil belirtme biçimi. Ortacın doğrudan nesnesi.",
+          "en": "Feminine singular accusative of βασιλεία. Direct object of the participle."
+        },
+        "lemma": "βασιλεία"
+      }
+    ]
+  },
+  {
+    "line": 2,
+    "phrase": "τὸν βίον",
+    "meaning": {
+      "tr": "yaşamı",
+      "en": "life"
+    },
+    "words": [
+      {
+        "box": [
+          1174,
+          295,
+          207,
+          72
+        ],
+        "glyph": "ΤΟΝ",
+        "latin": "ton",
+        "tr": "belirli tanımlık",
+        "en": "the",
+        "grammar": {
+          "tr": "ὁ tanımlığının eril tekil belirtme biçimi. βίον ile uyumludur.",
+          "en": "Masculine singular accusative of the article ὁ. It agrees with βίον."
+        },
+        "lemma": "ὁ"
+      },
+      {
+        "box": [
+          1382,
+          284,
+          260,
+          79
+        ],
+        "glyph": "ΒΙΟΝ",
+        "latin": "bion",
+        "tr": "yaşamı",
+        "en": "life",
+        "grammar": {
+          "tr": "βίος adının eril tekil belirtme biçimi. Kralın iyileştirdiği şeyi belirtir.",
+          "en": "Masculine singular accusative of βίος. The phrase names what the king improved."
+        },
+        "lemma": "βίος"
+      }
+    ]
+  },
+  {
+    "line": 3,
+    "phrase": "ἄνω καὶ τῶν κάτω χωρῶν",
+    "meaning": {
+      "tr": "Yukarı ve Aşağı ülkelerin",
+      "en": "of the Upper and Lower lands"
+    },
+    "words": [
+      {
+        "box": [
+          42,
+          349,
+          261,
+          85
+        ],
+        "glyph": "ΑΝΩ",
+        "latin": "anō",
+        "tr": "yukarı",
+        "en": "upper",
+        "grammar": {
+          "tr": "ἄνω yer zarfı burada sıfat gibi kullanılır. Karşıtı κάτω aynı satırdadır.",
+          "en": "The adverb ἄνω modifies a noun here. Its counterpart κάτω occurs on the same line."
+        },
+        "lemma": "ἄνω"
+      },
+      {
+        "box": [
+          303,
+          350,
+          192,
+          85
+        ],
+        "glyph": "ΚΑΙ",
+        "latin": "kai",
+        "tr": "ve",
+        "en": "and",
+        "grammar": {
+          "tr": "καί bağlacı, yukarı ve aşağı bölgeleri aynı unvanda birleştirir.",
+          "en": "The conjunction καί joins the two regions in a single royal title."
+        },
+        "lemma": "καί"
+      },
+      {
+        "box": [
+          495,
+          350,
+          222,
+          85
+        ],
+        "glyph": "ΤΩΝ",
+        "latin": "tōn",
+        "tr": "belirli tanımlık",
+        "en": "the",
+        "grammar": {
+          "tr": "Çoğul tamlayan durumundaki tanımlık, burada dişil χωρῶν ile uyumludur.",
+          "en": "Genitive plural article. It agrees here with the feminine noun χωρῶν."
+        },
+        "lemma": "ὁ"
+      },
+      {
+        "box": [
+          717,
+          355,
+          312,
+          85
+        ],
+        "glyph": "ΚΑΤΩ",
+        "latin": "katō",
+        "tr": "aşağı",
+        "en": "lower",
+        "grammar": {
+          "tr": "κάτω yer zarfı, tanımlık ile ad arasına girerek χωρῶν sözcüğünü niteler.",
+          "en": "The adverb κάτω sits between the article and the noun, qualifying χωρῶν."
+        },
+        "lemma": "κάτω"
+      },
+      {
+        "box": [
+          1030,
+          355,
+          400,
+          85
+        ],
+        "glyph": "ΧΩΡΩΝ",
+        "latin": "chōrōn",
+        "tr": "ülkelerin",
+        "en": "of the lands",
+        "grammar": {
+          "tr": "χώρα adının dişil çoğul tamlayan biçimi. Kralın hangi ülkelerin kralı olduğunu belirtir.",
+          "en": "Feminine genitive plural of χώρα. It names the lands over which the king rules."
+        },
+        "lemma": "χώρα"
+      }
+    ]
+  },
+  {
+    "line": 4,
+    "phrase": "ἔτους ἐνάτου",
+    "meaning": {
+      "tr": "hükümdarlığının dokuzuncu yılında",
+      "en": "in the ninth year of his reign"
+    },
+    "words": [
+      {
+        "box": [
+          813,
+          448,
+          352,
+          82
+        ],
+        "glyph": "ΕΤΟΥΣ",
+        "latin": "etous",
+        "tr": "yıl",
+        "en": "year",
+        "grammar": {
+          "tr": "ἔτος adının nötr tekil tamlayan biçimi. Tarih bildiren bu kullanım Türkçeye “yılında” diye çevrilir.",
+          "en": "Neuter singular genitive of ἔτος. In this dating formula the genitive gives the year."
+        },
+        "lemma": "ἔτος"
+      },
+      {
+        "box": [
+          1165,
+          448,
+          416,
+          82
+        ],
+        "glyph": "ΕΝΑΤΟΥ",
+        "latin": "enatou",
+        "tr": "dokuzuncu",
+        "en": "ninth",
+        "grammar": {
+          "tr": "ἔνατος sıra sayısı, ἔτους ile uyumlu olarak nötr tekil tamlayan durumundadır.",
+          "en": "The ordinal ἔνατος agrees with ἔτους in the neuter singular genitive."
+        },
+        "lemma": "ἔνατος"
+      }
+    ]
+  },
+  {
+    "line": 7,
+    "phrase": "οἱ ἄλλοι ἱερεῖς πάντες",
+    "meaning": {
+      "tr": "diğer rahiplerin tümü",
+      "en": "all the other priests"
+    },
+    "words": [
+      {
+        "box": [
+          1026,
+          696,
+          85,
+          69
+        ],
+        "glyph": "ΟΙ",
+        "latin": "hoi",
+        "tr": "belirli tanımlık",
+        "en": "the",
+        "grammar": {
+          "tr": "ὁ tanımlığının eril çoğul yalın biçimi. ἱερεῖς ile uyumludur.",
+          "en": "Masculine nominative plural of the article ὁ. It agrees with ἱερεῖς."
+        },
+        "lemma": "ὁ"
+      },
+      {
+        "box": [
+          1111,
+          698,
+          248,
+          68
+        ],
+        "glyph": "ΑΛΛΟΙ",
+        "latin": "alloi",
+        "tr": "diğer",
+        "en": "other",
+        "grammar": {
+          "tr": "ἄλλος sıfatının eril çoğul yalın biçimi. Daha önce sayılanların dışındaki rahipleri belirtir.",
+          "en": "Masculine nominative plural of ἄλλος. It singles out the priests beyond those already listed."
+        },
+        "lemma": "ἄλλος"
+      },
+      {
+        "box": [
+          1359,
+          692,
+          287,
+          74
+        ],
+        "glyph": "ΙΕΡΕΙΣ",
+        "latin": "hiereis",
+        "tr": "rahipler",
+        "en": "priests",
+        "grammar": {
+          "tr": "ἱερεύς adının eril çoğul yalın biçimi. Tekildeki -εύς eki çoğulda -εῖς olur.",
+          "en": "Masculine nominative plural of ἱερεύς. Compare singular -εύς with plural -εῖς."
+        },
+        "lemma": "ἱερεύς"
+      },
+      {
+        "box": [
+          1646,
+          701,
+          432,
+          78
+        ],
+        "glyph": "ΠΑΝΤΕΣ",
+        "latin": "pantes",
+        "tr": "tümü",
+        "en": "all",
+        "grammar": {
+          "tr": "πᾶς sıfatının eril çoğul yalın biçimi. Adın ardından gelerek grubun tamamını kapsar.",
+          "en": "Masculine nominative plural of πᾶς. It follows the noun and includes the whole group."
+        },
+        "lemma": "πᾶς"
+      }
+    ]
+  },
+  {
+    "line": 10,
+    "phrase": "ὑπὸ τὴν ἑαυτοῦ βασιλείαν",
+    "meaning": {
+      "tr": "kendi egemenliği altında",
+      "en": "under his own rule"
+    },
+    "words": [
+      {
+        "box": [
+          183,
+          912,
+          221,
+          78
+        ],
+        "glyph": "ΥΠΟ",
+        "latin": "hypo",
+        "tr": "altında",
+        "en": "under",
+        "grammar": {
+          "tr": "ὑπό edatı burada belirtme durumuyla kullanılır ve bir yönetime bağlılığı anlatır.",
+          "en": "The preposition ὑπό takes the accusative here to express subjection to a ruler."
+        },
+        "lemma": "ὑπό"
+      },
+      {
+        "box": [
+          405,
+          912,
+          193,
+          78
+        ],
+        "glyph": "ΤΗΝ",
+        "latin": "tēn",
+        "tr": "belirli tanımlık",
+        "en": "the",
+        "grammar": {
+          "tr": "Dişil tekil belirtme biçimindeki tanımlık, araya ἑαυτοῦ girmesine rağmen βασιλείαν ile uyumludur.",
+          "en": "Feminine singular accusative article. It agrees with βασιλείαν across the intervening ἑαυτοῦ."
+        },
+        "lemma": "ὁ"
+      },
+      {
+        "box": [
+          598,
+          910,
+          318,
+          78
+        ],
+        "glyph": "ΕΑΥΤΟΥ",
+        "latin": "heautou",
+        "tr": "kendi",
+        "en": "his own",
+        "grammar": {
+          "tr": "Üçüncü kişi dönüşlülük zamirinin eril tekil tamlayan biçimi. Yönetimin krala ait olduğunu belirtir.",
+          "en": "Masculine singular genitive of the third-person reflexive pronoun. It refers back to the king."
+        },
+        "lemma": "ἑαυτοῦ"
+      },
+      {
+        "box": [
+          916,
+          904,
+          454,
+          77
+        ],
+        "glyph": "ΒΑΣΙΛΕΙΑΝ",
+        "latin": "basileian",
+        "tr": "egemenlik",
+        "en": "rule",
+        "grammar": {
+          "tr": "βασιλεία adının dişil tekil belirtme biçimi. 1. satırdaki aynı sözcük burada ὑπό edatına bağlıdır.",
+          "en": "Feminine singular accusative of βασιλεία. The same form appears in line 1. Here it depends on ὑπό."
+        },
+        "lemma": "βασιλεία"
+      }
+    ]
+  }
+]

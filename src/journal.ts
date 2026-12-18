@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createStore, get, update } from 'idb-keyval'
+import { importEarlier, mergeLearning, parseLearning, type LearningEvent } from './learningEvents.ts'
 import { frozen, v1Collection, prompts } from './legacy.ts'
 
 const KEY = 'yazi-atlasi/journal/v1'
@@ -18,7 +19,8 @@ type Attempt = {
 }
 export type JournalData = {
   format: 'yazi-atlasi'
-  version: 1
+  version: 1 | 2
+  learning?: LearningEvent[]
   collection: string
   bookmarks: string[]
   notes: Note[]
@@ -52,7 +54,8 @@ function reading(id: unknown): asserts id is string {
 // whole backup rather than discarding entries that the reader cannot interpret.
 export function parseBackup(value: unknown): JournalData {
   object(value)
-  valid(value.format === 'yazi-atlasi' && value.version === 1 && value.collection === v1Collection)
+  valid(value.format === 'yazi-atlasi' && (value.version === 1 || value.version === 2) && value.collection === v1Collection)
+  valid(value.version === 2 ? Array.isArray(value.learning) : value.learning === undefined)
   valid(Array.isArray(value.bookmarks) && Array.isArray(value.notes) && Array.isArray(value.attempts))
   const data = emptyJournal()
   for (const id of value.bookmarks) {
@@ -81,6 +84,10 @@ export function parseBackup(value: unknown): JournalData {
     valid(typeof at === 'number' && Number.isSafeInteger(at) && at > 0 && at <= 8640000000000000)
     data.attempts.push({ uid, id, checkIndex, correct, assisted, at })
   }
+  if (value.version === 2 && Array.isArray(value.learning)) {
+    data.version = 2
+    data.learning = value.learning.map(parseLearning)
+  }
   return mergeBackup(emptyJournal(), data)
 }
 
@@ -88,7 +95,7 @@ export function parseBackup(value: unknown): JournalData {
 // and exportable. Identical attempts are counted once, even on repeated restores.
 export function mergeBackup(current: JournalData, incoming: JournalData): JournalData {
   valid(
-    incoming.version === current.version &&
+    (incoming.version === 1 || incoming.version === 2) &&
       incoming.format === current.format &&
       incoming.collection === current.collection,
   )
@@ -109,6 +116,9 @@ export function mergeBackup(current: JournalData, incoming: JournalData): Journa
   }
   return {
     ...current,
+    ...(current.version === 2 || incoming.version === 2 ? {
+      version: 2 as const, learning: mergeLearning(current.learning ?? [], incoming.learning ?? []),
+    } : {}),
     bookmarks: [...new Set([...current.bookmarks, ...incoming.bookmarks])],
     notes: [...notes.values()],
     attempts: [...attempts.values()].sort((a, b) => a.at - b.at),
@@ -122,6 +132,7 @@ export function stageBackup(before: JournalData, incoming: unknown) {
     marks: after.bookmarks.length - before.bookmarks.length,
     notes: after.notes.length - before.notes.length,
     attempts: after.attempts.length - before.attempts.length,
+    ...(after.learning ? { learning: after.learning.length - (before.learning?.length ?? 0) } : {}),
   }
   return { before, after, added }
 }
@@ -193,6 +204,10 @@ export function useJournal() {
   const local = useRef(data)
   const loaded = useRef(false)
   const blocked = useRef(false)
+  const [earlier] = useState(() => {
+    try { return importEarlier((key) => localStorage.getItem(key)) }
+    catch { return [] }
+  })
   const pending = useRef<Change[]>([])
   const writes = useRef(Promise.resolve())
 
@@ -243,6 +258,13 @@ export function useJournal() {
         const previous = await get<unknown>(KEY, journalStore)
         if (disposed) return
         const stored = previous === undefined ? emptyJournal() : parseBackup(previous)
+        // This v1 → v2 change is guarded inside the write transaction as well.
+        // An older tab starting concurrently cannot import the same rounds twice.
+        if (stored.version === 1 && earlier.length) {
+          pending.current.unshift((s) => s.version === 2 ? s : {
+            ...s, version: 2, learning: mergeLearning([], earlier),
+          })
+        }
         local.current = pending.current.reduce((s, fn) => fn(s), stored)
         setData(local.current)
         pending.current.forEach(persist)
@@ -254,7 +276,14 @@ export function useJournal() {
             /* A damaged snapshot cannot block the primary journal. */
           })
       } catch {
-        if (!disposed) memoryOnly()
+        if (!disposed) {
+          if (earlier.length) {
+            const recovered: JournalData = { ...emptyJournal(), version: 2, learning: mergeLearning([], earlier) }
+            local.current = pending.current.reduce((s, fn) => fn(s), recovered)
+            setData(local.current)
+          }
+          memoryOnly()
+        }
       }
       if (!disposed) {
         loaded.current = true
@@ -298,6 +327,15 @@ export function useJournal() {
     const checkIndex = prompts.toCurrent(a.id, a.checkIndex)
     return checkIndex < 0 ? [] : [{ ...a, checkIndex }]
   })
+  function learn(...events: LearningEvent[]) {
+    if (!events.length) return
+    const added = events.map(parseLearning)
+    apply((s) => ({
+      ...s,
+      version: 2,
+      learning: mergeLearning(s.learning ?? [], added),
+    }))
+  }
   function completed(id: string) {
     return new Set(activeAttempts.filter((a) => a.id === id && a.correct).map((a) => a.checkIndex)).size
   }
@@ -325,6 +363,7 @@ export function useJournal() {
     record,
     completed,
     activeAttempts,
+    learn,
     rollback,
     merge,
   }

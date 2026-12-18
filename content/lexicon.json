@@ -1,0 +1,3418 @@
+{
+  "orkhon/above": {
+    "lemma": "üze",
+    "pos": {
+      "tr": "Yer zarfı",
+      "en": "Adverb of place"
+    },
+    "parse": "üze",
+    "grammar": {
+      "tr": "Göğün yukarıda olduğunu bildirir. İkinci öbekte asra, yerin aşağıda olduğunu söyler.",
+      "en": "Locates the sky above. The matching adverb asra places the earth below."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=140"
+  },
+  "orkhon/blue": {
+    "lemma": "kök",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "kök",
+    "grammar": {
+      "tr": "Teŋri sözcüğünün önünde göğün rengini belirtir. Kök teŋri birlikte “mavi gök” demektir.",
+      "en": "Describes the colour of teŋri. Together, kök teŋri means “blue sky”."
+    },
+    "modern": "gök",
+    "reference": ""
+  },
+  "orkhon/sky": {
+    "lemma": "teŋri",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "teŋri",
+    "grammar": {
+      "tr": "Burada göğü anlatır. Kök teŋri ile yağız yer, kılıntukda fiilinin iki öznesidir. Bugünkü Tanrı sözü farklı bir anlam taşır.",
+      "en": "Here teŋri means the sky. Sky and earth are the subjects of kılıntukda. Modern Turkish Tanrı means “God”."
+    },
+    "modern": "Tanrı",
+    "reference": ""
+  },
+  "orkhon/below": {
+    "lemma": "asra",
+    "pos": {
+      "tr": "Yer zarfı",
+      "en": "Adverb of place"
+    },
+    "parse": "as+ra",
+    "grammar": {
+      "tr": "Tekin bu zarfı “alt” anlamında varsaydığı *as köküyle +ra ekine ayırır. Üze göğün, asra yerin konumunu bildirir.",
+      "en": "Tekin derives this adverb from a reconstructed root *as, “bottom”, and the suffix +ra. Üze places the sky above and asra the earth below."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=140"
+  },
+  "orkhon/dark": {
+    "lemma": "yağız",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "yağız",
+    "grammar": {
+      "tr": "Yer sözcüğünü niteler. Gök için kök, toprak için yağız kullanılır.",
+      "en": "Describes yer, “earth”. The two colour words are kök for the sky and yağız for the soil."
+    },
+    "modern": "yağız",
+    "reference": ""
+  },
+  "orkhon/earth": {
+    "lemma": "yer",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "yer",
+    "grammar": {
+      "tr": "Yağız yer, “koyu renkli toprak” demektir. Biraz sonra ekin sözü hem göğe hem yere gönderme yapar.",
+      "en": "Yağız yer means “dark earth”. The following ekin refers back to both sky and earth."
+    },
+    "modern": "yer",
+    "reference": ""
+  },
+  "orkhon/when": {
+    "lemma": "kılın-",
+    "pos": {
+      "tr": "Zarf-fiil",
+      "en": "Converb"
+    },
+    "parse": "kıl-ın-tuk+da",
+    "grammar": {
+      "tr": "-ın burada edilgenlik bildirir. -tuk sıfat-fiil ekiyle +da bulunma eki birleşerek “yaratıldığında” anlamını verir.",
+      "en": "The suffix -ın marks the passive here. The participle in -tuk takes the locative +da to mean “when they were created”."
+    },
+    "modern": "kılınmak",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=95"
+  },
+  "orkhon/two": {
+    "lemma": "eki",
+    "pos": {
+      "tr": "Sayı",
+      "en": "Numeral"
+    },
+    "parse": "ekin",
+    "grammar": {
+      "tr": "Tekin’e göre eki sayısının eski son sesi n, ekin ara kalıbında korunur. Buradaki iki varlık gök ile yerdir.",
+      "en": "Tekin reads the final n as an older sound preserved in ekin ara. The two things in question are sky and earth."
+    },
+    "modern": "iki",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=79"
+  },
+  "orkhon/between": {
+    "lemma": "ara",
+    "pos": {
+      "tr": "Edat",
+      "en": "Postposition"
+    },
+    "parse": "ara",
+    "grammar": {
+      "tr": "Ekin sözcüğünden sonra gelir. Ekin ara, insanın gökle yer arasında yaratıldığını belirtir.",
+      "en": "Follows ekin. The phrase ekin ara places the creation of humankind between sky and earth."
+    },
+    "modern": "ara",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=150"
+  },
+  "orkhon/person": {
+    "lemma": "kişi",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "kişi",
+    "grammar": {
+      "tr": "Kişi oğlı tamlamasının ilk sözcüğü yalın biçimdedir. İki sözcük birlikte bütün insanları anlatır.",
+      "en": "The first noun in kişi oğlı carries no genitive ending. The whole expression refers to humankind."
+    },
+    "modern": "kişi",
+    "reference": ""
+  },
+  "orkhon/son": {
+    "lemma": "oğul",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "oğl+ı",
+    "grammar": {
+      "tr": "Oğul, üçüncü kişi iyelik eki +ı gelince ikinci ünlüsünü kaybeder. Kişi oğlı, “insanoğlu” demektir.",
+      "en": "Oğul loses its second vowel before the third-person possessive ending +ı. Kişi oğlı means “humankind”."
+    },
+    "modern": "oğul",
+    "reference": ""
+  },
+  "orkhon/created": {
+    "lemma": "kılın-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "kıl-ın-mış",
+    "grammar": {
+      "tr": "-ın edilgenlik, -mış öğrenilen geçmiş zaman bildirir. Bu kez yaratılan kişi oğlı, yani insanoğludur.",
+      "en": "The passive -ın is followed by the reported past -mış. This time, the subject of “was created” is humankind."
+    },
+    "modern": "kılınmak",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=95"
+  },
+  "orkhon-e3/wise": {
+    "lemma": "bilge",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "bil-ge",
+    "grammar": {
+      "tr": "Bil- fiilinden -ge ekiyle türemiştir. Burada kağanların bilgeliğini anlatır. Sonraki öbekte aynı yerde alp bulunur.",
+      "en": "The suffix -ge turns bil-, “to know”, into an adjective. Bilge and alp describe the same rulers, first as wise, then as brave."
+    },
+    "modern": "bilge",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=90"
+  },
+  "orkhon-e3/ruler-1": {
+    "lemma": "kağan",
+    "pos": {
+      "tr": "Unvan",
+      "en": "Title"
+    },
+    "parse": "kağan",
+    "grammar": {
+      "tr": "Bilge, bu unvanı niteler. Bilge kağan ermiş sözü önceki hükümdarları “bilge kağanlarmış” diye anar.",
+      "en": "Bilge modifies this title. Bilge kağan ermiş describes the earlier rulers as wise khagans."
+    },
+    "modern": "kağan",
+    "reference": ""
+  },
+  "orkhon-e3/were-1": {
+    "lemma": "er-",
+    "pos": {
+      "tr": "Ek fiil",
+      "en": "Copula"
+    },
+    "parse": "er-miş",
+    "grammar": {
+      "tr": "Er- fiili, bilge kağan sözünü yüklem yapar. -miş, anlatıcının geçmişten aktardığı bir bilgiyi belirtir.",
+      "en": "Er- makes bilge kağan the predicate. The ending -miş presents the description as a report about the past."
+    },
+    "modern": "imiş",
+    "reference": ""
+  },
+  "orkhon-e3/brave": {
+    "lemma": "alp",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "alp",
+    "grammar": {
+      "tr": "Kağan sözcüğünün önünde “yiğit” anlamındadır. Aynı hükümdarların önce bilgeliği, sonra yiğitliği övülür.",
+      "en": "Means “valiant” before kağan. The speaker praises the same rulers first for wisdom and then for courage."
+    },
+    "modern": "alp",
+    "reference": ""
+  },
+  "orkhon-e3/ruler-2": {
+    "lemma": "kağan",
+    "pos": {
+      "tr": "Unvan",
+      "en": "Title"
+    },
+    "parse": "kağan",
+    "grammar": {
+      "tr": "Bu kez unvanın önüne alp gelir. İki öbekte de kağan aynı biçimde kalır.",
+      "en": "Here alp qualifies the title. Kağan keeps the same form in both phrases."
+    },
+    "modern": "kağan",
+    "reference": ""
+  },
+  "orkhon-e3/were-2": {
+    "lemma": "er-",
+    "pos": {
+      "tr": "Ek fiil",
+      "en": "Copula"
+    },
+    "parse": "er-miş",
+    "grammar": {
+      "tr": "Er- ve -miş ikinci yargıyı da tamamlar. Alp kağan ermiş sözü “yiğit kağanlarmış” anlamındadır.",
+      "en": "The copula er- and the reported past -miş close the second statement. Alp kağan ermiş means “they were said to be brave rulers”."
+    },
+    "modern": "imiş",
+    "reference": ""
+  },
+  "orkhon-e4/kergek": {
+    "lemma": "kergek",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "kergek",
+    "grammar": {
+      "tr": "Kergek ile bol- burada kalıplaşmış bir ifade oluşturur. İki sözcük birlikte “vefat etmek” anlamına gelir.",
+      "en": "Kergek forms a fixed expression with bol-. The two words together mean “to pass away”."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=99"
+  },
+  "orkhon-e4/became": {
+    "lemma": "bol-",
+    "pos": {
+      "tr": "Yardımcı fiil",
+      "en": "Auxiliary verb"
+    },
+    "parse": "bol-mış",
+    "grammar": {
+      "tr": "-mış öğrenilen geçmiş zamanı belirtir. Kergek bolmış sözünü bir bütün olarak “vefat etmişler” diye okuruz.",
+      "en": "The suffix -mış marks the reported past. The whole phrase kergek bolmış means “they passed away”."
+    },
+    "modern": "olmak",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=99"
+  },
+  "orkhon-e4/mourner": {
+    "lemma": "yoğçı",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "yoğ+çı",
+    "grammar": {
+      "tr": "Yoğ, cenaze törenidir. +çı eki, törene katılıp yas tutan kişiyi belirtir.",
+      "en": "Yoğ is a funeral ceremony. The suffix +çı names someone who takes part as a mourner."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=82"
+  },
+  "orkhon-e4/lamenter": {
+    "lemma": "sığıtçı",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "sığıt+çı",
+    "grammar": {
+      "tr": "Sığıt “ağıt” demektir. +çı ekiyle bu ağıdı söyleyen kişinin adı oluşur.",
+      "en": "Sığıt means “lament”. The suffix +çı names the person who performs the lament."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=82"
+  },
+  "orkhon-e5/sons": {
+    "lemma": "oğul",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "oğlıt+ı",
+    "grammar": {
+      "tr": "Tekin, oğlıt biçimindeki t’yi eski bir çokluk eki olarak açıklar. Son +ı, üçüncü kişi iyelik ekidir.",
+      "en": "Tekin interprets the t in oğlıt as an old plural marker. The final +ı marks third-person possession, giving “their sons”."
+    },
+    "modern": "oğul",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=105"
+  },
+  "orkhon-e5/ruler": {
+    "lemma": "kağan",
+    "pos": {
+      "tr": "Unvan",
+      "en": "Title"
+    },
+    "parse": "kağan",
+    "grammar": {
+      "tr": "Kağan bol- sözünde unvan, oğulların hangi makama geçtiğini bildirir.",
+      "en": "In kağan bol-, the title names the office the sons took up."
+    },
+    "modern": "kağan",
+    "reference": ""
+  },
+  "orkhon-e5/became": {
+    "lemma": "bol-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "bol-mış",
+    "grammar": {
+      "tr": "Bol- burada bir makama geçmeyi anlatır. -mış ile kağan bolmış, “kağan olmuşlar” demektir.",
+      "en": "Here bol- expresses a change in rank. With the reported past -mış, kağan bolmış means “they became khagans”."
+    },
+    "modern": "olmak",
+    "reference": ""
+  },
+  "orkhon-e5/surely": {
+    "lemma": "erinç",
+    "pos": {
+      "tr": "Pekiştirme edatı",
+      "en": "Emphatic particle"
+    },
+    "parse": "er-inç",
+    "grammar": {
+      "tr": "Tekin bu sözcüğü er- fiilinden -inç ekiyle türemiş sayar. Burada yargıyı “şüphesiz” anlamıyla pekiştirir.",
+      "en": "Tekin traces the particle to er-, “to be”, and the suffix -inç. Here it adds the force of “without doubt” to the statement."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=93"
+  },
+  "orkhon-e1b/human": {
+    "lemma": "kişi",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "kişi",
+    "grammar": {
+      "tr": "Kişi, oğlınta ile kurulan ad tamlamasının eksiz ilk öğesidir.",
+      "en": "Kişi is the unmarked first noun in a compound with oğlınta."
+    },
+    "modern": "kişi",
+    "reference": ""
+  },
+  "orkhon-e1b/mankind": {
+    "lemma": "oğul",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "oğl+ı+n+ta",
+    "grammar": {
+      "tr": "Oğul, iyelik eki +ı önünde oğl biçimini alır. Araya n girer ve +ta bulunma eki sözü üze edatına bağlar.",
+      "en": "Oğul loses its second vowel before the possessive +ı. A linking n precedes the locative +ta used with üze."
+    },
+    "modern": "oğul",
+    "reference": "https://turkistanilibrary.com/sites/default/files/orhun_turkcesi_1.pdf#page=121"
+  },
+  "orkhon-e1b/over": {
+    "lemma": "üze",
+    "pos": {
+      "tr": "Edat",
+      "en": "Postposition"
+    },
+    "parse": "üze",
+    "grammar": {
+      "tr": "Üze, önündeki kişi oğlınta söz grubuyla birlikte kullanılır.",
+      "en": "Üze follows its complement kişi oğlınta and links it to the verb."
+    },
+    "modern": "üzere",
+    "reference": "https://turkistanilibrary.com/sites/default/files/orhun_turkcesi_1.pdf#page=121"
+  },
+  "orkhon-e1b/forebear": {
+    "lemma": "eçü",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "eçü+m",
+    "grammar": {
+      "tr": "Eçü adına gelen +m, “benim” anlamını veren birinci tekil kişi iyelik ekidir.",
+      "en": "The first-person singular possessive +m on eçü means “my”."
+    },
+    "modern": "",
+    "reference": "https://dergipark.org.tr/tr/download/article-file/650144#page=4"
+  },
+  "orkhon-e1b/ancestor": {
+    "lemma": "apa",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "apa+m",
+    "grammar": {
+      "tr": "Apa da eçü gibi birinci tekil kişi iyelik eki +m alır.",
+      "en": "Like eçü, apa takes the first-person singular possessive +m."
+    },
+    "modern": "",
+    "reference": "https://dergipark.org.tr/tr/download/article-file/650144#page=4"
+  },
+  "orkhon-e1b/bumin": {
+    "lemma": "bumın",
+    "pos": {
+      "tr": "Özel ad",
+      "en": "Proper noun"
+    },
+    "parse": "bumın",
+    "grammar": {
+      "tr": "Eksiz kişi adı. Hemen ardından kağan unvanı gelir.",
+      "en": "The personal name has no suffix and is followed by the title kağan."
+    },
+    "modern": "Bumın",
+    "reference": ""
+  },
+  "orkhon-e1b/first-khagan": {
+    "lemma": "kağan",
+    "pos": {
+      "tr": "Unvan",
+      "en": "Title"
+    },
+    "parse": "kağan",
+    "grammar": {
+      "tr": "Bumın kağan, cümlenin iki özneden oluşan grubunun ilk öğesidir.",
+      "en": "Bumın kağan is the first part of the compound subject."
+    },
+    "modern": "kağan",
+    "reference": ""
+  },
+  "orkhon-e1b/istemi": {
+    "lemma": "iştemi",
+    "pos": {
+      "tr": "Özel ad",
+      "en": "Proper noun"
+    },
+    "parse": "iştemi",
+    "grammar": {
+      "tr": "Özel adın sonundaki i adın bir parçasıdır. Adı yine kağan unvanı izler.",
+      "en": "The final i belongs to the name. The title kağan follows again."
+    },
+    "modern": "İstemi",
+    "reference": ""
+  },
+  "orkhon-e1b/second-khagan": {
+    "lemma": "kağan",
+    "pos": {
+      "tr": "Unvan",
+      "en": "Title"
+    },
+    "parse": "kağan",
+    "grammar": {
+      "tr": "Bumın kağan ile İştemi kağan arasına bağlaç girmemiştir. İkisi de olurmış fiilinin öznesidir.",
+      "en": "The names appear side by side without a conjunction. Both are subjects of olurmış."
+    },
+    "modern": "kağan",
+    "reference": ""
+  },
+  "orkhon-e1b/enthroned": {
+    "lemma": "olur-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "olur-mış",
+    "grammar": {
+      "tr": "Geçmişi aktaran -mış eki fiili yüklem yapar. İki özne olmasına rağmen fiilde çoğul eki yoktur.",
+      "en": "The ending -mış presents the event as reported history. The verb has no plural suffix even with two subjects."
+    },
+    "modern": "oturmak",
+    "reference": "https://libratez.cu.edu.tr/tezler/10369.pdf#page=72"
+  },
+  "orkhon-e1b/having-ascended": {
+    "lemma": "olur-",
+    "pos": {
+      "tr": "Zarf-fiil",
+      "en": "Converb"
+    },
+    "parse": "olur-upan",
+    "grammar": {
+      "tr": "Zarf-fiil eki -upan, tahta çıkma eylemini sonraki fiillere bağlar.",
+      "en": "The converb ending -upan links taking the throne to the actions that follow."
+    },
+    "modern": "oturmak",
+    "reference": "https://tdkbelleten.gov.tr/tam-metin-pdf/434/tur#page=8"
+  },
+  "orkhon-e1b/turkic": {
+    "lemma": "türük",
+    "pos": {
+      "tr": "Halk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "türük",
+    "grammar": {
+      "tr": "Eksiz halk adı, ardından gelen bodun sözcüğünü niteler.",
+      "en": "The uninflected name identifies the people meant by bodun."
+    },
+    "modern": "Türk",
+    "reference": ""
+  },
+  "orkhon-e1b/people": {
+    "lemma": "bodun",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "bodun+ıŋ",
+    "grammar": {
+      "tr": "İlgi eki +ıŋ, hem ilin hem de törüsin sözcüğündeki iyelik ekiyle bağlantı kurar.",
+      "en": "The genitive +ıŋ marks the possessor shared by ilin and törüsin."
+    },
+    "modern": "budun",
+    "reference": "https://www.rumelise.com/file/download/2077585704/rumelise-2021-bildiriler-kitabi.pdf#page=49"
+  },
+  "orkhon-e1b/realm": {
+    "lemma": "il",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "il+i+n",
+    "grammar": {
+      "tr": "Üçüncü kişi iyelik eki +i, devleti halka bağlar. Belirtme eki +n, sözcüğün nesne olduğunu gösterir.",
+      "en": "The third-person possessive +i links the realm to the people. The accusative +n marks it as an object."
+    },
+    "modern": "il",
+    "reference": "https://www.rumelise.com/file/download/2077585704/rumelise-2021-bildiriler-kitabi.pdf#page=49"
+  },
+  "orkhon-e1b/customary-law": {
+    "lemma": "törü",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "törü+si+n",
+    "grammar": {
+      "tr": "Ünlüyle biten törü, üçüncü kişi iyelik eki +si ve belirtme eki +n alır.",
+      "en": "After the vowel of törü the third-person possessive takes the form +si. The accusative +n follows."
+    },
+    "modern": "töre",
+    "reference": "https://www.rumelise.com/file/download/2077585704/rumelise-2021-bildiriler-kitabi.pdf#page=49"
+  },
+  "orkhon-e1b/governing": {
+    "lemma": "tut-",
+    "pos": {
+      "tr": "Zarf-fiil",
+      "en": "Converb"
+    },
+    "parse": "tut-a",
+    "grammar": {
+      "tr": "Zarf-fiil eki -a, tut- fiilini bir- yardımcı fiiline bağlar.",
+      "en": "The converb ending -a joins tut- to the auxiliary bir-."
+    },
+    "modern": "tutmak",
+    "reference": "https://dergipark.org.tr/tr/pub/tdded/article/706654"
+  },
+  "orkhon-e1b/governed": {
+    "lemma": "bir-",
+    "pos": {
+      "tr": "Yardımcı fiil",
+      "en": "Auxiliary verb"
+    },
+    "parse": "bir-miş",
+    "grammar": {
+      "tr": "Bir- yardımcı fiili geçmişi aktaran -miş ekini taşır. Aynı yapı hemen sonra iti ile yinelenir.",
+      "en": "The auxiliary bir- carries the reported past ending -miş. The same construction recurs with iti."
+    },
+    "modern": "vermek",
+    "reference": "https://dergipark.org.tr/tr/pub/tdded/article/706654"
+  },
+  "orkhon-e1b/ordering": {
+    "lemma": "it-",
+    "pos": {
+      "tr": "Zarf-fiil",
+      "en": "Converb"
+    },
+    "parse": "it-i",
+    "grammar": {
+      "tr": "Zarf-fiil eki -i, it- fiilini bir- yardımcı fiiline bağlar. Önceki tuta da aynı görevdeydi.",
+      "en": "The converb ending -i joins it- to the auxiliary bir-. It serves the same function as -a in tuta."
+    },
+    "modern": "",
+    "reference": "https://dergipark.org.tr/tr/pub/tdded/article/706654"
+  },
+  "orkhon-e1b/ordered": {
+    "lemma": "bir-",
+    "pos": {
+      "tr": "Yardımcı fiil",
+      "en": "Auxiliary verb"
+    },
+    "parse": "bir-miş",
+    "grammar": {
+      "tr": "İti birmiş yapısında geçmişi aktaran -miş yine yardımcı fiile gelir. İki eylemin öznesi aynıdır.",
+      "en": "In iti birmiş the reported past ending -miş again attaches to the auxiliary. Both predicates share the same subject."
+    },
+    "modern": "vermek",
+    "reference": "https://dergipark.org.tr/tr/pub/tdded/article/706654"
+  },
+  "orkhon-e2/four": {
+    "lemma": "tört",
+    "pos": {
+      "tr": "Sayı",
+      "en": "Numeral"
+    },
+    "parse": "tört",
+    "grammar": {
+      "tr": "Sayı, nitelediği buluŋ adından önce gelir. Ad tekil biçimdedir.",
+      "en": "The numeral precedes buluŋ. The noun stays singular."
+    },
+    "modern": "dört",
+    "reference": ""
+  },
+  "orkhon-e2/direction": {
+    "lemma": "buluŋ",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "buluŋ",
+    "grammar": {
+      "tr": "Yalın biçimdir. Aynı adı birkaç sözcük sonra buluŋdakı içinde göreceksin.",
+      "en": "This is the bare noun. It reappears a few words later in buluŋdakı."
+    },
+    "modern": "",
+    "reference": ""
+  },
+  "orkhon-e2/all": {
+    "lemma": "kop",
+    "pos": {
+      "tr": "Zarf",
+      "en": "Adverb"
+    },
+    "parse": "kop",
+    "grammar": {
+      "tr": "Eksizdir. Burada yağı ermiş yargısının bütün halklar için geçerli olduğunu gösterir.",
+      "en": "This uninflected word extends the statement yağı ermiş to everyone just mentioned."
+    },
+    "modern": "",
+    "reference": ""
+  },
+  "orkhon-e2/enemy": {
+    "lemma": "yağı",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "yağı",
+    "grammar": {
+      "tr": "Ad, ermiş ile birlikte yüklem kurar. Son ı sözcüğün parçasıdır.",
+      "en": "The noun forms the predicate with ermiş. The final ı belongs to the noun."
+    },
+    "modern": "yağı",
+    "reference": ""
+  },
+  "orkhon-e2/was": {
+    "lemma": "er-",
+    "pos": {
+      "tr": "Ek fiil",
+      "en": "Copula"
+    },
+    "parse": "er-miş",
+    "grammar": {
+      "tr": "Er- bir adı yüklem yapar. -miş burada geçmişten aktarılan bilgiyi işaretler.",
+      "en": "Er- lets a noun function as a predicate. Here -miş marks a report about the past."
+    },
+    "modern": "imiş",
+    "reference": ""
+  },
+  "orkhon-e2/army": {
+    "lemma": "sü",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "sü",
+    "grammar": {
+      "tr": "Sü, süle- fiilinin eksiz nesnesidir.",
+      "en": "Sü is the unmarked object of süle-."
+    },
+    "modern": "",
+    "reference": "https://turkoloji.cu.edu.tr/ESKI%20TURK%20DILI/suer_eker_su_ile_yapilan_askeri_terimler.pdf#page=10"
+  },
+  "orkhon-e2/campaign": {
+    "lemma": "süle-",
+    "pos": {
+      "tr": "Zarf-fiil",
+      "en": "Converb"
+    },
+    "parse": "sü+le-pen",
+    "grammar": {
+      "tr": "+le, sü adından fiil türetir. -pen bu eylemi ardından gelen almış fiiline bağlar.",
+      "en": "+le forms a verb from sü. The converb ending -pen links the campaign to the following verb almış."
+    },
+    "modern": "",
+    "reference": "https://www.tdkbelleten.gov.tr/eng/full-text-pdf/563/tur#page=4"
+  },
+  "orkhon-e2/four-again": {
+    "lemma": "tört",
+    "pos": {
+      "tr": "Sayı",
+      "en": "Numeral"
+    },
+    "parse": "tört",
+    "grammar": {
+      "tr": "Tört yine buluŋ adını sayar. Yer bildiren ekler ada gelir.",
+      "en": "Tört again counts the directions. The noun carries the endings that indicate location."
+    },
+    "modern": "dört",
+    "reference": ""
+  },
+  "orkhon-e2/quarters": {
+    "lemma": "buluŋ",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "buluŋ+da+kı",
+    "grammar": {
+      "tr": "+da bulunma ekidir. +kı, yer bildiren bu ifadeyi bodun adını niteleyen bir sıfata dönüştürür.",
+      "en": "+da marks location. +kı turns the place expression into a modifier of bodun."
+    },
+    "modern": "",
+    "reference": "https://acikerisim.sakarya.edu.tr/bitstream/handle/20.500.12619/102923/T11502.pdf?isAllowed=y&sequence=1#page=123"
+  },
+  "orkhon-e2/peoples": {
+    "lemma": "bodun",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "bodun+uğ",
+    "grammar": {
+      "tr": "+uğ belirtme ekidir. Almış ve baz kılmış aynı nesneyi paylaşır.",
+      "en": "The accusative ending +uğ marks the shared object of almış and baz kılmış."
+    },
+    "modern": "budun",
+    "reference": ""
+  },
+  "orkhon-e2/all-taken": {
+    "lemma": "kop",
+    "pos": {
+      "tr": "Zarf",
+      "en": "Adverb"
+    },
+    "parse": "kop",
+    "grammar": {
+      "tr": "Almış fiilinden hemen önce gelir. Türkçeye hepsini diye çevrilse de belirtme eki bodunuğ üzerindedir.",
+      "en": "It stands just before almış. The accusative ending is on bodunuğ."
+    },
+    "modern": "",
+    "reference": ""
+  },
+  "orkhon-e2/took": {
+    "lemma": "al-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "al-mış",
+    "grammar": {
+      "tr": "-mış, önceki kağanların eylemini geçmişe ait bir anlatı olarak verir. Özne D1’de anılan iki kağandır.",
+      "en": "-mış presents the action as part of a story about the past. The two khagans in D1 are the subject."
+    },
+    "modern": "almak",
+    "reference": ""
+  },
+  "orkhon-e2/all-subject": {
+    "lemma": "kop",
+    "pos": {
+      "tr": "Zarf",
+      "en": "Adverb"
+    },
+    "parse": "kop",
+    "grammar": {
+      "tr": "Kop burada ikinci yüklemin, yani baz kılmış ifadesinin önünde tekrarlanır.",
+      "en": "The repeated kop introduces the second predicate, baz kılmış."
+    },
+    "modern": "",
+    "reference": ""
+  },
+  "orkhon-e2/subject": {
+    "lemma": "baz",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "baz",
+    "grammar": {
+      "tr": "Baz, kıl- fiiliyle birlikte nesnenin getirildiği durumu belirtir.",
+      "en": "With kıl-, baz describes the resulting state of the object."
+    },
+    "modern": "",
+    "reference": ""
+  },
+  "orkhon-e2/made": {
+    "lemma": "kıl-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "kıl-mış",
+    "grammar": {
+      "tr": "Kıl- burada baz ile birleşir. -mış önceki almış ile aynı anlatı zamanını sürdürür.",
+      "en": "Kıl- combines with baz. The ending -mış continues the past narrative of almış."
+    },
+    "modern": "kılmak",
+    "reference": ""
+  },
+  "orkhon-e2/head": {
+    "lemma": "baş",
+    "pos": {
+      "tr": "Adlaşmış sıfat",
+      "en": "Nominalized adjective"
+    },
+    "parse": "baş+lığ+ığ",
+    "grammar": {
+      "tr": "+lığ, başı olan anlamında sıfat türetir. +ığ bu sıfatı yüküntürmiş fiilinin nesnesi yapar.",
+      "en": "+lığ means having a head here. The accusative +ığ marks the resulting expression as the object of yüküntürmiş."
+    },
+    "modern": "baş",
+    "reference": "https://earsiv.odu.edu.tr/xmlui/bitstream/handle/11489/657/10360289.pdf?sequence=1#page=32"
+  },
+  "orkhon-e2/bow": {
+    "lemma": "yükün-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "yükün-tür-miş",
+    "grammar": {
+      "tr": "-tür ettirgenlik, -miş geçmiş anlatımı bildirir. Kökün son n’si ve ekin ilk t’si tek işaretle yazılır.",
+      "en": "-tür makes the verb causative and -miş places it in the past narrative. One sign spans the n and t at the stem boundary."
+    },
+    "modern": "",
+    "reference": "https://earsiv.odu.edu.tr/xmlui/bitstream/handle/11489/657/10360289.pdf?sequence=1#page=32"
+  },
+  "orkhon-e2/knee": {
+    "lemma": "tiz",
+    "pos": {
+      "tr": "Adlaşmış sıfat",
+      "en": "Nominalized adjective"
+    },
+    "parse": "tiz+liğ+iğ",
+    "grammar": {
+      "tr": "+liğ sahiplik anlamı katan bir sıfat yapar. +iğ belirtme ekidir. İki ek de burada ön ünlülüdür.",
+      "en": "+liğ forms an adjective meaning “having” and +iğ marks the accusative. Both endings have front vowels here."
+    },
+    "modern": "diz",
+    "reference": "https://earsiv.odu.edu.tr/xmlui/bitstream/handle/11489/657/10360289.pdf?sequence=1#page=32"
+  },
+  "orkhon-e2/kneel": {
+    "lemma": "sök-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "sök-ür-miş",
+    "grammar": {
+      "tr": "-ür ettirgenlik ekidir. -miş, yüküntürmiş ile aynı anlatı zamanını korur.",
+      "en": "-ür is causative. The ending -miş matches the narrative tense of yüküntürmiş."
+    },
+    "modern": "",
+    "reference": "https://earsiv.odu.edu.tr/xmlui/bitstream/handle/11489/657/10360289.pdf?sequence=1#page=32"
+  },
+  "orkhon-e2/east": {
+    "lemma": "ilgerü",
+    "pos": {
+      "tr": "Zarf",
+      "en": "Adverb"
+    },
+    "parse": "ilgerü",
+    "grammar": {
+      "tr": "Yön zarfıdır. Kadırkan yışka teği, doğuda nereye kadar gidildiğini belirtir.",
+      "en": "This adverb gives the direction. Kadırkan yışka teği names the eastern limit."
+    },
+    "modern": "ileri",
+    "reference": "https://nek.istanbul.edu.tr/ekos/TEZ/46745.pdf#page=184"
+  },
+  "orkhon-e2/kadirkan": {
+    "lemma": "Kadırkan",
+    "pos": {
+      "tr": "Yer adı",
+      "en": "Place name"
+    },
+    "parse": "Kadırkan",
+    "grammar": {
+      "tr": "Özel ad, dağlık bölgeyi belirten yış sözcüğünden önce gelir. Yönelme eki yış üzerindedir.",
+      "en": "The name precedes yış, the term for the mountain region. Yış carries the dative ending."
+    },
+    "modern": "",
+    "reference": "https://nek.istanbul.edu.tr/ekos/TEZ/46745.pdf#page=184"
+  },
+  "orkhon-e2/mountains": {
+    "lemma": "yış",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "yış+ka",
+    "grammar": {
+      "tr": "+ka yönelme ekidir. Ardından gelen teği, bu yerin doğu sınırı olduğunu gösterir.",
+      "en": "+ka marks the dative. The following teği marks this place as the eastern limit."
+    },
+    "modern": "",
+    "reference": "https://nek.istanbul.edu.tr/ekos/TEZ/46745.pdf#page=184"
+  },
+  "orkhon-e2/until-east": {
+    "lemma": "teği",
+    "pos": {
+      "tr": "İlgeç",
+      "en": "Postposition"
+    },
+    "parse": "teği",
+    "grammar": {
+      "tr": "Teği kendisinden önceki yış sözcüğünü yönelme durumunda alır.",
+      "en": "Teği follows its complement yış, which takes the dative ending."
+    },
+    "modern": "değin",
+    "reference": "https://nek.istanbul.edu.tr/ekos/TEZ/46745.pdf#page=184"
+  },
+  "orkhon-e2/west": {
+    "lemma": "kirü",
+    "pos": {
+      "tr": "Zarf",
+      "en": "Adverb"
+    },
+    "parse": "kirü",
+    "grammar": {
+      "tr": "Yön zarfıdır. Doğuyu belirten ilgerü ile karşılıklı kullanılır.",
+      "en": "This directional adverb is paired with ilgerü, which points east."
+    },
+    "modern": "geri",
+    "reference": "https://nek.istanbul.edu.tr/ekos/TEZ/46745.pdf#page=184"
+  },
+  "orkhon-e2/iron-gate": {
+    "lemma": "Temir Kapığ",
+    "pos": {
+      "tr": "Yer adı",
+      "en": "Place name"
+    },
+    "parse": "temir kapığ+ka",
+    "grammar": {
+      "tr": "Son sözcükteki +ka, adın tümüne yönelme anlamı katar. Ardından teği gelir.",
+      "en": "The dative ending +ka on the second word applies to the entire name. Teği follows."
+    },
+    "modern": "demir kapı",
+    "reference": "https://nek.istanbul.edu.tr/ekos/TEZ/46745.pdf#page=184"
+  },
+  "orkhon-e2/until-west": {
+    "lemma": "teği",
+    "pos": {
+      "tr": "İlgeç",
+      "en": "Postposition"
+    },
+    "parse": "teği",
+    "grammar": {
+      "tr": "Doğudaki yışka teği ile aynı kalıptır. Kapığka üzerindeki +ka yönelme ekidir.",
+      "en": "The pattern matches yışka teği in the east. The +ka on kapığka marks the dative."
+    },
+    "modern": "değin",
+    "reference": "https://nek.istanbul.edu.tr/ekos/TEZ/46745.pdf#page=184"
+  },
+  "orkhon-e2/settled": {
+    "lemma": "kon-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "kon-tur-mış",
+    "grammar": {
+      "tr": "Kon- yerleşmek demektir. -tur ettirgenlik, -mış geçmiş anlatımı bildirir. Tek işaret n ile t’yi birlikte gösterir.",
+      "en": "Kon- means to settle. The causative -tur adds the sense of making others settle. -mış marks the past narrative. One sign writes nt."
+    },
+    "modern": "konmak",
+    "reference": "https://nek.istanbul.edu.tr/ekos/TEZ/46745.pdf#page=184"
+  },
+  "orkhon-e2/two": {
+    "lemma": "eki",
+    "pos": {
+      "tr": "Sayı",
+      "en": "Numeral"
+    },
+    "parse": "ekin",
+    "grammar": {
+      "tr": "Eki sayısı ara önünde ekin biçimindedir. Tekin son n’yi korunan bir ses olarak değerlendirir.",
+      "en": "Before ara the numeral eki has the form ekin. Tekin treats the final n as a retained sound."
+    },
+    "modern": "iki",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf"
+  },
+  "orkhon-e2/between": {
+    "lemma": "ara",
+    "pos": {
+      "tr": "İlgeç",
+      "en": "Postposition"
+    },
+    "parse": "ara",
+    "grammar": {
+      "tr": "Ara kendinden önceki ekin ile birlikte yer bildirir. İki sınır arasındaki alanı gösterir.",
+      "en": "Ara follows ekin. Together they indicate the territory between the two limits."
+    },
+    "modern": "ara",
+    "reference": ""
+  },
+  "orkhon-e3/idi": {
+    "lemma": "idi",
+    "pos": {
+      "tr": "Pekiştirme zarfı",
+      "en": "Intensifying adverb"
+    },
+    "parse": "idi",
+    "grammar": {
+      "tr": "Tekin’in yorumunda idi, oksuz içindeki yokluk anlamını güçlendirir. İdi oksuz sözünü birlikte “hiç örgütü olmayan” diye okuyabilirsin.",
+      "en": "In Tekin’s reading, idi strengthens the sense of absence in oksuz. Read the pair as “with no organization at all”."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=148"
+  },
+  "orkhon-e3/clanless": {
+    "lemma": "ok",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "ok+suz",
+    "grammar": {
+      "tr": "Bu çözümlemede ok bir boyu, +suz ise yokluğu bildirir. Ok sözcüğünün buradaki anlamı ve sözcüğün nasıl bölüneceği tartışmalıdır.",
+      "en": "In this analysis ok refers to a tribal division and +suz means “without”. Both the sense of ok and the analysis of the word are disputed."
+    },
+    "modern": "",
+    "reference": "https://dergipark.org.tr/en/download/article-file/2279837#page=3"
+  },
+  "orkhon-e3/blue": {
+    "lemma": "kök",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "kök",
+    "grammar": {
+      "tr": "Eksiz sıfat burada halk adını niteler. Tekin, Kök Türük sözünü “Gök Türk” olarak aktarır.",
+      "en": "This uninflected adjective qualifies the name of a people. Tekin renders the two words together as Gök Türk."
+    },
+    "modern": "gök",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=35"
+  },
+  "orkhon-e3/turkic": {
+    "lemma": "türük",
+    "pos": {
+      "tr": "Halk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "türük",
+    "grammar": {
+      "tr": "Tekin, Bilge Kağan D4’teki paralel cümleden hareketle buraya ⟨iti⟩ “düzene koyup” ekler. Bu okumada Kök Türük, it- fiilinin eksiz nesnesidir.",
+      "en": "Tekin supplies ⟨iti⟩, “bringing into order”, from the parallel sentence in Bilge Kağan E4. In this reading Kök Türük is the unmarked object of it-."
+    },
+    "modern": "Türk",
+    "reference": "https://tdk.gov.tr/wp-content/uploads/2022/02/H-Zulfikar-Armagani-e-KITAP-.pdf#page=271"
+  },
+  "orkhon-e3/thus": {
+    "lemma": "ança",
+    "pos": {
+      "tr": "Durum zarfı",
+      "en": "Adverb of manner"
+    },
+    "parse": "an+ça",
+    "grammar": {
+      "tr": "An- zamir gövdesine +ça eki gelir. Yazıda n ve ç tek işarettir. Ek sınırı bu işaretin içinden geçer.",
+      "en": "The ending +ça attaches to the pronoun stem an-. A single sign writes n and ç together, spanning the boundary between stem and ending."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=144"
+  },
+  "orkhon-e3/reign": {
+    "lemma": "olur-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "olur-ur",
+    "grammar": {
+      "tr": "İlk r, olur- gövdesinin son sesidir. İkinci r, geniş zaman eki -ur’un parçasıdır. Sonraki ermiş, eylemi geçmişe taşır.",
+      "en": "The first r ends the stem olur-. The second belongs to the aorist ending -ur. The following ermiş places the action in the past."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=191"
+  },
+  "orkhon-e3/were-opening": {
+    "lemma": "er-",
+    "pos": {
+      "tr": "Yardımcı fiil",
+      "en": "Auxiliary verb"
+    },
+    "parse": "er-miş",
+    "grammar": {
+      "tr": "Er- yardımcı fiiline -miş eklenir. Olurur ile birlikte geçmişte sürmüş bir eylemi aktarır. Bugünkü karşılığı “hüküm sürerlermiş”tir.",
+      "en": "The auxiliary er- takes -miş. With olurur it reports an ongoing action in the past, “they are said to have reigned”."
+    },
+    "modern": "imiş",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=191"
+  },
+  "orkhon-e3/officials": {
+    "lemma": "buyruk",
+    "pos": {
+      "tr": "Unvan",
+      "en": "Title"
+    },
+    "parse": "buyruk+ı",
+    "grammar": {
+      "tr": "Sondaki +ı üçüncü kişi iyelik ekidir. Görevlilerin kime bağlı olduğunu gösterir. Sözcükte çoğul eki yoktur. Tekin burada birden çok komutandan söz edildiğini düşünür.",
+      "en": "The third-person possessive +ı links the officials to their rulers. The word has no plural ending. Tekin understands it as referring to several commanders."
+    },
+    "modern": "",
+    "reference": "https://dergipark.org.tr/tr/download/article-file/4364265#page=7"
+  },
+  "orkhon-e3/also-officials": {
+    "lemma": "yeme",
+    "pos": {
+      "tr": "Ekleme bağlacı",
+      "en": "Additive conjunction"
+    },
+    "parse": "yeme",
+    "grammar": {
+      "tr": "Yeme, vurguladığı adın ardından gelir. İlk hecenin ünlüsü yazıda gösterilmez. Tekin yeme, Türk Bitig yime okur.",
+      "en": "Yeme follows the noun it highlights. The vowel in the first syllable is unwritten. Tekin reads yeme and Türk Bitig reads yime."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=158"
+  },
+  "orkhon-e3/wise-officials": {
+    "lemma": "bilge",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "bil-ge",
+    "grammar": {
+      "tr": "Bil- fiilinden -ge ile türeyen sıfat, ilk örnekte kağan adını nitelemişti. Burada ermiş ile birlikte yüklem olur.",
+      "en": "The adjective formed from bil-, “to know”, with -ge modified kağan earlier. Here it forms the predicate with ermiş."
+    },
+    "modern": "bilge",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=90"
+  },
+  "orkhon-e3/were-wise": {
+    "lemma": "er-",
+    "pos": {
+      "tr": "Ek fiil",
+      "en": "Copula"
+    },
+    "parse": "er-miş",
+    "grammar": {
+      "tr": "Er- sıfatı yüklem yapar. -miş, komutanların bilgeliğine ilişkin aktarılan bir yargıyı bildirir.",
+      "en": "Er- turns the adjective into a predicate. The ending -miş presents the commanders’ wisdom as a reported judgement."
+    },
+    "modern": "imiş",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=161"
+  },
+  "orkhon-e3/surely-wise": {
+    "lemma": "erinç",
+    "pos": {
+      "tr": "Pekiştirme edatı",
+      "en": "Emphatic particle"
+    },
+    "parse": "er-inç",
+    "grammar": {
+      "tr": "Tekin, erinç sözcüğünü er- fiiliyle -inç ekine bağlar. Bu okumada edat, komutanların bilge olduğu yargısını pekiştirir.",
+      "en": "Tekin derives erinç from er- with -inç. In his reading the particle adds emphasis to the claim that the commanders were wise."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=93"
+  },
+  "orkhon-e3/brave-officials": {
+    "lemma": "alp",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "alp",
+    "grammar": {
+      "tr": "Alp, ermiş ile yüklem olur. Önceki öbekteki buyrukı burada da öznedir. İkinci kez yazılmasına gerek kalmaz.",
+      "en": "Alp forms the predicate with ermiş. The previous subject, buyrukı, carries over without being repeated."
+    },
+    "modern": "alp",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=161"
+  },
+  "orkhon-e3/were-brave": {
+    "lemma": "er-",
+    "pos": {
+      "tr": "Ek fiil",
+      "en": "Copula"
+    },
+    "parse": "er-miş",
+    "grammar": {
+      "tr": "Er- fiiline gelen -miş, önceki öbekteki gibi geçmişten aktarılan bilgiyi gösterir. Burada aktarılan özellik yiğitliktir.",
+      "en": "As in the previous clause, -miş on er- marks a report about the past. The quality being reported here is courage."
+    },
+    "modern": "imiş",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=161"
+  },
+  "orkhon-e3/surely-brave": {
+    "lemma": "erinç",
+    "pos": {
+      "tr": "Pekiştirme edatı",
+      "en": "Emphatic particle"
+    },
+    "parse": "er-inç",
+    "grammar": {
+      "tr": "Tekin’in yorumunda aynı edat iki yargının sonunda tekrarlanır. Anlatıcı komutanların hem bilgeliğini hem de yiğitliğini vurgular.",
+      "en": "In Tekin’s reading the particle closes each of the two clauses in turn, giving equal emphasis to wisdom and courage."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=161"
+  },
+  "orkhon-e3/lords": {
+    "lemma": "beğ",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "beğ+ler+i",
+    "grammar": {
+      "tr": "+ler birden çok beyi gösterir. Sonundaki +i, üçüncü kişi iyelik ekidir. Beylerin kime bağlı olduğunu bağlamdan anlarız.",
+      "en": "The plural +ler refers to several lords. The third-person possessive +i links them to the rulers already mentioned."
+    },
+    "modern": "bey",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=105"
+  },
+  "orkhon-e3/also-lords": {
+    "lemma": "yeme",
+    "pos": {
+      "tr": "Ekleme bağlacı",
+      "en": "Additive conjunction"
+    },
+    "parse": "yeme",
+    "grammar": {
+      "tr": "Yeme, vurguladığı addan sonra gelir. Beğleri yeme … bodunı yeme dizisinde iki adı aynı yükleme bağlar.",
+      "en": "Yeme follows the noun it highlights. Repeating it after beğleri and bodunı joins both nouns to one predicate."
+    },
+    "modern": "de, da",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=159"
+  },
+  "orkhon-e3/people": {
+    "lemma": "bodun",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "bodun+ı",
+    "grammar": {
+      "tr": "Bodun bir topluluğu tek sözcükle anlatır. +ı üçüncü kişi iyelik ekidir. Bu kullanımda çoğul eki yoktur.",
+      "en": "Bodun is a collective noun. The third-person possessive ending +ı links the people to their rulers. The noun has no plural suffix here."
+    },
+    "modern": "budun",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=105"
+  },
+  "orkhon-e3/also-people": {
+    "lemma": "yeme",
+    "pos": {
+      "tr": "Ekleme bağlacı",
+      "en": "Additive conjunction"
+    },
+    "parse": "yeme",
+    "grammar": {
+      "tr": "İkinci yeme, sıralanan son adın ardından gelir. Bunu izleyen tüz ermiş hem beyleri hem halkı niteler.",
+      "en": "This second yeme ends the pair of noun phrases. The following tüz ermiş describes both groups."
+    },
+    "modern": "de, da",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=159"
+  },
+  "orkhon-e3/accord": {
+    "lemma": "tüz",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "tüz",
+    "grammar": {
+      "tr": "Tüz yalın bir sıfattır. Ardından gelen ermiş ile birlikte iki öznenin birbiriyle uyumunu anlatan bir yüklem kurar.",
+      "en": "The uninflected adjective tüz combines with ermiş to form a predicate expressing agreement between the two groups."
+    },
+    "modern": "düz",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=159"
+  },
+  "orkhon-e3/were-united": {
+    "lemma": "er-",
+    "pos": {
+      "tr": "Ek fiil",
+      "en": "Copula"
+    },
+    "parse": "er-miş",
+    "grammar": {
+      "tr": "Er- fiili -miş ile geçmişe ilişkin bir bilgiyi aktarır. Biçimde çoğul eki bulunmasa da iki gruptan söz edildiği için “imişler” diye çevirebiliriz.",
+      "en": "Er- with -miş reports a past state. There is no plural ending on the verb, but the two groups together call for “were” in English."
+    },
+    "modern": "imiş",
+    "reference": "https://dergipark.org.tr/tr/download/article-file/33273#page=16"
+  },
+  "orkhon-e3/that": {
+    "lemma": "ol",
+    "pos": {
+      "tr": "İşaret zamiri",
+      "en": "Demonstrative pronoun"
+    },
+    "parse": "an+ı",
+    "grammar": {
+      "tr": "Ol zamiri çekimde an- gövdesini kullanır. Tekin, üçün önündeki anı biçimini belirtme durumunda çözümler.",
+      "en": "The pronoun ol uses the stem an- in inflected forms. Tekin analyzes anı before üçün as an accusative form."
+    },
+    "modern": "o",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=123"
+  },
+  "orkhon-e3/because": {
+    "lemma": "üçün",
+    "pos": {
+      "tr": "Son çekim edatı",
+      "en": "Postposition"
+    },
+    "parse": "üçün",
+    "grammar": {
+      "tr": "Üçün bağlı olduğu zamirden sonra gelir. Buradaki anı üçün öbeğinin bugünkü Türkçedeki karşılığı “onun için”dir.",
+      "en": "Üçün follows its pronoun. The modern Turkish equivalent of anı üçün is onun için."
+    },
+    "modern": "için",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=154"
+  },
+  "orkhon-e3/realm": {
+    "lemma": "il",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "il+iğ",
+    "grammar": {
+      "tr": "+iğ belirtme ekidir. İl burada doğrudan bu eki alır. D1’deki il+i+n biçiminde ise iyelik ekinden sonra +n geliyordu.",
+      "en": "The accusative +iğ attaches directly to il. In E1, il+i+n instead has the accusative +n after a possessive ending."
+    },
+    "modern": "il",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=108"
+  },
+  "orkhon-e3/thus-ruled": {
+    "lemma": "ança",
+    "pos": {
+      "tr": "Durum zarfı",
+      "en": "Adverb of manner"
+    },
+    "parse": "an+ça",
+    "grammar": {
+      "tr": "An- zamir gövdesine eşitlik eki +ça gelir. Oluşan zarf, hemen ardından gelen tutmış fiilini niteler.",
+      "en": "The equative ending +ça joins the pronoun stem an-. The resulting adverb modifies the following verb tutmış."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=144"
+  },
+  "orkhon-e3/governed": {
+    "lemma": "tut-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "tut-mış",
+    "grammar": {
+      "tr": "-mış eki, anlatıcının geçmişten aktardığı eylemi bildirir. Yüklem burada tamamlanır. Ardından gelen erinç anlatıcının yargısını pekiştirir.",
+      "en": "The ending -mış presents a past action as reported. This is a complete verb form. The following erinç reinforces the narrator’s judgment."
+    },
+    "modern": "tutmak",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=189"
+  },
+  "orkhon-e3/surely-ruled": {
+    "lemma": "erinç",
+    "pos": {
+      "tr": "Pekiştirme edatı",
+      "en": "Emphatic particle"
+    },
+    "parse": "er-inç",
+    "grammar": {
+      "tr": "Tekin bu edatı er- fiili ve -inç ekiyle açıklar. Erinç ayrı bir sözcüktür ve burada tutmış’tan sonra gelir.",
+      "en": "Tekin derives this particle from er- with -inç. Erinç is a separate word and follows tutmış here."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=161"
+  },
+  "orkhon-e3/realm-again": {
+    "lemma": "il",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "il+iğ",
+    "grammar": {
+      "tr": "Yine +iğ belirtme ekini görüyorsun. Bu kez iliğ, zarf-fiil olan tutup’un nesnesidir. İkinci fiilin kendi nesnesi törüğ’dür.",
+      "en": "The accusative +iğ marks the object of the converb tutup. The second verb has its own object, törüğ."
+    },
+    "modern": "il",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=108"
+  },
+  "orkhon-e3/governing": {
+    "lemma": "tut-",
+    "pos": {
+      "tr": "Zarf-fiil",
+      "en": "Converb"
+    },
+    "parse": "tut-up",
+    "grammar": {
+      "tr": "-up, tut- fiilini zarf-fiil yapar. İkinci u için ayrı bir işaret yoktur. Türk Bitig aynı diziyi tutıp diye okur.",
+      "en": "The ending -up makes tut- a converb. The second u has no separate written sign. Türk Bitig reads the same sequence as tutıp."
+    },
+    "modern": "tutup",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=175"
+  },
+  "orkhon-e3/custom": {
+    "lemma": "törü",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "törü+ğ",
+    "grammar": {
+      "tr": "Törü ünlüyle biter. Bu yüzden belirtme eki tek ünsüzden oluşur. Ünsüzle biten il ise aynı eki +iğ biçiminde alır.",
+      "en": "After the final vowel of törü the accusative ending is just +ğ. After the consonant in il the same ending takes the form +iğ."
+    },
+    "modern": "töre",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=108"
+  },
+  "orkhon-e3/arranged": {
+    "lemma": "it-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "it-miş",
+    "grammar": {
+      "tr": "İt- fiili “düzenlemek” anlamındadır. -miş doğrudan fiil köküne gelir. Önceki tutup ile aynı özneyi paylaşır.",
+      "en": "The verbal root it- means “to put in order”. The reported past ending -miş attaches directly to it. It shares its subject with the preceding tutup."
+    },
+    "modern": "",
+    "reference": "https://dergipark.org.tr/tr/download/article-file/1128827#page=4"
+  },
+  "orkhon-e3/themselves": {
+    "lemma": "öz",
+    "pos": {
+      "tr": "Pekiştirme zamiri",
+      "en": "Intensive pronoun"
+    },
+    "parse": "öz+i",
+    "grammar": {
+      "tr": "Öz, üçüncü kişi iyelik eki +i ile zamir olarak kullanılır. Özi tek kişiye de birden çok kişiye de işaret edebilir. Burada iki kağan kastediliyor.",
+      "en": "Öz with the third-person possessive +i functions as a pronoun. Özi can refer to one or more people. Here it refers to the two khagans."
+    },
+    "modern": "kendileri",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=124"
+  },
+  "orkhon-e3/thus-end": {
+    "lemma": "ança",
+    "pos": {
+      "tr": "Durum zarfı",
+      "en": "Adverb of manner"
+    },
+    "parse": "an+ça",
+    "grammar": {
+      "tr": "An- gövdesi ile +ça eki yine bir durum zarfı oluşturur. Zarfın nitelediği kergek bolmış yüklemi sonraki satırdadır.",
+      "en": "The stem an- and the ending +ça again form an adverb of manner. The predicate it modifies, kergek bolmış, lies on the next line."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=144"
+  },
+  "orkhon-e4/eastward": {
+    "lemma": "öŋre",
+    "pos": {
+      "tr": "Yön zarfı",
+      "en": "Adverb of direction"
+    },
+    "parse": "öŋ+re",
+    "grammar": {
+      "tr": "Öŋ “ön” demektir. +re yön bildirir. D2’deki ilgerü de doğuyu gösterir.",
+      "en": "Öŋ means “front”. The ending +re marks direction. Compare ilgerü, another word for east in E2."
+    },
+    "modern": "ön",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=196"
+  },
+  "orkhon-e4/sun": {
+    "lemma": "kün",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "kün",
+    "grammar": {
+      "tr": "Kün hem “gün” hem “güneş” anlamına gelir. Tuğ- fiilinin öznesi olduğu için burada “güneş” anlamını seçeriz.",
+      "en": "Kün can mean “day” or “sun”. Here it names what rises, so the sense is “sun”."
+    },
+    "modern": "gün",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=224"
+  },
+  "orkhon-e4/sunrise": {
+    "lemma": "tuğ-",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "tuğ-sık+da",
+    "grammar": {
+      "tr": "Tuğ- “doğmak” fiiline gelen -sık, doğuşu adlandırır. +da bulunma ya da ayrılma bildirebilir. Burada yasçıların geldiği yönü gösterir.",
+      "en": "The suffix -sık turns tuğ-, “to rise”, into a noun. The ending +da can mark location or origin. Here it tells us where the mourners came from."
+    },
+    "modern": "doğmak",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=168"
+  },
+  "orkhon-e4/bukli": {
+    "lemma": "Bükli",
+    "pos": {
+      "tr": "Özel ad",
+      "en": "Proper name"
+    },
+    "parse": "bükli",
+    "grammar": {
+      "tr": "Tekin, Bükli ile sonraki Çöllüğ el sözünü tek ad öbeği sayar. Li ise Bükli’yi ayrı bir ad olarak ele alır ve Goguryeo Krallığı ile ilişkilendirir.",
+      "en": "Tekin reads Bükli and the following Çöllüğ el as one name. Li treats Bükli as a separate name and relates it to the kingdom of Goguryeo."
+    },
+    "modern": "",
+    "reference": "https://dergipark.org.tr/tr/pub/otad/article/655769"
+  },
+  "orkhon-e4/desert-people": {
+    "lemma": "Çöllüğ el",
+    "pos": {
+      "tr": "Özel ad",
+      "en": "Proper name"
+    },
+    "parse": "çöl+lüğ el",
+    "grammar": {
+      "tr": "Tekin, çöl+lüğ sıfatının el “halk” adını nitelediğini düşünür. Bu çözümleme tartışmalıdır. Li, Çülüg el okumasını ve Kuzey Zhou ile bir bağlantı önerir.",
+      "en": "Tekin reads çöl, “desert”, with the adjective suffix +lüğ qualifying el, “people”. The analysis is disputed. Li proposes Čülüg el and a link with Northern Zhou."
+    },
+    "modern": "",
+    "reference": "https://real.mtak.hu/71279/1/062.2017.70.4.2.pdf#page=1"
+  },
+  "orkhon-e4/tabgach": {
+    "lemma": "Tabgaç",
+    "pos": {
+      "tr": "Topluluk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "tabgaç",
+    "grammar": {
+      "tr": "Topluluk adı yalın hâldedir. İki a sesi de okurken tamamlanır. Tekin bu adda g kullanır.",
+      "en": "The name has no case ending. Supply both a vowels when reading. Tekin uses g in this name."
+    },
+    "modern": "",
+    "reference": "https://dergipark.org.tr/tr/pub/otad/article/655769"
+  },
+  "orkhon-e4/tibetans": {
+    "lemma": "Tüpüt",
+    "pos": {
+      "tr": "Topluluk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "tüpüt",
+    "grammar": {
+      "tr": "Tüpüt, Tabgaç ile Apar arasında yalın hâlde yer alır. Türkçe çevirideki +li ve +ler, yazıttaki adın parçası değildir.",
+      "en": "Tüpüt stands between Tabgaç and Apar in the bare form. The Turkish translation adds +li and the plural +ler to convey “Tibetans”."
+    },
+    "modern": "Tibet",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=21"
+  },
+  "orkhon-e4/apar": {
+    "lemma": "Apar",
+    "pos": {
+      "tr": "Topluluk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "apar",
+    "grammar": {
+      "tr": "Yalın ad için yalnız p ve r yazılmıştır. Tekin iki a tamamlar. İlkini p’den önce, ikincisini p ile r arasında oku.",
+      "en": "The name has just two written signs, p and r. Tekin supplies an a before p and another between p and r."
+    },
+    "modern": "",
+    "reference": "https://dergipark.org.tr/tr/pub/historystudies/article/2012016"
+  },
+  "orkhon-e4/purum": {
+    "lemma": "Purum",
+    "pos": {
+      "tr": "Topluluk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "purum",
+    "grammar": {
+      "tr": "Sondaki m özel adın parçasıdır. İlk u yazılıdır, ikinci u’yu okurken tamamlarız.",
+      "en": "The final m belongs to the name itself. The first u is written and the second is supplied in reading."
+    },
+    "modern": "",
+    "reference": "https://dergipark.org.tr/tr/pub/historystudies/article/2012016"
+  },
+  "orkhon-e4/kyrgyz": {
+    "lemma": "Kırkız",
+    "pos": {
+      "tr": "Topluluk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "kırkız",
+    "grammar": {
+      "tr": "Kırkız topluluğun adıdır. Bir sonraki üç, yeni bir ad öbeği başlatır. Sayıyı Kurıkan ile birlikte oku.",
+      "en": "Kırkız names a people. The next word, üç, starts a new noun phrase and belongs with Kurıkan."
+    },
+    "modern": "Kırgız",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=21"
+  },
+  "orkhon-e4/three-kurikan": {
+    "lemma": "Üç Kurıkan",
+    "pos": {
+      "tr": "Topluluk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "üç kurıkan",
+    "grammar": {
+      "tr": "Üç, Kurıkan adının bir parçasıdır. Sayı bu öbekte bir topluluğu tanıtır. Törene kaç kişinin geldiği belirtilmez.",
+      "en": "The numeral üç, “three”, precedes Kurıkan. It forms part of the group’s name. It does not count the mourners."
+    },
+    "modern": "",
+    "reference": "https://dergipark.org.tr/en/download/article-file/1850149#page=9"
+  },
+  "orkhon-e4/thirty-tatar": {
+    "lemma": "Otuz Tatar",
+    "pos": {
+      "tr": "Topluluk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "otuz tatar",
+    "grammar": {
+      "tr": "Üç Kurıkan’da olduğu gibi sayı adın önüne gelir. Otuz zaten çokluk bildirdiği için Tatar yalın biçimdedir.",
+      "en": "As in Üç Kurıkan, a number comes before the name. Otuz, “thirty”, already conveys plurality, so Tatar carries no plural ending."
+    },
+    "modern": "",
+    "reference": "https://dergipark.org.tr/en/download/article-file/708296#page=5"
+  },
+  "orkhon-e4/khitan": {
+    "lemma": "Kıtañ",
+    "pos": {
+      "tr": "Topluluk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "kıtañ",
+    "grammar": {
+      "tr": "Kıtañ, Tatabı ile birlikte doğudaki toplulukları anan iki ayrı addan biridir. Son sesteki ñ adın köküne aittir.",
+      "en": "Kıtañ and Tatabı name two different peoples to the east. The final ñ belongs to the stem of Kıtañ."
+    },
+    "modern": "Kıtay",
+    "reference": "https://dergipark.org.tr/tr/pub/otad/article/655769"
+  },
+  "orkhon-e4/tatabi": {
+    "lemma": "Tatabı",
+    "pos": {
+      "tr": "Topluluk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "tatabı",
+    "grammar": {
+      "tr": "Sondaki ı adın parçasıdır. Ardından gelen bunça, Tatabı’dan önce sayılan toplulukları da kapsar.",
+      "en": "The final ı is part of the name. The next word, bunça, takes in the peoples named before Tatabı as well."
+    },
+    "modern": "",
+    "reference": "https://dergipark.org.tr/tr/pub/otad/article/655769"
+  },
+  "orkhon-e4/so-many": {
+    "lemma": "bu",
+    "pos": {
+      "tr": "Belgisiz sıfat",
+      "en": "Indefinite determiner"
+    },
+    "parse": "bun+ça",
+    "grammar": {
+      "tr": "Bu zamirinin ek alan gövdesi bun- biçimindedir. Eşitlik eki +ça burada miktar bildirir ve bodun adını niteler.",
+      "en": "The pronoun bu, “this”, takes the form bun- before the equative suffix +ça. The resulting word specifies the quantity of bodun."
+    },
+    "modern": "bunca",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=189"
+  },
+  "orkhon-e4/peoples": {
+    "lemma": "bodun",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "bodun",
+    "grammar": {
+      "tr": "Bunça bodun, kelipen ile başlayıp sığtamış ve yoğlamış ile süren eylemlerin ortak öznesidir. Bodun topluluk bildirdiği için çoğul eki gerekmez.",
+      "en": "Bunça bodun is the shared subject of kelipen, sığtamış and yoğlamış. Bodun is a collective noun and needs no plural marker."
+    },
+    "modern": "budun",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=190"
+  },
+  "orkhon-e4/arriving": {
+    "lemma": "kel-",
+    "pos": {
+      "tr": "Zarf-fiil",
+      "en": "Converb"
+    },
+    "parse": "kel-ipen",
+    "grammar": {
+      "tr": "Kel- “gelmek” demektir. -ipen zarf-fiil eki, gelişi sonraki eylemlere bağlar. D1’deki olur-upan aynı ekin başka bir biçimini taşır.",
+      "en": "The converb ending -ipen links kel-, “come”, to the actions that follow. Compare the same ending in its back-vowel form in olur-upan in E1."
+    },
+    "modern": "gelmek",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=234"
+  },
+  "orkhon-e4/lamented": {
+    "lemma": "sığta-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "sığta-mış",
+    "grammar": {
+      "tr": "Tekin, sığta- fiilini sığıt “ağıt” adına bağlar. Fiilde ğ ile t arasındaki ı düşer. -mış geçmişteki eylemi aktarır.",
+      "en": "Tekin relates sığta- to sığıt, “lament”. In the verb, the ı between ğ and t drops out. The ending -mış reports a past action."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=135"
+  },
+  "orkhon-e4/mourned": {
+    "lemma": "yoğla-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "yoğ+la-mış",
+    "grammar": {
+      "tr": "Yoğ “cenaze töreni” adına +la getirilince “yas törenini yerine getirmek” anlamında bir fiil oluşur. -mış, sığtamış ile aynı geçmiş zamanı bildirir.",
+      "en": "The suffix +la turns yoğ, “funeral rite”, into a verb meaning “to observe the rites”. The ending -mış matches the past tense of sığtamış."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=137"
+  },
+  "orkhon-e4/such": {
+    "lemma": "antağ",
+    "pos": {
+      "tr": "Miktar zarfı",
+      "en": "Adverb of degree"
+    },
+    "parse": "antağ",
+    "grammar": {
+      "tr": "Antağ, külüğ sıfatının derecesini bildirir. İki sözcüğü birlikte “öylesine ünlü” diye okuyabilirsin.",
+      "en": "Antağ modifies the degree of the adjective külüğ. Read the pair as “so renowned”."
+    },
+    "modern": "öyle",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=203"
+  },
+  "orkhon-e4/renowned": {
+    "lemma": "külüğ",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "kü+lüğ",
+    "grammar": {
+      "tr": "Kü “ün” demektir. +lüğ eki, bu özelliğe sahip olmayı bildiren bir sıfat yapar. Külüğ, hemen ardından gelen kağan adını niteler.",
+      "en": "Kü means “fame”. The suffix +lüğ makes an adjective meaning “possessing fame”. Külüğ modifies the title kağan."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=260"
+  },
+  "orkhon-e4/rulers": {
+    "lemma": "kağan",
+    "pos": {
+      "tr": "Unvan",
+      "en": "Title"
+    },
+    "parse": "kağan",
+    "grammar": {
+      "tr": "Külüğ kağan öbeği ermiş ile yüklem olur. Unvanın üzerinde çoğul eki yoktur. Birden çok kağandan söz edildiğini bağlam gösterir.",
+      "en": "Külüğ kağan forms the predicate with ermiş. The title carries no plural ending. The context tells us that more than one ruler is meant."
+    },
+    "modern": "kağan",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=21"
+  },
+  "orkhon-e4/were": {
+    "lemma": "er-",
+    "pos": {
+      "tr": "Ek fiil",
+      "en": "Copula"
+    },
+    "parse": "er-miş",
+    "grammar": {
+      "tr": "Er- ek fiiline -miş eklenir. Böylece anlatıcı kağanların ününü geçmişten aktardığı bir bilgi olarak sunar.",
+      "en": "The ending -miş attaches to the copula er-. It presents the khagans’ renown as a description handed down from the past."
+    },
+    "modern": "imiş",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=161"
+  },
+  "orkhon-e4/after-that": {
+    "lemma": "ol",
+    "pos": {
+      "tr": "İşaret zamiri",
+      "en": "Demonstrative pronoun"
+    },
+    "parse": "an+ta",
+    "grammar": {
+      "tr": "Ol zamirinin ek alan gövdesi an- biçimindedir. +ta, kisre’den önce ayrılma bildirir. Anta kisre, “ondan sonra” demektir.",
+      "en": "The pronoun ol takes the stem an- before a suffix. The ending +ta has an ablative sense before kisre. Together the words mean “after that”."
+    },
+    "modern": "o",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=213"
+  },
+  "orkhon-e4/afterwards": {
+    "lemma": "kisre",
+    "pos": {
+      "tr": "Son çekim edatı",
+      "en": "Postposition"
+    },
+    "parse": "kisre",
+    "grammar": {
+      "tr": "Kisre, kendisinden önceki anta ile bir zaman öbeği kurar. Bugünkü Türkçede “ondan sonra” derken de bu sırayı koruruz.",
+      "en": "Kisre follows its complement anta. English reverses the order, placing “after” before “that”."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=213"
+  },
+  "orkhon-e4/younger-brother": {
+    "lemma": "ini",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "ini+si",
+    "grammar": {
+      "tr": "İni ünlüyle bittiği için üçüncü kişi iyelik eki +si biçimini alır. Sözcükte çoğul eki yoktur. Tekin burada birden çok kardeşten söz edildiğini düşünür.",
+      "en": "Since ini ends in a vowel, the third-person possessive ending takes the form +si. Tekin reads the singular form here as referring to several brothers."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=156"
+  },
+  "orkhon-e4/successor-title": {
+    "lemma": "kağan",
+    "pos": {
+      "tr": "Unvan",
+      "en": "Title"
+    },
+    "parse": "kağan",
+    "grammar": {
+      "tr": "Az önce okuduğun kağan ermiş sözü hükümdarları tanıtır. Burada kağan bolmış, küçük kardeşlerin yeni bir makama geçtiğini bildirir.",
+      "en": "Earlier, kağan ermiş described the rulers. Here, kağan bolmış tells us that their younger brothers became khagans."
+    },
+    "modern": "kağan",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=158"
+  },
+  "orkhon-e5/became-first": {
+    "lemma": "bol-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "bol-mış",
+    "grammar": {
+      "tr": "Kağan bol- bir unvan kazanmayı anlatır. Bol- fiiline eklenen -mış, öğrenilen geçmiş zamanı gösterir.",
+      "en": "Kağan bol- means “to become a khagan”. The ending -mış marks the reported past of bol-."
+    },
+    "modern": "olmak",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "orkhon-e5/surely-first": {
+    "lemma": "erinç",
+    "pos": {
+      "tr": "Pekiştirme edatı",
+      "en": "Emphatic particle"
+    },
+    "parse": "er-inç",
+    "grammar": {
+      "tr": "Erinç, bolmış’tan sonra gelir ve bütün yargıyı pekiştirir. Tekin burada “şüphesiz” anlamını verir.",
+      "en": "Erinç follows bolmış and reinforces the whole assertion. Tekin gives it the force of “surely” here."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "orkhon-e5/then": {
+    "lemma": "ol",
+    "pos": {
+      "tr": "İşaret zamiri",
+      "en": "Demonstrative pronoun"
+    },
+    "parse": "an+ta",
+    "grammar": {
+      "tr": "Ol zamirinin çekim gövdesi an- üzerine +ta gelir. Kisre ile birlikte “ondan sonra” anlamı doğar. Tek işaret hem n hem t sesini verir.",
+      "en": "The demonstrative ol takes the stem an- before +ta. Anta kisre means “after that”. One sign stands for both n and t."
+    },
+    "modern": "o",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=141"
+  },
+  "orkhon-e5/after": {
+    "lemma": "kisre",
+    "pos": {
+      "tr": "Son çekim edatı",
+      "en": "Postposition"
+    },
+    "parse": "kisre",
+    "grammar": {
+      "tr": "Kisre, bulunma-çıkma durumundaki anta’dan sonra gelir. Burada zaman bildirir.",
+      "en": "Kisre follows anta in the locative-ablative case. Here the phrase expresses a relation in time."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=155"
+  },
+  "orkhon-e5/younger-brothers": {
+    "lemma": "ini",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "ini+si",
+    "grammar": {
+      "tr": "İni “küçük erkek kardeş” demektir. Ünlüyle bittiği için üçüncü kişi iyelik eki +si biçimini alır. İnisi ilk karşılaştırmanın öznesidir.",
+      "en": "İni means “younger brother”. After its final vowel the third-person possessive takes the form +si. İnisi is the subject of the first comparison."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=153"
+  },
+  "orkhon-e5/elder-brothers": {
+    "lemma": "eçi",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "eçi+si+n",
+    "grammar": {
+      "tr": "Üçüncü kişi iyelik eki +si’yi belirtme eki +n izler. Tekin’e göre teğ, üçüncü kişi iyelik eki taşıyan adı bu durumda alır.",
+      "en": "The third-person possessive +si is followed by accusative +n. In Tekin’s analysis, teğ takes this case after a noun with a third-person possessive ending."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=153"
+  },
+  "orkhon-e5/like-brothers": {
+    "lemma": "teğ",
+    "pos": {
+      "tr": "Son çekim edatı",
+      "en": "Postposition"
+    },
+    "parse": "teğ",
+    "grammar": {
+      "tr": "Teğ, eçisin’den sonra gelen benzetme edatıdır. Benzetmenin olumsuz olduğunu bir sonraki sözcükteki -ma gösterir.",
+      "en": "Teğ follows the noun eçisin to form a phrase of comparison. Look for -ma in the next word to see that the comparison is negated."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=153"
+  },
+  "orkhon-e5/unlike-brothers": {
+    "lemma": "kılın-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "kıl-ın-ma-duk",
+    "grammar": {
+      "tr": "Kıl- fiiline gelen -ın edilgen bir gövde kurar. Ardından olumsuzluk eki -ma gelir. Tekin, sondaki -duk’u burada geçmiş zaman eki sayar.",
+      "en": "The suffix -ın forms the passive stem kılın- from kıl-, “to make”. It is followed by negative -ma. Tekin reads -duk here as a past tense ending."
+    },
+    "modern": "kılınmak",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "orkhon-e5/surely-brothers": {
+    "lemma": "erinç",
+    "pos": {
+      "tr": "Pekiştirme edatı",
+      "en": "Emphatic particle"
+    },
+    "parse": "er-inç",
+    "grammar": {
+      "tr": "Satırın başında erinç, -mış ekli bir fiili izliyordu. Burada -duk ile biten olumsuz yüklemin ardından aynı pekiştirme görevini üstlenir.",
+      "en": "At the start of the line erinç followed a verb in -mış. Here it adds the same emphasis after a negative verb ending in -duk."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "orkhon-e5/offspring": {
+    "lemma": "oğul",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "oğl+ı",
+    "grammar": {
+      "tr": "Oğul, iyelik eki +ı önünde ikinci ünlüsünü kaybeder. Oğlı’da ayrıca çoğul eki yoktur. Tekin bağlama göre “oğulları” diye çevirir.",
+      "en": "Oğul loses its second vowel before possessive +ı. Oğlı has no separate plural marker. Tekin takes it as plural in this context."
+    },
+    "modern": "oğul",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=153"
+  },
+  "orkhon-e5/fathers": {
+    "lemma": "kaŋ",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "kaŋ+ı+n",
+    "grammar": {
+      "tr": "Ünsüzle biten kaŋ’a üçüncü kişi iyelik eki +ı gelir. Sondaki +n, teğ önünde kullanılan belirtme ekidir.",
+      "en": "The consonant-final noun kaŋ takes the third-person possessive +ı. The final +n marks the accusative before teğ."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=153"
+  },
+  "orkhon-e5/like-fathers": {
+    "lemma": "teğ",
+    "pos": {
+      "tr": "Son çekim edatı",
+      "en": "Postposition"
+    },
+    "parse": "teğ",
+    "grammar": {
+      "tr": "Kaŋın teğ “babaları gibi” anlamında bir edat öbeğidir. Öbek, oğulların nasıl yaratıldığını anlatan fiile bağlanır.",
+      "en": "Kaŋın teğ is a postpositional phrase meaning “like their fathers”. It modifies the verb describing how the sons were made."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=153"
+  },
+  "orkhon-e5/unlike-fathers": {
+    "lemma": "kılın-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "kıl-ın-ma-duk",
+    "grammar": {
+      "tr": "Bu kez özne oğlı’dır. Edilgen kılın- gövdesi -ma ile olumsuz olur. Ardından gelen -duk ile “yaratılmamışlar” anlamını verir.",
+      "en": "Here the subject is oğlı. The passive stem kılın- takes negative -ma and past -duk, giving “they were not made”."
+    },
+    "modern": "kılınmak",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "orkhon-e5/surely-sons": {
+    "lemma": "erinç",
+    "pos": {
+      "tr": "Pekiştirme edatı",
+      "en": "Emphatic particle"
+    },
+    "parse": "er-inç",
+    "grammar": {
+      "tr": "Kılınmaduk erinç ikinci kez aynı sırayla kullanılır. Erinç, oğulların babalarına benzemediği yargısını pekiştirir.",
+      "en": "Kılınmaduk erinç recurs in the same order. The particle stresses the claim that the sons did not resemble their fathers."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "orkhon-e5/unwise-rulers": {
+    "lemma": "biliğ",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "biliğ+siz",
+    "grammar": {
+      "tr": "Bil- fiilinden türeyen biliğ “bilgi, akıl” anlamındadır. Yokluk eki +siz bu addan kağan’ı niteleyen bir sıfat yapar.",
+      "en": "Biliğ, from bil-, means “knowledge, wisdom”. The suffix +siz, “without”, turns the noun into an adjective modifying kağan."
+    },
+    "modern": "bilgisiz",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "orkhon-e5/khagans-unwise": {
+    "lemma": "kağan",
+    "pos": {
+      "tr": "Unvan",
+      "en": "Title"
+    },
+    "parse": "kağan",
+    "grammar": {
+      "tr": "Biliğsiz kağan, olurmış fiilinin öznesidir. Unvan çoğul eki almasa da Tekin bu öbekte birden çok kağandan söz edildiği görüşündedir.",
+      "en": "Biliğsiz kağan is the subject of olurmış. The title has no plural suffix here. Tekin understands the phrase to refer to several khagans."
+    },
+    "modern": "kağan",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "orkhon-e5/enthroned-unwise": {
+    "lemma": "olur-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "olur-mış",
+    "grammar": {
+      "tr": "Olur- “oturmak” demektir. Özne kağan olunca “tahta oturmak” anlamını kazanır. -mış, öğrenilen geçmiş zamanı gösterir.",
+      "en": "Olur- means “to sit”. With a khagan as subject it means “to take the throne”. The ending -mış marks the reported past."
+    },
+    "modern": "oturmak",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "orkhon-e5/surely-unwise": {
+    "lemma": "erinç",
+    "pos": {
+      "tr": "Pekiştirme edatı",
+      "en": "Emphatic particle"
+    },
+    "parse": "er-inç",
+    "grammar": {
+      "tr": "Erinç, biliğsiz kağan olurmış yargısının tamamını pekiştirir. Vurgu Türkçede cümlenin başına da taşınabilir.",
+      "en": "Erinç adds emphasis to the whole clause biliğsiz kağan olurmış. In translation “surely” can come at the beginning of the sentence."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "orkhon-e5/bad-rulers": {
+    "lemma": "yablak",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "yablak",
+    "grammar": {
+      "tr": "Yablak burada “kötü” anlamında bir sıfattır. Kağan’dan önce eksiz kullanılır. Satırın sonunda aynı sözcük yüklemde yer alır.",
+      "en": "Yablak means “wicked” here. It stands uninflected before kağan. The same adjective appears in the predicate at the end of the line."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "orkhon-e5/khagans-bad": {
+    "lemma": "kağan",
+    "pos": {
+      "tr": "Unvan",
+      "en": "Title"
+    },
+    "parse": "kağan",
+    "grammar": {
+      "tr": "Yablak kağan öbeği özne görevindedir. Biliğsiz kağan ile aynı yapıyı kurar. İki özne de aynı fiille kullanılır.",
+      "en": "Yablak kağan is the subject here. It has the same structure as biliğsiz kağan, and the two subjects take the same verb."
+    },
+    "modern": "kağan",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "orkhon-e5/enthroned-bad": {
+    "lemma": "olur-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "olur-mış",
+    "grammar": {
+      "tr": "Olur- gövdesindeki u ile -mış ekindeki ı yazıda gösterilmez. Bu iki ünlüyü tamamlayınca fiilin geçmiş zaman biçimini okursun.",
+      "en": "The u in the stem olur- and the ı in the ending -mış are unwritten. Supply both vowels to read the reported past form."
+    },
+    "modern": "oturmak",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "orkhon-e5/surely-bad": {
+    "lemma": "erinç",
+    "pos": {
+      "tr": "Pekiştirme edatı",
+      "en": "Emphatic particle"
+    },
+    "parse": "er-inç",
+    "grammar": {
+      "tr": "İki cümlede de erinç, olurmış’ın ardından gelir. İkinci cümlede pekiştirilen yargının öznesi yablak kağan’dır.",
+      "en": "Erinç follows olurmış in both clauses. In this second assertion it is the wicked khagans whose accession the narrator emphasizes."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "orkhon-e5/commanders": {
+    "lemma": "buyruk",
+    "pos": {
+      "tr": "Unvan",
+      "en": "Title"
+    },
+    "parse": "buyruk+ı",
+    "grammar": {
+      "tr": "Buyruk bir görev unvanıdır. +ı üçüncü kişi iyelik ekidir. D3’te önceki kağanların komutanlarını anlatan bu sözcük burada yeni kağanların komutanlarını gösterir.",
+      "en": "Buyruk is an official title. The third-person possessive +ı links these commanders to the new khagans, just as it linked the commanders in E3 to their predecessors."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=22"
+  },
+  "orkhon-e5/also-commanders": {
+    "lemma": "yeme",
+    "pos": {
+      "tr": "Ekleme bağlacı",
+      "en": "Additive conjunction"
+    },
+    "parse": "yeme",
+    "grammar": {
+      "tr": "Yeme, buyrukı’dan sonra gelir ve “komutanları da” anlamını verir. Yazılmayan ilk ünlüyü Tekin e, Türk Bitig i okur.",
+      "en": "Yeme comes after buyrukı and adds the sense of “too”. Tekin reads the unwritten first vowel as e and Türk Bitig as i."
+    },
+    "modern": "de, da",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=159"
+  },
+  "orkhon-e5/unwise-commanders": {
+    "lemma": "biliğ",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "biliğ+siz",
+    "grammar": {
+      "tr": "İlk kullanımda biliğsiz, kağan’ı niteliyordu. Burada yüklemin parçasıdır. Tekin, sıfatın ardından ⟨ermiş⟩ ekleyerek “akılsızmışlar” anlamını verir.",
+      "en": "Earlier biliğsiz modified kağan. Now it forms part of the predicate. Tekin supplies ⟨ermiş⟩ after the adjective, giving “they were unwise”."
+    },
+    "modern": "bilgisiz",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "orkhon-e5/surely-commanders": {
+    "lemma": "erinç",
+    "pos": {
+      "tr": "Pekiştirme edatı",
+      "en": "Emphatic particle"
+    },
+    "parse": "er-inç",
+    "grammar": {
+      "tr": "Erinç burada komutanlar hakkındaki ilk yargıyı pekiştirir. Tekin’in tamamlamasıyla her iki yargı da ermiş erinç ile biter.",
+      "en": "Erinç stresses the first judgment about the commanders. With Tekin’s supplied word, both assertions end in ermiş erinç."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "orkhon-e5/bad-commanders": {
+    "lemma": "yablak",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "yablak",
+    "grammar": {
+      "tr": "Yablak, ermiş ile birlikte “kötüymüşler” anlamında bir ad yüklemi kurar. Biliğsiz ile aynı komutanları anlatır.",
+      "en": "With ermiş, the adjective yablak forms the predicate “they were wicked”. It describes the same commanders as biliğsiz."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "orkhon-e5/were-end": {
+    "lemma": "er-",
+    "pos": {
+      "tr": "Ek fiil",
+      "en": "Copula"
+    },
+    "parse": "er-miş",
+    "grammar": {
+      "tr": "Er- ek fiili -miş ile geçmişteki bir niteliği aktarır. Yablak ermiş sözünün öznesi yine komutanlardır.",
+      "en": "With -miş, the copula er- reports a quality attributed to someone in the past. The subject of yablak ermiş is still the commanders."
+    },
+    "modern": "imiş",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "orkhon-e5/surely-end": {
+    "lemma": "erinç",
+    "pos": {
+      "tr": "Pekiştirme edatı",
+      "en": "Emphatic particle"
+    },
+    "parse": "er-inç",
+    "grammar": {
+      "tr": "Son ermiş erinç ikilisinde ermiş sıfatı yüklem yapar. Erinç ise anlatıcının bu yargıya duyduğu güveni bildirir.",
+      "en": "In the final pair, ermiş turns the adjective into a predicate. Erinç conveys the narrator’s confidence in that judgment."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "orkhon-e6/lords": {
+    "lemma": "beğ",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "beğ+ler+i",
+    "grammar": {
+      "tr": "Beğ adına çoğul eki +ler ve üçüncü kişi iyelik eki +i gelir. İyelik, bir önceki satırda anlatılan yöneticilerle bağ kurar.",
+      "en": "The plural +ler and the third-person possessive +i follow beğ. The possessive links the lords to the rulers just described."
+    },
+    "modern": "bey",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=105"
+  },
+  "orkhon-e6/people": {
+    "lemma": "bodun",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "bodun+ı",
+    "grammar": {
+      "tr": "Bodun bir topluluğu anlatır. Sonundaki +ı, beğleri sözündeki +i gibi üçüncü kişi iyelik ekidir.",
+      "en": "Bodun denotes a collective. Its final +ı is the third-person possessive, corresponding to +i in beğleri."
+    },
+    "modern": "budun",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=105"
+  },
+  "orkhon-e6/disobedient": {
+    "lemma": "tüz",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "tüz+süz",
+    "grammar": {
+      "tr": "Yokluk eki +süz, uyumun bulunmadığını anlatır. Sıfat, hem beğleri hem bodunı için yüklem görevindedir. Tekin bu bağlamda itaatsizlik anlamı verir.",
+      "en": "The suffix +süz marks absence. The adjective serves as the predicate for both beğleri and bodunı. Tekin renders the lack of accord as disobedience in this passage."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=153"
+  },
+  "orkhon-e6/because-discord": {
+    "lemma": "üçün",
+    "pos": {
+      "tr": "Son çekim edatı",
+      "en": "Postposition"
+    },
+    "parse": "üçün",
+    "grammar": {
+      "tr": "Üçün, kendinden önceki üç sözcüğü bir neden olarak sunar. Sonucu duymak için satırın sonuna kadar beklemek gerekir.",
+      "en": "The postposition üçün makes the preceding three words the first reason in the sentence. The consequence only appears at the end of the line."
+    },
+    "modern": "için",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=153"
+  },
+  "orkhon-e6/tabgach": {
+    "lemma": "Tabgaç",
+    "pos": {
+      "tr": "Topluluk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "tabgaç",
+    "grammar": {
+      "tr": "Tabgaç burada ardından gelen bodun adını belirtir. Birlikte Çin halkını anlatırlar. Ardından gelen nitelemeler yazıtın anlatıcısına aittir.",
+      "en": "Tabgaç identifies the people meant by the following bodun. Together they mean “the Chinese people”. The judgements that follow belong to the inscription’s narrator."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=153"
+  },
+  "orkhon-e6/chinese-people": {
+    "lemma": "bodun",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "bodun",
+    "grammar": {
+      "tr": "Bodun yalın biçimdedir. Türkçede “Çin halkı” derken kullandığımız son ünlü burada sözcüğün parçası değildir.",
+      "en": "Bodun is uninflected. The phrase identifies the people whom the narrator holds responsible in the reasons that follow."
+    },
+    "modern": "budun",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=153"
+  },
+  "orkhon-e6/deceitful": {
+    "lemma": "tebliğ",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "teb+liğ+i+n",
+    "grammar": {
+      "tr": "Tekin, tebliğ sıfatını “hile” anlamındaki varsayılan bir tabana +liğ ekleyerek açıklar. Sondaki +i ve +n, üçün öncesinde görülen iyelik ve belirtme ekleridir.",
+      "en": "Tekin analyses tebliğ as an adjective in +liğ built on a proposed base meaning “deceit”. The ending +i+n combines possession and accusative marking before üçün."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=84"
+  },
+  "orkhon-e6/cunning": {
+    "lemma": "kürlüğ",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "kür+lüğ+i+n",
+    "grammar": {
+      "tr": "Kürlüğ, +lüğ ile yapılmış bir sıfattır. Tekin’in tamamlamasında +i iyelik, +n belirtme ekidir. Ardından gelen üçün iki sıfata da bağlanır.",
+      "en": "Kürlüğ is an adjective formed with +lüğ. In Tekin’s supplement +i marks possession and +n the accusative. The following üçün takes both adjectives together."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=153"
+  },
+  "orkhon-e6/because-cunning": {
+    "lemma": "üçün",
+    "pos": {
+      "tr": "Son çekim edatı",
+      "en": "Postposition"
+    },
+    "parse": "üçün",
+    "grammar": {
+      "tr": "İkinci üçün, tebliğin ve kürlüğ⟨in⟩ sözlerini birlikte bir nedene bağlar. İki sıfat için tek bir edat yeterlidir.",
+      "en": "This second üçün closes the reason formed by tebliğin and kürlüğ⟨in⟩. One postposition serves both adjectives."
+    },
+    "modern": "için",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=153"
+  },
+  "orkhon-e6/deceiver": {
+    "lemma": "armakçı",
+    "pos": {
+      "tr": "Ad, niteleyici görevde",
+      "en": "Noun used as a predicate"
+    },
+    "parse": "ar-mak+çı+sı+n",
+    "grammar": {
+      "tr": "Tekin, armakçı sözünü “aldatmak” anlamındaki ar- fiiline bağlar. -mak fiil adı, +çı yapan kişi adıdır. Ünlüden sonra iyelik eki +sı olur ve ardından +n gelir.",
+      "en": "Tekin connects armakçı to ar-, “deceive”. The ending -mak forms an action noun and +çı names the agent. After a vowel the possessive takes the form +sı, followed by +n."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=82"
+  },
+  "orkhon-e6/because-deception": {
+    "lemma": "üçün",
+    "pos": {
+      "tr": "Son çekim edatı",
+      "en": "Postposition"
+    },
+    "parse": "üçün",
+    "grammar": {
+      "tr": "Armakçısın üçün sözünde, üçün bir nitelemeyi neden olarak sunar. Bir sonraki örnekte ise bir eylem anlatılır.",
+      "en": "In armakçısın üçün a description supplies the reason. The next instance follows a clause describing an action."
+    },
+    "modern": "için",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=153"
+  },
+  "orkhon-e6/younger": {
+    "lemma": "ini",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "ini+li",
+    "grammar": {
+      "tr": "İni ve eçi adlarının ikisine de +li gelir. Böyle kurulan ikili öbek, eylemin karşı karşıya getirdiği iki tarafı birlikte gösterir.",
+      "en": "Both ini and eçi take +li. The paired construction names the two sides that the action sets against one another."
+    },
+    "modern": "",
+    "reference": "https://tdk.gov.tr/wp-content/uploads/2019/12/H-Zulfikar-Armagani-e-KITAP-.pdf#page=671"
+  },
+  "orkhon-e6/elder": {
+    "lemma": "eçi",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "eçi+li",
+    "grammar": {
+      "tr": "Eçili, inili ile başlayan ikili öbeğin ikinci yarısıdır. İki ad birlikte kikşürtükin eyleminin nesnesini oluşturur.",
+      "en": "Eçili completes the pair beginning with inili. The two nouns together form the object of kikşürtükin."
+    },
+    "modern": "",
+    "reference": "https://tdk.gov.tr/wp-content/uploads/2019/12/H-Zulfikar-Armagani-e-KITAP-.pdf#page=671"
+  },
+  "orkhon-e6/divided-brothers": {
+    "lemma": "kikşür-",
+    "pos": {
+      "tr": "Fiil adı",
+      "en": "Verbal noun"
+    },
+    "parse": "kikşür-tük+i+n",
+    "grammar": {
+      "tr": "Tekin, kikşür- fiilini iki tarafı birbirine karşı kışkırtma anlamında ettirgen bir yapı olarak açıklar. -tük eylemi adlaştırır. Sonundaki +i+n ile bütün öbek üçün’e bağlanır.",
+      "en": "Tekin interprets kikşür- as a causative describing someone setting two sides against one another. The ending -tük nominalizes the action. With +i+n the clause leads into üçün."
+    },
+    "modern": "",
+    "reference": "https://tdk.gov.tr/wp-content/uploads/2023/03/1061.-Makaleler-II-Tarihi-Turk-Yazi-Dilleri.pdf#page=307"
+  },
+  "orkhon-e6/because-brothers": {
+    "lemma": "üçün",
+    "pos": {
+      "tr": "Son çekim edatı",
+      "en": "Postposition"
+    },
+    "parse": "üçün",
+    "grammar": {
+      "tr": "Üçün bu kez -tük ekiyle adlaşmış bir eylemin ardından gelir. Eylemi ve ona bağlı iki adı birlikte bir gerekçe olarak sunar.",
+      "en": "Here üçün follows an action nominalized with -tük. It presents the action and its two participants together as a reason."
+    },
+    "modern": "için",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=153"
+  },
+  "orkhon-e6/lords-paired": {
+    "lemma": "beğ",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "beğ+li",
+    "grammar": {
+      "tr": "Beğli ve bodunlığ birlikte iki tarafı gösterir. İlk addaki +li, daha önceki inili eçili öbeğinde de görülen eşleme ekidir.",
+      "en": "Beğli and bodunlığ name two sides together. The first noun takes the same pairing suffix +li as in inili eçili."
+    },
+    "modern": "bey",
+    "reference": "https://tdk.gov.tr/wp-content/uploads/2019/12/H-Zulfikar-Armagani-e-KITAP-.pdf#page=671"
+  },
+  "orkhon-e6/people-paired": {
+    "lemma": "bodun",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "bodun+lı+ğ",
+    "grammar": {
+      "tr": "Beğli bodunlığ öbeğinde +li ile +lı iki adı eşler. Buradaki çözümlemede son +ğ bütün öbeğin belirtme eki sayılır. +lığ biçiminin yorumu tartışmalıdır.",
+      "en": "The endings +li and +lı pair the nouns in beğli bodunlığ. The analysis shown here treats the final +ğ as accusative marking for the pair. The interpretation of +lığ is debated."
+    },
+    "modern": "budun",
+    "reference": "https://tdk.gov.tr/wp-content/uploads/2019/12/H-Zulfikar-Armagani-e-KITAP-.pdf#page=671"
+  },
+  "orkhon-e6/divided-people": {
+    "lemma": "yoŋaşur-",
+    "pos": {
+      "tr": "Fiil adı",
+      "en": "Verbal noun"
+    },
+    "parse": "yoŋaşur-tuk+ı+n",
+    "grammar": {
+      "tr": "Fiil, beylerle halkın karşı karşıya getirilmesini anlatır. -tuk eylemi adlaştırır. Sondaki +ı+n, kikşürtükin’deki +i+n ile aynı görevde kullanılır.",
+      "en": "The verb describes pitting the lords and people against one another. The ending -tuk turns the action into a noun. The final +ı+n has the same function as +i+n in kikşürtükin."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=96"
+  },
+  "orkhon-e6/because-people": {
+    "lemma": "üçün",
+    "pos": {
+      "tr": "Son çekim edatı",
+      "en": "Postposition"
+    },
+    "parse": "üçün",
+    "grammar": {
+      "tr": "Son üçün, yoŋaşurtukın ile biten yan cümleyi asıl cümleye bağlar. Ana cümlenin öznesi bu edattan sonra gelir.",
+      "en": "The last üçün connects the clause ending in yoŋaşurtukın to the main clause. The subject of the main clause comes after this postposition."
+    },
+    "modern": "için",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=153"
+  },
+  "orkhon-e6/turkic": {
+    "lemma": "türük",
+    "pos": {
+      "tr": "Halk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "türük",
+    "grammar": {
+      "tr": "Türük adı, hemen arkasındaki bodun sözcüğünün hangi halkı gösterdiğini açıklar. İkisi birlikte ana cümlenin öznesidir.",
+      "en": "Türük identifies the people named by the following bodun. Together the two words are the subject of the main clause."
+    },
+    "modern": "Türk",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=171"
+  },
+  "orkhon-e6/turkic-people": {
+    "lemma": "bodun",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "bodun",
+    "grammar": {
+      "tr": "Türük bodun ana cümlenin öznesidir. Ardındaki iki il köklü sözcük, bu halkın elden çıkardığı devleti anlatır.",
+      "en": "Türük bodun is the subject. Two forms built on il follow, identifying the state that this people lost."
+    },
+    "modern": "budun",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=171"
+  },
+  "orkhon-e6/founded": {
+    "lemma": "ille-",
+    "pos": {
+      "tr": "Sıfat-fiil",
+      "en": "Participle"
+    },
+    "parse": "il+le-dük",
+    "grammar": {
+      "tr": "İl adına +le eklenince “devlet kurmak” anlamında bir fiil oluşur. -dük bu fiili ilin sözcüğünü niteleyen bir sıfat-fiile dönüştürür.",
+      "en": "The suffix +le turns il into a verb meaning “to establish a state”. The ending -dük makes this verb a participle modifying ilin."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=171"
+  },
+  "orkhon-e6/realm": {
+    "lemma": "il",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "il+i+n",
+    "grammar": {
+      "tr": "İl burada devlet demektir. +i üçüncü kişi iyelik ekidir. Onu izleyen +n, sözcüğü ıçgınu ıdmış yükleminin nesnesi yapar.",
+      "en": "Here il means “state”. The third-person possessive +i is followed by +n, marking the object of ıçgınu ıdmış."
+    },
+    "modern": "il",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=171"
+  },
+  "orkhon-e6/losing": {
+    "lemma": "ıçgın-",
+    "pos": {
+      "tr": "Zarf-fiil",
+      "en": "Converb"
+    },
+    "parse": "ıçgın-u",
+    "grammar": {
+      "tr": "Zarf-fiil eki -u, ıçgın- fiilini ardından gelen ıd- yardımcı fiiline bağlar. İkisini “elden çıkarıvermek” anlamında birlikte oku.",
+      "en": "The converb ending -u links ıçgın- to the following auxiliary ıd-. Read them together as “to let slip away”."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=100"
+  },
+  "orkhon-e6/let-go": {
+    "lemma": "ıd-",
+    "pos": {
+      "tr": "Yardımcı fiil",
+      "en": "Auxiliary verb"
+    },
+    "parse": "ıd-mış",
+    "grammar": {
+      "tr": "Tekin’e göre ıd- burada önündeki eylemi pekiştirir. -mış öğrenilen geçmiş zamanı gösterir. Birleşik fiilin zaman eki bu ikinci sözcüktedir.",
+      "en": "For Tekin, ıd- reinforces the preceding action here. The second word of the compound carries the reported past ending -mış."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=100"
+  },
+  "orkhon-e7/enthroned": {
+    "lemma": "kağanla-",
+    "pos": {
+      "tr": "Sıfat-fiil",
+      "en": "Participle"
+    },
+    "parse": "kağan+la-duk",
+    "grammar": {
+      "tr": "Kağan adına gelen +la bir fiil kurar. -duk, bu fiili yanındaki kağanın sözünü niteleyen bir sıfat-fiile dönüştürür. Kağanı seçen, D6’daki Türk halkıdır.",
+      "en": "The suffix +la makes a verb from kağan. The participle in -duk modifies kağanın. The people named in E6 are the ones who installed the ruler."
+    },
+    "modern": "kağan yapmak",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=54"
+  },
+  "orkhon-e7/their-khagan": {
+    "lemma": "kağan",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "kağan+ı+n",
+    "grammar": {
+      "tr": "Üçüncü kişi iyelik eki +ı, kağanı halka bağlar. Son +n, sözcüğün yitürü ıdmış fiilinin nesnesi olduğunu gösterir.",
+      "en": "Possessive +ı connects the khagan to the people. The accusative +n marks the object of yitürü ıdmış."
+    },
+    "modern": "kağan",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=22"
+  },
+  "orkhon-e7/losing-ruler": {
+    "lemma": "yitür-",
+    "pos": {
+      "tr": "Zarf-fiil",
+      "en": "Converb"
+    },
+    "parse": "yitür-ü",
+    "grammar": {
+      "tr": "Son -ü, yitür- fiilini ardından gelen ıd- yardımcı fiiline bağlar. Zamanı ikinci fiildeki -mış gösterir.",
+      "en": "The converb ending -ü links yitür- to the auxiliary ıd-. The second verb carries the past marker -mış."
+    },
+    "modern": "yitirmek",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=58"
+  },
+  "orkhon-e7/lost": {
+    "lemma": "ıd-",
+    "pos": {
+      "tr": "Yardımcı fiil",
+      "en": "Auxiliary verb"
+    },
+    "parse": "ıd-mış",
+    "grammar": {
+      "tr": "Yitürü ile birlikte okunur. Tekin burada ıd- fiilinin etkisini “kaybedivermiş” ile verir. Rivayet geçmişi eki -mış bu ikinci kaybın anlatımını tamamlar.",
+      "en": "Read this with yitürü. Tekin treats ıd- as an auxiliary reinforcing the loss. The reported past in -mış completes the second clause."
+    },
+    "modern": "-ivermek",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=22"
+  },
+  "orkhon-e7/tabgach": {
+    "lemma": "Tabgaç",
+    "pos": {
+      "tr": "Topluluk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "tabgaç",
+    "grammar": {
+      "tr": "Tabgaç kendisinden sonra gelen bodun adını belirtir. Öbeğin tamamı yönelme ekini son sözcükte alır.",
+      "en": "Tabgaç identifies which people bodun refers to. The dative ending attaches to the last word of the whole phrase."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=22"
+  },
+  "orkhon-e7/people-to": {
+    "lemma": "bodun",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "bodun+ka",
+    "grammar": {
+      "tr": "Yönelme eki +ka, tabgaç bodun öbeğini kul boltı yüklemine bağlar. İkinci cümlede aynı topluluğun adı tekrarlanmaz.",
+      "en": "The dative +ka links tabgaç bodun to the predicate kul boltı. The same people are understood in the parallel clause."
+    },
+    "modern": "budun",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=52"
+  },
+  "orkhon-e7/lordly": {
+    "lemma": "beğ",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "beğ+lik",
+    "grammar": {
+      "tr": "Beğ adına gelen +lik, uygunluk bildiren bir sıfat türetir. Bu sıfat urı oğlın öbeğini niteler. İkinci cümlede eşilik aynı görevi üstlenir.",
+      "en": "The suffix +lik derives an adjective of suitability from beğ. It modifies urı oğlın, just as eşilik modifies kız oğlın in the next clause."
+    },
+    "modern": "bey",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=51"
+  },
+  "orkhon-e7/sons": {
+    "lemma": "urı",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "urı",
+    "grammar": {
+      "tr": "Urı burada eksiz bir niteleyicidir. Oğul sözcüğünün bu kullanımda hangi çocukları anlattığını belirtir.",
+      "en": "Uninflected urı modifies oğlın. It supplies the male sense in a phrase where oğul means “child”."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=57"
+  },
+  "orkhon-e7/male-child": {
+    "lemma": "oğul",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "oğl+ı+n",
+    "grammar": {
+      "tr": "Oğul, ünlüyle başlayan ek önünde oğl- biçimini alır. Tekin’in 1965 gramerinde +ı üçüncü kişi iyelik eki, +n belirtme ekidir. 1998 çevirisinde ise beğlik urı oğlın, kul boltı’nın öznesidir.",
+      "en": "Oğul loses its second vowel before a vowel suffix. Tekin’s 1965 grammar gives third-person possessive +ı and accusative +n. In his 1998 translation, beğlik urı oğlın is the subject of kul boltı."
+    },
+    "modern": "oğul",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=163"
+  },
+  "orkhon-e7/slave": {
+    "lemma": "kul",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "kul",
+    "grammar": {
+      "tr": "Kul, bol- fiiliyle kurulan yüklemin ad bölümüdür. Bu cümlede oğulların düştüğü kölelik durumunu belirtir.",
+      "en": "Kul is the nominal part of the predicate formed with bol-. It names the enslaved status the sons came to occupy."
+    },
+    "modern": "kul",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=22"
+  },
+  "orkhon-e7/became-sons": {
+    "lemma": "bol-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "bol-tı",
+    "grammar": {
+      "tr": "Bol- fiilinin sonundaki l ile görülen geçmiş zaman eki -tı’nın ilk sesi aynı işarette birleşir. Üçüncü kişide ayrıca kişi eki yoktur.",
+      "en": "The last consonant of bol- and the first consonant of the definite past suffix -tı share one sign. The third person has no overt person ending."
+    },
+    "modern": "olmak",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=22"
+  },
+  "orkhon-e7/ladylike": {
+    "lemma": "eşi",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "eşi+lik",
+    "grammar": {
+      "tr": "Bu çözümlemede eşi “hanım” adına +lik gelir. Sıfat, kız oğlın öbeğini niteler ve kızların erişebileceği toplumsal konumu belirtir.",
+      "en": "In this analysis +lik attaches to eşi “lady”. The adjective modifies kız oğlın and describes the social rank the daughters might have attained."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=53"
+  },
+  "orkhon-e7/daughters": {
+    "lemma": "kız",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "kız",
+    "grammar": {
+      "tr": "Kız, oğlın önünde niteleyici olarak kullanılan eksiz bir addır. İki öbek arasındaki anlam farkını urı ve kız sözcükleri verir.",
+      "en": "Kız is an uninflected noun used as a modifier before oğlın. The choice of urı or kız distinguishes the two groups of children."
+    },
+    "modern": "kız",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=54"
+  },
+  "orkhon-e7/female-child": {
+    "lemma": "oğul",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "oğl+ı+n",
+    "grammar": {
+      "tr": "Tekin’in erken çözümlemesinde oğl- gövdesini iyelik eki +ı ve belirtme eki +n izler. 1998 çevirisinde eşilik kız oğlın, geçişsiz küŋ boltı yükleminin öznesidir.",
+      "en": "In Tekin’s early analysis, possessive +ı and accusative +n follow the stem oğl-. In his 1998 translation, eşilik kız oğlın is the subject of the intransitive predicate küŋ boltı."
+    },
+    "modern": "oğul",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=22"
+  },
+  "orkhon-e7/bondwoman": {
+    "lemma": "küŋ",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "küŋ",
+    "grammar": {
+      "tr": "Küŋ, küŋ boltı yükleminin ad bölümüdür. Son işaret 𐰭 tek bir geniz ünsüzü olan ŋ’yi gösterir.",
+      "en": "Küŋ is the nominal part of the predicate küŋ boltı. Its last sign 𐰭 represents a single nasal consonant ŋ."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=22"
+  },
+  "orkhon-e7/became-daughters": {
+    "lemma": "bol-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "bol-tı",
+    "grammar": {
+      "tr": "Bol- fiiline görülen geçmiş zaman eki -tı gelir. Özne birden çok kişiyi kapsar. Fiilde ayrıca çoğul eki bulunmaz.",
+      "en": "The definite past suffix -tı follows bol-. The subject refers to several people, although the verb has no explicit plural ending."
+    },
+    "modern": "olmak",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=22"
+  },
+  "orkhon-e7/turkic-lords": {
+    "lemma": "türük",
+    "pos": {
+      "tr": "Halk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "türük",
+    "grammar": {
+      "tr": "Halk adı, ardından gelen beğler’i niteler. Türük beğler sözcükleri birlikte ıttı fiilinin öznesidir.",
+      "en": "The ethnonym modifies beğler. Together, türük beğler forms the subject of ıttı."
+    },
+    "modern": "Türk",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=266"
+  },
+  "orkhon-e7/lords": {
+    "lemma": "beğ",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "beğ+ler",
+    "grammar": {
+      "tr": "Çoğul eki +ler, beğ adına gelir. Özne çoğul olsa da 21. gruptaki ıttı fiilinde çoğul eki bulunmaz.",
+      "en": "The noun beğ takes the plural suffix +ler. Although the subject is plural, the verb ıttı in group 21 has no plural ending."
+    },
+    "modern": "bey",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=266"
+  },
+  "orkhon-e7/turkic-name": {
+    "lemma": "türük",
+    "pos": {
+      "tr": "Halk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "türük",
+    "grammar": {
+      "tr": "Türük, at adının tamlayanıdır. Türük atın sözünün tamamı ıttı fiilinin nesnesidir.",
+      "en": "Türük modifies the noun at. The whole phrase türük atın is the object of ıttı."
+    },
+    "modern": "Türk",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=159"
+  },
+  "orkhon-e7/title": {
+    "lemma": "at",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "at+ı+n",
+    "grammar": {
+      "tr": "Ad tamlamasındaki +ı üçüncü kişi iyelik ekidir. Ardından gelen +n belirtme hâlini gösterir. Beylerin bıraktığı şey Türk unvanıdır.",
+      "en": "The head of the noun phrase takes third-person possessive +ı followed by accusative +n. What the lords relinquish is their Turkic title."
+    },
+    "modern": "ad",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=159"
+  },
+  "orkhon-e7/dropped": {
+    "lemma": "ıd-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "ıt-tı",
+    "grammar": {
+      "tr": "Tekin, ıd- kökündeki d’nin geçmiş zaman eki -tı önünde t’ye benzeştiğini belirtir. 4. gruptaki ıdmış’ta d korunur. Burada ıd- ana fiildir.",
+      "en": "Tekin explains that the d of ıd- assimilates to the t of the past ending -tı. Compare the preserved d in ıdmış in group 4. Here ıd- is the main verb."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=124"
+  },
+  "orkhon-e7/tabgach-service": {
+    "lemma": "Tabgaç",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "tabgaç+gı",
+    "grammar": {
+      "tr": "İlgi bildiren +gı, Tabgaç adından beğler’i niteleyen bir sıfat türetir. Tekin’in grameri “Çin’de bulunan” anlamını verir. 1998 çevirisi bu ilişkiyi Çin hizmetinde bulunmak olarak yorumlar.",
+      "en": "The relational suffix +gı forms an adjective modifying beğler. Tekin’s grammar gives a locative sense, “in China”. His 1998 translation interprets the connection as service to China."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=130"
+  },
+  "orkhon-e7/lords-again": {
+    "lemma": "beğ",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "beğ+ler",
+    "grammar": {
+      "tr": "Çoğul +ler ekini alan bu ad, yeni cümlenin öznesidir. Beylerin ne yaptığını anlatan tutupan zarf-fiilini ve D8’in başındaki körmiş yüklemini birlikte oku.",
+      "en": "This plural noun in +ler heads the new subject. The lords perform both the action of tutupan and that of the main verb körmiş at the start of E8."
+    },
+    "modern": "bey",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=22"
+  },
+  "orkhon-e7/chinese-name": {
+    "lemma": "Tabgaç",
+    "pos": {
+      "tr": "Topluluk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "tabgaç",
+    "grammar": {
+      "tr": "Tabgaç, ardından gelen atın ile bir ad tamlaması kurar. Öbek, beylerin benimsediği unvanları belirtir.",
+      "en": "Tabgaç combines with atın to form a noun phrase identifying the titles that the lords adopted."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=234"
+  },
+  "orkhon-e7/new-title": {
+    "lemma": "at",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "at+ı+n",
+    "grammar": {
+      "tr": "Üçüncü kişi iyelik eki +ı ile belirtme eki +n yine yan yana. Bu kez Tabgaç atın, tutupan zarf-fiilinin nesnesidir.",
+      "en": "Third-person possessive +ı again precedes accusative +n. This time tabgaç atın is the object of the converb tutupan."
+    },
+    "modern": "ad",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=163"
+  },
+  "orkhon-e7/taking": {
+    "lemma": "tut-",
+    "pos": {
+      "tr": "Zarf-fiil",
+      "en": "Converb"
+    },
+    "parse": "tut-upan",
+    "grammar": {
+      "tr": "Tekin, -upan ekini -up zarf-fiil ekinin genişlemiş biçimi sayar. Tutupan, unvan alma eylemini bir sonraki satırın başındaki körmiş’e bağlar.",
+      "en": "Tekin analyses -upan as an extended form of the converb ending -up. Tutupan links the adoption of titles to körmiş at the start of the next line."
+    },
+    "modern": "tutmak",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=234"
+  },
+  "orkhon-e7/chinese-khagan": {
+    "lemma": "Tabgaç",
+    "pos": {
+      "tr": "Topluluk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "tabgaç",
+    "grammar": {
+      "tr": "Tabgaç burada hükümdarı belirtir. Tabgaç kağanka öbeğinin yönelme eki son sözcüktedir.",
+      "en": "Tabgaç identifies the ruler. The dative ending of the phrase tabgaç kağanka is attached to its last word."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=22"
+  },
+  "orkhon-e7/to-khagan": {
+    "lemma": "kağan",
+    "pos": {
+      "tr": "Unvan",
+      "en": "Title"
+    },
+    "parse": "kağan+ka",
+    "grammar": {
+      "tr": "Yönelme eki +ka, beylerin kime bağlandığını gösterir. Sonraki satırdaki körmiş ile birlikte Tabgaç kağanka körmiş, “Çin kağanına boyun eğmişler” anlamına gelir.",
+      "en": "Dative +ka marks the ruler to whom the lords submitted. The following line supplies körmiş, completing the sense “they submitted to the Chinese khagan”."
+    },
+    "modern": "kağan",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=165"
+  },
+  "orkhon-e8/submitted": {
+    "lemma": "kör-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "kör-miş",
+    "grammar": {
+      "tr": "Kör- burada yönelme eki alan bir hükümdar adıyla “egemenliğini tanımak” anlamına gelir. -miş geçmişteki olayı aktarır.",
+      "en": "With the ruler in the dative, kör- means “to acknowledge someone’s authority”. The ending -miş marks the reported past."
+    },
+    "modern": "görmek",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=22"
+  },
+  "orkhon-e8/fifty": {
+    "lemma": "eliğ",
+    "pos": {
+      "tr": "Sayı",
+      "en": "Numeral"
+    },
+    "parse": "eliğ",
+    "grammar": {
+      "tr": "Eliğ, yıl adını belirten bir asıl sayıdır. Sondaki ğ sayının parçasıdır. Biraz ileride işiğ sözünde aynı işaret bir ekin sonundadır.",
+      "en": "Eliğ is a cardinal numeral modifying yıl. The final ğ belongs to the numeral itself. In işiğ just ahead, the same sign ends a suffix."
+    },
+    "modern": "elli",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=106"
+  },
+  "orkhon-e8/years": {
+    "lemma": "yıl",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "yıl",
+    "grammar": {
+      "tr": "Eliğ yıl öbeğinde sayıdan sonra ad tekil kalır. Öbek ek almadan birmiş eyleminin süresini bildirir.",
+      "en": "After eliğ the noun stays singular. The phrase eliğ yıl gives the duration of the service without a separate case ending."
+    },
+    "modern": "yıl",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=184"
+  },
+  "orkhon-e8/labor": {
+    "lemma": "iş",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "iş+iğ",
+    "grammar": {
+      "tr": "Belirtme eki +iğ, iş adını birmiş fiilinin nesnesi yapar. Aynı fiilin ikinci nesnesi küçüğ de belirtme eki alır.",
+      "en": "Accusative +iğ marks iş as an object of birmiş. The next noun, küçüğ, is a second object of the same verb and carries its own accusative ending."
+    },
+    "modern": "iş",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=161"
+  },
+  "orkhon-e8/strength": {
+    "lemma": "küç",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "küç+üğ",
+    "grammar": {
+      "tr": "Tekin’in okuyuşunda belirtme eki, iş adından sonra +iğ, yuvarlak ünlülü küç adından sonra +üğ biçimindedir.",
+      "en": "In Tekin’s reading the accusative takes the form +iğ after iş and +üğ after the rounded vowel of küç."
+    },
+    "modern": "güç",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=161"
+  },
+  "orkhon-e8/gave": {
+    "lemma": "bir-",
+    "pos": {
+      "tr": "Fiil",
+      "en": "Verb"
+    },
+    "parse": "bir-miş",
+    "grammar": {
+      "tr": "Bir- burada “vermek” anlamıyla asıl fiildir. İşiğ küçüğ bir- bir bütün olarak “hizmet etmek” demektir. -miş geçmişi aktarır.",
+      "en": "Bir- is the main verb, “to give”. The whole expression işiğ küçüğ bir- means “to render service”. The ending -miş marks the reported past."
+    },
+    "modern": "vermek",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=166"
+  },
+  "orkhon-e8/east": {
+    "lemma": "ilgerü",
+    "pos": {
+      "tr": "Zarf",
+      "en": "Adverb"
+    },
+    "parse": "ilgerü",
+    "grammar": {
+      "tr": "İlgerü “ileri” ve “doğuya” anlamlarına gelir. Hemen ardından gelen kün tuğsıkda, seferin hangi yöne yapıldığını kesinleştirir.",
+      "en": "İlgerü can mean “forward” or “eastwards”. The next phrase, kün tuğsıkda, fixes the direction of the campaign."
+    },
+    "modern": "ileri",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=193"
+  },
+  "orkhon-e8/sun": {
+    "lemma": "kün",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "kün",
+    "grammar": {
+      "tr": "Kün hem “gün” hem “güneş” demektir. Sonraki sözcükteki tuğ- “doğmak” fiili burada hangi anlamı seçeceğimize ipucu verir.",
+      "en": "Kün can mean “day” or “sun”. The verb tuğ-, “to rise”, gives the clue to which sense fits here."
+    },
+    "modern": "gün",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=224"
+  },
+  "orkhon-e8/sunrise": {
+    "lemma": "tuğ-",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "tuğ-sık+da",
+    "grammar": {
+      "tr": "Tuğ- fiilinden -sık ile doğuşu anlatan bir ad kurulur. Bulunma eki +da, kün tuğsıkda öbeğine “güneşin doğduğu yerde” anlamını verir.",
+      "en": "The ending -sık forms a noun from tuğ-, “to rise”. Locative +da gives kün tuğsıkda the sense “where the sun rises”."
+    },
+    "modern": "doğmak",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=168"
+  },
+  "orkhon-e8/bukli": {
+    "lemma": "Bükli",
+    "pos": {
+      "tr": "Özel ad",
+      "en": "Proper name"
+    },
+    "parse": "bükli",
+    "grammar": {
+      "tr": "Bükli, kağan unvanının önünde hangi hükümdardan söz edildiğini belirtir. Bükli kağanka öbeğinde yönelme ekini unvan alır.",
+      "en": "Bükli identifies the ruler by qualifying the title kağan. In Bükli kağanka the title carries the dative ending."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=22"
+  },
+  "orkhon-e8/eastern-khagan": {
+    "lemma": "kağan",
+    "pos": {
+      "tr": "Unvan",
+      "en": "Title"
+    },
+    "parse": "kağan+ka",
+    "grammar": {
+      "tr": "Yönelme eki +ka, kağan adını teği ilgecine bağlar. Bükli kağanka teği öbeği doğu seferinin sınırını bildirir.",
+      "en": "Dative +ka links the title kağan to the postposition teği. Bükli kağanka teği marks the eastern limit of the campaign."
+    },
+    "modern": "kağan",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=165"
+  },
+  "orkhon-e8/until-east": {
+    "lemma": "teği",
+    "pos": {
+      "tr": "İlgeç",
+      "en": "Postposition"
+    },
+    "parse": "teği",
+    "grammar": {
+      "tr": "Teği, yönelme eki almış addan sonra gelir. Türkçedeki “-e kadar” anlamını burada +ka ve teği birlikte verir.",
+      "en": "Teği follows a noun in the dative. The ending +ka on the noun and the postposition together express “as far as”."
+    },
+    "modern": "değin",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=213"
+  },
+  "orkhon-e8/campaign-east": {
+    "lemma": "süle-",
+    "pos": {
+      "tr": "Zarf-fiil",
+      "en": "Converb"
+    },
+    "parse": "sü+le-y-ü",
+    "grammar": {
+      "tr": "Sü “ordu” adına +le gelir ve süle- “sefere çıkmak” fiilini kurar. Gövdenin son ünlüsü ile zarf-fiil eki -ü arasına y girer.",
+      "en": "The suffix +le turns sü, “army”, into süle-, “to go on campaign”. A linking y separates the final vowel of the stem from the converb ending -ü."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=127"
+  },
+  "orkhon-e8/served-east": {
+    "lemma": "bir-",
+    "pos": {
+      "tr": "Yardımcı fiil",
+      "en": "Auxiliary verb"
+    },
+    "parse": "bir-miş",
+    "grammar": {
+      "tr": "Süleyü birmiş “onun adına sefere çıkmışlar” demektir. Bir- eylemin başkası yararına yapıldığını belirtir ve geçmişi aktaran -miş ekini taşır. D1’deki tuta birmiş de aynı yapıdadır.",
+      "en": "Süleyü birmiş means “they campaigned on his behalf”. The auxiliary bir- marks the action as done for someone else and carries the reported past ending -miş. Compare tuta birmiş in E1."
+    },
+    "modern": "vermek",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=150"
+  },
+  "orkhon-e8/west": {
+    "lemma": "kurığaru",
+    "pos": {
+      "tr": "Zarf",
+      "en": "Adverb"
+    },
+    "parse": "kurı+ğaru",
+    "grammar": {
+      "tr": "Tekin, +ğaru yön ekini “arka” anlamında varsaydığı kurı köküne bağlar. D2’deki kirü de burada olduğu gibi batıyı gösterir.",
+      "en": "Tekin analyses the directional ending +ğaru with a reconstructed base kurı “back”. Kirü in E2 also points west."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=194"
+  },
+  "orkhon-e8/iron-gate": {
+    "lemma": "Temir Kapığ",
+    "pos": {
+      "tr": "Yer adı",
+      "en": "Place name"
+    },
+    "parse": "temir kapığ+ka",
+    "grammar": {
+      "tr": "Kapığ üzerindeki +ka yönelme eki bütün yer adını kapsar. Sonraki teği ile birlikte seferin batıda nereye kadar uzandığını gösterir.",
+      "en": "The dative +ka on kapığ applies to the whole place name. With the following teği it marks the western limit of the campaign."
+    },
+    "modern": "demir kapı",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=194"
+  },
+  "orkhon-e8/until-west": {
+    "lemma": "teği",
+    "pos": {
+      "tr": "İlgeç",
+      "en": "Postposition"
+    },
+    "parse": "teği",
+    "grammar": {
+      "tr": "Teği, önündeki adın yönelme durumunda olmasını ister. Hem kağanka hem de kapığka sonunda +ka var.",
+      "en": "Teği takes a preceding noun in the dative. Both kağanka and kapığka end in +ka."
+    },
+    "modern": "değin",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=213"
+  },
+  "orkhon-e8/campaign-west": {
+    "lemma": "süle-",
+    "pos": {
+      "tr": "Zarf-fiil",
+      "en": "Converb"
+    },
+    "parse": "sü+le-y-ü",
+    "grammar": {
+      "tr": "Sü “ordu” adına +le gelince süle- “sefere çıkmak” fiili oluşur. Gövdenin sonundaki e ile zarf-fiil eki -ü arasına y girer.",
+      "en": "The suffix +le turns sü “army” into süle- “to go on campaign”. A linking y stands between the final e of the stem and the converb ending -ü."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=127"
+  },
+  "orkhon-e8/served-west": {
+    "lemma": "bir-",
+    "pos": {
+      "tr": "Yardımcı fiil",
+      "en": "Auxiliary verb"
+    },
+    "parse": "bir-miş",
+    "grammar": {
+      "tr": "Bir-, süleyü ile birlikte seferin başkası adına yapıldığını anlatır. Aktarılan geçmişi bildiren -miş bu yardımcı fiile gelir.",
+      "en": "With süleyü, the auxiliary bir- indicates that the campaign was undertaken on someone else’s behalf. It carries the reported past ending -miş."
+    },
+    "modern": "vermek",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=194"
+  },
+  "orkhon-e8/tabgach": {
+    "lemma": "Tabgaç",
+    "pos": {
+      "tr": "Topluluk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "tabgaç",
+    "grammar": {
+      "tr": "Tabgaç, kağan unvanından önce gelerek Çin hükümdarını belirtir. Yönelme eki öbeğin sonundaki unvana gelir.",
+      "en": "Tabgaç precedes the title kağan and identifies the Chinese ruler. The dative ending goes on the title at the end of the phrase."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=258"
+  },
+  "orkhon-e8/to-khagan": {
+    "lemma": "kağan",
+    "pos": {
+      "tr": "Unvan",
+      "en": "Title"
+    },
+    "parse": "kağan+ka",
+    "grammar": {
+      "tr": "Yönelme eki +ka burada fetihlerin kimin adına yapıldığını gösterir. Tabgaç kağanka öbeğini 24–25. gruplardaki alı birmiş ile birlikte oku.",
+      "en": "Here dative +ka marks the beneficiary of the conquests. Read Tabgaç kağanka with alı birmiş in groups 24–25."
+    },
+    "modern": "kağan",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=165"
+  },
+  "orkhon-e8/realm": {
+    "lemma": "il",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "il+i+n",
+    "grammar": {
+      "tr": "İl gövdesine önce üçüncü kişi iyelik eki +i, ardından belirtme eki +n gelir. İlin ve törüsin birlikte alı birmiş sözünün nesnesidir.",
+      "en": "The stem il takes third-person possessive +i followed by accusative +n. İlin and törüsin together form the object of alı birmiş."
+    },
+    "modern": "il",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=163"
+  },
+  "orkhon-e8/customary-law": {
+    "lemma": "törü",
+    "pos": {
+      "tr": "Ad",
+      "en": "Noun"
+    },
+    "parse": "törü+si+n",
+    "grammar": {
+      "tr": "Ünlüyle biten törü, üçüncü kişi iyelik ekini +si biçiminde alır. Son +n belirtme ekidir. Burada töre, ülkenin hukuk düzenini anlatır.",
+      "en": "After the vowel of törü the third-person possessive takes the form +si. The final +n marks the accusative. Törü refers to the realm’s customary legal order."
+    },
+    "modern": "töre",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=163"
+  },
+  "orkhon-e8/taking": {
+    "lemma": "al-",
+    "pos": {
+      "tr": "Zarf-fiil",
+      "en": "Converb"
+    },
+    "parse": "al-ı",
+    "grammar": {
+      "tr": "Zarf-fiil eki -ı, al- fiilini bir- yardımcısına bağlar. Alı birmiş burada ülke ele geçirmeyi anlatır.",
+      "en": "The converb ending -ı links al- to the auxiliary bir-. Here alı birmiş describes the conquest of territory."
+    },
+    "modern": "almak",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=232"
+  },
+  "orkhon-e8/won": {
+    "lemma": "bir-",
+    "pos": {
+      "tr": "Yardımcı fiil",
+      "en": "Auxiliary verb"
+    },
+    "parse": "bir-miş",
+    "grammar": {
+      "tr": "Bir- üzerindeki -miş geçmişi aktarır. Tekin, ilin törüsin alı birmiş sözünü Tabgaç kağanı adına yapılan fetihler olarak yorumlar.",
+      "en": "The ending -miş on bir- marks the reported past. Tekin reads ilin törüsin alı birmiş as a reference to conquests made on behalf of the Tabgaç khagan."
+    },
+    "modern": "vermek",
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20Yazitlari%201998.pdf#page=22"
+  },
+  "orkhon-e8/turkic": {
+    "lemma": "türük",
+    "pos": {
+      "tr": "Halk adı",
+      "en": "Ethnonym"
+    },
+    "parse": "türük",
+    "grammar": {
+      "tr": "Türük, kara ve kamağ birlikte sonraki satırın başındaki bodun adını niteler. Bu dört sözcük konuşacak topluluğu belirtir.",
+      "en": "Türük, kara and kamağ all modify bodun, the first word of the next line. Together the four words identify the people who are about to speak."
+    },
+    "modern": "Türk",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=265"
+  },
+  "orkhon-e8/common": {
+    "lemma": "kara",
+    "pos": {
+      "tr": "Sıfat",
+      "en": "Adjective"
+    },
+    "parse": "kara",
+    "grammar": {
+      "tr": "Temel anlamı “siyah” olan kara, bu öbekte “sıradan” anlamında kullanılır. Kara kamağ bodun bir bütün olarak halk tabakasını anlatır.",
+      "en": "Kara, literally “black”, means “ordinary” in this phrase. Kara kamağ bodun refers to the common people as a group."
+    },
+    "modern": "kara",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=258"
+  },
+  "orkhon-e8/all": {
+    "lemma": "kamağ",
+    "pos": {
+      "tr": "Belgisiz sıfat",
+      "en": "Quantifier"
+    },
+    "parse": "kamağ",
+    "grammar": {
+      "tr": "Kamağ, bodun ile anılan topluluğun tümünü kapsar. Türük kara kamağ bodun öbeği cümlede tek bir özne oluşturur.",
+      "en": "Kamağ includes everyone in the group named by bodun. The entire phrase Türük kara kamağ bodun acts as a single subject."
+    },
+    "modern": "",
+    "reference": "https://altaica.ru/LIBRARY/runic/Tekin_A%20Grammar%20of%20Orkhon%20Turkic_1965.pdf#page=265"
+  }
+}

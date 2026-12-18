@@ -1,11 +1,15 @@
 import { samples, verdict } from './independentData.ts'
 
 export const key = 'ya.independent.v1'
+export const d2SeenKey = 'seen.KT-E2.1-5'
+export const d6SeenKey = 'seen.KT-E6.1-4'
 export const week = 7 * 24 * 60 * 60 * 1000
 type Draft = {
   occurrence: string
   revision: number
+  // Self-report and exposure in this browser are different observations.
   familiar: boolean
+  seenInAtlas?: boolean
   start: number | null
   readings: string[]
   hint: boolean
@@ -22,6 +26,7 @@ function blank(i: number): Draft {
     occurrence: p.id,
     revision: p.revision,
     familiar: false,
+    seenInAtlas: false,
     start: null,
     readings: p.words.map(() => ''),
     hint: false,
@@ -30,6 +35,19 @@ function blank(i: number): Draft {
 }
 export function begin(): Session {
   return { active: 0, rounds: [{ draft: blank(0) }, {}] }
+}
+
+// Only update unfinished work. Once submitted, a record keeps the exposure
+// known at that moment even if the reader revisits the same line later.
+export function flagExposure(s: Session, seenD2: boolean, seenD6 = false): Session {
+  const rounds = s.rounds.map((round, i) => {
+    const { draft, first, latest } = round
+    if (!draft) return round
+    const seenInAtlas = !!((i === 0 ? seenD2 : seenD6) || draft.seenInAtlas ||
+      first?.seenInAtlas || latest?.seenInAtlas)
+    return draft.seenInAtlas === seenInAtlas ? round : { ...round, draft: { ...draft, seenInAtlas } }
+  })
+  return rounds.every((r, i) => r === s.rounds[i]) ? s : { ...s, rounds }
 }
 export const dueAt = (s: Session) => (s.rounds[0].first ? s.rounds[0].first.at + week : null)
 export function available(s: Session, now: number) {
@@ -71,7 +89,8 @@ export function update(s: Session, event: Event): Session {
     return put(j, target.draft || target.first ? target : { draft: blank(j) })
   }
   if (!draft) {
-    return event.type === 'retry' && round.first ? put(i, { ...round, draft: blank(i) }) : s
+    if (event.type !== 'retry' || !round.first) return s
+    return flagExposure(put(i, { ...round, draft: blank(i) }), false)
   }
   const save = (patch: Partial<Draft>) => put(i, { ...round, draft: { ...draft, ...patch } })
   if (event.type === 'cancel' && round.first) {
@@ -133,8 +152,12 @@ export function evidence(s: Session) {
           at: a.at,
           retry,
           familiar: !!round.first!.familiar,
+          // A legacy submission has no browser exposure record. Don't
+          // reclassify it when the reader opens the passage at a later date.
+          activity: i === 0 ? 'practice' : 'delayed',
+          seenInAtlas: a.seenInAtlas ?? null,
           typesetHint: a.hint,
-          unaidedFirst: !retry && !a.familiar && !a.hint,
+          unaidedFirst: !retry && !a.familiar && !a.seenInAtlas && !a.hint,
           skills: {
             direction: { index: a.start, matched: a.start === 0 },
             readings,
@@ -175,6 +198,7 @@ export function restore(raw: string | null): Session {
         d.occurrence === p.id &&
         d.revision === p.revision &&
         typeof d.familiar === 'boolean' &&
+        (d.seenInAtlas === undefined || typeof d.seenInAtlas === 'boolean') &&
         typeof d.sealed === 'boolean' &&
         (d.sense === undefined ||
           (d.sealed &&

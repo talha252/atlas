@@ -1,0 +1,1146 @@
+{
+  "title": {
+    "tr": "Kül Tigin · Kağanlar, beyler ve halk",
+    "en": "Kül Tigin · Khagans, lords and people"
+  },
+  "translation": {
+    "tr": "…kağanlar, dağınık hâlde yaşayan Gök Türkleri örgütleyip böyle hüküm sürerlermiş. Bilge kağanlarmış, yiğit kağanlarmış. Komutanları da kuşkusuz bilgeymiş, kuşkusuz yiğitmiş. Beyleriyle halkları uyum içindeymiş. Ülkeyi işte bu sayede yönetmişler. Ülkeyi yönetip töreyi düzene koymuşlar. Sonra kendileri de böylece…",
+    "en": "…the khagans brought order to the scattered Kök Türük and ruled in this way. They were wise khagans, brave khagans. Their commanders too were surely wise, surely brave. Their lords and people lived in harmony. That is how the khagans were able to govern the realm. They governed it and put its laws in order. Then they themselves…"
+  },
+  "overview": {
+    "tr": "D2’nin sonundaki ekin ara, doğu ve batı sınırları arasını gösterir. Kağanlar için kullanılan bilge ve alp sıfatları buyrukı yeme ile komutanlara da bağlanır. Son iki sözcüğün yüklemi D4’ün başındadır.",
+    "en": "Ekin ara at the end of E2 places the opening between the eastern and western frontiers. After buyrukı yeme, the words bilge and alp describe the commanders too. The last two words take their verb from the start of E4."
+  },
+  "guidance": {
+    "tr": "Çeviri, tartışmalı idi oksuz sözünde Tekin’in yorumunu izler. Bir başka yorum için oksuz maddesine bak. Tekin iki yerde tamamlama yapar. ⟨iti⟩ bütün bir sözcüktür. Bil⟨g⟩e içindeki ⟨g⟩ ise tek bir ünsüzdür. İkinci bilge yazımını ilkiyle karşılaştır.",
+    "en": "The translation follows Tekin’s interpretation of the disputed idi oksuz. See the entry for oksuz for another interpretation. Tekin supplies a word in ⟨iti⟩ and one consonant in bil⟨g⟩e. Compare the first spelling of bilge with the second."
+  },
+  "warning": {
+    "tr": "Radloff, XVIII. levha, basılı 38. sıra. Çerçeveler yaklaşık konumu gösterir. İlk bilge için Tekin’in tamamladığı g ayrı bir işaret olarak sayılmadı. Çizgilerin belirsiz olduğu yerlerde sözcüğün tamamı işaretlendi.",
+    "en": "Radloff, plate XVIII, printed row 38. Frames give approximate positions. The supplied g in the first bilge has no sign position. Where individual strokes are unclear, the frame covers the group."
+  },
+  "plates": [
+    {
+      "label": "XVIII",
+      "caption": {
+        "tr": "Belirginleştirilmiş kopya",
+        "en": "Enhanced reproduction"
+      },
+      "worn": [
+        "were-wise",
+        "also-people",
+        "governed",
+        "arranged",
+        "themselves"
+      ]
+    }
+  ],
+  "breaks": [
+    10,
+    18,
+    33
+  ],
+  "stops": [
+    7,
+    13,
+    21,
+    27,
+    37
+  ],
+  "trailing": "…",
+  "supply": {
+    "after": "turkic",
+    "form": "⟨iti⟩",
+    "compare": "orkhon-e1b/ordering",
+    "gloss": {
+      "tr": "“Düzene koyup” anlamındaki iti, it- fiili ile -i zarf-fiil ekinden oluşur. Bu okumada kağanlar Gök Türkleri düzene koyarak hüküm sürer.",
+      "en": "Iti means “bringing into order”. The converb ending -i links it-, “to put in order”, to the account of the khagans’ rule."
+    },
+    "reason": {
+      "tr": "Tekin, Bilge Kağan yazıtının D4 satırındaki benzer cümleye dayanarak bu sözcüğü ekler. Kül Tigin D3’te türük ile ança arasında iti için ayrı bir işaret dizisi yoktur. Bu yüzden ⟨iti⟩ sayaca girmez. D1’de aynı sözcüğün yazılı biçimini görebilirsin.",
+      "en": "Tekin supplies this word from a parallel sentence in the Bilge Kağan inscription, E4. Kül Tigin E3 has no separate signs for iti between türük and ança. The counter skips this addition. The same form is written in E1."
+    },
+    "reference": "https://www.xn--tdktrkdnyas-whbd06e.gov.tr/tam-metin-pdf/692/tur#page=3"
+  },
+  "opening": [
+    {
+      "id": "idi",
+      "glyph": "𐰃𐰓𐰃",
+      "units": "i d i",
+      "latin": "idi",
+      "gloss": {
+        "tr": "pek, büsbütün",
+        "en": "utterly, entirely"
+      },
+      "explain": {
+        "tr": "D2’nin sonundaki ekin ara iki sınır arasını gösterir. O bölgede yaşayanların nasıl örgütlendiğini anlatan sözler burada başlar.",
+        "en": "The last two words of E2, ekin ara, place the scene between two frontiers. Here the text begins to describe how the people living there were organized."
+      },
+      "values": [
+        "ı/i",
+        "d²",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.952345679,
+          0.358928571,
+          0.019012346,
+          0.055952381
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 1. sözcük grubu",
+        "en": "E3 · word group 1"
+      },
+      "related": ""
+    },
+    {
+      "id": "clanless",
+      "glyph": "𐰆𐰴𐰽𐰔",
+      "units": "o k s(u) z",
+      "latin": "oksuz",
+      "gloss": {
+        "tr": "örgütsüz",
+        "en": "unorganized"
+      },
+      "explain": {
+        "tr": "Tekin, Kök Türük’ün boy düzeninden söz edildiğini düşünür. Kaya ise idi oksuz için “bağımsız” anlamını önerir. Çeviri Tekin’in yorumunu izler.",
+        "en": "Tekin understands the phrase as describing a lack of tribal organization among the Kök Türük. Kaya proposes “independent” for idi oksuz. The translation follows Tekin."
+      },
+      "values": [
+        "o/u",
+        "k¹",
+        "s¹",
+        "z"
+      ],
+      "boxes": [
+        [
+          0.920987654,
+          0.356547619,
+          0.024691358,
+          0.060119048
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 2. sözcük grubu",
+        "en": "E3 · word group 2"
+      },
+      "related": ""
+    },
+    {
+      "id": "blue",
+      "glyph": "𐰜𐰇𐰚",
+      "units": "k ö k",
+      "latin": "kök",
+      "gloss": {
+        "tr": "gök, mavi",
+        "en": "blue, sky-coloured"
+      },
+      "explain": {
+        "tr": "D1’deki kök teŋri ile karşılaştır. Bu kez kök sözcüğünün başında 𐰜 var. Ardından ö geldiği için burada k okunur.",
+        "en": "Compare kök teŋri in E1. This spelling of kök starts with 𐰜. Before the written ö it stands for k here."
+      },
+      "related": "orkhon/blue",
+      "values": [
+        "k (ök/ük)",
+        "ö/ü",
+        "k²"
+      ],
+      "boxes": [
+        [
+          0.897654321,
+          0.356547619,
+          0.019012346,
+          0.058928571
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 3. sözcük grubu",
+        "en": "E3 · word group 3"
+      }
+    },
+    {
+      "id": "turkic",
+      "glyph": "𐱅𐰇𐰼𐰜",
+      "units": "t ü r ük",
+      "latin": "türük",
+      "variant": "türk",
+      "gloss": {
+        "tr": "Türkler",
+        "en": "the Türks"
+      },
+      "explain": {
+        "tr": "Türük’ün sonundaki 𐰜 burada ük okunur. Hemen önceki kök aynı işaretle başlar. Türk Bitig halk adını tek heceli Türk biçiminde okur.",
+        "en": "The final 𐰜 gives ük here. The preceding kök begins with the same sign. Türk Bitig reads the name as one syllable, Türk."
+      },
+      "values": [
+        "t²",
+        "ö/ü",
+        "r²",
+        "ök/ük"
+      ],
+      "boxes": [
+        [
+          0.866419753,
+          0.357142857,
+          0.028395062,
+          0.055952381
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 4. sözcük grubu",
+        "en": "E3 · word group 4"
+      },
+      "related": ""
+    },
+    {
+      "id": "thus",
+      "glyph": "𐰨𐰀",
+      "units": "(a)nç a",
+      "latin": "ança",
+      "gloss": {
+        "tr": "öylece, bu şekilde",
+        "en": "in that way, thus"
+      },
+      "explain": {
+        "tr": "Ança burada kağanların nasıl hüküm sürdüğünü anlatır. Aynı sözcüğü satırın sonunda özi’den sonra da bulabilirsin.",
+        "en": "Here ança describes how the khagans ruled. Look for it again after özi at the end of the line."
+      },
+      "values": [
+        "nç",
+        "a/ä"
+      ],
+      "boxes": [
+        [
+          0.850740741,
+          0.35,
+          0.012469136,
+          0.060714286
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 5. sözcük grubu",
+        "en": "E3 · word group 5"
+      },
+      "related": ""
+    },
+    {
+      "id": "reign",
+      "glyph": "𐰆𐰞𐰺𐰆𐰺",
+      "units": "o l(u) r u r",
+      "latin": "olurur",
+      "gloss": {
+        "tr": "hüküm sürerler",
+        "en": "they reign"
+      },
+      "explain": {
+        "tr": "D1’deki olurmış kağanların tahta çıkışını anlatıyordu. Buradaki olurur ermiş, tahtta kaldıkları süre boyunca ne yaptıklarını anlatır.",
+        "en": "Olurmış in E1 described the khagans taking the throne. Here olurur ermiş describes what they did during their reign."
+      },
+      "values": [
+        "o/u",
+        "l¹",
+        "r¹",
+        "o/u",
+        "r¹"
+      ],
+      "boxes": [
+        [
+          0.819259259,
+          0.350595238,
+          0.028888889,
+          0.058928571
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 6. sözcük grubu",
+        "en": "E3 · word group 6"
+      },
+      "related": ""
+    },
+    {
+      "id": "were-opening",
+      "glyph": "𐰼𐰢𐰾",
+      "units": "(e)r m(i) ş",
+      "latin": "ermiş",
+      "gloss": {
+        "tr": "imişler",
+        "en": "reportedly (past)"
+      },
+      "explain": {
+        "tr": "Olurur ermiş ile ilk cümle biter. Hemen ardından gelen bilge kağan ermiş sözlerinde aynı ermiş bu kez bir ad öbeğini izler.",
+        "en": "Olurur ermiş closes the sentence. In the next clause, bilge kağan ermiş, the same word follows a noun phrase."
+      },
+      "values": [
+        "r²",
+        "m",
+        "s²"
+      ],
+      "boxes": [
+        [
+          0.794197531,
+          0.355952381,
+          0.024197531,
+          0.060119048
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 7. sözcük grubu",
+        "en": "E3 · word group 7"
+      },
+      "related": ""
+    }
+  ],
+  "continuation": [
+    {
+      "id": "officials",
+      "glyph": "𐰉𐰆𐰖𐰺𐰸𐰃",
+      "units": "b u y r uk ı",
+      "latin": "buyrukı",
+      "gloss": {
+        "tr": "komutanları",
+        "en": "their commanders"
+      },
+      "explain": {
+        "tr": "Buyruk burada kağanın hizmetindeki bir kişiyi belirtir. Sıradaki bilge ve alp sözleri artık bu görevlileri niteler.",
+        "en": "Buyruk is a title for someone in the khagan’s service. The next bilge and alp describe these officials."
+      },
+      "values": [
+        "b¹",
+        "o/u",
+        "y¹",
+        "r¹",
+        "ok/uk",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.611975309,
+          0.376785714,
+          0.036790123,
+          0.067261905
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 14. sözcük grubu",
+        "en": "E3 · word group 14"
+      },
+      "related": ""
+    },
+    {
+      "id": "also-officials",
+      "glyph": "𐰘𐰢𐰀",
+      "units": "y(e) m e",
+      "latin": "yeme",
+      "variant": "yime",
+      "gloss": {
+        "tr": "da, de, ayrıca",
+        "en": "too, also"
+      },
+      "explain": {
+        "tr": "Buyrukı yeme “komutanları da” demektir. Kağanlar için kullanılan iki sıfatı şimdi komutanları için de duyacaksın.",
+        "en": "Buyrukı yeme means “their commanders too”. The two qualities already attributed to the khagans are about to recur."
+      },
+      "values": [
+        "y²",
+        "m",
+        "a/ä"
+      ],
+      "boxes": [
+        [
+          0.590493827,
+          0.381547619,
+          0.021481481,
+          0.066666667
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 15. sözcük grubu",
+        "en": "E3 · word group 15"
+      },
+      "related": ""
+    },
+    {
+      "id": "wise-officials",
+      "glyph": "𐰋𐰃𐰠𐰏𐰀",
+      "units": "b i l g e",
+      "latin": "bilge",
+      "gloss": {
+        "tr": "bilge, akıllı",
+        "en": "wise"
+      },
+      "explain": {
+        "tr": "İlk bil⟨g⟩e ile karşılaştır. Bu ikinci örnekte dizilmiş metin, g için ayrı bir 𐰏 işareti içerir.",
+        "en": "Compare the earlier bil⟨g⟩e. In this second occurrence the typeset text includes a separate 𐰏 for g."
+      },
+      "related": "orkhon-e3/wise",
+      "values": [
+        "b²",
+        "ı/i",
+        "l²",
+        "g²",
+        "a/ä"
+      ],
+      "boxes": [
+        [
+          0.557777778,
+          0.388690476,
+          0.028641975,
+          0.064880952
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 16. sözcük grubu",
+        "en": "E3 · word group 16"
+      }
+    },
+    {
+      "id": "were-wise",
+      "glyph": "𐰼𐰢𐰾",
+      "units": "(e)r m(i) ş",
+      "latin": "ermiş",
+      "gloss": {
+        "tr": "imişler",
+        "en": "they were said to be"
+      },
+      "explain": {
+        "tr": "Bu kez ermiş’in hemen ardından erinç gelir. Biraz ileride alp sözcüğünü de aynı ikili izler.",
+        "en": "Ermiş is followed immediately by erinç here. The same pair recurs after alp a little further on."
+      },
+      "values": [
+        "r²",
+        "m",
+        "s²"
+      ],
+      "boxes": [
+        [
+          0.533703704,
+          0.393452381,
+          0.01962963,
+          0.0625
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 17. sözcük grubu",
+        "en": "E3 · word group 17"
+      },
+      "related": ""
+    },
+    {
+      "id": "surely-wise",
+      "glyph": "𐰼𐰨",
+      "units": "(e)r (i)nç",
+      "latin": "erinç",
+      "gloss": {
+        "tr": "kuşkusuz",
+        "en": "surely"
+      },
+      "explain": {
+        "tr": "Sağdaki 𐰼, r sesini verir. Soldaki 𐰨 tek başına nç okunur. İki ünlüyü de okurken eklersin.",
+        "en": "The sign on the right, 𐰼, gives r. The one on the left, 𐰨, gives nç. Supply both vowels as you read."
+      },
+      "values": [
+        "r²",
+        "nç"
+      ],
+      "boxes": [
+        [
+          0.517654321,
+          0.398809524,
+          0.016049383,
+          0.064880952
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 18. sözcük grubu",
+        "en": "E3 · word group 18"
+      },
+      "related": ""
+    },
+    {
+      "id": "brave-officials",
+      "glyph": "𐰞𐰯",
+      "units": "(a)l p",
+      "latin": "alp",
+      "gloss": {
+        "tr": "yiğit, cesur",
+        "en": "brave, valiant"
+      },
+      "explain": {
+        "tr": "İlk alp’ten sonra kağan sözcüğü gelmişti. Buradaki alp’i doğrudan ermiş izliyor.",
+        "en": "The first alp was followed by kağan. Here ermiş follows alp directly."
+      },
+      "related": "orkhon-e3/brave",
+      "values": [
+        "l¹",
+        "p"
+      ],
+      "boxes": [
+        [
+          0.506049383,
+          0.40297619,
+          0.008641975,
+          0.060119048
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 19. sözcük grubu",
+        "en": "E3 · word group 19"
+      }
+    },
+    {
+      "id": "were-brave",
+      "glyph": "𐰼𐰢𐰾",
+      "units": "(e)r m(i) ş",
+      "latin": "ermiş",
+      "gloss": {
+        "tr": "imişler",
+        "en": "they were said to be"
+      },
+      "explain": {
+        "tr": "Bilge ermiş erinç ile alp ermiş erinç öbeklerini yan yana oku. Yalnızca baştaki sıfat değişir.",
+        "en": "Read bilge ermiş erinç alongside alp ermiş erinç. Only the first adjective changes."
+      },
+      "values": [
+        "r²",
+        "m",
+        "s²"
+      ],
+      "boxes": [
+        [
+          0.482962963,
+          0.404761905,
+          0.02308642,
+          0.060714286
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 20. sözcük grubu",
+        "en": "E3 · word group 20"
+      },
+      "related": ""
+    },
+    {
+      "id": "surely-brave",
+      "glyph": "𐰼𐰨",
+      "units": "(e)r (i)nç",
+      "latin": "erinç",
+      "gloss": {
+        "tr": "kuşkusuz",
+        "en": "surely"
+      },
+      "explain": {
+        "tr": "Bu ikinci erinç ile komutanların anlatımı biter. Sıradaki beğleri sözcüğüyle beylerden ve halktan söz edilmeye başlanır.",
+        "en": "This second erinç ends the description of the commanders. Beğleri introduces the next subject, the lords and the people."
+      },
+      "values": [
+        "r²",
+        "nç"
+      ],
+      "boxes": [
+        [
+          0.467654321,
+          0.405952381,
+          0.015308642,
+          0.061904762
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 21. sözcük grubu",
+        "en": "E3 · word group 21"
+      },
+      "related": ""
+    },
+    {
+      "id": "lords",
+      "glyph": "𐰋𐰏𐰠𐰼𐰃",
+      "units": "b(e) ğ l(e) r i",
+      "latin": "beğleri",
+      "variant": "begleri",
+      "gloss": {
+        "tr": "beyleri",
+        "en": "their lords"
+      },
+      "explain": {
+        "tr": "Anlatı, kağanların buyruğundaki görevlilerden beylere geçiyor. Biraz sonra halk da bu cümlenin öznesine katılacak.",
+        "en": "The narrative turns from the khagans’ officials to their lords. The people will join them as the second part of the subject."
+      },
+      "values": [
+        "b²",
+        "g²",
+        "l²",
+        "r²",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.427530864,
+          0.407738095,
+          0.037037037,
+          0.064880952
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 22. sözcük grubu",
+        "en": "E3 · word group 22"
+      },
+      "related": ""
+    },
+    {
+      "id": "also-lords",
+      "glyph": "𐰘𐰢𐰀",
+      "units": "y(e) m e",
+      "latin": "yeme",
+      "variant": "yime",
+      "gloss": {
+        "tr": "de, ayrıca",
+        "en": "too, also"
+      },
+      "explain": {
+        "tr": "Önce buyrukı yeme ile komutanlardan söz edildi. Şimdi sıra beylerde. Bir sonraki yeme hangi addan sonra geliyor?",
+        "en": "The officials have already been mentioned. Now the lords join them. Look for the next yeme just after bodunı."
+      },
+      "values": [
+        "y²",
+        "m",
+        "a/ä"
+      ],
+      "boxes": [
+        [
+          0.404074074,
+          0.410119048,
+          0.02345679,
+          0.063095238
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 23. sözcük grubu",
+        "en": "E3 · word group 23"
+      },
+      "related": ""
+    },
+    {
+      "id": "people",
+      "glyph": "𐰉𐰆𐰑𐰣𐰃",
+      "units": "b o d(u) n ı",
+      "latin": "bodunı",
+      "gloss": {
+        "tr": "halkları",
+        "en": "their people"
+      },
+      "explain": {
+        "tr": "D1’de bodunıŋ, D2’de bodunuğ biçimini gördün. Burada aynı ad beylerle birlikte cümlenin öznesidir.",
+        "en": "Compare bodunıŋ in E1 and bodunuğ in E2. Here the same noun shares the subject position with the lords."
+      },
+      "related": "orkhon-e1b/people",
+      "values": [
+        "b¹",
+        "o/u",
+        "d¹",
+        "n¹",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.370493827,
+          0.410714286,
+          0.031111111,
+          0.061904762
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 24. sözcük grubu",
+        "en": "E3 · word group 24"
+      }
+    },
+    {
+      "id": "also-people",
+      "glyph": "𐰘𐰢𐰀",
+      "units": "y(e) m e",
+      "latin": "yeme",
+      "variant": "yime",
+      "gloss": {
+        "tr": "da, o da",
+        "en": "too, as well"
+      },
+      "explain": {
+        "tr": "İki yeme’yi birlikte oku. Bugünkü Türkçede “beyleri de halkları da” deriz.",
+        "en": "Read the two instances of yeme together. In English the construction works like “both their lords and their people”."
+      },
+      "values": [
+        "y²",
+        "m",
+        "a/ä"
+      ],
+      "boxes": [
+        [
+          0.350617284,
+          0.413095238,
+          0.019876543,
+          0.067857143
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 25. sözcük grubu",
+        "en": "E3 · word group 25"
+      },
+      "related": ""
+    },
+    {
+      "id": "accord",
+      "glyph": "𐱅𐰇𐰔",
+      "units": "t ü z",
+      "latin": "tüz",
+      "gloss": {
+        "tr": "uyum içinde, barışık",
+        "en": "in accord, united"
+      },
+      "explain": {
+        "tr": "Burada anlatılan, beylerle halkın birbiriyle iyi geçinmesidir. Bugünkü düz sözcüğüyle biçim benzerliğine dikkat et.",
+        "en": "The point here is how the lords and people got along. Compare the form of modern Turkish düz, “straight” or “level”."
+      },
+      "values": [
+        "t²",
+        "ö/ü",
+        "z"
+      ],
+      "boxes": [
+        [
+          0.326419753,
+          0.417857143,
+          0.021975309,
+          0.061309524
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 26. sözcük grubu",
+        "en": "E3 · word group 26"
+      },
+      "related": ""
+    },
+    {
+      "id": "were-united",
+      "glyph": "𐰼𐰢𐰾",
+      "units": "(e)r m(i) ş",
+      "latin": "ermiş",
+      "gloss": {
+        "tr": "imişler",
+        "en": "they were said to be"
+      },
+      "explain": {
+        "tr": "Daha önceki bilge ermiş ve alp ermiş öbeklerinden farklı olarak burada sözü edilenler beylerle halktır.",
+        "en": "Compare the earlier bilge ermiş and alp ermiş. This time the description applies to the lords and the people."
+      },
+      "values": [
+        "r²",
+        "m",
+        "s²"
+      ],
+      "boxes": [
+        [
+          0.303703704,
+          0.421428571,
+          0.022222222,
+          0.060714286
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 27. sözcük grubu",
+        "en": "E3 · word group 27"
+      },
+      "related": ""
+    },
+    {
+      "id": "that",
+      "glyph": "𐰣𐰃",
+      "units": "(a)n ı",
+      "latin": "anı",
+      "gloss": {
+        "tr": "o, o durum",
+        "en": "that, that situation"
+      },
+      "explain": {
+        "tr": "Anı, az önce anlatılan koşullara, özellikle beylerle halk arasındaki uyuma işaret eder. Ardındaki üçün ile birlikte oku.",
+        "en": "Anı points back to the conditions just described, especially the harmony between lords and people. Read it with the following üçün."
+      },
+      "values": [
+        "n¹",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.288271605,
+          0.422619048,
+          0.012469136,
+          0.05952381
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 28. sözcük grubu",
+        "en": "E3 · word group 28"
+      },
+      "related": ""
+    },
+    {
+      "id": "because",
+      "glyph": "𐰇𐰲𐰇𐰤",
+      "units": "ü ç ü n",
+      "latin": "üçün",
+      "gloss": {
+        "tr": "için, nedeniyle",
+        "en": "because of, on account of"
+      },
+      "explain": {
+        "tr": "Anı üçün, uyum içindeki topluluktan kağanların yönetimine geçerken neden bildirir. İki sözcüğü “bu yüzden” diye karşılayabilirsin.",
+        "en": "Anı üçün gives a reason as the account turns from social harmony to government. Together the two words mean “for that reason”."
+      },
+      "values": [
+        "ö/ü",
+        "č",
+        "ö/ü",
+        "n²"
+      ],
+      "boxes": [
+        [
+          0.258148148,
+          0.422619048,
+          0.030123457,
+          0.066071429
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 29. sözcük grubu",
+        "en": "E3 · word group 29"
+      },
+      "related": ""
+    },
+    {
+      "id": "realm",
+      "glyph": "𐰃𐰠𐰏",
+      "units": "i l(i) ğ",
+      "latin": "iliğ",
+      "variant": "ilig",
+      "gloss": {
+        "tr": "devleti, ülkeyi",
+        "en": "the realm, the state"
+      },
+      "explain": {
+        "tr": "Kağanlar neyi yönetmiş? Yanıt iliğ. Aynı adı D1’de Türk halkıyla bağlantılı olarak ilin biçiminde görmüştün.",
+        "en": "What did the khagans govern? Iliğ gives the answer. In E1 the form ilin linked the same realm to the Türk people."
+      },
+      "related": "orkhon-e3/realm-again",
+      "values": [
+        "ı/i",
+        "l²",
+        "g²"
+      ],
+      "boxes": [
+        [
+          0.235555556,
+          0.427380952,
+          0.019753086,
+          0.061309524
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 30. sözcük grubu",
+        "en": "E3 · word group 30"
+      }
+    },
+    {
+      "id": "thus-ruled",
+      "glyph": "𐰨𐰀",
+      "units": "(a)nç a",
+      "latin": "ança",
+      "gloss": {
+        "tr": "öyle, bu şekilde",
+        "en": "thus, in that way"
+      },
+      "explain": {
+        "tr": "Burada ança, beylerle halkın uyumuna gönderme yapar. Sonraki tutmış ile birlikte “böyle yönetmişler” diye oku.",
+        "en": "Ança points back to the accord between the lords and their people. Together with tutmış it means “this is how they governed”."
+      },
+      "values": [
+        "nç",
+        "a/ä"
+      ],
+      "boxes": [
+        [
+          0.220740741,
+          0.429761905,
+          0.014814815,
+          0.060714286
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 31. sözcük grubu",
+        "en": "E3 · word group 31"
+      },
+      "related": ""
+    },
+    {
+      "id": "governed",
+      "glyph": "𐱃𐰆𐱃𐰢𐰾",
+      "units": "t u t m(ı) ş",
+      "latin": "tutmış",
+      "gloss": {
+        "tr": "yönetmişler, elde tutmuşlar",
+        "en": "they governed, held sway"
+      },
+      "explain": {
+        "tr": "İliğ tut- burada devleti yönetmek anlamındadır. D1’de aynı fiilin tuta birmiş içinde nasıl kullanıldığına bak.",
+        "en": "With iliğ as its object, tut- means to govern the realm. Compare its use in tuta birmiş in E1."
+      },
+      "values": [
+        "t¹",
+        "o/u",
+        "t¹",
+        "m",
+        "s²"
+      ],
+      "boxes": [
+        [
+          0.189135802,
+          0.432738095,
+          0.031604938,
+          0.056547619
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 32. sözcük grubu",
+        "en": "E3 · word group 32"
+      },
+      "related": ""
+    },
+    {
+      "id": "surely-ruled",
+      "glyph": "𐰼𐰨",
+      "units": "(e)r (i)nç",
+      "latin": "erinç",
+      "gloss": {
+        "tr": "kuşkusuz, elbette",
+        "en": "surely, no doubt"
+      },
+      "explain": {
+        "tr": "Erinç önce komutanların bilgeliği ve yiğitliği hakkındaki yargıları pekiştirmişti. Şimdi kağanların yönetimi hakkında aynı vurgu yapılıyor.",
+        "en": "The same word earlier reinforced the descriptions of the officials as wise and brave. Here it reinforces the statement about how the khagans ruled."
+      },
+      "values": [
+        "r²",
+        "nç"
+      ],
+      "boxes": [
+        [
+          0.17,
+          0.432738095,
+          0.015925926,
+          0.061904762
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 33. sözcük grubu",
+        "en": "E3 · word group 33"
+      },
+      "related": ""
+    },
+    {
+      "id": "realm-again",
+      "glyph": "𐰃𐰠𐰏",
+      "units": "i l(i) ğ",
+      "latin": "iliğ",
+      "variant": "ilig",
+      "gloss": {
+        "tr": "devleti, ülkeyi",
+        "en": "the realm, the state"
+      },
+      "explain": {
+        "tr": "İliğ bu satırda ikinci kez geçiyor. İki nesneyi kendi fiilleriyle eşleştir. İliğ tutup “ülkeyi yönetip”, törüğ itmiş “töreyi düzene koymuşlar” demektir.",
+        "en": "Follow each object to its verb. Iliğ tutup describes governing the realm, and törüğ itmiş describes putting the laws in order."
+      },
+      "related": "orkhon-e3/realm",
+      "values": [
+        "ı/i",
+        "l²",
+        "g²"
+      ],
+      "boxes": [
+        [
+          0.148765432,
+          0.435119048,
+          0.018888889,
+          0.063690476
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 34. sözcük grubu",
+        "en": "E3 · word group 34"
+      }
+    },
+    {
+      "id": "governing",
+      "glyph": "𐱃𐰆𐱃𐰯",
+      "units": "t u t(u) p",
+      "latin": "tutup",
+      "variant": "tutıp",
+      "gloss": {
+        "tr": "yönetip, elde tutup",
+        "en": "having governed, having secured"
+      },
+      "explain": {
+        "tr": "Birkaç sözcük önce tutmış ile biten yargı, burada tutup biçimiyle yeni bir eyleme bağlanıyor. O eylemi itmiş sözcüğünde bul.",
+        "en": "The earlier tutmış completed a statement. Tutup now leads into a second action. Look for it in itmiş."
+      },
+      "values": [
+        "t¹",
+        "o/u",
+        "t¹",
+        "p"
+      ],
+      "boxes": [
+        [
+          0.120987654,
+          0.438095238,
+          0.027777778,
+          0.061309524
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 35. sözcük grubu",
+        "en": "E3 · word group 35"
+      },
+      "related": ""
+    },
+    {
+      "id": "custom",
+      "glyph": "𐱅𐰇𐰼𐰇𐰏",
+      "units": "t ö r ü ğ",
+      "latin": "törüğ",
+      "variant": "törüg",
+      "gloss": {
+        "tr": "töreyi, yasaları",
+        "en": "the customary law"
+      },
+      "explain": {
+        "tr": "İl ile törü D1’de de yan yana gelmişti. Burada yönetilen devleti iliğ, düzene konan kuralları törüğ karşılar.",
+        "en": "Il and törü were paired in E1 too. Here iliğ names the realm the rulers governed and törüğ the laws they put in order."
+      },
+      "related": "orkhon-e1b/customary-law",
+      "values": [
+        "t²",
+        "ö/ü",
+        "r²",
+        "ö/ü",
+        "g²"
+      ],
+      "boxes": [
+        [
+          0.084197531,
+          0.44047619,
+          0.035925926,
+          0.067261905
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 36. sözcük grubu",
+        "en": "E3 · word group 36"
+      }
+    },
+    {
+      "id": "arranged",
+      "glyph": "𐰃𐱅𐰢𐰾",
+      "units": "i t m(i) ş",
+      "latin": "itmiş",
+      "gloss": {
+        "tr": "düzene koymuşlar",
+        "en": "they put in order"
+      },
+      "explain": {
+        "tr": "D1’deki iti birmiş ile karşılaştır. Her iki yerde de kağanlar töreyi düzenliyor. Burada cümle itmiş ile sona erer.",
+        "en": "Compare iti birmiş in E1. In both passages the khagans order the laws. Here itmiş brings the sentence to a close."
+      },
+      "related": "orkhon-e1b/ordering",
+      "values": [
+        "ı/i",
+        "t²",
+        "m",
+        "s²"
+      ],
+      "boxes": [
+        [
+          0.057530864,
+          0.444642857,
+          0.02345679,
+          0.060714286
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 37. sözcük grubu",
+        "en": "E3 · word group 37"
+      }
+    },
+    {
+      "id": "themselves",
+      "glyph": "𐰇𐰔𐰃",
+      "units": "ö z i",
+      "latin": "özi",
+      "gloss": {
+        "tr": "kendileri",
+        "en": "they themselves"
+      },
+      "explain": {
+        "tr": "Yönetim ve töreden sonra anlatı yeniden kağanların kendilerine dönüyor. Yeni cümle burada başlar ve D4’e geçer.",
+        "en": "After government and law, the account returns to the khagans themselves. This word begins a new sentence that continues into E4."
+      },
+      "values": [
+        "ö/ü",
+        "z",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.041111111,
+          0.45,
+          0.016419753,
+          0.061904762
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 38. sözcük grubu",
+        "en": "E3 · word group 38"
+      },
+      "related": ""
+    },
+    {
+      "id": "thus-end",
+      "glyph": "𐰨𐰀",
+      "units": "(a)nç a",
+      "latin": "ança",
+      "gloss": {
+        "tr": "öylece, böylece",
+        "en": "thus, in this way"
+      },
+      "explain": {
+        "tr": "D3 burada biter ama cümle sürer. Özi ança’yı D4’ün başındaki kergek bolmış ile birleştir. İki kağanın vefatı anlatılır.",
+        "en": "E3 ends here while the sentence continues. Join özi ança to kergek bolmış at the start of E4 to read about the deaths of the two khagans."
+      },
+      "values": [
+        "nç",
+        "a/ä"
+      ],
+      "boxes": [
+        [
+          0.028395062,
+          0.45297619,
+          0.012716049,
+          0.0625
+        ]
+      ],
+      "loc": {
+        "tr": "D3 · 39. sözcük grubu",
+        "en": "E3 · word group 39"
+      },
+      "related": ""
+    }
+  ]
+}

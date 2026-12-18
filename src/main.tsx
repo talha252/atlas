@@ -1,3 +1,4 @@
+import { LearningContext } from './useLearning'
 import { media } from './media'
 import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -44,6 +45,8 @@ import { lines, defaultLine } from './linePractice'
 import { findRegions, urlOf, findObject } from './facsimiles'
 import { readCursor } from './focusWords'
 import { stripPlace } from './inscription'
+const Research = lazy(() => import('./Research'))
+const Progress = lazy(() => import('./Progress'))
 const Inscription = lazy(() => import('./Inscription'))
 const Focus = lazy(() => import('./Focus'))
 const Explore = lazy(() => import('./Explore'))
@@ -94,17 +97,18 @@ function App() {
   const evidence = useScope()
   const [last, setLast] = useState(memory('last'))
   const isDesk = ['home', 'item', 'test'].includes(page)
+  const progress = page === 'progress' || page === 'recall'
   const strip = page === 'line' ? stripPlace(hash) : undefined
   const cursor = page === 'focus' ? readCursor(hash) : undefined
   const leaf = page === 'leaf' ? leafById(id) : undefined
   const activeNav =
     page === 'notes' || page === 'check'
       ? 'notes'
-      : ['course', 'independent', 'practice', 'line'].includes(page) ||
+      : progress || ['course', 'independent', 'practice', 'test'].includes(page) ||
           (page === 'read' && !id) ||
           (page === 'discover' && id === 'signs')
         ? 'read'
-        : page === 'start'
+        : ['start', 'line', 'item', 'home', 'focus', 'leaf', 'research'].includes(page)
           ? 'start'
           : 'collection'
   const practiceLine = lines.find((l) => l.id === id) ?? defaultLine
@@ -146,6 +150,14 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = lang
     persist('lang', lang)
+    if (page === 'research') {
+      document.title = (leafById(id)?.title[lang] ?? 'Kül Tigin') + ' · ' + t('Araştırma', 'Research') + ' · Yazı Atlası'
+      return
+    }
+    if (progress) {
+      document.title = t('İlerlemem', 'My progress') + ' · Yazı Atlası'
+      return
+    }
     if (strip || cursor) return
     if (page === 'check') {
       document.title = t('Cihaz kontrolü', 'Device check') + ' · Yazı Atlası'
@@ -159,7 +171,7 @@ function App() {
           : page === 'read' && !id
             ? t('Alıştırmalar', 'Practice') + ' · '
             : page === 'independent'
-              ? t('Bağımsız okuma', 'Independent reading') + ' · '
+              ? t('Okuma alıştırması', 'Reading practice') + ' · '
               : page === 'course'
                 ? (id === 'continuation'
                     ? t('Kağanlar ve halk', 'Rulers and people')
@@ -215,7 +227,7 @@ function App() {
   )
   const title = t('Koleksiyonda ara', 'Search collection')
   return (
-    <>
+    <LearningContext.Provider value={journal}>
       <header className="mast">
         <div className="wrap navwrap">
           <a
@@ -259,12 +271,19 @@ function App() {
             )}
           </p>
         )}
-        {page === 'start' ? (
+        {page === 'research' ? (
+          <Suspense fallback={<p>…</p>}>
+            <Research key={hash} id={id} lang={lang} focus={focus} position={position[0]} />
+          </Suspense>
+        ) : progress ? (
+          <Suspense fallback={<p>…</p>}>
+            <Progress key={hash} lang={lang} id={id} focus={focus} recall={page === 'recall'} />
+          </Suspense>
+        ) : page === 'start' ? (
           <Start lang={lang} last={memory('lastView')} saved={memory('facsimile')} />
         ) : strip ? (
           <Suspense fallback={<p>…</p>}>
             <Inscription
-              key={strip.line.id}
               place={strip}
               lang={lang}
               onSelect={(url) => {
@@ -422,7 +441,7 @@ function App() {
       </main>
       <div className="mobile-nav">{nav}</div>
       {search && <Find lang={lang} roots={roots} open={open} close={() => setSearch(false)} />}
-    </>
+    </LearningContext.Provider>
   )
 }
 function Find({
@@ -440,8 +459,20 @@ function Find({
     [q, set] = useState(''),
     input = useRef<HTMLInputElement>(null)
   const found = q.trim() ? matches(cases, q) : []
-  const readings = leafResults(q)
-  const additional = extraResults(q)
+  const readings = [
+    ...leafResults(q).map(({ d, href }) => ({
+      id: d.id,
+      href,
+      title: d.title,
+      detail: d.language[lang] + ' · ' + d.date[lang],
+      exact: false,
+    })),
+    ...extraResults(q).map((hit) => ({
+      ...hit,
+      detail: hit.date[lang],
+      exact: 'exact' in hit && hit.exact,
+    })),
+  ].sort((a, b) => Number(b.exact) - Number(a.exact))
   const regions = q.trim() ? findRegions(q).slice(0, 10) : []
   function chooseRegion(i: number) {
     const { o, r } = regions[i]
@@ -467,9 +498,6 @@ function Find({
               if (readings[0]) {
                 close()
                 jump(readings[0].href.slice(2))
-              } else if (additional[0]) {
-                close()
-                jump(additional[0].href.slice(2))
               } else if (regions.length) chooseRegion(0)
               else if (terms[0]) roots(terms[0].id)
               else if (found[0]) open(found[0].id)
@@ -487,26 +515,7 @@ function Find({
         </a>
       </div>
       <div className="results">
-        {readings.map(({ d, href }) => (
-          <button
-            key={d.id}
-            onClick={() => {
-              close()
-              jump(href.slice(2))
-            }}
-          >
-            <i className="root-hit">
-              <BookOpen size={21} />
-            </i>
-            <span>
-              <b>{d.title[lang]}</b>
-              <small>
-                {d.language[lang]} · {d.date[lang]}
-              </small>
-            </span>
-          </button>
-        ))}
-        {additional.map((hit) => (
+        {readings.map((hit) => (
           <button
             key={hit.id}
             onClick={() => {
@@ -519,7 +528,7 @@ function Find({
             </i>
             <span>
               <b>{hit.title[lang]}</b>
-              <small>{hit.date[lang]}</small>
+              <small>{hit.detail}</small>
             </span>
           </button>
         ))}
@@ -566,7 +575,6 @@ function Find({
       </div>
       {q.trim() &&
         !readings.length &&
-        !additional.length &&
         !found.length &&
         !terms.length &&
         !regions.length && (

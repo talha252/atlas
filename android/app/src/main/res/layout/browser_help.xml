@@ -1,0 +1,25 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"
+    android:fitsSystemWindows="true" android:background="@color/navy">
+    <LinearLayout android:orientation="vertical" android:gravity="center"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="28dp" android:paddingVertical="48dp">
+        <ImageView android:layout_width="52dp" android:layout_height="52dp"
+            android:src="@drawable/logomark" android:contentDescription="@string/app_name"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="#F7F3EC" android:fontFamily="serif" android:gravity="center"
+            android:text="@string/unavailable" android:textSize="24sp" android:layout_marginTop="20dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="#CED9E7" android:textSize="16sp" android:gravity="center"
+            android:text="@string/help" android:layout_marginTop="12dp"/>
+        <TextView android:id="@+id/address" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginVertical="18dp"
+            android:textColor="#9FB3C8" android:gravity="center" android:textIsSelectable="true"/>
+        <Button android:id="@+id/retry" android:layout_width="match_parent"
+            android:layout_height="52dp" android:text="@string/retry" android:textColor="@color/navy"
+            android:textAllCaps="false" android:backgroundTint="@color/copper"/>
+        <Button android:id="@+id/copy" android:layout_width="match_parent" android:textAllCaps="false"
+            android:layout_height="52dp" android:text="@string/copy" android:textColor="@color/copper"
+            style="@android:style/Widget.Material.Button.Borderless"/>
+    </LinearLayout>
+</ScrollView>

@@ -25,8 +25,8 @@ function isolated(t) {
 test('the public media register accounts for every pinned file exactly once', () => {
   const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
   const pinned = JSON.parse(read('../content/public-files.json'))
-  const listed = [...read('../research/MEDIA.md').matchAll(/`([^`]+\.(?:webp|svg|txt))`/g)]
-  assert.deepEqual(listed.map((m) => m[1]).sort(), Object.keys(pinned).sort())
+  const listed = [...read('../research/MEDIA.md').matchAll(/`([^`]+\.(?:webp|svg|txt|html|css))`/g)]
+  assert.deepEqual(listed.map((m) => m[1].replace(/^public\//, '')).sort(), Object.keys(pinned).sort())
 })
 
 test('a changed output invalidates a previously verified build', (t) => {

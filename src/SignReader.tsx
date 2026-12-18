@@ -66,7 +66,8 @@ type Props = {
   selected: number
   select: (index: number) => void
   missing: boolean
-  masked: boolean
+  script: boolean
+  latin: boolean
 }
 
 export default function SignReader({
@@ -76,7 +77,8 @@ export default function SignReader({
   selected,
   select,
   missing,
-  masked,
+  script,
+  latin,
 }: Props) {
   const t = tr(lang)
   const key = 'vertical.' + documentId
@@ -103,7 +105,7 @@ export default function SignReader({
           </button>
         </div>
       </div>
-      {missing && (
+      {script && missing && (
         <span role="status" className="font-warning">
           {t(
             'Yazı tipi yüklenemedi. İşaretler Unicode kodlarıyla gösteriliyor.',
@@ -111,7 +113,7 @@ export default function SignReader({
           )}
         </span>
       )}
-      {vertical && !masked && (
+      {vertical && latin && script && (
         <div className="sign-columns" aria-hidden="true">
           <span>#</span>
           <span>{t('İşaret', 'Sign')}</span>
@@ -120,54 +122,46 @@ export default function SignReader({
         </div>
       )}
       <div
-        className={'sky-signs' + (vertical ? ' sign-stack' : '') + (missing ? ' sign-codes' : '')}
+        className={'sky-signs' + (vertical ? ' sign-stack' : '') + (script && missing ? ' sign-codes' : '')}
         dir={vertical ? 'ltr' : 'rtl'}
         role="group"
         aria-label={direction}
       >
         {signs.map(({ glyph, code, index, gap, display, reading }) => {
-          const field = (
-            <>
-              {vertical && <span className="sign-ordinal">{index + 1}</span>}
-              {missing ? (
-                <span className="sign-code">{code}</span>
-              ) : (
-                <bdi className={'entry-glyph f-' + documentId}>{glyph}</bdi>
-              )}
-              {vertical && !masked && (
-                <bdi className="sign-reading" dir="ltr">
-                  {reading || display}
-                </bdi>
-              )}
-              {vertical && !missing && !masked && <span className="sign-code">{code}</span>}
-            </>
-          )
+          const sound = latin && (reading || (display !== code && display))
+          const numberOnly = !script && !sound
           const style = gap
             ? vertical
               ? { marginBlockStart: 10 }
               : { marginInlineStart: 12 }
             : undefined
-          return masked ? (
-            <span className="silent-sign" key={index} style={style}>
-              {field}
-            </span>
-          ) : (
+          return (
             <button
               type="button"
               key={index}
+              className={!latin ? 'silent-sign' : !script ? 'latin-sign' : undefined}
               style={style}
               aria-pressed={selected === index}
               aria-label={[
                 index + 1,
-                missing ? '' : glyph,
-                reading || display,
-                display === code ? '' : code,
+                script && !missing && glyph,
+                sound,
+                script && code,
               ]
                 .filter(Boolean)
                 .join(' · ')}
               onClick={() => select(selected === index ? -1 : index)}
             >
-              {field}
+              {(vertical || numberOnly) && <span className="sign-ordinal">{index + 1}</span>}
+              {script && (missing ? (
+                <span className="sign-code">{code}</span>
+              ) : (
+                <bdi className={'entry-glyph f-' + documentId}>{glyph}</bdi>
+              ))}
+              {sound && (vertical || !script) && (
+                <bdi className="sign-reading" dir="ltr">{sound}</bdi>
+              )}
+              {vertical && script && !missing && latin && <span className="sign-code">{code}</span>}
             </button>
           )
         })}

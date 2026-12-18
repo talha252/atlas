@@ -1,12 +1,20 @@
 # Yazı Atlası · release register
 
-**17 December 2026 · v0.4.0-rc.1 · v0.3.1 remains the accepted owner-only pilot**
+**18 December 2026 · Build 29 · package v0.4.0-rc.1**
+
+The public checkout now covers Kül Tigin D1–D8, 244 groups, 113 dictionary headwords, four suffix studies, the Rosetta Stone research viewer and the ungraded D8 first reading. Android Live 1.0.0 has a [separate build](android/README.md) with an example HTTPS destination. The hosted installation, signing material and personal study data remain private.
+
+Start with the [handover](docs/handover.md) and [quality review](docs/quality.md). Check the exact candidate commit in GitHub Actions. Physical Android checks, independent reading review and recovery testing are still needed. Keep a Build 29 recovery copy since Build 28 cannot import D8 journal events. Start [Build 30](ROADMAP.md) by protecting existing Rosetta word numbers.
 
 [Release order](ROADMAP.md) · [Validation runs](https://github.com/talha252/atlas/actions) · [Open changes](https://github.com/talha252/atlas/pulls)
 
 Keep one active change. Fix a failed check on main first. Record evidence with each implementation change. A preview, a scheduled run or a green PR alone cannot close a release.
 
-## v0.4.0-rc.1 · two checks remain
+## Prior pilot records · 17 December 2026
+
+The entries below describe earlier builds. Their asset totals, test results, release decisions and notebook versions apply only to the builds cited. Build 29 adds learning history in notebook v2 and accepts v1 imports.
+
+### v0.4.0-rc.1 · two original checks
 
 Keep this label until both checks pass. Record the build, date, result and any corrections. The second passage remains ungraded.
 
@@ -15,13 +23,13 @@ Keep this label until both checks pass. Record the build, date, result and any c
 
 The public and owner builds passed 94 and 89 local tests respectively. Two public builds matched across 89 files and the portable export verified all 26 images. [Browser tests](tests/reader_browser.py) cover both directions on two plates, 76 sign links and clipboard round trips. Browser results cannot establish touch behavior on a physical device or the accuracy of the reading.
 
-## v0.3.1 decision · 17 December 2026
+### v0.3.1 decision · 17 December 2026
 
 An independent technical review of [the candidate](https://github.com/talha252/atlas/commit/fe0c643be395de4ff7e53d34cf75ff2bb02ac735) and private build 7 passed P06 and P07 within the existing audience. Keep the [documented limits](research/MEDIA.md) on the small manuscript preview and the US-specific rights statement. No wider distribution of originals was reviewed.
 
 Changing the application version and root lock metadata to 0.3.1 left all 81 public and 86 private runtime files byte-identical. The portable export was also identical. The notebook stays at v1, the collection at 0.1.0 and the facsimile edition at 0.3.0. The signed-out result below is specific to build 7. Repeat it for new deployments.
 
-## Evidence
+### Earlier evidence
 
 | Task | State | Reproducible result or gap |
 | --- | --- | --- |
@@ -42,13 +50,13 @@ Changing the application version and root lock metadata to 0.3.1 left all 81 pub
 | T34 | Preview | Two separately saved lessons cover 16 exercises. [References](README.md#rulers-and-people) document the typeset E14 and dictionary comparisons. Awaiting named editorial review. |
 | T35 | Preview | [Independent reading](README.md#read-independently) separates direction, transcription, clause meaning and vowel supply. Review both passages, then collect two ungraded first attempts at least 168 hours apart. Record any misses and revisit the corresponding teaching step. |
 
-## T16 · portable image audit
+### T16 · portable image audit
 
 On 17 December, the original portable export and a fresh build both matched all 26 approved image digests. The build checks the final inline dictionary before writing the file. The test suite passed 52 tests, including synthetic cases for changed bytes, missing images, wrong names, duplicate keys, incorrect types, malformed encodings and additional inline images. The check is specific to the generated HTML format. It does not establish usage rights or verify the hosted site.
 
 Run `npm run portable` to verify during export, or `node tools/check-portable.mjs <path-to-export.html>` to inspect an existing public export offline.
 
-## Build and cross-tab checks
+### Build and cross-tab checks
 
 The check command rebuilds into a separate temporary directory and compares all 81 output files. A test modifies a synthetic index to ensure the comparison fails. Another test checks unlisted, changed, nested, missing and linked media without using any private asset.
 

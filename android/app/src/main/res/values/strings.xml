@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Yazı Atlası</string>
+    <string name="collection">Koleksiyon</string>
+    <string name="practice">Alıştırma</string>
+    <string name="notes">Defter</string>
+    <string name="progress">İlerlemem</string>
+    <string name="home">Ana sayfa</string>
+    <string name="retry">Yeniden dene</string>
+    <string name="copy">Bağlantıyı kopyala</string>
+    <string name="copied">Bağlantı kopyalandı</string>
+    <string name="unavailable">Tarayıcı açılamadı</string>
+    <string name="help">Yazı Atlası için telefonunda bir web tarayıcısını etkinleştir. Ardından yeniden dene veya aşağıdaki adresi kopyala.</string>
+    <string name="widget_description">Ana sayfayı, koleksiyonu, alıştırmaları, defteri ve ilerleme sayfasını aç.</string>
+</resources>

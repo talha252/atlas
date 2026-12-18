@@ -1,0 +1,322 @@
+[
+  {
+    "reader": "#/leaf/rosetta/1",
+    "research": "#/research/rosetta/greek/1",
+    "line": 1,
+    "glyph": "ΠΑΡΑΛΑΒΟΝΤΟΣ",
+    "latin": "paralabontos",
+    "lemma": "παραλαμβάνω",
+    "box": [
+      208.333,
+      180.0,
+      965.0,
+      101.25
+    ],
+    "tr": "devralan",
+    "en": "having received"
+  },
+  {
+    "reader": "#/leaf/rosetta/2",
+    "research": "#/research/rosetta/greek/2",
+    "line": 1,
+    "glyph": "ΤΗΝ",
+    "latin": "tēn",
+    "lemma": "ὁ",
+    "box": [
+      1175.0,
+      180.0,
+      266.667,
+      101.25
+    ],
+    "tr": "belirli tanımlık",
+    "en": "the"
+  },
+  {
+    "reader": "#/leaf/rosetta/3",
+    "research": "#/research/rosetta/greek/3",
+    "line": 1,
+    "glyph": "ΒΑΣΙΛΕΙΑΝ",
+    "latin": "basileian",
+    "lemma": "βασιλεία",
+    "box": [
+      1443.333,
+      180.0,
+      656.667,
+      101.25
+    ],
+    "tr": "krallığı",
+    "en": "kingship"
+  },
+  {
+    "reader": "#/leaf/rosetta/4",
+    "research": "#/research/rosetta/greek/4",
+    "line": 2,
+    "glyph": "ΤΟΝ",
+    "latin": "ton",
+    "lemma": "ὁ",
+    "box": [
+      1174,
+      295,
+      207,
+      72
+    ],
+    "tr": "belirli tanımlık",
+    "en": "the"
+  },
+  {
+    "reader": "#/leaf/rosetta/5",
+    "research": "#/research/rosetta/greek/5",
+    "line": 2,
+    "glyph": "ΒΙΟΝ",
+    "latin": "bion",
+    "lemma": "βίος",
+    "box": [
+      1382,
+      284,
+      260,
+      79
+    ],
+    "tr": "yaşamı",
+    "en": "life"
+  },
+  {
+    "reader": "#/leaf/rosetta/6",
+    "research": "#/research/rosetta/greek/6",
+    "line": 3,
+    "glyph": "ΑΝΩ",
+    "latin": "anō",
+    "lemma": "ἄνω",
+    "box": [
+      42,
+      349,
+      261,
+      85
+    ],
+    "tr": "yukarı",
+    "en": "upper"
+  },
+  {
+    "reader": "#/leaf/rosetta/7",
+    "research": "#/research/rosetta/greek/7",
+    "line": 3,
+    "glyph": "ΚΑΙ",
+    "latin": "kai",
+    "lemma": "καί",
+    "box": [
+      303,
+      350,
+      192,
+      85
+    ],
+    "tr": "ve",
+    "en": "and"
+  },
+  {
+    "reader": "#/leaf/rosetta/8",
+    "research": "#/research/rosetta/greek/8",
+    "line": 3,
+    "glyph": "ΤΩΝ",
+    "latin": "tōn",
+    "lemma": "ὁ",
+    "box": [
+      495,
+      350,
+      222,
+      85
+    ],
+    "tr": "belirli tanımlık",
+    "en": "the"
+  },
+  {
+    "reader": "#/leaf/rosetta/9",
+    "research": "#/research/rosetta/greek/9",
+    "line": 3,
+    "glyph": "ΚΑΤΩ",
+    "latin": "katō",
+    "lemma": "κάτω",
+    "box": [
+      717,
+      355,
+      312,
+      85
+    ],
+    "tr": "aşağı",
+    "en": "lower"
+  },
+  {
+    "reader": "#/leaf/rosetta/10",
+    "research": "#/research/rosetta/greek/10",
+    "line": 3,
+    "glyph": "ΧΩΡΩΝ",
+    "latin": "chōrōn",
+    "lemma": "χώρα",
+    "box": [
+      1030,
+      355,
+      400,
+      85
+    ],
+    "tr": "ülkelerin",
+    "en": "of the lands"
+  },
+  {
+    "reader": "#/leaf/rosetta/11",
+    "research": "#/research/rosetta/greek/11",
+    "line": 4,
+    "glyph": "ΕΤΟΥΣ",
+    "latin": "etous",
+    "lemma": "ἔτος",
+    "box": [
+      813,
+      448,
+      352,
+      82
+    ],
+    "tr": "yıl",
+    "en": "year"
+  },
+  {
+    "reader": "#/leaf/rosetta/12",
+    "research": "#/research/rosetta/greek/12",
+    "line": 4,
+    "glyph": "ΕΝΑΤΟΥ",
+    "latin": "enatou",
+    "lemma": "ἔνατος",
+    "box": [
+      1165,
+      448,
+      416,
+      82
+    ],
+    "tr": "dokuzuncu",
+    "en": "ninth"
+  },
+  {
+    "reader": "#/leaf/rosetta/13",
+    "research": "#/research/rosetta/greek/13",
+    "line": 7,
+    "glyph": "ΟΙ",
+    "latin": "hoi",
+    "lemma": "ὁ",
+    "box": [
+      1026,
+      696,
+      85,
+      69
+    ],
+    "tr": "belirli tanımlık",
+    "en": "the"
+  },
+  {
+    "reader": "#/leaf/rosetta/14",
+    "research": "#/research/rosetta/greek/14",
+    "line": 7,
+    "glyph": "ΑΛΛΟΙ",
+    "latin": "alloi",
+    "lemma": "ἄλλος",
+    "box": [
+      1111,
+      698,
+      248,
+      68
+    ],
+    "tr": "diğer",
+    "en": "other"
+  },
+  {
+    "reader": "#/leaf/rosetta/15",
+    "research": "#/research/rosetta/greek/15",
+    "line": 7,
+    "glyph": "ΙΕΡΕΙΣ",
+    "latin": "hiereis",
+    "lemma": "ἱερεύς",
+    "box": [
+      1359,
+      692,
+      287,
+      74
+    ],
+    "tr": "rahipler",
+    "en": "priests"
+  },
+  {
+    "reader": "#/leaf/rosetta/16",
+    "research": "#/research/rosetta/greek/16",
+    "line": 7,
+    "glyph": "ΠΑΝΤΕΣ",
+    "latin": "pantes",
+    "lemma": "πᾶς",
+    "box": [
+      1646,
+      701,
+      432,
+      78
+    ],
+    "tr": "tümü",
+    "en": "all"
+  },
+  {
+    "reader": "#/leaf/rosetta/17",
+    "research": "#/research/rosetta/greek/17",
+    "line": 10,
+    "glyph": "ΥΠΟ",
+    "latin": "hypo",
+    "lemma": "ὑπό",
+    "box": [
+      183,
+      912,
+      221,
+      78
+    ],
+    "tr": "altında",
+    "en": "under"
+  },
+  {
+    "reader": "#/leaf/rosetta/18",
+    "research": "#/research/rosetta/greek/18",
+    "line": 10,
+    "glyph": "ΤΗΝ",
+    "latin": "tēn",
+    "lemma": "ὁ",
+    "box": [
+      405,
+      912,
+      193,
+      78
+    ],
+    "tr": "belirli tanımlık",
+    "en": "the"
+  },
+  {
+    "reader": "#/leaf/rosetta/19",
+    "research": "#/research/rosetta/greek/19",
+    "line": 10,
+    "glyph": "ΕΑΥΤΟΥ",
+    "latin": "heautou",
+    "lemma": "ἑαυτοῦ",
+    "box": [
+      598,
+      910,
+      318,
+      78
+    ],
+    "tr": "kendi",
+    "en": "his own"
+  },
+  {
+    "reader": "#/leaf/rosetta/20",
+    "research": "#/research/rosetta/greek/20",
+    "line": 10,
+    "glyph": "ΒΑΣΙΛΕΙΑΝ",
+    "latin": "basileian",
+    "lemma": "βασιλεία",
+    "box": [
+      916,
+      904,
+      454,
+      77
+    ],
+    "tr": "egemenlik",
+    "en": "rule"
+  }
+]

@@ -2,14 +2,16 @@ import books from '../content/books.json' with { type: 'json' }
 import shelf from '../content/shelf.json' with { type: 'json' }
 import { type Text } from './data.ts'
 import { normalize } from './search.ts'
-import { objects } from './facsimiles.ts'
+import { objects, collectionId, findObject } from './facsimiles.ts'
 import { clay, clayUrl } from './clay.ts'
-import { lines, lineUrl } from './linePractice.ts'
+import { readingLines as lines, type Line } from './linePractice.ts'
+import { keywords, searchWords, splitQuery } from './lexicon.ts'
+import { passageLayer, resumeStrip, stripPlace, stripUrl } from './inscription.ts'
 import { leafUrl, leaves } from './leaves.ts'
 import { inventory, localPhoto } from './leafPhotos.ts'
-import { resumeFocus } from './focusWords.ts'
-import { resumeUrl } from './readingPlace.ts'
-import { volumeUrl } from './books.ts'
+import { readCursor, resumeFocus } from './focusWords.ts'
+import { readingPlace, resumeUrl } from './readingPlace.ts'
+import { pageNumber, volumeUrl } from './books.ts'
 
 export const periods = [
   {
@@ -110,7 +112,7 @@ export function works(): Work[] {
       language: o.language,
       date: o.period,
       order: order[o.id],
-      href: ['irk', 'orkhon'].includes(o.id) ? resumeFocus(o.id).href : resumeUrl(o),
+      href: o.id === 'orkhon' ? resumeStrip() : o.id === 'irk' ? resumeFocus(o.id).href : resumeUrl(o),
       kind: ['orkhon', 'nippur', 'grain'].includes(o.id)
         ? 'stone'
         : ['irk', 'birmingham', 'taha'].includes(o.id)
@@ -124,7 +126,7 @@ export function works(): Work[] {
         o.place.en,
         ...o.regions.flatMap((r) => [r.glyph, r.latin, r.gloss.tr, r.gloss.en]),
         ...(o.id === 'orkhon'
-          ? ['Orhun', 'Orhon', 'Göktürk', ...lines.map((l) => l.reference)]
+          ? ['Orhun', 'Orhon', 'Göktürk', ...lines.flatMap(passageKeywords)]
           : []),
       ],
     }))
@@ -204,12 +206,78 @@ export function works(): Work[] {
   return [...texts, ...records, ...tablets, ...volumes].sort((a, b) => a.order - b.order)
 }
 export const eraOf = (work: Work) => periods.find((p) => work.order <= p.end)!
+
+// Persisted URLs are untrusted. Rebuild each one against the catalogue and
+// current edition, including the legacy links used before document resume.
+export function savedDocument(all: Work[], last: string, saved = ''): Work | undefined {
+  const find = (id: string) => all.find((w) => w.id === id)
+  const strip = stripPlace(last)
+  if (strip) return { ...find(collectionId(strip.line.o))!, href: strip.href, title: strip.line.title }
+  const focus = readCursor(last)
+  if (focus) return { ...find(focus.word.o.id)!, href: focus.href }
+  if (last === '#/home' || (!last && saved)) {
+    const obj = findObject(saved.split('/')[1])
+    const cover = obj && find(collectionId(obj))
+    const position = obj && readingPlace(obj, saved.replace(/^ms\//, '#/item/'))
+    if (obj && cover && position) return { ...cover, title: obj.title, href: position.href }
+    return
+  }
+  const [root, section, kind, id, page] = last.split('/')
+  if (root === '#' && section === 'discover' && kind === 'books' && page) {
+    const volume = books.focus.find((v) => String(v.id) === id)
+    if (volume && volumeUrl(volume.id, pageNumber(page, volume)) === last)
+      return { ...find('book-' + id)!, href: last }
+  }
+  return all.find(
+    (w) =>
+      (last === '#/leaf/' + w.id && w.href.startsWith('#/leaf/')) ||
+      (last === w.href && w.href.startsWith('#/discover')),
+  )
+}
+
+export function previousReading(all: Work[], last: string, saved: string, prior: string, strip: string) {
+  return (
+    savedDocument(all, last, saved) ??
+    savedDocument(all, prior, saved) ??
+    savedDocument(all, strip)
+  )
+}
+function passageKeywords(l: Line) {
+  return [
+    l.reference,
+    ...l.reference.split(' · '),
+    l.title.tr,
+    l.title.en,
+    ...l.words.flatMap(keywords),
+  ]
+}
+
+// Rank an attested form above matches in a lemma or gloss. Let the shared
+// dictionary parse a scoped query such as “D5 erinç” in both search views.
+function passageResults(raw: string) {
+  const { row, term } = splitQuery(raw)
+  const q = normalize(term)
+  const ranked = term ? searchWords(raw) : []
+  return lines.flatMap((l) => {
+    if (row && !l.reference.startsWith('KT D' + row + ' ·')) return []
+    const hit = ranked.find((item) => item.line === l)
+    if (!hit && term && !passageKeywords(l).some((s) => normalize(s).includes(q))) return []
+    const surface = hit && [hit.form, hit.word.r.glyph].some((s) => normalize(s) === q)
+    const exact = !!row || !!surface || !!hit?.terms.some((s) => normalize(s) === q)
+    const href = hit ? stripUrl(l, hit.word.r, passageLayer(l)) : resumeStrip(l)
+    return [{ id: l.id, title: l.title, href, exact, date: common(l.reference), rank: surface ? 2 : Number(exact) }]
+  }).sort((a, b) => b.rank - a.rank)
+}
 export function selectWorks(all: Work[], kind: string, period: string, raw: string) {
   const terms = raw.trim().split(/\s+/).map(normalize).filter(Boolean)
-  return all.filter((w) => {
+  const scoped = !!splitQuery(raw).row
+  const best = terms.length && all.some((w) => w.id === 'orkhon')
+    ? passageResults(raw).find((hit) => hit.exact) : undefined
+  const selected = all.filter((w) => {
     if ((kind !== 'all' && w.kind !== kind) || (period !== 'all' && eraOf(w).id !== period))
       return false
     if (!terms.length) return !raw.trim()
+    if (w.id === 'orkhon' && scoped) return !!best
     const labels = [
       w.id,
       w.title.tr,
@@ -222,21 +290,16 @@ export function selectWorks(all: Work[], kind: string, period: string, raw: stri
     ].map(normalize)
     return terms.every((term) => labels.some((label) => label.includes(term)))
   })
+  if (!terms.length) return selected
+  return selected.map((work) => {
+    if (work.id !== 'orkhon') return work
+    return best ? { ...work, href: best.href } : work
+  })
 }
 export function extraResults(raw: string) {
   const q = normalize(raw)
   if (!q) return []
-  const passages = lines
-    .filter((l) =>
-      [
-        l.reference,
-        ...l.reference.split(' · '),
-        l.title.tr,
-        l.title.en,
-        ...l.words.map((w) => w.r.latin),
-      ].some((s) => normalize(s).includes(q)),
-    )
-    .map((l) => ({ id: l.id, title: l.title, href: lineUrl(l), date: common(l.reference) }))
+  const passages = passageResults(raw)
   const additional = selectWorks(
     works().filter((w) => w.kind === 'book' || clay.some((c) => c.id === w.id)),
     'all',

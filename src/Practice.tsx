@@ -14,6 +14,9 @@ import {
   ZoomOut,
 } from 'lucide-react'
 import { tr, type Lang } from './data'
+import { readingLines } from './linePractice'
+import { useLearning } from './useLearning'
+import { lineEvent } from './learningEvents'
 import { media } from './media'
 import { collectionId, readingUrl, signBounds } from './facsimiles'
 import { stripUrl, transcription } from './inscription'
@@ -52,7 +55,7 @@ export function PassageTabs({
   reader = false,
   strip,
 }: Props & { reader?: boolean; strip: string }) {
-  const choices = lines.filter((l) => collectionId(l.o) === collectionId(line.o))
+  const choices = (reader ? readingLines : lines).filter((l) => collectionId(l.o) === collectionId(line.o))
   if (choices.length < 2) return null
   const t = tr(lang)
   return (
@@ -98,14 +101,15 @@ export function PracticeLink({ lang, line = defaultLine }: { lang: Lang; line?: 
   )
 }
 
-function Plate({
+export function Plate({
   line,
   lang,
   word,
   layer,
   change,
   sign,
-}: { word: Word; layer: number; change: (n: number) => void; sign: number } & Props) {
+  masked,
+}: { masked?: boolean; word: Word; layer: number; change: (n: number) => void; sign: number } & Props) {
   const t = tr(lang)
   const [wide, setWide] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -227,7 +231,7 @@ function Plate({
         </span>
         <span>Radloff · 1892 · {plate.label}</span>
       </div>
-      {word.caution && <p className="line-worn">{word.caution[lang]}</p>}
+      {!masked && word.caution && <p className="line-worn">{word.caution[lang]}</p>}
       {worn && (
         <p className="line-worn">
           {t(
@@ -381,7 +385,7 @@ function Summary({
         </button>
         <a className="btn solo-link" href="#/independent">
           <ScanText size={18} />
-          {t('Bağımsız okuma', 'Independent reading')}
+          {t('Okuma alıştırması', 'Reading practice')}
         </a>
         {visible && session.first.length > 0 && (
           <button className="line-detail" onClick={() => showInitial(!initial)}>
@@ -460,7 +464,10 @@ export default function Practice({ line, lang }: Props) {
       setSaved(false)
     }
   }, [line, session])
+  const journal = useLearning()
   function move(s: Progress) {
+    if (s.attempts.length > session.attempts.length)
+      journal?.learn(lineEvent(line, s.attempts.at(-1)!, !!session.first.length))
     update(s)
     heading.current?.focus({ preventScroll: true })
     if (s.position < s.attempts.length && window.innerWidth <= 850)

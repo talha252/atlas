@@ -1,3 +1,4 @@
+import ReadingAids, { useReadingAids } from './ReadingAids'
 import { SourceLinks } from './Facsimile'
 import { media } from './media'
 import { useState, useEffect } from 'react'
@@ -6,15 +7,12 @@ import {
   MapPin,
   Network,
   LibraryBig,
-  Languages,
   Check,
   Copy,
   ChevronLeft,
   NotebookPen,
   GraduationCap,
   RotateCcw,
-  Eye,
-  EyeOff,
   Info,
   ChevronDown,
 } from 'lucide-react'
@@ -51,10 +49,12 @@ export default function Reader({
   const t = tr(lang),
     [state] = useState(() => stored(e.id))
   const [idx, setIdx] = useState<number>(() =>
-      readingIndex(e.id, graphOrigin, e.tokens[state.idx] ? state.idx : 0),
-    ),
-    [latin, setLatin] = useState(state.latin ?? true),
-    [gloss, setGloss] = useState(state.gloss ?? false)
+    readingIndex(e.id, graphOrigin, e.tokens[state.idx] ? state.idx : 0),
+  )
+  const [aids, toggle] = useReadingAids()
+  const { script, latin, translation, grammar } = aids
+  // The Aga expressions are already transliterated. Only KI has a typeset sign.
+  const showForms = e.id === 'aga' ? latin : script
   const [fallback, setFallback] = useState('')
   const [popup, setPopup] = useState(''),
     [copied, setCopied] = useState(''),
@@ -73,9 +73,9 @@ export default function Reader({
   const next = cases[(cases.indexOf(e) + 1) % cases.length]
   useEffect(() => {
     try {
-      sessionStorage.setItem('yazi.read.' + e.id, JSON.stringify({ idx, latin, gloss, cut, exclude }))
+      sessionStorage.setItem('yazi.read.' + e.id, JSON.stringify({ idx, cut, exclude }))
     } catch {}
-  }, [e.id, idx, latin, gloss, cut, exclude])
+  }, [e.id, idx, cut, exclude])
   useEffect(() => {
     const y = state.scroll
     if (!graphOrigin && Number.isFinite(y) && y > 0) {
@@ -87,7 +87,7 @@ export default function Reader({
     try {
       sessionStorage.setItem(
         'yazi.read.' + e.id,
-        JSON.stringify({ idx, latin, gloss, cut, exclude, scroll: scrollY }),
+        JSON.stringify({ idx, cut, exclude, scroll: scrollY }),
       )
     } catch {}
     if (graph) roots(p, e.id)
@@ -131,6 +131,26 @@ export default function Reader({
     setPopup('note')
   }
   const signText = turk ? full(e) : token.glyph
+  // The full notes mix readings, meanings and analysis. Keep the grammatical
+  // point available on its own without filling in the other layers.
+  const shortNotes: Record<string, string[]> = {
+    aga: [t('Ayrılma eki', 'Marker of departure'), t('Yönelme eki', 'Marker of direction')],
+    kitabi: [t('İsim, mecrur', 'Noun, genitive'), t('Üç ünsüzlü kök', 'Three-consonant root')],
+    tengri: [
+      t('İlk ünlü yazılmamış.', 'The first vowel is supplied.'),
+      t('Geniz ünsüzü', 'Nasal consonant'),
+      t('İnce ünlülü dizi', 'Front-vowel series'),
+      t('Yazılı ünlü', 'Written vowel'),
+    ],
+    mektep: [
+      t('Mekân ismi', 'Noun of place'),
+      t('Madde başı', 'Headword'),
+      t('Ödünç sözcük', 'Loanword'),
+    ],
+  }
+  const analysis = latin && translation && script ? token.info[lang] : shortNotes[e.id]?.[idx]
+  const meaning = !latin && turk ? t('Mavi gök', 'Blue sky')
+    : !latin && lex ? t('Okul', 'School') : e.translation[lang]
   return (
     <div className={'readscreen ' + e.id}>
       <div className="crumb flex-between">
@@ -170,11 +190,12 @@ export default function Reader({
           <div className="eyebrow">
             {e.language[lang]} · {e.date[lang]}
           </div>
-          <h1>{e.title[lang]}</h1>
-          <p>{e.locator[lang]}</p>
+          <h1>{!quiz && lex && !latin ? t('Redhouse sözlüğü', 'Redhouse Lexicon') : e.title[lang]}</h1>
+          {(quiz || !lex || latin) && <p>{e.locator[lang]}</p>}
         </div>
       </div>
-      {!quiz && active && <SourceLinks lang={lang} id={e.id} />}
+      {!quiz && <ReadingAids aids={aids} toggle={toggle} lang={lang} />}
+      {!quiz && active && <SourceLinks lang={lang} id={e.id} latin={latin} />}
       {quiz ? (
         <div className="lessonbox test">
           {current ? (
@@ -273,28 +294,21 @@ export default function Reader({
         <div className="columns">
           <section className="lessonbox primaryread">
             <h2>{e.label[lang]}</h2>
-            <p>{e.context[lang]}</p>
-            <div className="layer-actions">
-              <button className="mini" aria-pressed={latin} onClick={() => setLatin(!latin)}>
-                {latin ? <Eye size={17} /> : <EyeOff size={17} />}
-                {t('Okunuş', 'Reading')}
-              </button>
-              <button className="mini" aria-pressed={gloss} onClick={() => setGloss(!gloss)}>
-                <Languages size={17} />
-                {t('Çeviri', 'Translation')}
-              </button>
-              <button className="mini" onClick={() => copy(signText)}>
-                {copied === signText ? <Check size={17} /> : <Copy size={17} />}
-                {copied === signText ? t('Kopyalandı', 'Copied') : t('Kopyala', 'Copy')}
-              </button>
-            </div>
+            {latin && translation && <p>{e.context[lang]}</p>}
+            {showForms && (
+              <div className="layer-actions">
+                <button className="mini" onClick={() => copy(signText)}>
+                  {copied === signText ? <Check size={17} /> : <Copy size={17} />}
+                  {copied === signText ? t('Kopyalandı', 'Copied') : t('Kopyala', 'Copy')}
+                </button>
+              </div>
+            )}
             <div className="scriptbox">
               <div className="tokens" dir={turk ? 'rtl' : 'ltr'}>
                 {e.tokens.map((tok, i) => (
                   <button key={i} aria-pressed={i === idx} onClick={() => setIdx(i)}>
-                    <bdi className="glyph" dir="auto">
-                      {tok.glyph}
-                    </bdi>
+                    {showForms && (latin || !lex || i !== 2) && <bdi className="glyph" dir="auto">{tok.glyph}</bdi>}
+                    {!latin && (!showForms || (lex && i === 2)) && <span>{i + 1}</span>}
                     {latin && <span dir="ltr">{tok.reading}</span>}
                   </button>
                 ))}
@@ -304,14 +318,13 @@ export default function Reader({
                   ? t('Sağdan sola · Bir işarete dokun', 'Right to left · Select a sign')
                   : t('İncelemek için bir ifade seç', 'Select a form to inspect')}
               </div>
-              {gloss && <p>{e.translation[lang]}</p>}
+              {translation && <p>{meaning}</p>}
             </div>
             <div className="analysis-panel" aria-live="polite">
               <div className="flex-between">
                 <strong>
-                  <bdi>{token.glyph}</bdi>
-                  {' · '}
-                  {token.gloss[lang]}
+                  <bdi>{showForms && (latin || !lex || idx !== 2) ? token.glyph : latin ? token.reading : idx + 1}</bdi>
+                  {translation && ' · ' + token.gloss[lang]}
                 </strong>
                 <button
                   className="link"
@@ -321,45 +334,47 @@ export default function Reader({
                   <LibraryBig size={18} />
                 </button>
               </div>
-              <p>{token.info[lang]}</p>
-              <details key={idx}>
-                <summary>
-                  {turk
-                    ? t('Unicode ve işaret adı', 'Unicode and sign name')
-                    : t('Gösterim ve Unicode', 'Notation and Unicode')}{' '}
-                  <ChevronDown size={15} />
-                </summary>
-                <small dir="ltr">{token.name}</small>
-                <div className="codepoints">
-                  {Array.from(token.glyph).map((c, i) => (
-                    <div key={i}>
-                      <code>{literal(c)}</code>
-                      {!turk && <small>{names[c as keyof typeof names]}</small>}
-                    </div>
-                  ))}
-                </div>
-                <button className="link" onClick={() => copy(token.glyph)}>
-                  <Copy size={15} />
-                  {copied === token.glyph
-                    ? t('Kopyalandı', 'Copied')
-                    : t('Seçimi kopyala', 'Copy selection')}
-                </button>
-              </details>
+              {grammar && analysis && <p>{analysis}</p>}
+              {showForms && latin && (
+                <details key={idx}>
+                  <summary>
+                    {turk
+                      ? t('Unicode ve işaret adı', 'Unicode and sign name')
+                      : t('Gösterim ve Unicode', 'Notation and Unicode')}{' '}
+                    <ChevronDown size={15} />
+                  </summary>
+                  <small dir="ltr">{token.name}</small>
+                  <div className="codepoints">
+                    {Array.from(token.glyph).map((c, i) => (
+                      <div key={i}>
+                        <code>{literal(c)}</code>
+                        {!turk && <small>{names[c as keyof typeof names]}</small>}
+                      </div>
+                    ))}
+                  </div>
+                  <button className="link" onClick={() => copy(token.glyph)}>
+                    <Copy size={15} />
+                    {copied === token.glyph
+                      ? t('Kopyalandı', 'Copied')
+                      : t('Seçimi kopyala', 'Copy selection')}
+                  </button>
+                </details>
+              )}
             </div>
-            {e.sign && (
+            {e.sign && script && (
               <div className="signStudy">
                 <button
                   className="inkSign"
                   onClick={() => setPopup(e.sign!.ref)}
-                  aria-label={t('KI işaretinin kaynağını aç', 'Open the source for KI')}
+                  aria-label={t('İşaretin kaynağını aç', 'Open sign source')}
                 >
                   {e.sign.glyph}
                 </button>
                 <div>
                   <strong>
-                    {e.sign.name} · {literal(e.sign.glyph)}
+                    {latin && e.sign.name + ' · '}{literal(e.sign.glyph)}
                   </strong>
-                  <p>{e.sign.info[lang]}</p>
+                  {grammar && latin && <p>{e.sign.info[lang]}</p>}
                 </div>
               </div>
             )}
@@ -377,10 +392,12 @@ export default function Reader({
                 </span>
               </button>
             )}
-            <p className="caution">
-              <Info size={17} />
-              {e.caution[lang]}
-            </p>
+            {((!turk && e.id !== 'aga') || (latin && grammar)) && (
+              <p className="caution">
+                <Info size={17} />
+                {e.caution[lang]}
+              </p>
+            )}
           </section>
           <aside className="side">
             {lex && (
@@ -427,7 +444,7 @@ export default function Reader({
                   )}
                 </p>
               )}
-              {e.id === 'kitabi' && (
+              {e.id === 'kitabi' && latin && (
                 <button className="link" onClick={() => open('mektep')}>
                   {t('Mektep ile karşılaştır', 'Compare with mektep')}
                 </button>

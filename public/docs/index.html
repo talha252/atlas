@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setup and architecture · Yazı Atlası</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/docs/guide.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="/docs/index.html"><img src="/mark.svg" width="34" height="34" alt=""> Yazı Atlası</a>
+      <a class="launch" href="/#/start">Open app <span aria-hidden="true">↗</span></a>
+    </div>
+    <nav class="wrap chapters" aria-label="Documentation">
+      <a href="/docs/index.html" aria-current="page">Developer guide</a>
+      <a href="/docs/handover.html">Handover</a>
+      <a href="/docs/quality.html">Quality checks</a>
+      <a href="/docs/owner.html">Phone checklist</a>
+      <a href="/docs/roadmap.html">Roadmap</a>
+      <a href="/docs/sources.html">Sources</a>
+      <a href="/docs/okuma.html" lang="tr">Okuma rehberi</a>
+      <a href="/docs/reading.html" lang="en">Reader guide</a>
+    </nav>
+  </header>
+  <div class="wrap layout">
+    <aside>
+      <details open>
+        <summary>On this page</summary>
+        <nav aria-label="Sections"><ul>
+<li><a href="#local-setup">Local setup</a></li>
+<li><a href="#architecture">Architecture</a></li>
+<li><a href="#trace-one-word">Trace one word</a></li>
+<li><a href="#trace-an-ending-in-context">Trace an ending in context</a></li>
+<li><a href="#trace-a-research-selection">Trace a research selection</a></li>
+<li><a href="#content-model">Content model</a></li>
+<li><a href="#build-full-lines-around-existing-exercises">Build full lines around existing exercises</a></li>
+<li><a href="#trace-learning-history">Trace learning history</a></li>
+<li><a href="#browser-data-and-recovery">Browser data and recovery</a></li>
+<li><a href="#testing-and-release">Testing and release</a></li>
+<li><a href="#maintain-the-guides">Maintain the guides</a></li>
+</ul></nav>
+      </details>
+      <p>Public source edition<br>v0.4.0-rc.1</p>
+    </aside>
+    <main id="main">
+      <div class="eyebrow">Developer guide</div>
+      <h1>Setup and architecture</h1>
+      <details class="mobile">
+        <summary>On this page</summary>
+        <nav aria-label="Sections"><ul>
+<li><a href="#local-setup">Local setup</a></li>
+<li><a href="#architecture">Architecture</a></li>
+<li><a href="#trace-one-word">Trace one word</a></li>
+<li><a href="#trace-an-ending-in-context">Trace an ending in context</a></li>
+<li><a href="#trace-a-research-selection">Trace a research selection</a></li>
+<li><a href="#content-model">Content model</a></li>
+<li><a href="#build-full-lines-around-existing-exercises">Build full lines around existing exercises</a></li>
+<li><a href="#trace-learning-history">Trace learning history</a></li>
+<li><a href="#browser-data-and-recovery">Browser data and recovery</a></li>
+<li><a href="#testing-and-release">Testing and release</a></li>
+<li><a href="#maintain-the-guides">Maintain the guides</a></li>
+</ul></nav>
+      </details>
+      <p>Yazı Atlası is a Turkish-first React application for reading historical documents. The browser connects a selected word to the source image, its grammatical analysis and other uses. Vite builds a static site. The host controls access and the browser stores study history.</p>
+      <p><a href="/docs/handover.html">Developer handover</a> · <a href="/docs/quality.html">Quality checks and open issues</a> · <a href="/docs/owner.html">Phone checklist</a></p>
+      <h2 id="local-setup">Local setup</h2>
+      <p>Use <strong>Node.js 24</strong>, npm and <strong>Python 3.12</strong> to match CI. The package declares Node.js 22.14 or later. Start in the project root with an isolated Python environment active. No application API key or database server is required.</p>
+      <ol type="1">
+      <li><code>npm ci</code> installs the dependency versions in <code>package-lock.json</code>.</li>
+      <li><code>python -m pip install -r tools/requirements.txt</code> installs the pinned data validator.</li>
+      <li><code>npm run dev -- --host 127.0.0.1</code> starts Vite on loopback. Open the URL it prints. Markdown reader links use port 5173. The generated HTML uses the current origin.</li>
+      <li>In another terminal with the same environment, run <code>npm run check</code>. The build prints the SHA-256 digest of <code>dist/release.json</code>. A read-only check then verifies the recorded output and local links.</li>
+      </ol>
+      <p><strong>First smoke test.</strong> Append <code>#/line/orkhon-e2/quarters</code> to the local root URL. The selected word should be <em>buluŋdakı</em>, D2 group 9, position <strong>40/244</strong>. Expand <strong>Sözlük</strong>. The entry should show <em>buluŋ+da+kı</em>. Follow <em>buluŋ</em> to group 2. Reload, visit <strong>Oku</strong> and check the resume link.</p>
+      <blockquote>
+      <p>Use a disposable browser profile for tests. Displaying D2’s opening or any part of D6 can flag prior exposure for that passage. The local development origin and hosted origin have separate histories.</p>
+      </blockquote>
+      <h2 id="architecture">Architecture</h2>
+      <p>Start with the type of change you want to make. Paths below are relative to the repository root.</p>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>Area</th>
+      <th>Entry points</th>
+      <th>Responsibility</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>Navigation</td>
+      <td data-label="Entry points"><code>src/main.tsx</code>, <code>src/ReadingRoom.tsx</code>, <code>src/library.ts</code></td>
+      <td data-label="Responsibility">Parse hash routes, select the active view, search the collection and recover the last document.</td>
+      </tr>
+      <tr class="even">
+      <td>Source images</td>
+      <td data-label="Entry points"><code>src/facsimiles.ts</code>, <code>src/Facsimile.tsx</code>, <code>src/signReading.ts</code></td>
+      <td data-label="Responsibility">Resolve stable objects, temporary study views, normalized regions and sign readings.</td>
+      </tr>
+      <tr class="odd">
+      <td>Research view</td>
+      <td data-label="Entry points"><code>src/Research.tsx</code>, <code>src/researchData.ts</code>, <code>src/PlateViewer.tsx</code>, <code>src/plateGeometry.ts</code></td>
+      <td data-label="Responsibility">Resolve script regions, comparisons and readings. Project the selected source rectangle into a movable, zoomable viewport.</td>
+      </tr>
+      <tr class="even">
+      <td>Home and D8 practice</td>
+      <td data-label="Entry points"><code>src/LivePassage.tsx</code>, <code>src/PassageCrop.tsx</code>, <code>src/FirstReading.tsx</code>, <code>src/firstReading.ts</code></td>
+      <td data-label="Responsibility">Reuse the reader’s frames for eight excerpts. Reserve D8 groups 2–6 for a separate ungraded response.</td>
+      </tr>
+      <tr class="odd">
+      <td>Continuous text</td>
+      <td data-label="Entry points"><code>src/linePractice.ts</code>, <code>src/inscription.ts</code>, <code>src/Inscription.tsx</code></td>
+      <td data-label="Responsibility">Assemble the reading order, calculate adjacent positions and keep the source crop aligned with the transcription.</td>
+      </tr>
+      <tr class="even">
+      <td>Dictionary</td>
+      <td data-label="Entry points"><code>src/lexicon.ts</code>, <code>src/Dictionary.tsx</code>, <code>src/search.ts</code></td>
+      <td data-label="Responsibility">Join occurrence IDs to annotations, group by lemma and rank search results.</td>
+      </tr>
+      <tr class="odd">
+      <td>Reading aids</td>
+      <td data-label="Entry points"><code>src/readingAids.ts</code>, <code>src/ReadingAids.tsx</code></td>
+      <td data-label="Responsibility">Recall four per-browser display choices across documents while keeping the source image available.</td>
+      </tr>
+      <tr class="even">
+      <td>Document links</td>
+      <td data-label="Entry points"><code>src/connections.ts</code>, <code>src/Connections.tsx</code></td>
+      <td data-label="Responsibility">Connect selected word regions with their counterparts in other documents and explain the relationship.</td>
+      </tr>
+      <tr class="odd">
+      <td>Practice</td>
+      <td data-label="Entry points"><code>src/Practice.tsx</code>, <code>src/courseSession.ts</code>, <code>src/independentSession.ts</code>, <code>src/exposure.ts</code></td>
+      <td data-label="Responsibility">Manage separate line drills, courses, delayed readings and exposure signals.</td>
+      </tr>
+      <tr class="even">
+      <td>Learning history</td>
+      <td data-label="Entry points"><code>src/useLearning.ts</code>, <code>src/learningEvents.ts</code>, <code>src/learning.ts</code>, <code>src/Progress.tsx</code></td>
+      <td data-label="Responsibility">Record selections, lookups and answers, then derive form histories, review priorities and practice links.</td>
+      </tr>
+      <tr class="odd">
+      <td>Other readers</td>
+      <td data-label="Entry points"><code>src/LeafReader.tsx</code>, <code>src/Explore.tsx</code>, <code>src/Books.tsx</code>, <code>src/Archive.tsx</code></td>
+      <td data-label="Responsibility">Display manuscript leaves, clay objects, books and archive records.</td>
+      </tr>
+      <tr class="even">
+      <td>Evidence</td>
+      <td data-label="Entry points"><code>src/Reader.tsx</code>, <code>src/Words.tsx</code>, <code>src/Atlas.tsx</code>, <code>src/evidence.tsx</code></td>
+      <td data-label="Responsibility">Connect the four text studies to sources, claims, filters and maps.</td>
+      </tr>
+      <tr class="odd">
+      <td>Persistence</td>
+      <td data-label="Entry points"><code>src/journal.ts</code>, <code>src/legacy.ts</code>, <code>src/readingPlace.ts</code>, <code>src/Notebook.tsx</code></td>
+      <td data-label="Responsibility">Validate saved positions and maintain the versioned notebook and its merge history.</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>The <strong>32 collection cards</strong> are a curated entry point. The underlying facsimile register has 11 base objects, 14 page views and 68 regions. The public edition includes 46 book records and 101 source samples. The separate full catalogues cover 78,518 titles and 224,366 records. These counts overlap.</p>
+      <p>See books and tablets (<code>research/BOOKS.md</code>), the archive import guide (<code>research/CORPUS.md</code>) and the media register (<code>research/MEDIA.md</code>). The public build has local Kül Tigin and Rosetta Stone plates. It uses a preview for <em>Irk Bitig</em> and edited text for the two Birmingham folios. Keep the full databases, PDFs and restricted scans outside Git.</p>
+      <h2 id="trace-one-word">Trace one word</h2>
+      <p><a href="/#/line/orkhon-e2/quarters">Open <em>buluŋdakı</em> in the local reader</a>. The stable key is <code>orkhon-e2/quarters</code>. It identifies this occurrence even when the same headword appears elsewhere.</p>
+      <figure>
+<svg viewBox="5512 682 956 153" aria-hidden="true">
+<image href="/orkhon-east.webp" width="8100" height="1680"/><rect x="5835" y="698" width="367" height="120" fill="none" stroke="#ffcf88" stroke-width="3" vector-effect="non-scaling-stroke"/>
+</svg>
+<div class="plate-words" style="grid-template-columns:282fr 367fr 228fr"><a href="/#/line/orkhon-e2/peoples">bodunuğ</a><a href="/#/line/orkhon-e2/quarters" aria-current="true">buluŋdakı</a><a href="/#/line/orkhon-e2/four-again">tört</a></div>
+<figcaption>E2 · Groups 8–10, right to left. The frame marks the selected occurrence, group 9. <a href="/docs/sources.html">Radloff XVIII · Penn Libraries</a></figcaption>
+</figure>
+
+      <ol type="1">
+      <li><strong>Route.</strong> <code>stripPlace()</code> resolves the line and checks the canonical word, plate and sign through <code>readingPlace()</code>. The reader URL uses <code>#/line/</code>. The <a href="/#/item/orkhon-e2/quarters">full viewer</a> uses <code>#/item/</code> for the same selection.</li>
+      <li><strong>Record.</strong> In <code>content/east.json</code>, find the passage <code>orkhon-e2</code> and word <code>quarters</code>. It stores the spelling, the alternative <em>boluŋdakı</em>, seven reading units, bilingual glosses and a normalized rectangle for the plate.</li>
+      <li><strong>Image.</strong> <code>src/facsimiles.ts</code> constructs a study view under the parent <code>orkhon</code>. The page is <code>public/orkhon-east.webp</code>, 8100 × 1680 pixels. <code>plateStrip()</code> converts fractions to pixels. <code>stripViewport()</code> follows the slope as the reader pans. The D2 frame locates the group as a whole.</li>
+      <li><strong>Analysis.</strong> The same key in <code>content/lexicon.json</code> gives lemma <em>buluŋ</em>, analysis <em>buluŋ+da+kı</em> and the grammatical explanation. <code>src/lexicon.ts</code> supplies the reading aid <em>bu·luŋ·da·kı</em>. Sign units, syllables and suffixes answer different questions.</li>
+      <li><strong>Navigation.</strong> <code>headwords</code> joins this occurrence to <a href="/#/line/orkhon-e2/direction">D2 group 2</a>. <code>parallels()</code> is stricter and requires matching signs and Latin spelling. <code>documentPosition()</code> moves through the entire selection in order.</li>
+      </ol>
+      <p><strong>Position convention.</strong> Route suffixes are one-based. In <code>#/line/orkhon/sky/p2/s4</code>, <code>p2</code> selects the second available image, plate XVII, and <code>s4</code> selects the fourth written sign. The corresponding internal indices are 1 and 3. Count Unicode code points in reading order, omitting word spaces. A missing sign boundary falls back to the word frame.</p>
+      <h2 id="trace-an-ending-in-context">Trace an ending in context</h2>
+      <ol type="1">
+      <li><strong>Address.</strong> Open <a href="/#/line/orkhon-e5/unwise-rulers">D5 group 19</a>. The reader resolves the address to the same occurrence used by the dictionary. <code>src/morphology.ts</code> attaches ordered parts to 14 occurrence IDs in four studies. The entry on the Practice page opens the same frame.</li>
+      <li><strong>Segmentation.</strong> Tapping <strong>+siz</strong> selects a segment of the normalized reading. Each part carries a form, label, explanation, source and certainty. The sentence role and question belong to the occurrence. The excerpt uses the existing transcription and group numbers, with the supplied <em>⟨ermiş⟩</em> outside the count. No suffix creates a sign target.</li>
+      <li><strong>Comparison.</strong> In <code>src/SuffixStudy.tsx</code>, <strong>Compare</strong> reads the other occurrences in this study. Try D5 group 29. <strong>Return to start</strong> restores the original address, including plate and sign, and selected segment during that comparison. The eight <em>bodun</em> examples can be sorted by ending or role. The two analyses of <a href="/#/line/orkhon-e6/people-paired">D6 group 17</a> use the same source and history record.</li>
+      <li><strong>Visibility and credit.</strong> Both Grammar and Transliteration must be enabled. A visible comparison records a display for the other form and follows the D2 and D6 exposure rules. Questions use local component state and never submit a recall or move a deadline. The corpus, script positions and notebook schema are unchanged.</li>
+      <li><strong>Checks.</strong> <code>tests/morphology.test.mjs</code> verifies addresses, phrases, source links, parts, questions, sorting, uncertain forms and all 16 reading aid combinations. After editing an example, check the active segment in both languages at phone width, switch the reading aids off and back on, then compare and return with a sign selected.</li>
+      </ol>
+      <h2 id="trace-a-research-selection">Trace a research selection</h2>
+      <p>Ordinary document links open the reader. <strong>Araştır / Research</strong> opens a separate hash route. The router in <code>src/main.tsx</code> loads <code>src/Research.tsx</code> on demand. The identifiers below are relative to the app root.</p>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>Address</th>
+      <th>Check</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td><code>#/leaf/rosetta/1</code> through <code>#/leaf/rosetta/20</code></td>
+      <td>The six Greek excerpts preserve the original first three addresses. G1, G2, G3, G4, G7 and G10 begin at positions 1, 4, 6, 11, 13 and 17.</td>
+      </tr>
+      <tr class="even">
+      <td><code>#/research/rosetta</code></td>
+      <td>Fit the complete surviving stone. Select a script region and compare its position on the photograph and the high-contrast plate. Each image has its own frames.</td>
+      </tr>
+      <tr class="odd">
+      <td><code>#/research/rosetta/compare/3</code> and <code>#/research/rosetta/compare/4</code></td>
+      <td>Compare Ptolemy’s title and the closing instruction. The number selects a comparison. The line numbers in each script are independent.</td>
+      </tr>
+      <tr class="even">
+      <td><code>#/research/rosetta/greek/12</code></td>
+      <td>Inspect <em>ἐνάτου</em>, the second word in the G4 excerpt. Its reader address ends in <code>/12</code>.</td>
+      </tr>
+      <tr class="odd">
+      <td><code>#/research/orkhon</code></td>
+      <td>Inspect all of Radloff XVIII. Verify that D1 spans both reader crops and D8 falls on printed row 33.</td>
+      </tr>
+      <tr class="even">
+      <td><code>#/research/greek</code>, <code>#/research/latin</code>, <code>#/research/dinar</code>, <code>#/research/ottoman</code>, <code>#/research/tugra</code></td>
+      <td>Check 5 Greek words, 4 Latin words, 3 coin legend lines, 7 words in Ottoman print and 4 calligraphic regions.</td>
+      </tr>
+      </tbody>
+      </table>
+      <p><strong>Word selection.</strong> In <code>src/leaves.ts</code>, <code>rosettaRows</code> assigns a zero-based start to each excerpt. <code>wordIndex()</code> converts the one-based address to an index. For position 12, <code>greekRowAt(11)</code> returns G4 with start 10. Subtract 10 to select local index 1 in <code>passageAt()</code>. The same word has a frame on Gary Todd’s detail photograph, a lemma and a grammatical note in each interface language.</p>
+      <p><strong>Image coordinates.</strong> <code>src/researchData.ts</code> defines a coordinate space for each image. Use the dimensions in the sheet definition when computing overlays. A preview and its larger file share that space. The full colour photo, historical plate and Greek close-up require separate alignments. For Kül Tigin, <code>eastRows</code> converts the first image of each occurrence back into the original XVIII scan coordinates. See <a href="/docs/sources.html">the source notes</a> for the crop origins.</p>
+      <p><strong>Viewer checks.</strong> Pinch around a visible mark, pan to an edge and resize the window. Verify that the overview stays inside the sheet and the same frame stays on the same source feature. With the image focused, test <strong>+</strong>, <strong>−</strong>, the arrow keys and <strong>0</strong>. Toggle frames, refocus the selection and check both languages. Check that <strong>Read from here</strong> opens the selected word and <strong>Back to reader</strong> returns to the saved position.</p>
+      <h2 id="content-model">Content model</h2>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>Source</th>
+      <th>Purpose</th>
+      <th>Stability rule</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td><code>content/facsimiles.json</code> and <code>content/passages.json</code></td>
+      <td data-label="Purpose">Original objects, the D1 opening, sign notes and alignment</td>
+      <td data-label="Stability rule">Preserve existing region IDs, labels and prompt identity.</td>
+      </tr>
+      <tr class="even">
+      <td><code>content/east.json</code></td>
+      <td data-label="Purpose">D1 continuation and full D2</td>
+      <td data-label="Stability rule">Keep order, plate selection, units, uncertainty and restoration indices explicit.</td>
+      </tr>
+      <tr class="odd">
+      <td><code>content/d3.json</code></td>
+      <td data-label="Purpose">Seven opening groups, 26 following groups and metadata for the full third line</td>
+      <td data-label="Stability rule">Insert the six original groups between them and preserve their IDs.</td>
+      </tr>
+      <tr class="even">
+      <td><code>content/d4.json</code>, <code>content/d5.json</code></td>
+      <td data-label="Purpose">Complete the fourth and fifth lines around the four-group exercises</td>
+      <td data-label="Stability rule">Keep D4 groups 1–4 and D5 groups 3–6 tied to the existing exercise records.</td>
+      </tr>
+      <tr class="odd">
+      <td><code>content/d6.json</code></td>
+      <td data-label="Purpose">All 25 groups of D6 on Radloff XVIII, row 35</td>
+      <td data-label="Stability rule">Match the four original delayed prompts to the wider crop. Keep the delayed session separate.</td>
+      </tr>
+      <tr class="even">
+      <td><code>content/d7.json</code></td>
+      <td data-label="Purpose">All 28 groups of D7 on printed row 34</td>
+      <td data-label="Stability rule">Keep the two spellings of <em>oğlın</em> distinct. Preserve the 21st group’s clause break.</td>
+      </tr>
+      <tr class="odd">
+      <td><code>content/d8.json</code></td>
+      <td data-label="Purpose">All 28 groups of D8 on printed row 33</td>
+      <td data-label="Stability rule">Complete D7 with group 1. Treat groups 2–6 as a separate ungraded exercise. Keep <em>temir kapığka</em> in one frame at group 16.</td>
+      </tr>
+      <tr class="even">
+      <td><code>content/excerpts.json</code></td>
+      <td data-label="Purpose">Original D3–D5 exercises</td>
+      <td data-label="Stability rule">Preserve drill order, IDs and revisions when adding adjacent text.</td>
+      </tr>
+      <tr class="odd">
+      <td><code>content/leaves.json</code>, <code>content/rosetta.json</code></td>
+      <td data-label="Purpose">Leaf metadata and Greek excerpts with bilingual grammatical notes</td>
+      <td data-label="Stability rule">Preserve one-based global word addresses. Store new Greek frames in the 2160 × 1440 detail image.</td>
+      </tr>
+      <tr class="even">
+      <td><code>content/technical-gloss.json</code></td>
+      <td data-label="Purpose">23 bilingual notes with references</td>
+      <td data-label="Stability rule">Match each array to the exact order of its leaf. The tughra takes its region order from <code>content/facsimiles.json</code>.</td>
+      </tr>
+      <tr class="odd">
+      <td><code>content/lexicon.json</code></td>
+      <td data-label="Purpose">One annotation per occurrence</td>
+      <td data-label="Stability rule">Reuse the exact lemma for related forms. Keep the part of speech and explanation specific to each use.</td>
+      </tr>
+      <tr class="even">
+      <td><code>content/collection.json</code>, <code>content/characters.json</code>, <code>content/roots.json</code></td>
+      <td data-label="Purpose">Text studies, Unicode metadata and sourced relations</td>
+      <td data-label="Stability rule">Match bilingual text, source families and evidence filters.</td>
+      </tr>
+      <tr class="odd">
+      <td><code>content/legacy-v1.json</code></td>
+      <td data-label="Purpose">Frozen notebook prompt identities</td>
+      <td data-label="Stability rule">Existing backup ordinals refer to this register. Changes need a deliberate migration.</td>
+      </tr>
+      <tr class="even">
+      <td><code>content/public-files.json</code></td>
+      <td data-label="Purpose">SHA-256 inventory of files served from <code>public/</code></td>
+      <td data-label="Stability rule">Review the origin and permitted use of each addition. Update only its intended digest.</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>The reader spans eight physical lines. D1 uses two crops under a single tab. <code>readingLines</code> contains all nine segments from the start. The separate <code>lines</code> array still drives four drills of 12, 6, 4 and 4 groups. The drill order is part of saved state.</p>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>Passage</th>
+      <th style="text-align: right;">Groups</th>
+      <th style="text-align: right;">Typeset signs</th>
+      <th>Source ID</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>D1 opening</td>
+      <td data-label="Groups" style="text-align: right;">12</td>
+      <td data-label="Typeset signs" style="text-align: right;">44</td>
+      <td data-label="Source ID"><code>orkhon</code></td>
+      </tr>
+      <tr class="even">
+      <td>D1 continuation</td>
+      <td data-label="Groups" style="text-align: right;">19</td>
+      <td data-label="Typeset signs" style="text-align: right;">81</td>
+      <td data-label="Source ID"><code>orkhon-e1b</code></td>
+      </tr>
+      <tr class="odd">
+      <td>D2</td>
+      <td data-label="Groups" style="text-align: right;">29</td>
+      <td data-label="Typeset signs" style="text-align: right;">124</td>
+      <td data-label="Source ID"><code>orkhon-e2</code></td>
+      </tr>
+      <tr class="even">
+      <td>D3</td>
+      <td data-label="Groups" style="text-align: right;">39</td>
+      <td data-label="Typeset signs" style="text-align: right;">129</td>
+      <td data-label="Source ID"><code>orkhon-e3</code></td>
+      </tr>
+      <tr class="odd">
+      <td>D4</td>
+      <td data-label="Groups" style="text-align: right;">31</td>
+      <td data-label="Typeset signs" style="text-align: right;">139</td>
+      <td data-label="Source ID"><code>orkhon-e4</code></td>
+      </tr>
+      <tr class="even">
+      <td>D5</td>
+      <td data-label="Groups" style="text-align: right;">33</td>
+      <td data-label="Typeset signs" style="text-align: right;">127</td>
+      <td data-label="Source ID"><code>orkhon-e5</code></td>
+      </tr>
+      <tr class="odd">
+      <td>D6</td>
+      <td data-label="Groups" style="text-align: right;">25</td>
+      <td data-label="Typeset signs" style="text-align: right;">127</td>
+      <td data-label="Source ID"><code>orkhon-e6</code></td>
+      </tr>
+      <tr class="even">
+      <td>D7</td>
+      <td data-label="Groups" style="text-align: right;">28</td>
+      <td data-label="Typeset signs" style="text-align: right;">118</td>
+      <td data-label="Source ID"><code>orkhon-e7</code></td>
+      </tr>
+      <tr class="odd">
+      <td>D8</td>
+      <td data-label="Groups" style="text-align: right;">28</td>
+      <td data-label="Typeset signs" style="text-align: right;">124</td>
+      <td data-label="Source ID"><code>orkhon-e8</code></td>
+      </tr>
+      </tbody>
+      </table>
+      <p>The selection has <strong>244 groups</strong>, <strong>1,013 typeset sign positions</strong>, <strong>146 normalized forms</strong>, <strong>148 displayed forms</strong> and <strong>113 headwords</strong>. Count each sign position once, even if it has a second image. <em>Bil⟨g⟩e</em> and <em>bilge</em> share a normalized form, as do D1 <em>tör[üs]in</em> and D8 <em>törüsin</em>.</p>
+      <h2 id="build-full-lines-around-existing-exercises">Build full lines around existing exercises</h2>
+      <p>The <a href="/#/line/orkhon-e3/idi">third line</a> occupies positions 61–99. One transcription covers all 39 groups. The reader starts with <em>idi</em> after D2’s <em>ekin ara</em> and carries the ending <em>özi ança</em> into D4’s <em>kergek bolmış</em>.</p>
+      <ol type="1">
+      <li><strong>Reuse the existing six groups.</strong> <code>src/facsimiles.ts</code> combines the D3 opening, original groups 8–13 and the continuation on the wide plate. The original exercise uses its smaller image. Both crops share a right edge and vertical origin. See the <a href="/docs/sources.html">source notes</a> for the coordinate conversion.</li>
+      <li><strong>Keep the two counts separate.</strong> The <a href="/#/line/orkhon-e3/wise">existing address</a> for <em>bil⟨g⟩e</em> is still <code>orkhon-e3/wise</code>. It opens group 8 at position 68. The <a href="/#/practice/orkhon-e3">exercise</a> still starts with that same word. Its six answers remain in their original order under <code>ya.line.orkhon-e3.v1</code>.</li>
+      <li><strong>Keep the supplement outside the counter.</strong> Tekin supplies <em>⟨iti⟩</em> after group 4. Readers can inspect it without creating an extra sign, frame or occurrence. Moving one step from group 4 should reach group 5.</li>
+      <li><strong>Check the dictionary.</strong> Search for <code>D3</code> or <code>E3</code> to isolate 39 occurrences, then <code>D3 ermiş</code> to compare groups 7, 10, 13, 17, 20 and 27. Each result should return to the corresponding position in the same line.</li>
+      </ol>
+      <h3 id="check-d4-and-d5">Check D4 and D5</h3>
+      <p>D4 appends 27 groups to the original four. D5 inserts two groups before its drill and 27 after it. The full lines occupy positions <strong>100–130</strong> and <strong>131–163</strong>. To check the joins, open <a href="/#/line/orkhon-e4/successor-title">D4 group 31</a> and move left to <a href="/#/line/orkhon-e5/became-first">D5 group 1</a>, then right to return. The <a href="/#/line/orkhon-e5/sons">old D5 link</a> now opens group 3 at position <strong>133</strong>. The <a href="/#/practice/orkhon-e5">four-group drill</a> still starts with that word.</p>
+      <p>D5 supplies <em>⟨ermiş⟩</em> after group 29. Its comparison opens the <a href="/#/line/orkhon-e5/were-end">written form at group 32</a>. Check that word navigation goes directly from group 29 to 30.</p>
+      <h3 id="check-d6-and-prior-exposure">Check D6 and prior exposure</h3>
+      <ol type="1">
+      <li>In a fresh profile, confirm that the D6 tab is visible without marking the passage as seen. Move left from the final D5 group to <a href="/#/line/orkhon-e6/lords">D6 group 1</a> at 164/244. Check the direct link before starting either passage exercise.</li>
+      <li>Search <code>D6</code> for 25 groups. Compare <a href="/#/line/orkhon-e6/disobedient">group 3</a> with <a href="/#/line/orkhon-e3/accord">D3 group 26</a>. The lemma is <em>tüz</em> in both entries. The D6 analysis adds <strong>+süz</strong>. Verify the supplement at group 8, the alternative reading at 14 and the gap at 24.</li>
+      <li>In separate profiles, check that selecting <strong>any</strong> D6 word in the reader, research view or recall, or seeing a D6 word in a dictionary result or transcription, flags exposure. Include a group beyond the four exercise prompts. Test reading before the exercise and while an attempt is in progress.</li>
+      <li>The first D2 submission starts a <strong>168-hour</strong> wait for the second exercise in <a href="/#/independent">Reading practice</a>. Compare a fresh attempt with an exposed one. Check that a later visit can flag a retry without changing a submitted first attempt. Search and reading stay available throughout.</li>
+      </ol>
+      <h3 id="check-d7-and-its-two-spellings">Check D7 and its two spellings</h3>
+      <ol type="1">
+      <li><a href="/#/line/orkhon-e7/enthroned">Open D7</a> at 189/244. Move back to D6 group 25 and forward again. The line ends at <em>kağanka</em> with the verb still to come on D8. In Research, select D7 on printed row 34 and verify all 28 targets. The overview derives its range and total from the available rows.</li>
+      <li>Search <code>E7 oğlın</code>. With original script, transliteration and grammar active, compare groups 9 and 14. <code>vowelPair()</code> matches the same form on the same line only when removing one written 𐰃 makes the two sequences identical. Check D5 groups 19 and 29 as a second example.</li>
+      <li><strong>Try the sentence</strong> uses groups 22–25 on D6 and 1–4 on D7. The comparison marks D6 exposure when opened. Displaying the Latin readings records display events to protect the recall interval. It never writes a scored answer. Check D6 group 23 and D7 group 2, then follow the second explanation to the dictionary at 190/244.</li>
+      </ol>
+      <h3 id="check-d8-from-the-home-page">Check D8 from the home page</h3>
+      <ol type="1">
+      <li>Start in a fresh browser at <a href="/#/start">home</a>. Tap a group on the D8 plate and a different one in the transcription. Check that the frame, analysis and link to the full reader agree. Change lines and confirm that previewing a word preserves the existing <strong>Continue reading</strong> destination.</li>
+      <li>Before opening D8 in full, try groups 2–6. Check that the image opens without reading aids. Enter a response, inspect the explanation and retry. The first response should survive a reload. In separate profiles, try a hint before answering and read <a href="/#/line/orkhon-e8/fifty">D8 group 2</a> before starting. Verify that prior exposure and help are distinguishable and that the D2/D6 timer and reader preferences stay unchanged.</li>
+      <li>Move left from <a href="/#/line/orkhon-e7/to-khagan">D7 group 28</a> to <a href="/#/line/orkhon-e8/submitted">D8 group 1</a> at 217/244. Check all 28 groups on printed row 33 in Research. The last group is <em>kamağ</em>, at 244/244. Its sentence continues on D9.</li>
+      <li>In each language, follow the comparison from D7 group 28 to <a href="/#/line/orkhon-e8/eastern-khagan">D8 group 11</a> and back. Search <code>E8 birmiş</code> and check four results. Compare <a href="/#/line/orkhon-e8/gave">group 6</a> with <a href="/#/line/orkhon-e8/served-east">group 14</a> and <a href="/#/line/orkhon-e1b/governed">D1 group 29</a>. Return to the original group after each comparison.</li>
+      </ol>
+      <h3 id="check-shared-reading-settings-and-links">Check shared reading settings and links</h3>
+      <p>Open <a href="/#/line/orkhon/sky/p2/s4">D1 on plate XVII, sign 4</a>. Turn off translation and grammar. Leave the original script and transliteration visible. Follow the word to <em>Irk Bitig</em> and reload. Confirm the same choices, then return and verify the selected sign and plate. Switch all four aids off and confirm that the source is still accessible. Restore the settings and reopen a saved drill. Check its own hints and attempts independently.</p>
+      <h2 id="trace-learning-history">Trace learning history</h2>
+      <p>Open <code>#/progress</code> (<strong>İlerlemem / My progress</strong>). The detail view at <code>#/progress/orkhon/sky</code> uses the same occurrence key as <a href="/#/line/orkhon/sky">D1 group 3</a>. The single-word exercise at <code>#/recall/1/3</code> uses the physical line and group number, keeping the spelling out of the address.</p>
+      <ol type="1">
+      <li><strong>Observe.</strong> <code>useVisit()</code> records the selected region, plate, sign and four reading aids. Panning, changing language or toggling an aid in place adds no visit. Enabling transliteration records a separate display event. A dictionary lookup records interest. Neither earns recall credit.</li>
+      <li><strong>Record.</strong> <code>learningEvents.ts</code> validates events and keeps the original input, activity, date, hints, retry flag and passage exposure where known. <code>eventSource()</code> rebuilds the route to the source. The log keeps guided responses and individual passage readings separate from line drills and single-word recall.</li>
+      <li><strong>Group.</strong> <code>learningReport()</code> sorts observations and groups them by lemma plus normalized Latin form. <em>Buluŋ</em> and <em>buluŋdakı</em> have separate evidence under one headword. A 30-minute gap starts a new session. The review list prioritizes unresolved forms by mistake count and recency.</li>
+      <li><strong>Assess.</strong> Only a dated, unaided first response in line practice or single-word recall can count. A lookup, a visible transcription or an answer for the same form in the preceding 30 minutes disqualifies the check. Recall also checks recent answers displayed in history. Eligible checks must be at least 24 hours apart. Accepted keyboard equivalents count. Uncertain, restored or editorially supplemented forms, alternative readings and undated answers receive no independent credit.</li>
+      <li><strong>Recompute.</strong> A form progresses from unseen to seen, learning, familiar and mastered. Mastery requires three qualifying successes spanning at least seven days. A dated miss, reveal or hint on a clear line or recall prompt breaks the run. A retry cannot add a success. Guided and passage errors can suggest review, while their successes stay outside the mastery calculation.</li>
+      </ol>
+      <p>Test the distinction with a fresh profile. Open the dictionary, try the same form immediately and check the reason in its history. In a separate fixture use unassisted answers on days 0, 1 and 7. Confirm that one day alone cannot establish mastery. In History, compare performance with and without hints. The sign-location exercise keeps its own review intervals.</p>
+      <h2 id="browser-data-and-recovery">Browser data and recovery</h2>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>Location</th>
+      <th>Contents</th>
+      <th>Transfer</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>IndexedDB · <code>keyval-store</code> / <code>keyval</code></td>
+      <td data-label="Contents"><code>yazi-atlasi/journal/v1</code> plus its <code>/rollback</code> snapshot</td>
+      <td data-label="Transfer">The key stays fixed. Notebook v2 merges bookmarks, notes, attempts and learning history. The snapshot is separately downloadable.</td>
+      </tr>
+      <tr class="even">
+      <td>Local storage · <code>ya.place.0.3.0.*</code></td>
+      <td data-label="Contents">Reading positions, display preferences, exposure flags and the D8 exercise record</td>
+      <td data-label="Transfer">Browser-local. The URL can carry a selected word, image and sign.</td>
+      </tr>
+      <tr class="odd">
+      <td>Local storage · <code>ya.line.&lt;id&gt;.v&lt;revision&gt;</code></td>
+      <td data-label="Contents">Per-drill drafts and history</td>
+      <td data-label="Transfer">Browser-local. Preserve the revision and order for compatible edits.</td>
+      </tr>
+      <tr class="even">
+      <td>Local storage · <code>ya.course.stone-paper.v1</code> and <code>ya.course.continuation.v1</code></td>
+      <td data-label="Contents">Two independent course sessions</td>
+      <td data-label="Transfer">Browser-local. Starting a new round replaces that round’s progress.</td>
+      </tr>
+      <tr class="odd">
+      <td>Local storage · <code>ya.independent.v1</code></td>
+      <td data-label="Contents">D2 and delayed D6 attempts, hints, drafts and exercise schedule</td>
+      <td data-label="Transfer">Submitted word responses also enter learning history. The separate <code>atlas-reading-record.json</code> report has no importer.</td>
+      </tr>
+      <tr class="even">
+      <td>Session storage</td>
+      <td data-label="Contents">Guided study selections and evidence filters</td>
+      <td data-label="Transfer">Save any comparison you need later to a note.</td>
+      </tr>
+      </tbody>
+      </table>
+      <p><strong>Reader preferences.</strong> Under the existing <code>ya.place.0.3.0.</code> prefix, <code>reading.script</code>, <code>reading.latin</code> and <code>reading.grammar</code> store the three new choices. <code>strip.translation</code> keeps the earlier translation choice. Each setting defaults to visible and changes independently. Only <code>off</code> hides the corresponding aid. A document without a certain layer leaves that control out. A dictionary search is an explicit lookup and can show the full forms. Ordinary navigation does not reset the four preferences.</p>
+      <p><strong>D8 practice.</strong> Under the same prefix, <code>d8.2-6.seen</code> records exposure. The record at <code>d8.2-6.first.v1</code> keeps the first response with the exposure, hint and reveal flags at submission. Subsequent help updates the separate help flags. <code>alignReading()</code> compares tokens only when all five groups can be aligned. The response stays outside the notebook and the scheduled reading session.</p>
+      <p><strong>Connected texts.</strong> The pairs in <code>src/connections.ts</code> distinguish shared words, senses, spellings, roots and suffixes from editorial comparisons. Each direction opens a real region. The return path under <code>connection.&lt;object&gt;/&lt;region&gt;</code> must resolve to the expected region in the continuous reader, full viewer or close-up. Only the four matching signs of <em>teŋri</em> and <em>täŋri</em> share their positions. For the shared suffix in <a href="/#/line/orkhon-e4/renowned"><em>külüğ</em></a> and <a href="/#/item/irk/horse"><em>atlıg</em></a>, compare <a href="https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=84">Tekin, §167</a>.</p>
+      <p><strong>Migration.</strong> A v1 journal moves to v2 when learning events are added. <code>importEarlier()</code> recovers available line and course answers once, leaving unknown dates null. Earlier passage submissions retain their timestamps. Drafts stay local. Existing exercise IDs and the frozen v1 collection remain valid.</p>
+      <p><strong>Merge behavior.</strong> <code>parseBackup()</code> accepts v1 and v2 notebooks. <code>stageBackup()</code> previews the additions. A commit rechecks the preview, then writes the merged journal and previous snapshot together. Identical events merge by UID. Conflicting UIDs or incompatible records reject the import. Distinct note versions remain available. The app derives progress from validated events. Legacy prompts without a unique current match remain exportable and are excluded from current progress.</p>
+      <p><strong>Downgrade risk.</strong> Build 28 rejects learning events for D8. Preserve the original profile and choose a compatible recovery version before changing the site. See the <a href="/docs/handover.html">tested example</a>.</p>
+      <p><strong>Exposure behavior.</strong> <code>src/exposure.ts</code> tracks the D2 opening and the whole of D6 separately. The keys <code>seen.KT-E2.1-5</code> and <code>seen.KT-E6.1-4</code> identify the exercise prompts. The latter can be set by any D6 group. The research overview has no active occurrence. Selecting a row opens its first group and calls <code>recordOpening()</code> for that occurrence, as does selecting a group directly. <code>src/independentSession.ts</code> carries prior exposure into unfinished work and retries while preserving earlier submissions. In the report, <code>seenInAtlas: null</code> means tracking was unavailable. <code>familiar</code> is the first attempt’s self-report. The exercise schedule uses the first D2 submission and the device clock.</p>
+      <h2 id="testing-and-release">Testing and release</h2>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>Check</th>
+      <th>What it verifies</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td><code>python -B tools/verify.py</code></td>
+      <td>Collection schema, Unicode records, source and word-network fixtures.</td>
+      </tr>
+      <tr class="even">
+      <td><code>node --experimental-strip-types --test tests/inscription.test.mjs tests/lexicon.test.mjs tests/d3.test.mjs tests/d6.test.mjs tests/learning.test.mjs</code></td>
+      <td>Check reading order, frame geometry, URL round trips, dictionary coverage and restored D3 sessions.</td>
+      </tr>
+      <tr class="odd">
+      <td><code>node --experimental-strip-types --test tests/rosetta.test.mjs tests/plateGeometry.test.mjs</code></td>
+      <td>Verify Rosetta selections and the image viewer’s coordinate calculations.</td>
+      </tr>
+      <tr class="even">
+      <td><code>npm test</code></td>
+      <td>All Node tests, including notebook recovery, course state, independent readings, catalogues and media data.</td>
+      </tr>
+      <tr class="odd">
+      <td><code>npm run build</code></td>
+      <td>Check the public inventory, run TypeScript and Vite, verify outputs and write <code>dist/release.json</code>.</td>
+      </tr>
+      <tr class="even">
+      <td><code>npm run check</code></td>
+      <td>Run the source scanner and its negative tests, Python validator, Node suite, production build and output verification.</td>
+      </tr>
+      <tr class="odd">
+      <td><code>npm run quality</code></td>
+      <td>First compare all eight generated guides using Pandoc 3.1.11.1. Run the full check, then print the diagnostic review.</td>
+      </tr>
+      <tr class="even">
+      <td><code>npm run review</code></td>
+      <td>Reproduce the open search, legacy exposure and alternate-spelling cases with synthetic inputs. Add <code>-- --strict</code> to fail while findings remain.</td>
+      </tr>
+      <tr class="odd">
+      <td><code>npm run check:release</code></td>
+      <td>Recheck the existing output and local HTML targets without rewriting the release manifest.</td>
+      </tr>
+      <tr class="even">
+      <td><code>npm run preview -- --host 127.0.0.1</code></td>
+      <td>Inspect the production output locally after the build.</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>The reader has <strong>1,313 canonical addresses</strong> across D1–D8, including sign and plate variants. <code>tests/documentation.test.mjs</code> verifies local links and checks that the two reader guides point to the same destinations. It also compares each illustrated example with the selected word and plate in the app. Historical readings still need independent editorial review.</p>
+      <h3 id="optional-browser-regression">Optional browser regression</h3>
+      <p>With a current build, use <code>python -m pip install -r tools/browser-requirements.txt</code> to install the pinned Playwright package. Use <code>python -m playwright install chromium</code> to install its browser, or point <code>CHROME_BIN</code> to an installed Chromium executable. Run <code>python tests/reader_browser.py</code> on a local development machine. It serves <code>dist/</code> on loopback and opens fresh profiles at 360 and 1366 pixels. The script also exercises narrower reader controls. It includes the home plate, first D8 response and retry, D2 isolation and comparison return paths. See <a href="/docs/quality.html">verification status</a> for what has actually run.</p>
+      <p>Use <a href="/#/check">Device check</a> on a physical phone for script copying. Check text enlargement, screen reader navigation and return after rotation separately. A simulated clock can verify the delay calculation. Only a real delayed reading can provide follow-up evidence.</p>
+      <h3 id="packaging-and-versions">Packaging and versions</h3>
+      <p>Serve all of <code>dist/</code> at the origin root, including <code>leaves/</code>, <code>plates/</code> and <code>docs/</code>. Opening the generated index as a local file breaks origin-root resources. The compact edition omits the full press and shelf directories. The optional <code>npm run portable</code> export writes a standalone HTML file under <code>.artifacts/</code>. For full plate, handbook and catalogue coverage use the served build.</p>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>Identifier</th>
+      <th>Current meaning</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>Build 29</td>
+      <td>Select a group on the home page, read D8, compare <em>+ka</em> and <em>bir-</em> in context and try five groups without aids.</td>
+      </tr>
+      <tr class="even">
+      <td>Build 28</td>
+      <td>Explore 14 occurrences in four bilingual studies with optional, ungraded questions.</td>
+      </tr>
+      <tr class="odd">
+      <td>Build 27</td>
+      <td>Complete D7, compare two spellings and follow the D6–D7 sentence on the plate.</td>
+      </tr>
+      <tr class="even">
+      <td>Build 26</td>
+      <td><a href="/docs/roadmap.html">Roadmap for Builds 27–31</a>. This documentation release leaves the reader, the corpus, scoring and notebook format unchanged.</td>
+      </tr>
+      <tr class="odd">
+      <td>Build 25</td>
+      <td>Optional research view, whole-object images, six Greek excerpts from the Rosetta Stone and 23 analytical notes on five other objects.</td>
+      </tr>
+      <tr class="even">
+      <td>Build 24</td>
+      <td>Learning history, single-word recall, D1–D6 reading and dictionary coverage, and separate D2 and D6 exposure flags.</td>
+      </tr>
+      <tr class="odd">
+      <td><code>0.4.0-rc.1</code></td>
+      <td>App package in <code>package.json</code></td>
+      </tr>
+      <tr class="even">
+      <td><code>0.3.0</code></td>
+      <td>Facsimile edition and reading preference namespace</td>
+      </tr>
+      <tr class="odd">
+      <td><code>0.2.0</code></td>
+      <td>Word network edition</td>
+      </tr>
+      <tr class="even">
+      <td><code>0.1.0</code></td>
+      <td>Curriculum and v1 notebook collection</td>
+      </tr>
+      <tr class="odd">
+      <td><code>2</code></td>
+      <td>Notebook format with learning history. v1 imports remain supported. The release manifest has its own schema field.</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>Record the source commit and the printed manifest digest separately. The manifest’s <code>compatibleSource</code> is a fixed compatibility baseline. Its <code>notebook.version</code> is 1 in this release and describes the legacy registry. A notebook export has its own version field and may be v2. Track the hosting revision separately from the Build 29 label. The CI workflow in <code>.github/workflows/ci.yml</code> installs dependencies and runs <code>npm run check</code> and the Chrome regression suite on pushes to main and on pull requests. Handbook regeneration, diagnostic review and deployment are separate steps.</p>
+      <h2 id="maintain-the-guides">Maintain the guides</h2>
+      <p>Edit the Markdown sources in <code>docs/</code>, <code>ROADMAP.md</code> and <code>research/FACSIMILES.md</code>. Use <code>docs/template.html</code> for shared navigation and <code>public/docs/guide.css</code> for the screen and print layout. With Pandoc 3.1.11.1 available, run <code>python tools/render_docs.py</code> to render the guide pages and record their digests. Run <code>python tools/render_docs.py --check</code> to detect stale pages, then <code>npm run quality</code> before a documentation release. Ordinary app builds use the checked-in HTML and need no Pandoc installation.</p>
+      <p>Before release, open the developer landing page, switch between the two reader guides, follow a link to a selected word and check the narrow layout. Preserve the access settings for private installations. <a href="/docs/roadmap.html">See the roadmap</a> for the morphology pilot, subsequent builds and outstanding checks.</p>
+      <footer>
+        <a href="#top">Back to top ↑</a>
+        <a href="/#/start">Yazı Atlası ↗</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

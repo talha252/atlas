@@ -24,6 +24,8 @@ class Static(SimpleHTTPRequestHandler):
 
 def course(page, root, mobile):
     page.goto(root)
+    expect(page.locator(".room-resume")).to_have_attribute("href", "#/line/orkhon/above")
+    expect(page.locator(".resume-action")).to_have_text("Yazıtı oku")
     nav = page.locator(".mobile-nav nav" if mobile else ".navwrap nav")
     expect(nav.locator("a")).to_have_count(4)
     expect(page.locator(".room-feature")).to_have_attribute("href", "#/leaf/tugra/1")
@@ -288,7 +290,7 @@ def independent(page, root, mobile):
     expect(page.locator(".solo-sense")).to_have_count(0)
     page.locator(".solo-options button").nth(1).click()
     expect(page.locator(".solo-skills > div")).to_have_count(4)
-    exported = page.locator(".solo-export").get_attribute("href")
+    exported = page.locator(".solo-export[download]").get_attribute("href")
     from urllib.parse import unquote
     report = json.loads(unquote(exported.split(",", 1)[1]))
     assert len(report["passages"]) == 1 and report["graded"] is False
@@ -340,7 +342,7 @@ def independent(page, root, mobile):
     page.locator(".solo-form button").click()
     page.locator(".solo-sense button").nth(2).click()
     page.locator(".solo-options button").first.click()
-    exported = page.locator(".solo-export").get_attribute("href")
+    exported = page.locator(".solo-export[download]").get_attribute("href")
     records = json.loads(unquote(exported.split(",", 1)[1]))["passages"]
     assert len(records) == 2 and records[0]["first"] == first
     assert records[0]["latestRetry"]["skills"]["meaning"]["skipped"]
@@ -409,17 +411,27 @@ def recovery(page, root):
     page.locator('.jn-record a[href="#/item/orkhon/sky"]').first.click()
     expect(page.locator(".sky-signs button")).to_have_count(4)
     page.goto(root + "#/notes")
+    # Reading a restored bookmark adds a new v2 event. A v1 import must preserve it.
+    before_merge, prior_snapshot = stored()
+    assert prior_snapshot == empty
+    event, = before_merge["learning"]
+    assert event["uid"] and isinstance(event["at"], int)
+    assert event == {
+        "uid": event["uid"], "at": event["at"], "kind": "read", "id": "orkhon/sky",
+        "layer": 0, "mask": 15, "sign": -1,
+    }
+    assert before_merge == {**sample, "version": 2, "learning": [event]}
     conflict = {**sample, "notes": [{"id": "ms/birmingham/book", "text": "كتاب · 𐰃"}]}
     restore(conflict)
-    merged = {**sample, "notes": sample["notes"] + conflict["notes"]}
-    assert stored() == [merged, sample]
+    merged = {**before_merge, "notes": sample["notes"] + conflict["notes"]}
+    assert stored() == [merged, before_merge]
     expect(page.locator(".jn-note p")).to_have_text(["كِتَابِ", "كتاب · 𐰃"])
     with page.expect_download() as download:
         page.locator(".jn-rollback").click()
-    assert json.loads(download.value.path().read_text()) == sample
+    assert json.loads(download.value.path().read_text()) == before_merge
     upload({**sample, "version": 42})
     expect(page.locator(".jn-backup .jn-alert")).to_be_visible()
-    assert stored() == [merged, sample]
+    assert stored() == [merged, before_merge]
     # Abort after writing the snapshot, then simulate a mismatched readback.
     # Each reload removes the temporary interception from this clean profile.
     for mode in ("abort", "mismatch"):
@@ -434,7 +446,7 @@ def recovery(page, root):
           }
         }""", mode)
         restore({**sample, "bookmarks": ["tengri"]}, fail=True)
-        assert stored() == [merged, sample]
+        assert stored() == [merged, before_merge]
     print("Verified two restores, conflict, download, invalid input, abort and mismatched write")
 
     # A preview belongs to the state the reader actually approved.
@@ -453,17 +465,21 @@ def recovery(page, root):
     edited = {**merged, "notes": [
         {"id": "ms/birmingham/book", "text": "𐰃 · yeni not"}, *conflict["notes"]
     ]}
-    assert stored() == [edited, sample]
+    assert stored() == [edited, before_merge]
     page.locator(".jn-preview .jn-confirm").click()
     expect(page.locator(".jn-stale")).to_be_visible()
     expect(page.locator(".jn-ok")).to_have_count(0)
-    assert stored() == [edited, sample]
+    assert stored() == [edited, before_merge]
     page.reload()
     expect(page.locator(".jn-note p")).to_have_text(["𐰃 · yeni not", "كتاب · 𐰃"])
     restore(incoming)
     assert stored() == [{**edited, "bookmarks": ["ms/orkhon/sky", "tengri"]}, edited]
     other.close()
     print("Verified two-tab conflict, refusal, rollback preservation and successful retry")
+
+
+def reading_aid(page, key):
+    return page.locator(f'.reading-aids button[data-aid="{key}"]')
 
 
 def resume_reader(page, root, mobile):
@@ -509,13 +525,40 @@ def resume_reader(page, root, mobile):
     page.goto(root + "#/home")
     expect(page.locator(".sky-info")).to_contain_text("U+10C03")
     expect(pct).to_have_text(zoom)
-    page.locator(".ms-sequence-title button").click()
+    page.goto(root + address)
+    reading_aid(page, "latin").click()
+    expect(page.locator(".ms-gloss")).to_be_visible()
+    expect(page.locator(".ms-gloss bdi")).to_have_count(0)
+    expect(page.locator(".ms-passage")).to_be_visible()
+    reading_aid(page, "translation").click()
     expect(page.locator(".ms-gloss")).to_have_count(0)
-    expect(page).to_have_url(root + "#/item/orkhon/sky/p2")
+    expect(page).to_have_url(root + address)
     page.reload()
-    expect(page.locator(".ms-sequence-title button")).to_have_attribute("aria-pressed", "false")
+    expect(reading_aid(page, "latin")).to_have_attribute("aria-pressed", "false")
+    expect(reading_aid(page, "translation")).to_have_attribute("aria-pressed", "false")
     expect(page.locator(".ms-box").first).to_have_attribute("title", "Bölge 1" if mobile else "Area 1")
-    page.locator(".ms-sequence-title button").click()
+    expect(page.locator(".sign-location")).to_be_visible()
+    reading_aid(page, "script").click()
+    expect(page.locator(".sky-signs .entry-glyph, .sky-signs .sign-code")).to_have_count(0)
+    expect(page.locator(".reading-note")).to_be_visible()
+    reading_aid(page, "grammar").click()
+    expect(page.locator(".reading-note")).to_have_count(0)
+    page.goto(root + "#/focus/irk/sky/4")
+    expect(page.locator('.reading-aids [aria-pressed="false"]')).to_have_count(4)
+    expect(page.locator(".detail-frame svg")).to_be_visible()
+    expect(page.locator(".detail-signs button").last).to_have_text("4")
+    expect(page.locator(".detail-unit bdi, .detail-unit strong, .reading-note")).to_have_count(0)
+    reading_aid(page, "grammar").click()
+    expect(page.locator(".reading-note")).to_be_visible()
+    reading_aid(page, "latin").click()
+    expect(page.locator(".detail-unit strong")).to_have_text("i")
+    expect(page.locator(".detail-unit bdi, .detail-subtitle span")).to_have_count(0)
+    reading_aid(page, "translation").click()
+    reading_aid(page, "script").click()
+    expect(page.locator(".detail-unit bdi")).to_have_text("𐰃")
+    page.goto(root + address)
+    expect(page.locator('.reading-aids [aria-pressed="true"]')).to_have_count(4)
+    expect(pct).to_have_text(zoom)
     print("Verified sign, plate, zoom, filter, masked reading and quiz isolation")
 
 
@@ -569,7 +612,9 @@ def browse_periods(page, root, mobile):
 
 def closeups(page, root, mobile):
     page.goto(root + "#/collection")
-    page.locator(".work-shelf a[href^='#/focus/orkhon/']").click()
+    page.locator(".work-shelf a[data-work='orkhon']").click()
+    page.locator(".strip-reading[data-current=true] .strip-text button").nth(2).click()
+    page.locator(".strip-detail").click()
     expect(page.locator(".detail-unit strong")).to_have_text("t(e)")
     expect(page.locator(".detail-value")).to_contain_text("t²")
     first = page.locator(".detail-study")
@@ -641,18 +686,39 @@ def continuous_reader(page, root):
     previous = page.evaluate(saved)
     page.goto(root + "#/read")
     page.locator(".study-lines a").click()
-    expect(page).to_have_url(root + "#/line/orkhon/above")
-    text = page.locator(".strip-text button")
+    expect(page).to_have_url(root + "#/line/orkhon/sky")
+    current = page.locator(".strip-reading[data-current=true]")
+    text = current.locator(".strip-text button[aria-pressed]")
     photo = page.locator(".strip-target")
     tabs = page.locator(".strip-tabs a")
     signs = page.locator(".strip-signs button")
-    check = page.locator(".strip-translation")
+    check = current.locator(".strip-translation")
+    expect(tabs).to_have_count(8)
+    expect(page.locator(".strip-text button[aria-pressed]")).to_have_count(244)
+    text.first.click()
+    expect(page.locator(".strip-prev")).to_be_disabled()
+    translation = reading_aid(page, "translation")
+    translation.click()
+    expect(check).to_have_count(0)
+    page.reload()
+    expect(translation).to_have_attribute("aria-pressed", "false")
+    translation.click()
+    expect(check).to_be_visible()
     for passage, (count, start, end) in enumerate([
-        (12, "üze", "kılınmış."), (6, "bil⟨g⟩e", "ermiş."),
-        (4, "kergek", "sığıtçı…"), (4, "oğlıtı", "erinç."),
+        (12, "üze", "kılınmış."), (19, "kişi", "birmiş."),
+        (29, "tört", "ara…"), (39, "idi", "ança…"),
+        (31, "kergek", "kağan…"), (33, "bolmış", "erinç."), (25, "beğleri", "ıdmış…"),
+        (28, "kağanladuk", "kağanka…"), (28, "körmiş.", "kamağ…"),
     ]):
         if passage:
-            tabs.nth(passage).click()
+            text.last.click()
+            expect(page.locator(".strip-boundary")).to_be_visible()
+            page.locator(".strip-next").click()
+            expect(tabs.nth(passage - 1)).to_have_attribute("aria-current", "page")
+            expect(text.first).to_have_attribute("aria-pressed", "true")
+            page.locator(".strip-prev").click()
+            expect(text.last).to_have_attribute("aria-pressed", "true")
+            page.locator(".strip-next").click()
         expect(text).to_have_count(count)
         expect(photo).to_have_count(count)
         expect(text.first).to_have_text(start)
@@ -668,20 +734,57 @@ def continuous_reader(page, root):
                 const box = el.getBoundingClientRect()
                 return box.left >= rail.left - 1 && box.right <= rail.right + 1
             }""")
-        if passage == 1:
+        if passage == 2:
+            text.nth(1).click()
+            expect(page.locator("#word-article")).to_contain_text("bolıŋ")
+            page.locator(".entry-family button").click()
+            expect(page).to_have_url(root + "#/line/orkhon-e2/quarters")
+            expect(page.locator(".entry-bar b")).to_have_text("buluŋ+da+kı")
+            page.locator(".entry-bar button").last.click()
+            page.locator(".word-finder input").fill("boling")
+            page.locator(".word-results button").first.click()
+            expect(text.nth(1)).to_have_attribute("aria-pressed", "true")
+        if passage == 3:
+            current.locator(".strip-supply").click()
+            expect(page.locator(".supply-note")).to_contain_text("⟨iti⟩")
+            page.keyboard.press("Escape")
+            page.locator(".entry-bar button").last.click()
+            page.locator(".dictionary-lines button").nth(3).click()
+            expect(page.locator(".word-results button")).to_have_count(39)
+            page.locator(".word-finder input").fill("ermiş")
+            expect(page.locator(".word-results button")).to_have_count(6)
+            page.locator(".word-results button").nth(2).click()
+            expect(page).to_have_url(root + "#/line/orkhon-e3/were-2")
             signs.last.click()
             expect(page.locator(".strip-selected")).to_have_count(0)
             expect(page.locator(".strip-note").first).to_be_visible()
-            text.nth(1).click()
+            text.nth(8).click()
             signs.nth(1).click()
-            page.locator(".strip-peers a").first.click()
+            page.locator(".strip-peers a[href*='orkhon-e3/ruler-2']").click()
             expect(page).to_have_url(root + "#/line/orkhon-e3/ruler-2/p1/s2")
-            expect(text.nth(4)).to_have_attribute("aria-pressed", "true")
+            expect(text.nth(11)).to_have_attribute("aria-pressed", "true")
             expect(page.locator(".strip-selected")).to_have_count(1)
-        if passage == 2:
+        if passage == 4:
             expect(text.nth(1)).to_have_text("bolmış.")
+        if passage == 5:
+            current.locator(".strip-supply").click()
+            expect(page.locator(".supply-note")).to_contain_text("⟨ermiş⟩")
+            page.locator(".supply-note button").click()
+            expect(text.nth(31)).to_have_attribute("aria-pressed", "true")
+            text.last.click()
+    expect(page.locator(".strip-next")).to_be_disabled()
+    expect(page.locator(".strip-meaning")).to_contain_text("244 / 244")
+    if page.locator(".all-parts").is_visible():
+        page.locator(".all-parts").click()
+        expect(page.locator(".strip-reading:visible")).to_have_count(9)
+        page.locator(".strip-text button[aria-pressed]").nth(67).click()
+        expect(page.locator(".all-parts")).to_have_attribute("aria-expanded", "false")
+        expect(page).to_have_url(root + "#/line/orkhon-e3/wise")
     tabs.first.click()
     expect(text.last).to_have_attribute("aria-pressed", "true")
+    expect(text).to_have_count(19)
+    page.locator(".strip-reading").first.locator(".strip-text button").last.click()
+    expect(text).to_have_count(12)
     photo.nth(2).click()
     expect(text.nth(2)).to_have_attribute("aria-pressed", "true")
     photo.nth(2).locator("[data-position='3']").click()
@@ -715,15 +818,27 @@ def continuous_reader(page, root):
     expect(check).to_be_visible()
     page.reload()
     expect(page.locator(".strip-selected")).to_have_count(1)
-    page.locator(".strip-links a").first.click()
+    page.locator(".strip-links .plate-locator").click()
     expect(page).to_have_url(root + "#/item/orkhon/sky/p2/s4")
     page.locator(".passage-read").click()
     expect(page).to_have_url(root + "#/line/orkhon/sky/p2/s4")
     expect(signs.last).to_have_attribute("aria-pressed", "true")
     page.locator(".brand").click()
     expect(page.locator(".room-resume")).to_have_attribute("href", "#/line/orkhon/sky/p2/s4")
+    expect(page.locator(".room-resume")).to_contain_text("teŋri")
+    expect(page.locator(".room-resume")).to_contain_text("XVII")
     page.locator(".room-resume").click()
     expect(page.locator(".strip-inspect")).to_contain_text("U+10C03")
+    page.locator(".strip-detail").click()
+    page.locator(".detail-line").click()
+    expect(page).to_have_url(root + "#/line/orkhon/sky/p2/s4")
+    page.goto(root + "#/collection")
+    expect(page.locator("[data-work='orkhon']")).to_have_attribute("href", "#/line/orkhon/sky/p2/s4")
+    page.locator(".search-btn").click()
+    field = page.locator("dialog input[type=search]")
+    field.fill("üze")
+    field.press("Enter")
+    expect(page).to_have_url(root + "#/line/orkhon/above/p2")
     page.goto(root + "#/focus/orkhon/blue/3")
     page.locator(".detail-line").click()
     expect(page).to_have_url(root + "#/line/orkhon/blue/p1/s3")
@@ -731,12 +846,163 @@ def continuous_reader(page, root):
     page.goto(root + "#/line/orkhon-e3/wise/p1/s5")
     expect(page.locator(".work-shelf a")).to_have_count(32)
     assert page.evaluate(saved) == previous
-    print("Verified four continuous passages, zoom, recenter, RTL navigation, sign and plate resume")
+    print("Verified eight lines across nine sections, 244 groups, RTL navigation and plate resume")
+
+
+def home_and_first_reading(browser, root, width):
+    """Isolate exposure, reading preferences and the first E8 reading from all other scenarios."""
+    mobile = width < 600
+    with browser.new_context(
+        viewport={"width": width, "height": 850}, has_touch=mobile, is_mobile=mobile
+    ) as fresh:
+        page = fresh.new_page()
+        page.set_default_timeout(5000)
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on("response", lambda response: errors.append(response.url) if response.status >= 400 else None)
+        prefix = "ya.place.0.3.0."
+
+        def stored(key):
+            return page.evaluate("key => localStorage.getItem(key)", key)
+
+        def attempt():
+            return json.loads(stored(prefix + "d8.2-6.first.v1"))
+
+        def open_trial():
+            page.locator(".trial-start").click()
+            expect(trial).to_be_visible()
+            expect(trial.locator(".trial-rail image")).to_have_attribute("href", "/orkhon-east.webp")
+            expect(trial.locator("input")).to_have_value("")
+            expect(trial.locator(".trial-solution, .trial-record, [role=status], bdi")).to_have_count(0)
+            expect(trial).not_to_contain_text("eliğ")
+            expect(trial.locator("button.copper")).to_be_disabled()
+
+        # A genuine unfinished E2 draft must survive all E8 interactions byte for byte.
+        page.goto(root + "#/independent")
+        page.locator(".solo-row button").last.click()
+        page.locator(".solo-form input").first.fill("tort")
+        draft = stored("ya.independent.v1")
+        assert draft and "tort" in draft
+        page.locator(".brand").click()
+        home = page.locator(".live")
+        trial = page.locator("dialog .trial")
+        expect(home).to_be_visible()
+        if not mobile:
+            page.get_by_role("button", name="EN", exact=True).click()
+        expect(home.locator(".live-build")).to_have_text("Sürüm 29" if mobile else "Build 29")
+        home.locator(".live-build").click()
+        expect(page.locator(".live-news a")).to_have_count(5)
+        expect(page.locator('.live-news a[href="#/research/rosetta"]')).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(page.locator(".live-news")).to_have_count(0)
+        tabs = home.locator(".live-tabs button")
+        expect(tabs).to_have_count(8)
+        expect(tabs.last).to_have_attribute("aria-pressed", "true")
+        expect(home.locator(".live-form b")).to_have_text("süleyü")
+        tabs.nth(1).click()
+        expect(home.locator(".live-form b")).to_have_text("buluŋdakı")
+        tabs.last.click()
+        crop = home.locator(".live-crop rect")
+        expect(crop).to_have_count(5)
+        if mobile:
+            crop.nth(1).tap()
+        else:
+            crop.nth(1).click()
+        expect(home.locator(".live-form b")).to_have_text("kağanka")
+        expect(home.locator(".live-parse strong")).to_have_text("kağan+ka")
+        expect(home.locator(".live-actions > a")).to_have_attribute("href", "#/line/orkhon-e8/eastern-khagan")
+        home.locator(".live-words button").nth(3).click()
+        expect(crop.nth(3)).to_have_class("current")
+        expect(home.locator(".live-caption a")).to_have_attribute("href", "#/research/orkhon/8/13")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        for key in ["seen.KT-E2.1-5", "seen.KT-E6.1-4", "d8.2-6.seen", "d8.2-6.first.v1"]:
+            assert stored(prefix + key) is None, key
+
+        open_trial()
+        seen = "Önceden görüldü" if mobile else "Previously seen"
+        expect(trial.locator(".trial-meta")).not_to_contain_text(seen)
+        text = "elig yil isig kucug birmis"
+        trial.locator("input").fill(text)
+        trial.locator("button.copper").click()
+        expect(trial.locator(".trial-record")).to_contain_text(text)
+        expect(trial.locator(".trial-solution")).to_have_count(0)
+        first = {"input": text, "seen": False, "hinted": False, "revealed": False}
+        assert attempt() == {"first": first, "hint": False, "explanation": False}
+        trial.locator("button.trial-more").click()
+        expect(trial.locator(".trial-solution > div a")).to_have_count(5)
+        expect(trial.locator(".trial-solution > div a small")).to_have_count(5)
+        assert stored(prefix + "d8.2-6.seen") == "1"
+        assert attempt() == {"first": first, "hint": False, "explanation": True}
+        trial.locator(".trial-solution button.trial-more").click()
+        expect(trial.locator(".trial-solution, .trial-record")).to_have_count(0)
+        expect(trial.locator("input")).to_have_value("")
+        expect(trial.locator(".trial-meta")).to_contain_text(seen)
+        trial.locator(".trial-controls button[type=button]").click()
+        expect(trial.locator("[role=status]")).to_be_visible()
+        trial.locator("input").fill("second attempt")
+        trial.locator("button.copper").click()
+        expect(trial.locator(".trial-record")).to_contain_text(text)
+        expect(trial.locator("[role=status]")).to_contain_text("second attempt")
+        page.reload()
+        open_trial()
+        expect(trial.locator(".trial-meta")).to_contain_text(seen)
+        assert attempt() == {"first": first, "hint": True, "explanation": True}
+        page.keyboard.press("Escape")
+        expect(trial).to_have_count(0)
+        assert stored("ya.independent.v1") == draft
+        for key in ["seen.KT-E2.1-5", "seen.KT-E6.1-4"]:
+            assert stored(prefix + key) is None, key
+
+        home.locator(".live-caption a").click()
+        expect(page).to_have_url(root + "#/research/orkhon/8/13")
+        expect(page.locator(".rs-panel h2")).to_have_text("süleyü")
+        expect(page.locator(".rs-title")).to_contain_text("33")
+        page.locator(".rs-panel .rs-read").click()
+        expect(page).to_have_url(root + "#/line/orkhon-e8/campaign-east")
+        expect(page.locator(".strip-meaning")).to_contain_text("229 / 244")
+        reading_aid(page, "translation").click()
+        reading_aid(page, "script").click()
+        open_trial()
+        page.keyboard.press("Escape")
+        expect(trial).to_have_count(0)
+        for key in ["script", "latin", "translation", "grammar"]:
+            expected = "false" if key in ["translation", "script"] else "true"
+            expect(reading_aid(page, key)).to_have_attribute("aria-pressed", expected)
+        page.locator(".brand").click()
+        expect(page.locator(".room-resume")).to_have_attribute("href", "#/line/orkhon-e8/campaign-east")
+        expect(home.locator(".live-form bdi, .live-form span")).to_have_count(0)
+        home.locator(".live-words button").nth(1).click()
+        home.locator(".live-actions > a").click()
+        expect(page).to_have_url(root + "#/line/orkhon-e8/eastern-khagan")
+        reading_aid(page, "translation").click()
+        reading_aid(page, "script").click()
+
+        def compare(target, origin):
+            for word in [target, origin]:
+                href = "#/line/" + word
+                page.locator(f'.source-links-card a[href="{href}"]').click()
+                expect(page).to_have_url(root + href)
+
+        compare("orkhon-e7/to-khagan", "orkhon-e8/eastern-khagan")
+        expect(page.locator(".strip-meaning")).to_contain_text("227 / 244")
+        page.locator(".entry-bar button[aria-haspopup=dialog]").click()
+        page.locator(".word-finder input").fill(("D8" if mobile else "E8") + " birmiş")
+        matches = page.locator(".word-results button")
+        expect(matches).to_have_count(4)
+        matches.first.click()
+        expect(page).to_have_url(root + "#/line/orkhon-e8/gave")
+        compare("orkhon-e8/served-east", "orkhon-e8/gave")
+        expect(page.locator(".strip-meaning")).to_contain_text("222 / 244")
+        assert stored("ya.independent.v1") == draft
+        assert not errors, errors
+        print(f"Verified live home, E8 first reading, retry, storage and exact research return at {width}px")
 
 
 def phone_controls(page, root):
     original = page.viewport_size
     for width, height in [(320, 640), (360, 740), (390, 844)]:
+        # Start each device size before opening the reader, as on a cold load.
+        page.goto("about:blank")
         page.set_viewport_size({"width":width, "height":height})
         page.goto(root + "#/line/orkhon/when/p1/s4")
         expect(page.locator(".strip-inspect")).to_contain_text("U+10C26")
@@ -759,6 +1025,7 @@ def phone_controls(page, root):
         expect(resume).to_have_attribute("href", "#/line/orkhon/when/p1/s7")
         resume.tap()
         expect(page.locator(".strip-inspect")).to_contain_text("U+10C00")
+    page.goto("about:blank")
     page.set_viewport_size(original)
     print("Verified phone controls at 320, 360 and 390 pixels")
 
@@ -823,11 +1090,13 @@ def check_sign_layout(page, root, mobile):
     expect(page.locator(".sky-info")).to_contain_text("Copied" if mobile else "Kopyalandı")
     assert page.evaluate("navigator.clipboard.readText()") == "𐰃"
     page.get_by_role("button", name="TR" if mobile else "EN", exact=True).click()
-    page.locator(".ms-sequence-title button").click()
+    reading_aid(page, "latin").click()
+    reading_aid(page, "translation").click()
     expect(page.locator(".silent-sign")).to_have_count(4)
     expect(page.locator(".sign-reading, .sky-info, .ms-gloss, .ms-passage")).to_have_count(0)
     expect(page.locator(".ms-box.selected")).to_have_attribute("title", "Bölge 3" if mobile else "Area 3")
-    page.locator(".ms-sequence-title button").click()
+    reading_aid(page, "latin").click()
+    reading_aid(page, "translation").click()
     items = json.loads((Path(__file__).resolve().parents[1] / "content/passages.json").read_text())
     line = items["lines"][0]
     words = line["words"]
@@ -886,10 +1155,10 @@ def second_passage(page, root, mobile):
             expect(page.locator(".ms-gloss")).to_contain_text("bil⟨g⟩e")
             expect(page.locator(".ms-tabs button")).to_have_count(2)
             expect(page.locator(".sign-location, .ms-bottom")).to_have_count(0)
-            page.locator(".ms-sequence-title button").click()
+            reading_aid(page, "latin").click()
             expect(page.locator(".silent-sign")).to_have_count(4)
             assert "bil⟨g⟩e" not in page.locator(".ms-side").inner_text()
-            page.locator(".ms-sequence-title button").click()
+            reading_aid(page, "latin").click()
             page.locator(".line-link").click()
         if index == 1:
             expect(page.locator(".line-verdict")).to_contain_text("Klavye" if mobile else "Keyboard")
@@ -901,7 +1170,7 @@ def second_passage(page, root, mobile):
             expect(page.locator(".sign-location")).to_be_visible()
             page.locator(".sign-compare").click()
             expect(page).to_have_url(root + "#/item/orkhon-e3/ruler-2/p1/s2")
-            expect(page.locator(".ms-box").nth(4)).to_have_attribute("aria-pressed", "true")
+            expect(page.locator(".ms-box").nth(11)).to_have_attribute("aria-pressed", "true")
             page.locator(".line-link").click()
             expect(page.locator(".line-step")).to_contain_text("2 / 6")
         page.locator(".line-next").click()
@@ -995,6 +1264,58 @@ def discoveries(page, root, mobile):
     print("Verified new tablet links, unframed readings, book search and the early print exercise")
 
 
+def public_images(browser, root, width):
+    """Prove that opt-in image requests wait for a click without contacting remote hosts."""
+    with browser.new_context(viewport={"width": width, "height": 850}) as isolated:
+        page = isolated.new_page()
+        page.set_default_timeout(5000)
+        requested = []
+
+        def offline(route):
+            requested.append(route.request.url)
+            route.abort()
+
+        page.route("https://**/*", offline)
+        page.goto(root + "#/leaf/rosetta/1")
+        expect(page.locator(".folio-paper image")).to_have_attribute("href", "/leaves/rosetta.webp")
+        page.goto(root + "#/research/rosetta")
+        expect(page.locator(".rs-switch button").last).to_have_attribute("aria-pressed", "true")
+        assert not requested, requested
+        with page.expect_request("https://upload.wikimedia.org/wikipedia/commons/2/23/Rosetta_Stone.JPG"):
+            page.locator(".rs-switch button").first.click()
+        page.locator(".rs-switch button").last.click()
+        requested.clear()
+        page.goto(root + "#/leaf/greek/1")
+        load = page.locator(".folio-placeholder button")
+        expect(load).to_be_visible()
+        assert not requested, requested
+        load.click()
+        expect(page.locator(".folio-placeholder a")).to_be_visible()
+        assert len(requested) == 1 and requested[0].startswith("https://upload.wikimedia.org/"), requested
+        requested.clear()
+        page.goto(root + "#/research/greek/1")
+        load = page.locator(".research .folio-placeholder button")
+        expect(load).to_be_visible()
+        assert not requested, requested
+        with page.expect_request("https://upload.wikimedia.org/**"):
+            load.click()
+        expect(page.locator(".rs-words button").first).to_be_visible()
+        page.goto(root + "#/research/latin/1")
+        expect(load).to_be_visible()
+        assert all(url.startswith("https://upload.wikimedia.org/") for url in requested), requested
+        requested.clear()
+        page.goto(root + "#/discover")
+        load = page.locator(".xp-offline button")
+        expect(load).to_be_visible()
+        assert not requested, requested
+        with page.expect_request("https://images.metmuseum.org/**"):
+            load.click()
+        expect(load).to_be_visible()
+        expect(page.locator(".xp-gridwords button")).to_have_count(6)
+        assert len(requested) == 1, requested
+        print("Verified local Rosetta detail and explicit image requests with network blocked")
+
+
 def missing_font(browser, root, width):
     with browser.new_context(viewport={"width": width, "height": 850}) as isolated:
         page = isolated.new_page()
@@ -1008,12 +1329,15 @@ def missing_font(browser, root, width):
         expect(page.locator(".sky-info")).to_contain_text("OLD TURKIC LETTER ORKHON I")
         expect(page.locator(".sign-location")).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        page.locator(".ms-sequence-title button").click()
+        reading_aid(page, "latin").click()
+        reading_aid(page, "translation").click()
         expect(page.locator(".sign-reading, .ms-gloss")).to_have_count(0)
         expect(page.locator(".silent-sign").last).to_contain_text("U+10C03")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.goto(root + "#/focus/irk/evening/2")
         expect(page.locator(".detail-signs small").nth(1)).to_have_text("U+10C03")
+        expect(page.locator(".detail-unit strong")).to_have_count(0)
+        reading_aid(page, "latin").click()
         expect(page.locator(".detail-unit strong")).to_have_text("e")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         print("Verified code fallback with both Old Turkic font formats blocked")
@@ -1050,8 +1374,9 @@ def verify(browser, root, width):
     expect(info).to_contain_text("OLD TURKIC LETTER ORKHON I")
     expect(page.locator(".sky-signs button").nth(3)).to_have_attribute("aria-pressed", "true")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    page.locator(".ms-compare").click()
+    page.locator('.source-links-card a[href*="/irk/sky"]').click()
     expect(page).to_have_url(root + "#/item/irk/sky/p1/s4")
+    expect(page.locator(".sheet img")).to_have_attribute("src", "/irk-sm.webp")
     expect(page.locator(".surface-footer a")).to_have_attribute(
         "href", "https://commons.wikimedia.org/wiki/File:Irk_bitig_06.jpg"
     )
@@ -1085,9 +1410,10 @@ def verify(browser, root, width):
     expect(page.locator(".ms-drill")).to_be_visible()
     expect(info).to_have_count(0)
     expect(page.locator(".sign-location")).to_have_count(0)
-    page.goto(root + "#/test/birmingham/book")
-    expect(page.locator(".text-witness")).to_be_visible()
-    expect(page.locator(".ms-drill, .sheet img")).to_have_count(0)
+    for path in ("#/test/birmingham/book", "#/test/taha/quran"):
+        page.goto(root + path)
+        expect(page.locator(".text-witness")).to_be_visible()
+        expect(page.locator(".ms-drill, .sheet img")).to_have_count(0)
     resume_reader(page, root, mobile)
     check_sign_layout(page, root, mobile)
     second_passage(page, root, mobile)
@@ -1109,7 +1435,9 @@ def verify(browser, root, width):
         notebook.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
         recovery(notebook, root)
         assert not errors, errors
+    public_images(browser, root, width)
     missing_font(browser, root, width)
+    home_and_first_reading(browser, root, width)
     print(f"Passed reader checks at {width}px")
 
 

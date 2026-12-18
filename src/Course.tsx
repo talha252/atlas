@@ -17,6 +17,8 @@ import {
   type Response,
   type Session,
 } from './courseSession'
+import { useLearning } from './useLearning'
+import { guidedEvent } from './learningEvents'
 import { readingUrl, signBounds } from './facsimiles'
 import { defaultLine, lines, lineUrl } from './linePractice'
 import { media } from './media'
@@ -253,7 +255,7 @@ function Summary({
           className={'btn ' + (pending.length ? 'ghost' : 'primary')}
         >
           <BookOpen />
-          {second ? t('D3’ü oku', 'Read E3') : t('12 sözcüğü oku', 'Read all 12 words')}
+          {second ? t('D3’ten altı sözcük', 'Six words from E3') : t('12 sözcüğü oku', 'Read all 12 words')}
         </a>
         <button className="btn ghost" onClick={restart}>
           {t('Yeni tur', 'New round')}
@@ -325,7 +327,16 @@ function Summary({
 export default function Course({ lang, second = false }: Local & { second?: boolean }) {
   const pack = second ? continuation : steps
   const t = tr(lang)
-  const [s, send] = useReducer(courseReducer, second, resume)
+  const [s, dispatch] = useReducer(courseReducer, second, resume)
+  const journal = useLearning()
+  function send(action: Action) {
+    if (action.type === 'answer') {
+      const next = courseReducer(s, action)
+      if (next.answers.length > s.answers.length)
+        journal?.learn(guidedEvent(next.answers.at(-1)!, !!s.first.length))
+    }
+    dispatch(action)
+  }
   const [saved, setSaved] = useState(true)
   const heading = useRef<HTMLHeadingElement>(null)
   const step = byId(s.queue[s.cursor])
@@ -364,7 +375,7 @@ export default function Course({ lang, second = false }: Local & { second?: bool
           </a>
           <a className="course-jump solo-link" href="#/independent">
             <ScanText size={18} />
-            {t('Bağımsız okuma', 'Independent reading')}
+            {t('Okuma alıştırması', 'Reading practice')}
           </a>
         </div>
       </header>
@@ -378,7 +389,7 @@ export default function Course({ lang, second = false }: Local & { second?: bool
           <a className="solo-cta" href={second ? '#/independent' : '#/course/continuation'}>
             <ScanText />
             {second
-              ? t('Öğrendiklerini yeni bir satırda dene', 'Try a new line on your own')
+              ? t('D2’nin girişini oku', 'Practice the opening of E2')
               : t('Ders 2 · Kağanlar ve halk', 'Lesson 2 · Rulers and people')}{' '}
             →
           </a>
@@ -417,7 +428,7 @@ export default function Course({ lang, second = false }: Local & { second?: bool
   )
 }
 
-function answerText(step: Step, lang: Lang, input?: string) {
+export function answerText(step: Step, lang: Lang, input?: string) {
   switch (step.kind) {
     case 'type':
       return input ?? witness(step.target).r.latin

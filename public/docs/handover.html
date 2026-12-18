@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taking over Yazı Atlası · Yazı Atlası</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/docs/guide.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="/docs/index.html"><img src="/mark.svg" width="34" height="34" alt=""> Yazı Atlası</a>
+      <a class="launch" href="/#/start">Open app <span aria-hidden="true">↗</span></a>
+    </div>
+    <nav class="wrap chapters" aria-label="Documentation">
+      <a href="/docs/index.html">Developer guide</a>
+      <a href="/docs/handover.html" aria-current="page">Handover</a>
+      <a href="/docs/quality.html">Quality checks</a>
+      <a href="/docs/owner.html">Phone checklist</a>
+      <a href="/docs/roadmap.html">Roadmap</a>
+      <a href="/docs/sources.html">Sources</a>
+      <a href="/docs/okuma.html" lang="tr">Okuma rehberi</a>
+      <a href="/docs/reading.html" lang="en">Reader guide</a>
+    </nav>
+  </header>
+  <div class="wrap layout">
+    <aside>
+      <details open>
+        <summary>On this page</summary>
+        <nav aria-label="Sections"><ul>
+<li><a href="#first-working-session">First working session</a></li>
+<li><a href="#where-a-change-belongs">Where a change belongs</a></li>
+<li><a href="#recovery-before-release">Recovery before release</a></li>
+<li><a href="#publishing-and-android">Publishing and Android</a></li>
+<li><a href="#first-task-after-the-pause">First task after the pause</a></li>
+</ul></nav>
+      </details>
+      <p>Public source edition<br>v0.4.0-rc.1</p>
+    </aside>
+    <main id="main">
+      <div class="eyebrow">Developer handover</div>
+      <h1>Taking over Yazı Atlası</h1>
+      <details class="mobile">
+        <summary>On this page</summary>
+        <nav aria-label="Sections"><ul>
+<li><a href="#first-working-session">First working session</a></li>
+<li><a href="#where-a-change-belongs">Where a change belongs</a></li>
+<li><a href="#recovery-before-release">Recovery before release</a></li>
+<li><a href="#publishing-and-android">Publishing and Android</a></li>
+<li><a href="#first-task-after-the-pause">First task after the pause</a></li>
+</ul></nav>
+      </details>
+      <p><strong>18 December 2026 · Build 29</strong>. This checkout contains the web reader, compact data, source review, validation tools and Android launcher. Full research datasets and restricted images belong to a separate private installation.</p>
+      <p><a href="/docs/index.html">Developer guide</a> · <a href="/docs/quality.html">Test results and known issues</a> · <a href="/docs/owner.html">Phone checklist</a> · <a href="/docs/roadmap.html">Roadmap</a></p>
+      <h2 id="first-working-session">First working session</h2>
+      <ol type="1">
+      <li>Start from <a href="https://github.com/talha252/atlas">talha252/atlas</a>. Check the current revision and working tree. Preserve local changes. The web project is at the repository root and Vite writes to <code>dist/</code>. The Android project has its own build instructions under <code>android/</code>.</li>
+      <li>Use Node 24 and Python 3.12 in a virtual environment. Run <code>npm ci</code> for the locked frontend packages and <code>python -m pip install -r tools/requirements.txt</code> for the validator. Pandoc 3.1.11.1 reproduces the handbook. No app credentials or personal notebooks are needed for local tests.</li>
+      <li>Run <code>npm run quality</code> to compare the rendered guides, check source and data, run tests, build, verify the release and print the open review items. Without Pandoc, run <code>npm run check</code> and <code>npm run review</code> separately. Record the missing document comparison.</li>
+      <li>Use <code>npm run dev -- --host 127.0.0.1</code> in a local checkout. The links in Markdown assume port 5173. Use a disposable browser profile, since simply reading a test passage can mark it as previously seen.</li>
+      <li>Select <strong>D8 → süleyü</strong> from the home page. Open the plate and verify printed row 33, group 13. Return to the reader, compare <a href="/#/line/orkhon-e8/eastern-khagan">D8 group 11</a> with D7 group 28 and return to position 227/244. If the counts differ, check the revision before changing fixtures.</li>
+      </ol>
+      <h2 id="where-a-change-belongs">Where a change belongs</h2>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>Task</th>
+      <th>Trace the behavior</th>
+      <th>Protect</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>Add an inscription line</td>
+      <td data-label="Trace the behavior"><code>content/d8.json</code> → <code>src/facsimiles.ts</code> → <code>src/linePractice.ts</code> → <code>src/lexicon.ts</code> → <code>src/Inscription.tsx</code></td>
+      <td data-label="Protect">Existing word IDs, one-based links, layer and sign selection, drill order and revision. Keep a source frame and both languages for each new group.</td>
+      </tr>
+      <tr class="even">
+      <td>Edit a definition or ending</td>
+      <td data-label="Trace the behavior"><code>content/lexicon.json</code>, <code>src/Dictionary.tsx</code>, <code>src/morphology.ts</code>, <code>src/SuffixStudy.tsx</code></td>
+      <td data-label="Protect">Separate the normalized reading, supplied letters, alternate spelling, analysis and uncertainty. Some groups contain multiple lexical words.</td>
+      </tr>
+      <tr class="odd">
+      <td>Change the home exercise</td>
+      <td data-label="Trace the behavior"><code>src/LivePassage.tsx</code>, <code>src/PassageCrop.tsx</code>, <code>src/FirstReading.tsx</code>, <code>src/firstReading.ts</code>, <code>src/exposure.ts</code></td>
+      <td data-label="Protect">The preview covers D8 groups 10–14. Groups 2–6 open without aids. Revealing a solution creates display events. Preserve the first response and leave D2/D6 timing alone.</td>
+      </tr>
+      <tr class="even">
+      <td>Work on Rosetta</td>
+      <td data-label="Trace the behavior"><code>content/rosetta.json</code>, <code>src/leaves.ts</code>, <code>src/LeafReader.tsx</code>, <code>src/Research.tsx</code>, <code>src/researchData.ts</code></td>
+      <td data-label="Protect">All 20 existing word links and saved positions. Keep detail-photo coordinates separate from whole-stone comparison regions.</td>
+      </tr>
+      <tr class="odd">
+      <td>Change navigation or discovery</td>
+      <td data-label="Trace the behavior"><code>src/main.tsx</code>, <code>src/ReadingRoom.tsx</code>, <code>src/library.ts</code>, <code>src/connections.ts</code></td>
+      <td data-label="Protect">Check header search, Collection, direct links, browser back, reload and return to a sign separately.</td>
+      </tr>
+      <tr class="even">
+      <td>Change recorded progress</td>
+      <td data-label="Trace the behavior"><code>src/journal.ts</code>, <code>src/learningEvents.ts</code>, <code>src/learning.ts</code>, <code>src/independentSession.ts</code>, <code>src/Notebook.tsx</code></td>
+      <td data-label="Protect">Both notebook formats, unknown dates, exposure and first submissions. A view must never confer mastery.</td>
+      </tr>
+      <tr class="odd">
+      <td>Change a guide or test</td>
+      <td data-label="Trace the behavior"><code>tools/render_docs.py</code>, <code>docs/template.html</code>, <code>tests/documentation.test.mjs</code>, <code>tools/check_source.py</code></td>
+      <td data-label="Protect">Edit Markdown, regenerate the pages and compare the diff. Only reviewed assets belong in the public inventory.</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>For source rights and uncertain placements read the <a href="/docs/sources.html">editorial notes</a>. The <a href="/docs/index.html">architecture guide</a> covers the catalogues, guided courses, diagrams, practice and storage keys.</p>
+      <h2 id="recovery-before-release">Recovery before release</h2>
+      <p><strong>Keep a working Build 29 copy available.</strong> A synthetic two-event notebook containing one D7 and one D8 visit loaded under Build 29. Build 28 rejected it as an invalid learning record. A D7-only control loaded under both. A downgrade can make an existing notebook appear empty even when the data is still present.</p>
+      <ol type="1">
+      <li>Before a migration, export the current notebook. Verify that a synthetic v2 notebook with D8 history imports in the candidate and in the proposed recovery build. Exercise reimport in a disposable profile. Do not test recovery on the owner’s profile.</li>
+      <li>If records seem missing, preserve the original browser profile and site data. Check the origin, browser profile and installed version first. Download any unsaved in-memory work separately before closing the tab. Avoid merging a partial export over the original.</li>
+      <li>For a documentation-only failure, restore the previous private Build 29 artifact on the same origin. Verify D8, the notebook and the reading position. For later data changes, prefer a compatible forward correction when the older parser rejects a new event.</li>
+      <li>For a mistaken import, preserve both exports. The pre-merge snapshot in IndexedDB can be downloaded from Notebook. Import merges records and does not remove extra records. Validate a clean restore in another profile before deciding how to recover.</li>
+      </ol>
+      <p>The notebook transfers notes, bookmarks, supported attempts and learning events. Browser preferences, active drafts, scheduled sessions and the D8 exercise record stay local. The separate passage report is for inspection only. See the <a href="/docs/owner.html">phone checklist</a> before moving devices.</p>
+      <h2 id="publishing-and-android">Publishing and Android</h2>
+      <ul>
+      <li>Keep the private deployment owner-only. The static app relies on the host for access control. Keep private scans, full datasets, build artifacts, personal backups and signing credentials out of this repository.</li>
+      <li>Build from a clean checkout with the locked dependencies. Guide hashes enter the bundle through <code>src/leafPhotos.ts</code>. A handbook update can therefore change generated JavaScript filenames even when the app source is unchanged. Check <code>dist/release.json</code> against that output with <code>npm run check:release</code>. Record the source commit, host revision, manifest digest, app build label and audience separately. The manifest’s <code>compatibleSource</code> identifies a historical compatibility baseline.</li>
+      <li>The <a href="https://github.com/talha252/atlas/actions">GitHub workflow</a> validates the compact edition. Deployment is separate. Check the intended audience and origin before deploying and verify the live result. A handbook update can advance the hosting revision while the visible feature label stays <strong>Build 29</strong>. Keep the recovery artifact until the owner’s checks pass.</li>
+      <li><strong>Android Live 1.0.0</strong> opens a hosted reader in a browser. The Android instructions (<code>android/README.md</code>) explain how to replace the sample HTTPS host in all three places. For a native upgrade preserve package <code>dev.yaziatlasi.reader</code>, raise the version code above 1, verify the original signing identity and perform an upgrade test. Never place the private key in a handover.</li>
+      <li>From <code>android/</code> run <code>python3 build.py</code> to produce an unsigned APK. The build script clears its output folder and relies on Python assertions. Use normal Python 3.10+, JDK 21, platform 35 and Build Tools 35.0.0. Verify the signed APK and alignment independently before an install.</li>
+      </ul>
+      <h2 id="first-task-after-the-pause">First task after the pause</h2>
+      <p>Start with the address model for Rosetta. At present a public number is derived from array position. Insertions ahead of G4 could silently move a saved selection. Introduce stable external numbers, preserve old links and saved positions, then map those numbers to the new reading order. Use the frozen address fixture (<code>tests/fixtures/rosetta-addresses.json</code>) as independent evidence.</p>
+      <p>Test <a href="/#/leaf/rosetta/12">G4 word 12</a> and <a href="/#/research/rosetta/greek/12">its research selection</a>. Both must still select <em>ἐνάτου</em>. Check both instances of <em>βασιλείαν</em>, search, reload and return. Only then insert new Greek material. Review exposure and scoring policy before adaptive review. The <a href="/docs/roadmap.html">roadmap</a> keeps both features pending.</p>
+      <footer>
+        <a href="#top">Back to top ↑</a>
+        <a href="/#/start">Yazı Atlası ↗</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

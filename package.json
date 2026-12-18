@@ -13,9 +13,14 @@
     "postbuild": "node tools/manifest.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "preview": "vite preview",
-    "portable": "node tools/portable.mjs",
-    "check": "python -B tools/verify.py && npm test && npm run build && node tools/recheck.mjs",
+    "check:source": "python -B tools/check_source.py && python -B -m unittest discover -s tests && python -B tools/verify.py",
+    "check:release": "node tools/check-release.mjs",
+    "check:docs": "python -B tools/render_docs.py --check",
+    "review": "node --experimental-strip-types tools/review-risks.mjs",
+    "check": "npm run check:source && npm test && npm run build && npm run check:release && node tools/recheck.mjs",
+    "quality": "npm run check:docs && npm run check && npm run review",
     "prebuild": "node tools/check-media.mjs",
+    "portable": "node tools/portable.mjs",
     "preportable": "node tools/check-media.mjs"
   },
   "dependencies": {

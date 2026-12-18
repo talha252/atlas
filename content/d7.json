@@ -1,0 +1,1028 @@
+{
+  "id": "orkhon-e7",
+  "object": "orkhon-e7",
+  "parent": "orkhon",
+  "images": [
+    "orkhon-east"
+  ],
+  "revision": 1,
+  "reference": "KT D7 · E7",
+  "unit": {
+    "tr": "Doğu yüzü · 7. satır",
+    "en": "East face · line 7"
+  },
+  "title": {
+    "tr": "Kül Tigin · Kağanın kaybı ve değişen unvanlar",
+    "en": "Kül Tigin · The lost khagan and the change of titles"
+  },
+  "overview": {
+    "tr": "Anlatıcı önce devletin, ardından kağanın kaybını anlatır. Bey ve hanım olmaya layık gördüğü çocukların köleleştirilmesini iki benzer cümleyle betimler. Sonra Türk beylerinin hangi unvanları bıraktığına ve hangilerini aldığına geçer.",
+    "en": "The narrator pairs the loss of the state with the loss of the khagan. Two closely matched clauses describe the enslavement of children destined for high rank. The focus then shifts to the titles the Turkic lords gave up and those they adopted."
+  },
+  "warning": {
+    "tr": "Radloff XVIII, baskı satırı 34. Özellikle 8–9 ve 15–16 arasındaki ayırıcılar bu kopyada seçilemiyor. Bu sınırlar yaklaşık. Oğlın biçiminin sonundaki n ile Tabgaçgı sözünün yorumu için sözlüğe bak.",
+    "en": "Radloff XVIII, printed row 34. Dividers between 8–9 and 15–16 are hard to distinguish on this copy. Those boundaries are approximate. See the dictionary for the debated final n of oğlın and the interpretation of Tabgaçgı."
+  },
+  "translation": {
+    "tr": "…kağan seçtiği hükümdarını da yitirmiş. Bey olmaya layık oğulları Tabgaç halkına kul, hanım olmaya layık kızları da cariye oldu. Türk beyleri Türk unvanlarını bıraktı. Çin hizmetindeki beyler, Çin unvanlarını alıp Tabgaç kağanına…",
+    "en": "…and lost the ruler they had made khagan. Their sons, fit to be lords, and their daughters, fit to be noblewomen, became slaves to the Tabgaç people. The Turkic lords gave up their Turkic titles. The lords in Chinese service took Chinese titles. To the Tabgaç khagan they…"
+  },
+  "guidance": {
+    "tr": "D6’nın son dört grubu ile D7’nin ilk dördünde aynı yardımcı fiili bul. Ardından 9. ve 14. gruplardaki oğlın yazımlarını karşılaştır. Hangisinde ı için ayrı bir işaret görüyorsun? Son iki grubu tamamlayan fiil D8’dedir.",
+    "en": "Find the repeated auxiliary in the final four groups of E6 and the first four of E7. Compare the spellings of oğlın in groups 9 and 14. Which has a separate sign for ı? The verb that completes the last phrase comes on E8."
+  },
+  "edition": "Talat Tekin · Orhon Yazıtları, 1998, s. 40–41",
+  "comparison": "Türk Bitig · D7",
+  "comparisonUrl": "https://www.turkbitig.com/kultigin.html",
+  "plates": [
+    {
+      "label": "XVIII",
+      "caption": {
+        "tr": "Belirginleştirilmiş kopya",
+        "en": "Enhanced reproduction"
+      },
+      "worn": [
+        "enthroned",
+        "sons",
+        "male-child",
+        "ladylike",
+        "daughters",
+        "bondwoman",
+        "became-daughters",
+        "chinese-khagan"
+      ]
+    }
+  ],
+  "breaks": [
+    6,
+    11,
+    23
+  ],
+  "words": [
+    {
+      "id": "enthroned",
+      "latin": "kağanladuk",
+      "units": "k(a) ğ(a) n l(a) d uk",
+      "glyph": "𐰴𐰍𐰣𐰞𐰑𐰸",
+      "gloss": {
+        "tr": "kağan yaptığı",
+        "en": "whom they made khagan"
+      },
+      "explain": {
+        "tr": "D6’daki illedük ilin ile buradaki kağanladuk kağanın aynı düzeni izler. Önce bir addan fiil türetilir, sonra aynı ad nesne olarak yinelenir.",
+        "en": "Compare illedük ilin at the end of E6. Both pairs make a verb from a noun and then repeat the noun as the object."
+      },
+      "values": [
+        "k¹",
+        "ğ¹",
+        "n¹",
+        "l¹",
+        "d¹",
+        "ok/uk"
+      ],
+      "boxes": [
+        [
+          0.929876543,
+          0.119642857,
+          0.042098765,
+          0.057738095
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 1. sözcük grubu",
+        "en": "E7 · word group 1"
+      },
+      "related": ""
+    },
+    {
+      "id": "their-khagan",
+      "latin": "kağanın",
+      "units": "k(a) ğ(a) n ı n",
+      "glyph": "𐰴𐰍𐰣𐰃𐰣",
+      "gloss": {
+        "tr": "kendi kağanını",
+        "en": "their khagan"
+      },
+      "explain": {
+        "tr": "Bugünkü Türkçede kağanın biçimi bir tamlayanı da düşündürebilir. Burada “kimi yitirmiş?” sorusuna yanıt verir. D6’daki ilin ile karşılaştır.",
+        "en": "Ask “whom did they lose?” Compare the object ilin at the end of E6. Both objects have a possessive ending followed by n."
+      },
+      "values": [
+        "k¹",
+        "ğ¹",
+        "n¹",
+        "ı/i",
+        "n¹"
+      ],
+      "boxes": [
+        [
+          0.894814815,
+          0.1125,
+          0.031604938,
+          0.063095238
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 2. sözcük grubu",
+        "en": "E7 · word group 2"
+      },
+      "related": ""
+    },
+    {
+      "id": "losing-ruler",
+      "latin": "yitürü",
+      "units": "y i t(ü) r ü",
+      "glyph": "𐰘𐰃𐱅𐰼𐰇",
+      "gloss": {
+        "tr": "yitirip",
+        "en": "losing"
+      },
+      "explain": {
+        "tr": "D6’da devlet için ıçgınu, burada kağan için yitürü kullanılır. İki öbek de aynı dört işaretle biter.",
+        "en": "The preceding line uses ıçgınu for the state. This one uses yitürü for the ruler. Find the same four signs after each converb."
+      },
+      "values": [
+        "y²",
+        "ı/i",
+        "t²",
+        "r²",
+        "ö/ü"
+      ],
+      "boxes": [
+        [
+          0.85654321,
+          0.111904762,
+          0.028765432,
+          0.063095238
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 3. sözcük grubu",
+        "en": "E7 · word group 3"
+      },
+      "related": ""
+    },
+    {
+      "id": "lost",
+      "latin": "ıdmış",
+      "units": "ı d m(ı) ş",
+      "glyph": "𐰃𐰑𐰢𐰾",
+      "gloss": {
+        "tr": "yitirivermiş",
+        "en": "they lost him"
+      },
+      "explain": {
+        "tr": "Önceki satırın sonundaki ıdmış ile yazımı aynı. Burada iki kaybı anlatan cümle biter. Yeni cümle Tabgaç bodunka ile başlar.",
+        "en": "Its spelling matches the last group of E6. The sentence about the two losses ends here. A new sentence opens with Tabgaç bodunka."
+      },
+      "values": [
+        "ı/i",
+        "d¹",
+        "m",
+        "s²"
+      ],
+      "boxes": [
+        [
+          0.825802469,
+          0.113690476,
+          0.028518519,
+          0.057142857
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 4. sözcük grubu",
+        "en": "E7 · word group 4"
+      },
+      "related": ""
+    },
+    {
+      "id": "tabgach",
+      "glyph": "𐱃𐰉𐰍𐰲",
+      "units": "t(a) b g(a) ç",
+      "latin": "tabgaç",
+      "gloss": {
+        "tr": "Çin",
+        "en": "Chinese"
+      },
+      "explain": {
+        "tr": "D6’daki tabgaç bodun öbeğini hatırla. Burada da aynı iki sözcük yan yana. İkinci sözcüğün sonuna iki işaret eklenmiş.",
+        "en": "Compare tabgaç bodun in E6. The same two words appear here with two additional signs at the end of the second word."
+      },
+      "values": [
+        "t¹",
+        "b¹",
+        "g¹",
+        "č"
+      ],
+      "boxes": [
+        [
+          0.793209877,
+          0.108333333,
+          0.028518519,
+          0.0625
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 5. sözcük grubu",
+        "en": "E7 · word group 5"
+      },
+      "related": ""
+    },
+    {
+      "id": "people-to",
+      "glyph": "𐰉𐰆𐰑𐰣𐰴𐰀",
+      "units": "b o d(u) n k a",
+      "latin": "bodunka",
+      "gloss": {
+        "tr": "halkına",
+        "en": "to the people"
+      },
+      "explain": {
+        "tr": "Son iki işareti birlikte oku. 𐰴𐰀 ile yazılan +ka eki, çocukların kime kul olduğunu gösterir.",
+        "en": "Read the last two signs together. The ending 𐰴𐰀 tells us to whom the children became enslaved."
+      },
+      "values": [
+        "b¹",
+        "o/u",
+        "d¹",
+        "n¹",
+        "k¹",
+        "a/ä"
+      ],
+      "boxes": [
+        [
+          0.750246914,
+          0.113690476,
+          0.040246914,
+          0.061309524
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 6. sözcük grubu",
+        "en": "E7 · word group 6"
+      },
+      "related": ""
+    },
+    {
+      "id": "lordly",
+      "glyph": "𐰋𐰏𐰠𐰚",
+      "units": "b(e) ğ l(i) k",
+      "latin": "beğlik",
+      "gloss": {
+        "tr": "bey olmaya layık",
+        "en": "fit to be lords"
+      },
+      "explain": {
+        "tr": "D6’daki beğleri ile ilk iki işaret aynı. Ardından gelen +lik, oğulların ulaşabileceği mevkiyi anlatıyor.",
+        "en": "The first two signs match beğleri in E6. Here +lik points to a rank the sons might have held."
+      },
+      "variant": "beglik",
+      "values": [
+        "b²",
+        "g²",
+        "l²",
+        "k²"
+      ],
+      "boxes": [
+        [
+          0.715802469,
+          0.119047619,
+          0.030246914,
+          0.064880952
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 7. sözcük grubu",
+        "en": "E7 · word group 7"
+      },
+      "related": ""
+    },
+    {
+      "id": "sons",
+      "glyph": "𐰆𐰺𐰃",
+      "units": "u r ı",
+      "latin": "urı",
+      "gloss": {
+        "tr": "erkek",
+        "en": "male"
+      },
+      "explain": {
+        "tr": "Urı oğlın sözünü “erkek çocukları” diye oku. Biraz ileride urı’nın yerini kız alacak.",
+        "en": "Read urı oğlın together as “sons”. A few groups later kız takes the place of urı."
+      },
+      "values": [
+        "o/u",
+        "r¹",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.696049383,
+          0.125595238,
+          0.017654321,
+          0.061904762
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 8. sözcük grubu",
+        "en": "E7 · word group 8"
+      },
+      "related": ""
+    },
+    {
+      "id": "male-child",
+      "glyph": "𐰆𐰍𐰞𐰃𐰤",
+      "units": "o ğ l ı n",
+      "latin": "oğlın",
+      "gloss": {
+        "tr": "çocukları, oğulları",
+        "en": "their children, their sons"
+      },
+      "explain": {
+        "tr": "Buradaki 𐰃 işareti son hecenin ı ünlüsünü gösterir. 14. grupta aynı sözcüğü bu işaret olmadan da oğlın okuyacaksın.",
+        "en": "The sign 𐰃 writes the vowel ı of the last syllable. In group 14 you will read oğlın again without this sign."
+      },
+      "variant": "oglın",
+      "caution": {
+        "tr": "Son +n’nin işlevi tartışmalıdır. Burada özne olarak okunan öbeğin eklerini Tekin’in erken çözümlemesiyle gösteriyoruz.",
+        "en": "The role of final +n is disputed. The segmentation follows Tekin’s early analysis while the translation treats the phrase as the subject."
+      },
+      "values": [
+        "o/u",
+        "ğ¹",
+        "l¹",
+        "ı/i",
+        "n²"
+      ],
+      "boxes": [
+        [
+          0.662469136,
+          0.126785714,
+          0.03308642,
+          0.061904762
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 9. sözcük grubu",
+        "en": "E7 · word group 9"
+      },
+      "related": ""
+    },
+    {
+      "id": "slave",
+      "glyph": "𐰴𐰆𐰞",
+      "units": "k u l",
+      "latin": "kul",
+      "gloss": {
+        "tr": "köle",
+        "en": "slave"
+      },
+      "explain": {
+        "tr": "Oğulların başına ne geldiğini anlatan iki sözcüğü birleştir. Kul boltı, “köle oldular” anlamına gelir.",
+        "en": "Read the next word with this one to find out what happened to the sons. Kul boltı means “they became slaves”."
+      },
+      "values": [
+        "k¹",
+        "o/u",
+        "l¹"
+      ],
+      "boxes": [
+        [
+          0.642839506,
+          0.1375,
+          0.01617284,
+          0.054761905
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 10. sözcük grubu",
+        "en": "E7 · word group 10"
+      },
+      "related": ""
+    },
+    {
+      "id": "became-sons",
+      "glyph": "𐰉𐰆𐰡𐰃",
+      "units": "b o lt ı",
+      "latin": "boltı",
+      "gloss": {
+        "tr": "oldular",
+        "en": "they became"
+      },
+      "explain": {
+        "tr": "Üçüncü işaret 𐰡 tek başına iki sesi verir. Tekin boltı, Türk Bitig boldı okur.",
+        "en": "The single sign 𐰡 represents two sounds. Tekin reads boltı and Türk Bitig reads boldı."
+      },
+      "variant": "boldı",
+      "values": [
+        "b¹",
+        "o/u",
+        "lt",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.615432099,
+          0.138690476,
+          0.025679012,
+          0.054761905
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 11. sözcük grubu",
+        "en": "E7 · word group 11"
+      },
+      "related": ""
+    },
+    {
+      "id": "ladylike",
+      "glyph": "𐰾𐰃𐰠𐰚",
+      "units": "(e)ş i l(i) k",
+      "latin": "eşilik",
+      "gloss": {
+        "tr": "hanım olmaya layık",
+        "en": "fit to be ladies"
+      },
+      "explain": {
+        "tr": "Bir önceki cümlenin beğlik sözüyle karşılaştır. İkisi de 𐰠𐰚 ile biter. İlk ünlü yazılmamış. Tekin eşilik, Türk Bitig işilik okur.",
+        "en": "Compare beğlik in the first clause. Both words end in 𐰠𐰚. The initial vowel is unwritten. Tekin reads eşilik and Türk Bitig reads işilik."
+      },
+      "variant": "işilik",
+      "values": [
+        "s²",
+        "ı/i",
+        "l²",
+        "k²"
+      ],
+      "boxes": [
+        [
+          0.586790123,
+          0.14047619,
+          0.024567901,
+          0.058333333
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 12. sözcük grubu",
+        "en": "E7 · word group 12"
+      },
+      "related": ""
+    },
+    {
+      "id": "daughters",
+      "glyph": "𐰶𐰃𐰔",
+      "units": "k ı z",
+      "latin": "kız",
+      "gloss": {
+        "tr": "kız",
+        "en": "girl"
+      },
+      "explain": {
+        "tr": "Burada kız ile oğlın birlikte “kız çocukları” demektir. Önceki cümlede aynı yerde urı vardı.",
+        "en": "Kız oğlın together means “daughters”. In the preceding clause urı occupied the same position."
+      },
+      "values": [
+        "k (ık/kı)",
+        "ı/i",
+        "z"
+      ],
+      "boxes": [
+        [
+          0.564691358,
+          0.144047619,
+          0.021234568,
+          0.057142857
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 13. sözcük grubu",
+        "en": "E7 · word group 13"
+      },
+      "related": ""
+    },
+    {
+      "id": "female-child",
+      "glyph": "𐰆𐰍𐰞𐰤",
+      "units": "o ğ l(ı) n",
+      "latin": "oğlın",
+      "gloss": {
+        "tr": "çocukları, kızları",
+        "en": "their children, their daughters"
+      },
+      "explain": {
+        "tr": "9. grupta gördüğün 𐰃 burada yazılmamış. Aynı oğlın sözcüğünün bu kez kız çocuklarını anlattığını önündeki kız gösterir.",
+        "en": "The 𐰃 seen in group 9 is unwritten here. The preceding kız tells us that the same word oğlın now refers to daughters."
+      },
+      "variant": "oglın",
+      "caution": {
+        "tr": "Burada da son +n’nin işlevi tartışmalıdır. Çeviride kızlar özne olduğu için belirtme eki yorumu tek olasılık sayılmaz.",
+        "en": "Here too, the role of final +n is disputed. The daughters are the subject in translation, so the accusative analysis remains open to question."
+      },
+      "values": [
+        "o/u",
+        "ğ¹",
+        "l¹",
+        "n²"
+      ],
+      "boxes": [
+        [
+          0.533333333,
+          0.14702381,
+          0.030617284,
+          0.061904762
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 14. sözcük grubu",
+        "en": "E7 · word group 14"
+      },
+      "related": ""
+    },
+    {
+      "id": "bondwoman",
+      "glyph": "𐰚𐰇𐰭",
+      "units": "k ü ŋ",
+      "latin": "küŋ",
+      "gloss": {
+        "tr": "kadın köle, cariye",
+        "en": "enslaved woman"
+      },
+      "explain": {
+        "tr": "Kızlar için küŋ, oğullar için kul kullanılmış. Her iki sözcüğün ardından da boltı gelir.",
+        "en": "The inscription uses küŋ for the daughters and kul for the sons. Both words are followed by boltı."
+      },
+      "values": [
+        "k²",
+        "ö/ü",
+        "ŋ"
+      ],
+      "boxes": [
+        [
+          0.50962963,
+          0.150595238,
+          0.020493827,
+          0.063690476
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 15. sözcük grubu",
+        "en": "E7 · word group 15"
+      },
+      "related": ""
+    },
+    {
+      "id": "became-daughters",
+      "glyph": "𐰉𐰆𐰡𐰃",
+      "units": "b o lt ı",
+      "latin": "boltı",
+      "gloss": {
+        "tr": "oldular",
+        "en": "they became"
+      },
+      "explain": {
+        "tr": "Bu dört işareti 11. grupta da gördün. Önce kul boltı, ardından küŋ boltı gelerek iki cümle aynı fiille kapanıyor.",
+        "en": "You saw these four signs in group 11. The two clauses end in the same verb, first in kul boltı and now in küŋ boltı."
+      },
+      "variant": "boldı",
+      "values": [
+        "b¹",
+        "o/u",
+        "lt",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.478888889,
+          0.15297619,
+          0.030617284,
+          0.064880952
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 16. sözcük grubu",
+        "en": "E7 · word group 16"
+      },
+      "related": ""
+    },
+    {
+      "id": "turkic-lords",
+      "glyph": "𐱅𐰇𐰼𐰜",
+      "units": "t ü r ük",
+      "latin": "türük",
+      "variant": "türk",
+      "gloss": {
+        "tr": "Türk",
+        "en": "Turkic"
+      },
+      "explain": {
+        "tr": "İlk Türük’ten sonra beğler gelir. Bir sözcük atlayınca aynı dört işareti yeniden göreceksin.",
+        "en": "The first türük is followed by beğler. Skip one word and the same four signs appear again."
+      },
+      "values": [
+        "t²",
+        "ö/ü",
+        "r²",
+        "ök/ük"
+      ],
+      "boxes": [
+        [
+          0.442469136,
+          0.157142857,
+          0.033703704,
+          0.06547619
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 17. sözcük grubu",
+        "en": "E7 · word group 17"
+      },
+      "related": ""
+    },
+    {
+      "id": "lords",
+      "glyph": "𐰋𐰏𐰠𐰼",
+      "units": "b(e) ğ l(e) r",
+      "latin": "beğler",
+      "variant": "begler",
+      "gloss": {
+        "tr": "beyler",
+        "en": "lords"
+      },
+      "explain": {
+        "tr": "D6’nın başındaki beğleri ile karşılaştır. Burada son işaret 𐰼, yani r. Ardında iyelik eki yok.",
+        "en": "Compare beğleri at the start of E6. Here the final sign 𐰼 gives r. There is no possessive ending."
+      },
+      "values": [
+        "b²",
+        "g²",
+        "l²",
+        "r²"
+      ],
+      "boxes": [
+        [
+          0.408395062,
+          0.161904762,
+          0.031358025,
+          0.063690476
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 18. sözcük grubu",
+        "en": "E7 · word group 18"
+      },
+      "related": ""
+    },
+    {
+      "id": "turkic-name",
+      "glyph": "𐱅𐰇𐰼𐰜",
+      "units": "t ü r ük",
+      "latin": "türük",
+      "variant": "türk",
+      "gloss": {
+        "tr": "Türk",
+        "en": "Turkic"
+      },
+      "explain": {
+        "tr": "Türük’ten sonra bu kez atın geliyor. Sağdaki ilk Türük beyleri, bu ikincisi onların bıraktığı unvanı belirtir.",
+        "en": "This time türük precedes atın. Its first occurrence identifies the lords. Its second identifies the title they gave up."
+      },
+      "values": [
+        "t²",
+        "ö/ü",
+        "r²",
+        "ök/ük"
+      ],
+      "boxes": [
+        [
+          0.376049383,
+          0.163690476,
+          0.029506173,
+          0.066071429
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 19. sözcük grubu",
+        "en": "E7 · word group 19"
+      },
+      "related": ""
+    },
+    {
+      "id": "title",
+      "glyph": "𐰀𐱃𐰃𐰤",
+      "units": "a t ı n",
+      "latin": "atın",
+      "gloss": {
+        "tr": "adını, unvanını",
+        "en": "their title"
+      },
+      "explain": {
+        "tr": "Tekin bu sözcüğü uzun a ile ātın yazar. Buradaki āt, bugünkü ad sözcüğüdür. Hayvan adı olan kısa ünlülü at ile karıştırma.",
+        "en": "Tekin writes ātın with a long ā. Here āt means “name” or “title”, cognate with modern Turkish ad. Compare short-vowel at, “horse”."
+      },
+      "values": [
+        "a/ä",
+        "t¹",
+        "ı/i",
+        "n²"
+      ],
+      "boxes": [
+        [
+          0.342469136,
+          0.1625,
+          0.029135802,
+          0.067261905
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 20. sözcük grubu",
+        "en": "E7 · word group 20"
+      },
+      "related": ""
+    },
+    {
+      "id": "dropped",
+      "glyph": "𐰃𐱃𐰃",
+      "units": "ı t(t) ı",
+      "latin": "ıttı",
+      "variant": "ıtı",
+      "caution": {
+        "tr": "Tekin ıttı, Türk Bitig ıtı okur. İki t için tek işaret vardır.",
+        "en": "Tekin reads ıttı and Türk Bitig reads ıtı. Only one t sign is written."
+      },
+      "gloss": {
+        "tr": "bıraktılar",
+        "en": "they gave up"
+      },
+      "explain": {
+        "tr": "Türk Bitig, 𐰃𐱃𐰃 dizisini ıtı diye aktarır. Tekin’in ıttı okumasında ortadaki tek 𐱃 iki t sesine karşılık gelir.",
+        "en": "Türk Bitig transcribes 𐰃𐱃𐰃 as ıtı. In Tekin’s reading ıttı, the single middle sign 𐱃 represents a double t."
+      },
+      "values": [
+        "ı/i",
+        "t¹",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.316666667,
+          0.166666667,
+          0.021111111,
+          0.064880952
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 21. sözcük grubu",
+        "en": "E7 · word group 21"
+      },
+      "related": ""
+    },
+    {
+      "id": "tabgach-service",
+      "glyph": "𐱃𐰉𐰍𐰲𐰍𐰃",
+      "units": "t(a) b g(a) ç g ı",
+      "latin": "tabgaçgı",
+      "caution": {
+        "tr": "Beylerin Çin’le ilişkisinin niteliği yoruma açıktır. Tekin’in 1998 çevirisini izliyoruz.",
+        "en": "How the lords were connected to China is open to interpretation. The gloss follows Tekin’s 1998 translation."
+      },
+      "gloss": {
+        "tr": "Çin hizmetindeki",
+        "en": "in Chinese service"
+      },
+      "explain": {
+        "tr": "24. ve 27. gruplardaki Tabgaç ile karşılaştır. Burada soldaki son iki işaret 𐰍𐰃, yani +gı.",
+        "en": "Compare Tabgaç in groups 24 and 27. The two extra signs at the left end here are 𐰍𐰃, read +gı."
+      },
+      "values": [
+        "t¹",
+        "b¹",
+        "g¹",
+        "č",
+        "g¹",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.265308642,
+          0.169047619,
+          0.047901235,
+          0.070833333
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 22. sözcük grubu",
+        "en": "E7 · word group 22"
+      },
+      "related": ""
+    },
+    {
+      "id": "lords-again",
+      "glyph": "𐰋𐰏𐰠𐰼",
+      "units": "b(e) ğ l(e) r",
+      "latin": "beğler",
+      "variant": "begler",
+      "gloss": {
+        "tr": "beyler",
+        "en": "lords"
+      },
+      "explain": {
+        "tr": "18. grupta Türük beğler, burada Tabgaçgı beğler yazıyor. İki öbekte de beğler’in işaretleri aynı.",
+        "en": "Compare türük beğler in groups 17–18 with tabgaçgı beğler here. Both phrases spell beğler the same way."
+      },
+      "values": [
+        "b²",
+        "g²",
+        "l²",
+        "r²"
+      ],
+      "boxes": [
+        [
+          0.226296296,
+          0.179761905,
+          0.034197531,
+          0.05952381
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 23. sözcük grubu",
+        "en": "E7 · word group 23"
+      },
+      "related": ""
+    },
+    {
+      "id": "chinese-name",
+      "glyph": "𐱃𐰉𐰍𐰲",
+      "units": "t(a) b g(a) ç",
+      "latin": "tabgaç",
+      "gloss": {
+        "tr": "Çin",
+        "en": "Chinese"
+      },
+      "explain": {
+        "tr": "19. gruptaki Türük yerine şimdi Tabgaç geliyor. Her ikisinden sonra da aynı atın sözcüğünü bul.",
+        "en": "The word Tabgaç takes the place of türük in group 19. Look for the same word atın after each."
+      },
+      "values": [
+        "t¹",
+        "b¹",
+        "g¹",
+        "č"
+      ],
+      "boxes": [
+        [
+          0.190246914,
+          0.174404762,
+          0.031728395,
+          0.066071429
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 24. sözcük grubu",
+        "en": "E7 · word group 24"
+      },
+      "related": ""
+    },
+    {
+      "id": "new-title",
+      "glyph": "𐰀𐱃𐰃𐰤",
+      "units": "a t ı n",
+      "latin": "atın",
+      "gloss": {
+        "tr": "unvanını",
+        "en": "their title"
+      },
+      "explain": {
+        "tr": "20. grupta ve burada Tekin ātın yazar. İlk unvan ıttı ile bırakılır, ikincisi tutupan ile alınır.",
+        "en": "Tekin writes ātın both here and in group 20. With ıttı the lords relinquish one title. With tutupan they adopt another."
+      },
+      "values": [
+        "a/ä",
+        "t¹",
+        "ı/i",
+        "n²"
+      ],
+      "boxes": [
+        [
+          0.157283951,
+          0.176190476,
+          0.030246914,
+          0.068452381
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 25. sözcük grubu",
+        "en": "E7 · word group 25"
+      },
+      "related": ""
+    },
+    {
+      "id": "taking",
+      "glyph": "𐱃𐰆𐱃𐰯𐰣",
+      "units": "t u t(u) p(a) n",
+      "latin": "tutupan",
+      "gloss": {
+        "tr": "alarak, benimseyip",
+        "en": "having adopted"
+      },
+      "explain": {
+        "tr": "D3’teki tutup ile karşılaştır. Burada 𐰯 işaretinden sonra bir de 𐰣 var. Son heceyi pan diye oku.",
+        "en": "Compare tutup in E3. Here an extra 𐰣 follows 𐰯. Read the final syllable as pan."
+      },
+      "values": [
+        "t¹",
+        "o/u",
+        "t¹",
+        "p",
+        "n¹"
+      ],
+      "boxes": [
+        [
+          0.121358025,
+          0.181547619,
+          0.03345679,
+          0.06547619
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 26. sözcük grubu",
+        "en": "E7 · word group 26"
+      },
+      "related": ""
+    },
+    {
+      "id": "chinese-khagan",
+      "glyph": "𐱃𐰉𐰍𐰲",
+      "units": "t(a) b g(a) ç",
+      "latin": "tabgaç",
+      "gloss": {
+        "tr": "Çin",
+        "en": "Chinese"
+      },
+      "explain": {
+        "tr": "Aynı dört işareti 5. grupta bodunka, 24. grupta atın, burada kağanka izliyor. Üçünde de sonraki adı bul.",
+        "en": "The same four signs precede bodunka in group 5, atın in group 24 and kağanka here. Identify the noun in each phrase."
+      },
+      "values": [
+        "t¹",
+        "b¹",
+        "g¹",
+        "č"
+      ],
+      "boxes": [
+        [
+          0.085802469,
+          0.185119048,
+          0.032469136,
+          0.068452381
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 27. sözcük grubu",
+        "en": "E7 · word group 27"
+      },
+      "related": ""
+    },
+    {
+      "id": "to-khagan",
+      "glyph": "𐰴𐰍𐰣𐰴𐰀",
+      "units": "k(a) ğ(a) n k a",
+      "latin": "kağanka",
+      "gloss": {
+        "tr": "kağanına",
+        "en": "to the khagan"
+      },
+      "explain": {
+        "tr": "D7’nin 2. grubundaki kağanın ile karşılaştır. Aynı üç işaretten sonra burada 𐰴𐰀 geliyor. Yüklemi D8’in başında bulacaksın.",
+        "en": "Compare kağanın in group 2 of E7. The same first three signs are followed here by 𐰴𐰀. The main verb comes at the start of E8."
+      },
+      "values": [
+        "k¹",
+        "ğ¹",
+        "n¹",
+        "k¹",
+        "a/ä"
+      ],
+      "boxes": [
+        [
+          0.048024691,
+          0.189880952,
+          0.036296296,
+          0.073809524
+        ]
+      ],
+      "loc": {
+        "tr": "D7 · 28. sözcük grubu",
+        "en": "E7 · word group 28"
+      },
+      "related": ""
+    }
+  ],
+  "stops": [
+    4,
+    16
+  ],
+  "trailing": "…",
+  "clauseBreaks": [
+    21
+  ]
+}

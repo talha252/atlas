@@ -1,0 +1,938 @@
+{
+  "id": "orkhon-e6",
+  "object": "orkhon-e6",
+  "parent": "orkhon",
+  "images": [
+    "orkhon-east"
+  ],
+  "revision": 1,
+  "reference": "KT D6 · E6",
+  "unit": {
+    "tr": "Doğu yüzü · 6. satır",
+    "en": "East face · line 6"
+  },
+  "title": {
+    "tr": "Kül Tigin · Devletin kaybı",
+    "en": "Kül Tigin · The loss of the state"
+  },
+  "overview": {
+    "tr": "D3’te beylerle halkın uyumu anlatılmıştı. Burada aynı iki adın yanında tüz yerine tüzsüz var. Anlatıcı önce yönetimdeki uyumsuzluğu, ardından Tabgaç halkına yönelttiği suçlamaları devletin kaybına gerekçe gösterir.",
+    "en": "In E3 the lords and the people were in accord. Here tüzsüz replaces tüz beside those same two nouns. The narrator explains the loss of the state first through internal discord, then through accusations against the Tabgaç people."
+  },
+  "warning": {
+    "tr": "Radloff’un XVIII. levhasında satır 35. 4, 13 ve 23. gruplarda bazı işaretler belirsiz. Bu kopyada 24. grubun ortasında bir boşluk görülüyor. Cümle D7’ye uzanır.",
+    "en": "Row 35 on Radloff’s plate XVIII. Some signs in groups 4, 13 and 23 are indistinct. A gap interrupts the middle of group 24 in this reproduction. The sentence continues into E7."
+  },
+  "translation": {
+    "tr": "Beyleri ve halkı itaat etmediği için, anlatıcıya göre Çin halkı hile ve sahtekârlığa başvurduğu, insanları kandırdığı, küçük kardeşlerle ağabeyleri birbirine düşürdüğü ve beylerle halkı birbirine karşı kışkırttığı için Türk halkı kurduğu devleti elden çıkarıvermiş…",
+    "en": "The narrator says that the lords and the people disobeyed. He accuses the Chinese of deceit, of misleading others, of turning younger and elder brothers against one another and of stirring up conflict between lords and people. For these reasons, he says, the Turkic people lost the state they had founded…"
+  },
+  "guidance": {
+    "tr": "Üçün beş kez geçer. Her birinde durup önce hangi nedenin anlatıldığını bul. Sonuncusundan sonra ana cümle başlar. 8. gruptaki ⟨in⟩ Tekin’in tamamlamasıdır. 14. gruptaki tartışmalı okumayı sözlükte karşılaştır.",
+    "en": "Pause at each of the five occurrences of üçün and identify the reason that precedes it. The main clause starts after the fifth. Tekin supplies ⟨in⟩ in group 8. Compare the disputed reading of group 14 in the dictionary."
+  },
+  "edition": "Talat Tekin · Orhon Yazıtları, 1998, s. 40–41",
+  "comparison": "Türk Bitig · D6",
+  "comparisonUrl": "https://www.turkbitig.com/kultigin.html",
+  "plates": [
+    {
+      "label": "XVIII",
+      "caption": {
+        "tr": "Belirginleştirilmiş kopya",
+        "en": "Enhanced reproduction"
+      },
+      "worn": [
+        "because-discord",
+        "tabgach",
+        "chinese-people",
+        "elder",
+        "divided-brothers",
+        "people-paired",
+        "divided-people",
+        "realm",
+        "losing"
+      ]
+    }
+  ],
+  "breaks": [
+    4,
+    9,
+    11,
+    15,
+    19,
+    21
+  ],
+  "words": [
+    {
+      "id": "lords",
+      "glyph": "𐰋𐰏𐰠𐰼𐰃",
+      "units": "b(e) ğ l(e) r i",
+      "latin": "beğleri",
+      "variant": "begleri",
+      "gloss": {
+        "tr": "beyleri",
+        "en": "their lords"
+      },
+      "explain": {
+        "tr": "D3’te de aynı sözcüğü okudun. Orada beylerle halkı anlatan iki adın ardından yeme geliyordu. Burada adlar yan yana.",
+        "en": "The same word occurs in E3. There, yeme follows each noun referring to the lords and the people. Here the nouns stand side by side."
+      },
+      "values": [
+        "b²",
+        "g²",
+        "l²",
+        "r²",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.931604938,
+          0.175,
+          0.041234568,
+          0.05952381
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 1. sözcük grubu",
+        "en": "E6 · word group 1"
+      },
+      "related": ""
+    },
+    {
+      "id": "people",
+      "glyph": "𐰉𐰆𐰑𐰣𐰃",
+      "units": "b o d(u) n ı",
+      "latin": "bodunı",
+      "gloss": {
+        "tr": "halkı",
+        "en": "their people"
+      },
+      "explain": {
+        "tr": "Soldaki 𐰃 işaretine bak. Aynı satırın 6. ve 21. gruplarında bodun bu son işaret olmadan yazılmış.",
+        "en": "Look at 𐰃 on the left. In groups 6 and 21 of this line, bodun appears without that final sign."
+      },
+      "values": [
+        "b¹",
+        "o/u",
+        "d¹",
+        "n¹",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.892098765,
+          0.175,
+          0.034814815,
+          0.05952381
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 2. sözcük grubu",
+        "en": "E6 · word group 2"
+      },
+      "related": ""
+    },
+    {
+      "id": "disobedient",
+      "glyph": "𐱅𐰇𐰔𐰾𐰔",
+      "units": "t ü z s(ü) z",
+      "latin": "tüzsüz",
+      "gloss": {
+        "tr": "itaatsiz, uyumsuz",
+        "en": "disobedient, at odds"
+      },
+      "explain": {
+        "tr": "D3’te beylerle halk için tüz denmişti. Buradaki +süz bu yargıyı tersine çevirir. İlk ü yazılıdır, ikincisi okurken tamamlanır.",
+        "en": "In E3, tüz expressed accord between the lords and the people. The ending +süz reverses that judgement. Only the first ü is written."
+      },
+      "values": [
+        "t²",
+        "ö/ü",
+        "z",
+        "s²",
+        "z"
+      ],
+      "boxes": [
+        [
+          0.851234568,
+          0.175,
+          0.038271605,
+          0.05952381
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 3. sözcük grubu",
+        "en": "E6 · word group 3"
+      },
+      "related": ""
+    },
+    {
+      "id": "because-discord",
+      "glyph": "𐰇𐰲𐰇𐰤",
+      "units": "ü ç ü n",
+      "latin": "üçün",
+      "gloss": {
+        "tr": "… olduğu için",
+        "en": "because"
+      },
+      "explain": {
+        "tr": "Bu kopyada dördüncü grubun izleri güç seçiliyor. Aynı satırda dört kez daha geçen üçün ile karşılaştır. Dizgide Türk Bitig’in işaret sırasını izliyoruz.",
+        "en": "Individual strokes are hard to distinguish in group 4. Compare the four later examples of üçün on this line. The typeset signs follow Türk Bitig."
+      },
+      "values": [
+        "ö/ü",
+        "č",
+        "ö/ü",
+        "n²"
+      ],
+      "boxes": [
+        [
+          0.830617284,
+          0.175,
+          0.017407407,
+          0.05952381
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 4. sözcük grubu",
+        "en": "E6 · word group 4"
+      },
+      "related": ""
+    },
+    {
+      "id": "tabgach",
+      "glyph": "𐱃𐰉𐰍𐰲",
+      "units": "t(a) b g(a) ç",
+      "latin": "tabgaç",
+      "gloss": {
+        "tr": "Çin, Çinli",
+        "en": "Chinese"
+      },
+      "explain": {
+        "tr": "D4’te yas törenine gelenlerin arasında geçen adı burada yeniden görüyorsun. İki a da okurken eklenir. Tekin bu adda 𐰍 işaretini g ile aktarır.",
+        "en": "The name appeared among the mourners in E4. Supply both a vowels when reading it. Tekin transcribes 𐰍 as g in this name."
+      },
+      "values": [
+        "t¹",
+        "b¹",
+        "g¹",
+        "č"
+      ],
+      "boxes": [
+        [
+          0.798271605,
+          0.171428571,
+          0.027654321,
+          0.057142857
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 5. sözcük grubu",
+        "en": "E6 · word group 5"
+      },
+      "related": ""
+    },
+    {
+      "id": "chinese-people",
+      "glyph": "𐰉𐰆𐰑𐰣",
+      "units": "b o d(u) n",
+      "latin": "bodun",
+      "gloss": {
+        "tr": "halkı, topluluğu",
+        "en": "people"
+      },
+      "explain": {
+        "tr": "Tabgaç bodun ile satırın sonuna doğru geçen türük bodun sözlerini karşılaştır. Aynı adın önündeki halk adı değişir.",
+        "en": "Compare tabgaç bodun with türük bodun near the end of the line. The noun stays the same while the name before it changes."
+      },
+      "values": [
+        "b¹",
+        "o/u",
+        "d¹",
+        "n¹"
+      ],
+      "boxes": [
+        [
+          0.772592593,
+          0.173214286,
+          0.025679012,
+          0.060119048
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 6. sözcük grubu",
+        "en": "E6 · word group 6"
+      },
+      "related": ""
+    },
+    {
+      "id": "deceitful",
+      "glyph": "𐱅𐰋𐰠𐰏𐰃𐰤",
+      "units": "t(e) b l(i) ğ i n",
+      "latin": "tebliğin",
+      "variant": "tebligin",
+      "gloss": {
+        "tr": "hilekâr olduğu",
+        "en": "being deceitful"
+      },
+      "explain": {
+        "tr": "Burada tebliğin ile kürlüğ birlikte okunur. Bugünkü Türkçede “bildirme” anlamında kullanılan tebliğ ile yazımdaki benzerlik yanıltıcıdır.",
+        "en": "Read tebliğin together with kürlüğ. The spelling happens to resemble the modern Turkish word tebliğ, “notification”, which has a different meaning and origin."
+      },
+      "values": [
+        "t²",
+        "b²",
+        "l²",
+        "g²",
+        "ı/i",
+        "n²"
+      ],
+      "boxes": [
+        [
+          0.725308642,
+          0.17797619,
+          0.044567901,
+          0.0625
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 7. sözcük grubu",
+        "en": "E6 · word group 7"
+      },
+      "related": ""
+    },
+    {
+      "id": "cunning",
+      "glyph": "𐰚𐰇𐰼𐰠𐰏",
+      "units": "k ü r l(ü) ğ",
+      "latin": "kürlüğin",
+      "editorial": "kürlüğ⟨in⟩",
+      "variant": "kürlüg",
+      "gloss": {
+        "tr": "aldatıcı olduğu",
+        "en": "being fraudulent"
+      },
+      "explain": {
+        "tr": "Levhadaki son işaret 𐰏. Tekin, bir önceki tebliğin ile koşutluk kurarak ⟨in⟩ ekler. Bu iki ses için ayrı işaret yoktur.",
+        "en": "The last written sign is 𐰏. Tekin supplies ⟨in⟩ in parallel with the preceding tebliğin. No separate signs stand for those two sounds here."
+      },
+      "values": [
+        "k²",
+        "ö/ü",
+        "r²",
+        "l²",
+        "g²"
+      ],
+      "boxes": [
+        [
+          0.682469136,
+          0.186904762,
+          0.039012346,
+          0.060119048
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 8. sözcük grubu",
+        "en": "E6 · word group 8"
+      },
+      "related": ""
+    },
+    {
+      "id": "because-cunning",
+      "glyph": "𐰇𐰲𐰇𐰤",
+      "units": "ü ç ü n",
+      "latin": "üçün",
+      "gloss": {
+        "tr": "… olduğu için",
+        "en": "because"
+      },
+      "explain": {
+        "tr": "Sondan geriye doğru oku. Önce iki nitelemeyi, sonra bunların bağlandığı tabgaç bodun sözünü bul.",
+        "en": "Work back from this word. Find the two descriptions, then find tabgaç bodun, the group they describe."
+      },
+      "values": [
+        "ö/ü",
+        "č",
+        "ö/ü",
+        "n²"
+      ],
+      "boxes": [
+        [
+          0.651851852,
+          0.192261905,
+          0.028518519,
+          0.0625
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 9. sözcük grubu",
+        "en": "E6 · word group 9"
+      },
+      "related": ""
+    },
+    {
+      "id": "deceiver",
+      "glyph": "𐰺𐰢𐰴𐰲𐰃𐰾𐰃𐰤",
+      "units": "(a)r m(a) k ç ı s ı n",
+      "latin": "armakçısın",
+      "gloss": {
+        "tr": "kandırıcı olduğu",
+        "en": "being a deceiver"
+      },
+      "explain": {
+        "tr": "D4’te yoğçı ve sığıtçı sözlerinde de +çı vardı. Burada da aynı ek bir işi yapanı belirtir. İlk iki a için ayrı işaret yoktur.",
+        "en": "The ending +çı also occurs in yoğçı and sığıtçı in E4. It again names someone who performs an action. Both a vowels are supplied in reading."
+      },
+      "values": [
+        "r¹",
+        "m",
+        "k¹",
+        "č",
+        "ı/i",
+        "s²",
+        "ı/i",
+        "n²"
+      ],
+      "boxes": [
+        [
+          0.593580247,
+          0.195833333,
+          0.054938272,
+          0.064880952
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 10. sözcük grubu",
+        "en": "E6 · word group 10"
+      },
+      "related": ""
+    },
+    {
+      "id": "because-deception",
+      "glyph": "𐰇𐰲𐰇𐰤",
+      "units": "ü ç ü n",
+      "latin": "üçün",
+      "gloss": {
+        "tr": "… olduğu için",
+        "en": "because"
+      },
+      "explain": {
+        "tr": "Üçün bu kez tek bir sözcükten sonra gelir. Anlatıcı, bir önceki nedenin öznesini burada yeniden söylemez.",
+        "en": "This time a single word precedes üçün in the clause. The narrator leaves the subject of the previous reason understood here."
+      },
+      "values": [
+        "ö/ü",
+        "č",
+        "ö/ü",
+        "n²"
+      ],
+      "boxes": [
+        [
+          0.564074074,
+          0.199404762,
+          0.027777778,
+          0.068452381
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 11. sözcük grubu",
+        "en": "E6 · word group 11"
+      },
+      "related": ""
+    },
+    {
+      "id": "younger",
+      "glyph": "𐰃𐰤𐰠𐰃",
+      "units": "i n(i) l i",
+      "latin": "inili",
+      "gloss": {
+        "tr": "küçük kardeşlerle",
+        "en": "younger brothers and"
+      },
+      "explain": {
+        "tr": "D5’te inisi biçimini görmüştün. Bu kez ini’den sonra gelen +li, hemen sonraki sözcüğün sonundaki +li ile eşleşir.",
+        "en": "Compare inisi in E5. Here the +li after ini pairs with the +li at the end of the next word."
+      },
+      "values": [
+        "ı/i",
+        "n²",
+        "l²",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.536790123,
+          0.207738095,
+          0.024074074,
+          0.067261905
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 12. sözcük grubu",
+        "en": "E6 · word group 12"
+      },
+      "related": ""
+    },
+    {
+      "id": "elder",
+      "glyph": "𐰲𐰃𐰠𐰃",
+      "units": "(e)ç i l i",
+      "latin": "eçili",
+      "gloss": {
+        "tr": "ağabeyleri",
+        "en": "elder brothers"
+      },
+      "explain": {
+        "tr": "Bu kopyada ilk işaret ilmekli görünüyor. Türk Bitig’in dizgisini izleyerek ç oku ve başa e ekle. D5’teki eçisin ile karşılaştır.",
+        "en": "The first sign looks looped in this copy. Following Türk Bitig, read it as ç and supply an initial e. Compare eçisin in E5."
+      },
+      "values": [
+        "č",
+        "ı/i",
+        "l²",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.508765432,
+          0.211309524,
+          0.026666667,
+          0.07202381
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 13. sözcük grubu",
+        "en": "E6 · word group 13"
+      },
+      "related": ""
+    },
+    {
+      "id": "divided-brothers",
+      "glyph": "𐰚𐰃𐰭𐰾𐰇𐰼𐱅𐰜𐰃𐰤",
+      "units": "k i k ş ü r t ük i n",
+      "latin": "kikşürtükin",
+      "caution": {
+        "tr": "Üçüncü işaret 𐰭 görünümünde. Tekin’in okumasında bu konumda k, Türk Bitig’de ŋ var.",
+        "en": "The third sign resembles 𐰭. Tekin reads k in this position and Türk Bitig reads ŋ."
+      },
+      "variant": "kiŋşürtükin",
+      "gloss": {
+        "tr": "kardeşleri birbirine düşürdüğü",
+        "en": "setting the brothers against each other"
+      },
+      "explain": {
+        "tr": "Sağdan üçüncü işaret 𐰭 biçimindedir. Türk Bitig kiŋşürtükin okur. Tekin önceki yorumunu değiştirerek 1998 baskısında kikşürtükin okur. Buradaki k, editörün yorumudur.",
+        "en": "The third sign from the right has the shape 𐰭. Türk Bitig reads kiŋşürtükin. Tekin revised his earlier interpretation and printed kikşürtükin in 1998. The second k reflects his judgement."
+      },
+      "values": [
+        "k²",
+        "ı/i",
+        "ŋ",
+        "s²",
+        "ö/ü",
+        "r²",
+        "t²",
+        "ök/ük",
+        "ı/i",
+        "n²"
+      ],
+      "boxes": [
+        [
+          0.437283951,
+          0.214285714,
+          0.065679012,
+          0.072619048
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 14. sözcük grubu",
+        "en": "E6 · word group 14"
+      },
+      "related": ""
+    },
+    {
+      "id": "because-brothers",
+      "glyph": "𐰇𐰲𐰇𐰤",
+      "units": "ü ç ü n",
+      "latin": "üçün",
+      "gloss": {
+        "tr": "… düşürdüğü için",
+        "en": "because they set them against one another"
+      },
+      "explain": {
+        "tr": "Bu dördüncü üçün ile kardeşlerden söz eden bölüm sona erer. Sıradaki iki adın sonlarını inili ve eçili ile karşılaştır.",
+        "en": "This fourth üçün closes the clause about the brothers. Compare the endings of the next two nouns with inili and eçili."
+      },
+      "values": [
+        "ö/ü",
+        "č",
+        "ö/ü",
+        "n²"
+      ],
+      "boxes": [
+        [
+          0.403950617,
+          0.223809524,
+          0.030246914,
+          0.066071429
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 15. sözcük grubu",
+        "en": "E6 · word group 15"
+      },
+      "related": ""
+    },
+    {
+      "id": "lords-paired",
+      "glyph": "𐰋𐰏𐰠𐰃",
+      "units": "b(e) ğ l i",
+      "latin": "beğli",
+      "variant": "begli",
+      "gloss": {
+        "tr": "beylerle",
+        "en": "the lords and"
+      },
+      "explain": {
+        "tr": "Satır başında beğleri vardı. Burada beğ kökünden sonra çoğul eki gelmiyor. Son iki işareti inili’nin sonuyla karşılaştır.",
+        "en": "At the start of the line you saw beğleri. Here the stem beğ has no plural ending. Compare the last two signs with the ending of inili."
+      },
+      "values": [
+        "b²",
+        "g²",
+        "l²",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.372716049,
+          0.225,
+          0.028148148,
+          0.066071429
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 16. sözcük grubu",
+        "en": "E6 · word group 16"
+      },
+      "related": ""
+    },
+    {
+      "id": "people-paired",
+      "glyph": "𐰉𐰆𐰑𐰣𐰞𐰃𐰍",
+      "units": "b o d(u) n l ı ğ",
+      "latin": "bodunlığ",
+      "variant": "bodunlıg",
+      "gloss": {
+        "tr": "halkı",
+        "en": "the people"
+      },
+      "explain": {
+        "tr": "Başta yan yana okuduğun beyler ve halk burada yeniden karşına çıkıyor. Bu kez anlatıcı onları birbirine karşı kışkırtılan iki taraf olarak sunar.",
+        "en": "The lords and the people named together at the start reappear here. The narrator now presents them as the two sides set against one another."
+      },
+      "values": [
+        "b¹",
+        "o/u",
+        "d¹",
+        "n¹",
+        "l¹",
+        "ı/i",
+        "ğ¹"
+      ],
+      "boxes": [
+        [
+          0.322222222,
+          0.225,
+          0.048271605,
+          0.068452381
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 17. sözcük grubu",
+        "en": "E6 · word group 17"
+      },
+      "related": ""
+    },
+    {
+      "id": "divided-people",
+      "glyph": "𐰖𐰆𐰭𐱁𐰆𐰺𐱃𐰸𐰃𐰤",
+      "units": "y o ŋ(a) ş u r t uk ı n",
+      "latin": "yoŋaşurtukın",
+      "variant": "yoŋşurtukın",
+      "gloss": {
+        "tr": "iki tarafı birbirine karşı kışkırttığı",
+        "en": "inciting the two sides against each other"
+      },
+      "explain": {
+        "tr": "Tekin, 𐰭 ile 𐱁 arasında yazılmayan bir a okur. Türk Bitig’de yoŋşurtukın biçimi vardır. Önceki kikşürtükin ile bu fiilin cümledeki yerini karşılaştır.",
+        "en": "Tekin supplies an unwritten a between 𐰭 and 𐱁. Türk Bitig has yoŋşurtukın. Compare where this verb stands with the earlier kikşürtükin."
+      },
+      "values": [
+        "y¹",
+        "o/u",
+        "ŋ",
+        "ş",
+        "o/u",
+        "r¹",
+        "t¹",
+        "ok/uk",
+        "ı/i",
+        "n²"
+      ],
+      "boxes": [
+        [
+          0.252345679,
+          0.230952381,
+          0.068888889,
+          0.071428571
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 18. sözcük grubu",
+        "en": "E6 · word group 18"
+      },
+      "related": ""
+    },
+    {
+      "id": "because-people",
+      "glyph": "𐰇𐰲𐰇𐰤",
+      "units": "ü ç ü n",
+      "latin": "üçün",
+      "gloss": {
+        "tr": "… kışkırttığı için",
+        "en": "because they incited them"
+      },
+      "explain": {
+        "tr": "Bu satırın beşinci ve son üçün sözü. Şimdiye dek sıralanan nedenlerin sonucunu bir sonraki türük bodun ile başlayarak oku.",
+        "en": "This is the fifth and last üçün on the line. Start with the following türük bodun to read the outcome of all five reasons."
+      },
+      "values": [
+        "ö/ü",
+        "č",
+        "ö/ü",
+        "n²"
+      ],
+      "boxes": [
+        [
+          0.223580247,
+          0.239285714,
+          0.026419753,
+          0.067857143
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 19. sözcük grubu",
+        "en": "E6 · word group 19"
+      },
+      "related": ""
+    },
+    {
+      "id": "turkic",
+      "glyph": "𐱅𐰇𐰼𐰜",
+      "units": "t ü r ük",
+      "latin": "türük",
+      "variant": "türk",
+      "gloss": {
+        "tr": "Türk",
+        "en": "Turkic"
+      },
+      "explain": {
+        "tr": "Son 𐰜 işaretini Tekin ük olarak okur. Böylece sözcük iki heceli olur. Türk Bitig tek heceli türk biçimini verir.",
+        "en": "Tekin reads the final sign 𐰜 as ük, making this a two-syllable word. Türk Bitig gives the one-syllable reading türk."
+      },
+      "values": [
+        "t²",
+        "ö/ü",
+        "r²",
+        "ök/ük"
+      ],
+      "boxes": [
+        [
+          0.194197531,
+          0.239285714,
+          0.028518519,
+          0.072619048
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 20. sözcük grubu",
+        "en": "E6 · word group 20"
+      },
+      "related": ""
+    },
+    {
+      "id": "turkic-people",
+      "glyph": "𐰉𐰆𐰑𐰣",
+      "units": "b o d(u) n",
+      "latin": "bodun",
+      "gloss": {
+        "tr": "halkı",
+        "en": "people"
+      },
+      "explain": {
+        "tr": "Bu satırda bodun kökünü dördüncü kez gördün. Yazım 6. grupla aynı, bu kez anlatılan topluluk farklı.",
+        "en": "This is the fourth occurrence of the stem bodun on the line. The spelling matches group 6, but the people referred to have changed."
+      },
+      "values": [
+        "b¹",
+        "o/u",
+        "d¹",
+        "n¹"
+      ],
+      "boxes": [
+        [
+          0.164567901,
+          0.238095238,
+          0.026790123,
+          0.069642857
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 21. sözcük grubu",
+        "en": "E6 · word group 21"
+      },
+      "related": ""
+    },
+    {
+      "id": "founded",
+      "glyph": "𐰃𐰠𐰠𐰓𐰜",
+      "units": "i l l(e) d ük",
+      "latin": "illedük",
+      "gloss": {
+        "tr": "kurduğu",
+        "en": "that they had established"
+      },
+      "explain": {
+        "tr": "Art arda iki 𐰠 işareti var. İl kökünün son l’si ile +le ekinin ilk l’si ayrı ayrı yazılmış. Aynı kökü bir sonraki sözcükte yeniden bul.",
+        "en": "The two consecutive 𐰠 signs write the final l of il and the initial l of +le separately. Find the same stem in the next word."
+      },
+      "values": [
+        "ı/i",
+        "l²",
+        "l²",
+        "d²",
+        "ök/ük"
+      ],
+      "boxes": [
+        [
+          0.130740741,
+          0.241666667,
+          0.031975309,
+          0.070238095
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 22. sözcük grubu",
+        "en": "E6 · word group 22"
+      },
+      "related": ""
+    },
+    {
+      "id": "realm",
+      "glyph": "𐰃𐰠𐰃𐰤",
+      "units": "i l i n",
+      "latin": "ilin",
+      "gloss": {
+        "tr": "devletini",
+        "en": "their state"
+      },
+      "explain": {
+        "tr": "D1’deki ilin ile karşılaştır. Bu kopyada ikinci i işareti ayrı seçilemiyor. Dizgi Türk Bitig’i izler.",
+        "en": "Compare ilin in E1. The sign for the second i is hard to distinguish in this copy. The typeset form follows Türk Bitig."
+      },
+      "values": [
+        "ı/i",
+        "l²",
+        "ı/i",
+        "n²"
+      ],
+      "boxes": [
+        [
+          0.108271605,
+          0.244047619,
+          0.019753086,
+          0.068452381
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 23. sözcük grubu",
+        "en": "E6 · word group 23"
+      },
+      "related": ""
+    },
+    {
+      "id": "losing",
+      "glyph": "𐰃𐰲𐰍𐰣𐰆",
+      "units": "ı ç g(ı) n u",
+      "latin": "ıçgınu",
+      "caution": {
+        "tr": "Bu kopyada ikinci ve üçüncü işaretin yeri boş. Dizgideki ç ve g, karşılaştırma metnine dayanır.",
+        "en": "The second and third signs are missing in this reproduction. The typeset ç and g follow the comparative text."
+      },
+      "gloss": {
+        "tr": "elden çıkarıp, yitirip",
+        "en": "losing, letting slip"
+      },
+      "explain": {
+        "tr": "Bu levhada baştaki 𐰃 ile sondaki 𐰣𐰆 arasında bir boşluk var. Dizgideki 𐰲 ve 𐰍 Türk Bitig metninden gelir. Tekin ıçgınu okur.",
+        "en": "On this plate a gap separates the initial 𐰃 and final 𐰣𐰆. The typeset 𐰲 and 𐰍 follow Türk Bitig. Tekin reads ıçgınu."
+      },
+      "values": [
+        "ı/i",
+        "č",
+        "g¹",
+        "n¹",
+        "o/u"
+      ],
+      "boxes": [
+        [
+          0.071851852,
+          0.25,
+          0.034197531,
+          0.070833333
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 24. sözcük grubu",
+        "en": "E6 · word group 24"
+      },
+      "related": ""
+    },
+    {
+      "id": "let-go",
+      "glyph": "𐰃𐰑𐰢𐰾",
+      "units": "ı d m(ı) ş",
+      "latin": "ıdmış",
+      "gloss": {
+        "tr": "elden çıkarıvermiş",
+        "en": "they let it slip away"
+      },
+      "explain": {
+        "tr": "Satırın başından beri sayılan nedenler sonunda bu yükleme bağlanır. Türk halkının kurduğu devleti yitirdiği anlatılır. Cümle sonraki satırda sürer.",
+        "en": "The reasons listed since the start of the line finally reach this predicate. The narrator says the Turkic people lost the state they had founded. The sentence continues on the next line."
+      },
+      "values": [
+        "ı/i",
+        "d¹",
+        "m",
+        "s²"
+      ],
+      "boxes": [
+        [
+          0.039382716,
+          0.251190476,
+          0.031481481,
+          0.077380952
+        ]
+      ],
+      "loc": {
+        "tr": "D6 · 25. sözcük grubu",
+        "en": "E6 · word group 25"
+      },
+      "related": ""
+    }
+  ],
+  "stops": [],
+  "trailing": "…"
+}

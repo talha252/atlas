@@ -1,16 +1,16 @@
 import data from '../content/passages.json' with { type: 'json' }
-import { excerpts, findObject } from './facsimiles.ts'
+import { east, drills, findObject, passageView } from './facsimiles.ts'
 
 type Text = { tr: string; en: string }
 type Definition = Omit<(typeof data.lines)[number], 'words'> & {
   guidance?: Text
   stops?: number[]
+  clauseBreaks?: number[]
   trailing?: string
-  words: { id: string; units: string; variant?: string; editorial?: string; caution?: Text }[]
+  supply?: (typeof east)[number]['supply']
+  words: { id: string; units: string; variant?: string; editorial?: string; restored?: number[]; caution?: Text }[]
 }
-const definitions: Definition[] = [...data.lines, ...excerpts]
-export const lines = definitions.map((line) => {
-  const o = findObject(line.object)!
+function prepareLine(line: Definition, o = findObject(line.object)!) {
   const link = (label: string) => o.links.find((x) => x.label === label)!
   return {
     ...line,
@@ -23,7 +23,16 @@ export const lines = definitions.map((line) => {
       chunks: item.units.split(' '),
     })),
   }
-})
+}
+// The original exercises have versioned word orders and their own saved attempts.
+const expanded = (id: string) => east.some((e) => e.id === id)
+export const lines = [
+  ...data.lines.map((line) => prepareLine(line)),
+  ...drills.map((d) => prepareLine(d, expanded(d.id) ? passageView(d) : findObject(d.id)!)),
+]
+export const readingLines = [
+  lines[0], ...east.map((line) => prepareLine(line)), ...lines.slice(1).filter((l) => !expanded(l.id)),
+]
 export type Line = (typeof lines)[number]
 export type Word = Line['words'][number]
 export const defaultLine = lines[0]

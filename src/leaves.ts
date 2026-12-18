@@ -1,4 +1,6 @@
 import pages from '../content/leaves.json' with { type: 'json' }
+import greekRows from '../content/rosetta.json' with { type: 'json' }
+import { union } from './plateGeometry.ts'
 import { findObject } from './facsimiles.ts'
 import { normalize } from './search.ts'
 import { preference } from './readingPlace.ts'
@@ -32,7 +34,36 @@ const tughra: Leaf = {
     ...r.gloss,
   })),
 }
-export const leaves = [tughra, ...pages]
+// Global word numbers keep the original three links stable when a new
+// excerpt is added. Word frames refer to the locally served detail photo.
+export const rosettaRows = greekRows.map((p, i) => ({
+  ...p, start: greekRows.slice(0, i).reduce((sum, row) => sum + row.words.length, 0),
+}))
+export const greekWords = rosettaRows.flatMap((p) => p.words)
+export const greekRowAt = (index: number) =>
+  rosettaRows.find((row) => index >= row.start && index < row.start + row.words.length) ?? rosettaRows[0]
+
+export function passageAt(leaf: Leaf, index: number) {
+  if (leaf.id !== 'rosetta') return { page: leaf, offset: 0 }
+  const row = greekRowAt(index)
+  const [x, y, w, h] = union(row.words.map((word) => word.box))
+  const width = Math.min(leaf.width, Math.max(950, w + 190))
+  const height = Math.min(445, Math.max(h * 2.6, width * .24))
+  const view = row.line === 1 ? '0 0 2160 550' : [
+    Math.max(0, Math.min(leaf.width - width, x - (width - w) / 2)),
+    Math.max(0, Math.min(leaf.height - height, y - (height - h) / 2)), width, height,
+  ].join(' ')
+  const page: Leaf = { ...leaf, view, reading: row.phrase, words: row.words, meaning: row.meaning,
+    note: row.line === 1 ? leaf.note : {
+      tr: 'G' + row.line + ' · Harfler taşta bitişiktir. Çerçeveler yaklaşık sözcük sınırlarını, aksanlar modern yayımı gösterir.',
+      en: 'G' + row.line + ' · Letters run together on the stone. Frames approximate word boundaries. Accents follow the modern edition.',
+    },
+  }
+  return { page, offset: row.start, row }
+}
+
+export const leaves: Leaf[] = [tughra, ...pages.map((p) => p.id === 'rosetta'
+  ? { ...p, width: 2160, height: 1440, view: '0 0 2160 1440', words: greekWords } : p)]
 export const leafById = (id: string) => leaves.find((d) => d.id === id)
 export function wordIndex(d: Leaf, raw: string) {
   const index = Number(raw) - 1
@@ -49,9 +80,13 @@ export function parallel(d: Leaf, i: number) {
 export function leafResults(raw: string) {
   const q = normalize(raw)
   if (!q) return []
-  return pages.flatMap((d) => {
+  return leaves.slice(1).flatMap((d) => {
+    if (d.id === 'rosetta') {
+      const byLine = rosettaRows.find((row) => 'g' + row.line === q || normalize(row.phrase) === q)
+      if (byLine) return [{ d, href: leafUrl(d, byLine.start) }]
+    }
     const i = d.words.findIndex((w) =>
-      [w.glyph, w.latin, w.tr, w.en].some((a) => normalize(a).includes(q)),
+      [w.glyph, w.latin, w.tr, w.en, 'lemma' in w ? String(w.lemma) : ''].some((a) => normalize(a).includes(q)),
     )
     const matches = [
       d.id,

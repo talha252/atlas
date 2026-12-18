@@ -23,7 +23,7 @@ python3 tools/corpus.py Papyri ../atlas-inputs ../atlas-db --fetch
 python3 tools/reading_shelf.py ../atlas-db ../atlas-output --full
 ```
 
-Omit the last flag to generate the compact catalogue with 101 samples. The repository ships this selection. To enable all texts in a separate build, use the full catalogue as `content/shelf.json`, copy its sibling shelf directory to `public/shelf` and add the SHA-256 of each reviewed block under its path relative to public in `content/public-files.json`. The build validates that inventory. The discovery test unpacks each installed block and checks its count, filename, links and unique row keys. Keep full datasets outside public Git history.
+Omit the last flag to generate the compact catalogue with 101 samples. The repository ships this selection. To enable all texts in a separate build, use the full catalogue as `content/shelf.json`, copy its sibling shelf directory into `public/` and add the SHA-256 of each reviewed block under its path relative to public in `content/public-files.json`. The build validates that inventory. The discovery test unpacks each installed block and checks its count, filename, links and unique row keys. Keep full datasets outside public Git history.
 
 ## Interpreting readings
 

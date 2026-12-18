@@ -1,3 +1,7 @@
+import FirstReading from './FirstReading'
+import LivePassage from './LivePassage'
+import { ProgressLink } from './ProgressLink'
+import { readAids } from './readingAids'
 import { useState, useEffect, useLayoutEffect } from 'react'
 import {
   ChevronDown,
@@ -15,16 +19,15 @@ import {
 } from 'lucide-react'
 import { tr, type Lang } from './data'
 import { media } from './media'
-import { resumeStrip, stripPlace } from './inscription'
-import { readCursor } from './focusWords'
-import { collectionId, findObject } from './facsimiles'
-import { resumeUrl, preference, remember } from './readingPlace'
+import { documentPosition, resumeStrip, stripPlace, type StripPlace } from './inscription'
+import { preference, remember } from './readingPlace'
 import { rotation } from './leaves'
 import { continuation, steps } from './courseData'
 import { restoreCourse, courseKey, continuationKey } from './courseSession'
-import { restore, key as soloKey, dueAt, studyTarget } from './independentSession'
-import { lineUrl, lines } from './linePractice'
+import { restore, key as soloKey, d2SeenKey, d6SeenKey, dueAt, studyTarget } from './independentSession'
+import { lineUrl, lines, readingLines } from './linePractice'
 import { PracticeLink } from './Practice'
+import { studies } from './morphology'
 import { inventory } from './leafPhotos'
 import './room.css'
 
@@ -32,6 +35,7 @@ import {
   counts,
   periods,
   works,
+  previousReading,
   eraOf,
   mediaTypes,
   selectWorks,
@@ -40,6 +44,8 @@ import {
   decodeTerm,
   searchUrl,
 } from './library'
+
+const eastCount = new Set(readingLines.map((line) => line.reference)).size
 
 type Props = { lang: Lang }
 function Stacks({ lang, query = '' }: Props & { query?: string }) {
@@ -116,47 +122,79 @@ function Shelf({ list, lang }: Props & { list: Work[] }) {
     </div>
   )
 }
-function lastReading(all: Work[], last: string, saved: string) {
-  const find = (id: string) => all.find((w) => w.id === id)
+function lastExercise(last: string) {
   const line = lines.find((l) => lineUrl(l) === last)
-  const focus = readCursor(last)
-  if (focus) return { ...find(focus.word.o.id)!, href: focus.href }
-  const stone = find('orkhon')!
-  const strip = stripPlace(last)
-  if (strip) return { ...stone, href: strip.href, title: strip.line.title }
-  if (line) return { ...stone, href: lineUrl(line), title: line.title }
+  if (line) return { href: lineUrl(line), title: line.title }
   if (last === '#/course/continuation')
-    return { ...stone, href: last, title: { tr: 'Kağanlar ve halk', en: 'Rulers and people' } }
+    return { href: last, title: { tr: 'Kağanlar ve halk', en: 'Rulers and people' } }
   if (last === '#/course' || last === '#/independent')
     return {
-      ...stone,
       href: last,
       title:
         last === '#/course'
           ? { tr: 'Taştan kâğıda', en: 'From stone to paper' }
-          : { tr: 'Bağımsız okuma', en: 'Independent reading' },
+          : { tr: 'Okuma alıştırması', en: 'Reading practice' },
     }
-  if (last === '#/home' || (!last && saved)) {
-    const obj = findObject(saved.split('/')[1])
-    const cover = obj && find(collectionId(obj))
-    if (obj && cover) return { ...cover, title: obj.title, href: resumeUrl(obj) }
-  }
-  // Only reconstruct known destinations, even when device settings are corrupt.
-  return all.find(
-    (w) =>
-      (last === '#/leaf/' + w.id && w.href.startsWith('#/leaf/')) ||
-      (last === w.href && w.href.startsWith('#/discover')),
+}
+
+function WordPreview({ place }: { place: StripPlace }) {
+  const { line, layer, index } = place
+  const page = line.o.pages[layer]
+  const [x, y, w, h] = line.words[index].r.boxes[layer].map(
+    (n, i) => n * (i % 2 ? page.height : page.width),
+  )
+  const width = Math.max(w * 1.14, h * 2)
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox={[x - (width - w) / 2, y - h * 0.12, width, h * 1.24].join(' ')}
+      preserveAspectRatio="xMidYMid meet"
+    >
+      <image href={media('/' + page.image + '.webp')} width={page.width} height={page.height} />
+    </svg>
+  )
+}
+
+function ReadingBookmark({ lang, work, returning }: Props & { work: Work; returning: boolean }) {
+  const t = tr(lang)
+  const aids = readAids()
+  const place = stripPlace(work.href)
+  const position = place && documentPosition(place)
+  const word = place && place.line.words[place.index]
+  const detail = place && position && word
+    ? [
+        place.line.reference.split(' · ')[lang === 'tr' ? 0 : 1].replace(/^KT /, ''),
+        aids.latin && (word.editorial ?? word.r.latin),
+        place.line.plates[place.layer].label,
+        place.sign >= 0 && t(`${place.sign + 1}. işaret`, `Sign ${place.sign + 1}`),
+        position.number + ' / ' + position.total,
+      ].filter(Boolean).join(' · ')
+    : [work.language[lang], work.date[lang]].join(' · ')
+  return (
+    <a className="room-resume" href={work.href}>
+      {place ? <WordPreview place={place} /> : <Cover work={work} />}
+      <span className="bookmark-title">
+        <b>{place && !aids.translation ? place.line.o.title[lang] : work.title[lang]}</b>
+        <small>{returning ? detail : t(`D1–D${eastCount} · ${eastCount} tam satır`, `E1–E${eastCount} · ${eastCount} complete lines`)}</small>
+      </span>
+      <span className="resume-action">
+        {returning ? <Bookmark size={19} /> : <BookOpen size={19} />}
+        {returning ? t('Okumaya devam et', 'Continue reading') : t('Yazıtı oku', 'Read inscription')}
+      </span>
+    </a>
   )
 }
 let sessionFeature = ''
 export function Start({ lang, last, saved }: Props & { last: string; saved: string }) {
   const t = tr(lang),
     all = works(),
-    previous = lastReading(all, last, saved)
+    previous = previousReading(all, last, saved, preference('document'), preference('strip.last')),
+    reading = previous ?? all.find((w) => w.id === 'orkhon')!,
+    exercise = lastExercise(last)
   const [order] = useState(() =>
     rotation(
       preference('spotlight') || sessionFeature,
-      previous?.id,
+      reading.id,
       new Set(all.filter((w) => w.photo || w.href.startsWith('#/leaf/')).map((w) => w.id)),
     ),
   )
@@ -167,6 +205,9 @@ export function Start({ lang, last, saved }: Props & { last: string; saved: stri
   }, [feature.id])
   return (
     <div className="room">
+      <ReadingBookmark lang={lang} work={reading} returning={!!previous} />
+      <LivePassage lang={lang} />
+      <ProgressLink lang={lang} />
       <a
         href={feature.href}
         className={'room-feature' + (feature.id === 'tugra' ? ' on-paper' : '')}
@@ -183,10 +224,10 @@ export function Start({ lang, last, saved }: Props & { last: string; saved: stri
           </b>
         </div>
       </a>
-      {previous && (
-        <a className="room-resume" href={previous.href}>
-          <Bookmark size={17} />
-          <span>{t('Devam et', 'Continue')}</span> <b>{previous.title[lang]}</b>
+      {exercise && (
+        <a className="resume-exercise" href={exercise.href}>
+          <GraduationCap size={18} />
+          {t('Alıştırmaya dön', 'Resume practice')} · {exercise.title[lang]}
         </a>
       )}
       <Stacks lang={lang} />
@@ -213,6 +254,12 @@ export function Start({ lang, last, saved }: Props & { last: string; saved: stri
           )
         })}
       </div>
+      <footer className="room-docs">
+        <a href="/docs/index.html">{t('Geliştirici rehberi', 'Developer guide')}</a>
+        <a href={lang === 'tr' ? '/docs/okuma.html' : '/docs/reading.html'}>
+          {t('Okuma rehberi', 'Reader guide')}
+        </a>
+      </footer>
     </div>
   )
 }
@@ -387,25 +434,17 @@ function savedItem(key: string) {
 function InscriptionLink({ lang }: Props) {
   const t = tr(lang)
   const saved = stripPlace(preference('strip.last'))
-  const { href, line, index, layer } = saved ?? stripPlace(resumeStrip())!
-  const word = line.words[index]
-  const page = line.o.pages[layer]
-  const [x, y, w, h] = word.r.boxes[layer].map((n, i) => n * (i % 2 ? page.height : page.width))
-  const width = Math.max(w * 1.14, h * 2)
+  const place = saved ?? stripPlace(resumeStrip())!
+  const { href, line } = place
+  const { number, total } = documentPosition(place)
   return (
     <div className="study-lines">
       <a href={href}>
-        <svg
-          aria-hidden="true"
-          viewBox={[x - (width - w) / 2, y - h * 0.12, width, h * 1.24].join(' ')}
-          preserveAspectRatio="xMidYMid slice"
-        >
-          <image href={media('/' + page.image + '.webp')} width={page.width} height={page.height} />
-        </svg>
+        <WordPreview place={place} />
         <span>
           <b>Kül Tigin</b>
           <small>
-            {line.o.unit[lang]} · {index + 1} / {line.words.length}
+            {line.o.unit[lang]} · {number} / {total}
           </small>
           <span>
             <BookOpen size={17} />
@@ -419,6 +458,7 @@ function InscriptionLink({ lang }: Props) {
   )
 }
 export function Study({ lang }: Props) {
+  const aids = readAids()
   const t = tr(lang)
   const [now, tick] = useState(Date.now)
   useEffect(() => {
@@ -453,10 +493,12 @@ export function Study({ lang }: Props) {
     due = dueAt(solo)
   const target = studyTarget(solo, now)
   const next = solo.rounds[target]
+  const seen = target === 0 && (next.draft?.seenInAtlas || preference(d2SeenKey) === '1')
+  const seenSix = !solo.rounds[1].first && (solo.rounds[1].draft?.seenInAtlas || preference(d6SeenKey) === '1')
   const label =
     next.draft && (next.first || next.draft.start !== null || next.draft.familiar)
       ? [
-          target === 0 ? t('İlk parça', 'First passage') : t('İkinci parça', 'Second passage'),
+          target === 0 ? t('D2', 'E2') : t('İkinci parça', 'Second passage'),
           next.first ? t('Tekrara dön', 'Resume retry') : t('Devam et', 'Resume'),
         ].join(' · ')
       : solo.rounds[1].first
@@ -472,10 +514,13 @@ export function Study({ lang }: Props) {
                 hour: '2-digit',
                 minute: '2-digit',
               })
-            : t('İpucu olmadan dene', 'Read without hints')
+            : seen
+              ? t('D2 · Önceden görüldü', 'E2 · Previously seen')
+              : t('D2 · Beş sözcük', 'E2 · Five words')
   return (
     <section className="room study">
       <h1>{t('Alıştırmalar', 'Practice')}</h1>
+      <ProgressLink lang={lang} />
       <InscriptionLink lang={lang} />
       <div className="study-options">
         <a href="#/course">
@@ -495,8 +540,9 @@ export function Study({ lang }: Props) {
         <a href={target === solo.active ? '#/independent' : '#/independent/resume'}>
           <TextSearch />
           <span>
-            {t('Bağımsız okuma', 'Independent reading')}
+            {t('Okuma alıştırması', 'Reading practice')}
             <small>{label}</small>
+            {seenSix && <small>{t('D6 · Önceden görüldü', 'E6 · Previously seen')}</small>}
           </span>
         </a>
         <a href="#/discover/signs">
@@ -507,7 +553,23 @@ export function Study({ lang }: Props) {
           </span>
         </a>
       </div>
+      <section className="study-endings">
+        <h2>{t('Kül Tigin · Sözcük yapısı', 'Kül Tigin · Word structure')}</h2>
+        {aids.grammar && aids.latin ? <>
+          <p>{t('Levhada bir sözcük aç ve işaretlerin altındaki tabana veya eke dokun. Sorular isteğe bağlıdır.',
+            'Open a word on the plate. Tap a stem or ending below the signs to see how it works. Questions are optional.')}</p>
+          <div>{studies.map(({ study, name, start }) =>
+            <a href={start.href} key={study}>
+              <b lang="otk-Latn">{start.hit.entry.parse}</b>
+              <span>{name[lang]}</span>
+              <small>{t('D','E') + start.hit.row} · {start.hit.number}</small>
+            </a>)}</div>
+        </> : <p>{t('Ekleri incelemek için okuyucuda Çevriyazı ve Dil bilgisi seçeneklerini aç.',
+          'Enable Transliteration and Grammar in the reader to study endings.')} <a href={studies[0].start.href}>
+          {t('Okuyucuyu aç', 'Open reader')}</a></p>}
+      </section>
       <h2>{t('Orhun’dan satırlar', 'Lines from Orkhon')}</h2>
+      <FirstReading lang={lang} />
       {lines.map((line) => (
         <PracticeLink key={line.id} line={line} lang={lang} />
       ))}

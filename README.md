@@ -1,63 +1,133 @@
 # Yazı Atlası
 
-A Turkish-first atlas of historical writing. Switch to English with **EN**. The home screen at `#/start` rotates the featured object on each visit. **Devam et / Continue** returns to the last object or exercise on this device. Old links to the detailed viewer at `#/home` still work.
+Read a historical text alongside its source image. Select a word to locate it on the page, inspect the written signs, compare readings and follow related forms. Turkish opens by default. **EN** switches the interface to English.
 
-**v0.4.0-rc.1** is the current candidate. Open **Defter → Cihaz kontrolü / Notebook → Device check** at `#/check` to compare a pasted sign and a vocalized Arabic word. Each title opens the full viewer in a new tab. The check compares exact text locally and discards it. Results disappear on reload. See the [two checks required for acceptance](STATUS.md).
+[Developer guide](docs/development.md) · [Handover](docs/handover.md) · [Android launcher](android/README.md) · [Roadmap](ROADMAP.md) · [Türkçe okuma rehberi](docs/okuma.md) · [English reader guide](docs/reading.md)
 
-## Follow the inscription
+> **Build 29 · Public source edition.** Includes Kül Tigin D1–D8, the dictionary, suffix studies, Rosetta Stone research views and a compact sample catalogue. The hosted study edition stays private. Access control belongs to the host.
 
-Choose **Alıştırma → Yazıtı oku / Practice → Read the inscription**. The full transcription and translation appear with the plate. Tap a word in either place to bring it into view. Scroll the image horizontally to inspect its neighbours. In a selected word, tap a framed sign or the corresponding character below for its reading, value and Unicode name. The frame control hides the guides.
+## Taking over the project
 
-The first link in Practice shows a crop of the last selected word. It reopens the same plate and sign. Use the magnifier for a closer view. If you pan past the selection, tap the word that appears at the edge to return. The left chevron advances in reading order. The right chevron goes back. With a sign key focused, Left and Right move between signs. Where only the word is mapped, magnification stays on the group.
+Use the [developer handover](docs/handover.md) to set up a fresh checkout and protect existing notebooks. Review [known issues](docs/quality.md), the [release register](STATUS.md) and the [five-step phone check](docs/owner.md) before sign-off.
 
-- `#/line/orkhon/above` opens the twelve-word sentence on D1. Switch between XVIII and XVII while keeping the selected sign.
-- `#/line/orkhon-e3/wise` opens D3. The two occurrences of *kağan* have separate frames. **Aynı sözcük / Same word** also links to D5. The supplied *g* in *bil⟨g⟩e* has no sign position.
-- `#/line/orkhon-e4/kergek` opens D4. Its final ellipsis marks where the excerpt ends. Compare *bolmış* with the occurrence on D5.
-- `#/line/orkhon-e5/sons` opens D5. Use the reading note to compare *oğlıtı* with *oğlı* on D1.
+**Maintenance checkpoint, 18 December 2026.** Build 29 remains the user-facing release. The hosting revision may advance when only the guides change. Build 30 is still planned. Keep the Build 29 recovery point available because Build 28 cannot load journals containing D8 events.
 
-The four passages use the existing [plate alignments](research/CORPUS.md). D1 on XVII has individual targets only for *teŋri*. Whole-word frames on XVIII stay at word level where the edition lacks sign coordinates. The home screen resumes the plate, word and sign. Practice attempts stay separate.
+## Run the project
 
-## Reading with images
+Use the locked npm dependencies with Node.js 24 and Python 3.12 to match CI. In an isolated Python environment, run these commands individually from the project root.
 
-Choose a period on the home screen or open **Koleksiyon / Collection** for all 32 readings, earliest first. The timeline combines 20 illustrated entries, a blackletter heading and 11 featured editions. Dates follow each object's label or source edition. The two Birmingham entries carry the date range of the parchment. The 1496 heading is shown through an 1880 facsimile.
-
-Use the medium filter and search together. For example, open `#/collection/all/ancient` for early clay and stone, `#/collection/ms/first` for manuscripts from the first millennium CE, or `#/collection/book/early/Newton` for the 1687 edition of the Principia. Back returns to the selected period and query.
-
-**Kitaplar / Books** and **Metin arşivi / Text archive** are accessible from both home and collection. Their counts represent catalogue titles and individual source records available in each build. Dates in these datasets vary in scope and completeness, so they remain separately searchable. Both links carry an active query from the collection or global search. Selecting a text collection loads its first page and offers more records where available.
-
-The map, word network and text studies remain accessible from the collection. **Alıştırma / Practice** groups the Old Turkic course, independent reading, sign exercises and four passages. **Defter / Notebook** keeps its original 68 selections and backup format.
-
-Tap the image or a text button in **İncele / Study**. **Bul / Find** tests recognition without recording a grade. The five new readings add 22 targets. See [the reading records](content/leaves.json) for the photographs, reference editions, source notes and coordinates. The public build includes the text and asks before loading images from Wikimedia. It makes no image request to Wikimedia on startup.
-
-| Link | Scope |
+| Command | Result |
 | --- | --- |
-| `#/leaf/tugra/1` | Four parts of Süleyman’s tughra. Use the full viewer for notes. |
-| `#/leaf/rosetta/1` | Three words in the first Greek line of the Rosetta Stone decree. |
-| `#/leaf/greek/5` and `#/leaf/latin/4` | John 1:1 in Cod. Sang. 48 and the St Cuthbert Gospel. Compare *logos* and *verbum*. The Greek article has no separate Latin token. |
-| `#/leaf/dinar/1` | Three lines on the obverse of ANS 1971.49.292. The Oxford record documents another coin of the same year. |
-| `#/leaf/ottoman/1` | Seven words of the opening line printed in Cerîde-i Resmiye on 21 March 1921. |
+| `npm ci` | Install the JavaScript dependencies from the lockfile. |
+| `python -m pip install -r tools/requirements.txt` | Install the pinned Python validator dependency. |
+| `npm run dev -- --host 127.0.0.1` | Start the local server. The reader links in this repository use [the default address](http://127.0.0.1:5173/#/start). If Vite selects another port, use its printed address with the same path. |
+| `npm run check` | Validate the data, run the tests, verify assets, type-check, build and verify the release manifest. |
+| `npm run quality` | Include byte-for-byte handbook comparison with Pandoc 3.1.11.1 and print the three diagnostic probes. |
+| `npm run review -- --strict` | Exit nonzero if any tracked search, exposure or spelling ambiguity remains. |
+| `npm run preview -- --host 127.0.0.1` | Inspect the current production build on loopback. |
 
-## More readings
+The app uses React, TypeScript and Vite. It needs no application API key or database server. Serve the complete `dist/` directory at the origin root. The [handbook](http://127.0.0.1:5173/docs/index.html) opens on the same server. Its links adapt to the deployed site.
 
-Open **Koleksiyon / Collection** and select the Gudea cone, or visit `#/discover` to study six regions on the Gudea cone. Select a sign in the museum photograph or choose **Görselde bul / Find on the cone**. The public build requests the museum image only after you choose to load it. The text remains readable offline.
+GitHub Actions runs `npm run check` and a [Chrome regression suite](tests/reader_browser.py) on pushes to main and pull requests. The [developer guide](docs/development.md) covers local browser testing, `npm run portable` and the additional handbook check. The [Android project](android/README.md) uses an example HTTPS destination. Configure the launcher, route test and build script together before building for a real host.
 
-**İşareti tanı / Recognize signs** at `#/discover/signs` uses 85 approximate image positions from Kül Tigin D1, D3, D4 and D5. Identify a sign, inspect its Unicode name, then follow it into the full inscription. The reading room also includes two short passages on mourning and succession.
+## What this checkout includes
 
-**Kitaplar / Books** at `#/discover/books` adds a 1496 heading and a catalogue with eleven featured PDF editions. See [Books and tablets](research/BOOKS.md) for sources, access and page indexing. The clay reader now covers three Drehem accounts alongside the cone. Whole-word practice and the sign comparison strip are also ungraded.
+| Material | Public edition |
+| --- | --- |
+| Kül Tigin and Rosetta Stone | Local plate images, a Greek detail photograph and word frames. The colour photograph of the whole stone loads from Wikimedia only when selected. Consult the [source credits](research/FACSIMILES.md) for image transformations and uncertain readings. |
+| Other manuscripts and objects | *Irk Bitig* uses a small preview and source link. The two Birmingham readings use edited text and catalogue links. Gudea and remote leaf photographs load only on request. See the [media register](research/MEDIA.md). |
+| Books and archives | [46 book records](research/BOOKS.md) and [101 text samples](research/CORPUS.md). Keep full text databases, PDFs, page indexes and restricted scans outside Git. |
+| Local data | The browser stores study data. Keep notebook exports, signing material, deployment settings and release artifacts outside this repository. |
 
-**Metin arşivi / Text archive** at `#/discover/archive` searches 101 source samples in the compact build. See [the corpus guide](research/CORPUS.md) for the six pinned inputs, how to build the 224,366-record collection and how to interpret the evidence.
+## Architecture at a glance
 
-## Read a single sign
+The browser joins a stable passage and word ID to a plate region and a dictionary entry. For example, `orkhon-e2/quarters` selects D2 group 9, *buluŋdakı*. The plate coordinates and reading come from `content/east.json`. The grammatical analysis comes from `content/lexicon.json`. The [worked example](docs/development.md#trace-one-word) follows the complete path.
 
-Start at `#/focus/orkhon/sky/1`. Select a mark on the image or a button below it. The first sign in *teŋri* reads **t(e)** here. Its sign value **t²**, code **U+10C45** and Unicode name appear below. Choose **Aynısını bul / Find a match** and look for the same sign in *Irk Bitig*. There it reads **t(ä)**. Parentheses mark a supplied vowel.
+| Change | Start here |
+| --- | --- |
+| Route, home page or search | `src/main.tsx`, `src/ReadingRoom.tsx`, `src/LivePassage.tsx`, `src/library.ts` |
+| Reader order or source alignment | `src/linePractice.ts`, `src/facsimiles.ts`, `src/inscription.ts` |
+| Interactive suffixes and roles | `src/morphology.ts`, `src/SuffixStudy.tsx`, `tests/morphology.test.mjs` |
+| Word analysis and links | `src/lexicon.ts`, `src/Dictionary.tsx`, `src/connections.ts`, `src/Connections.tsx` |
+| Optional research view | `src/Research.tsx`, `src/researchData.ts`, `src/PlateViewer.tsx`, `src/plateGeometry.ts` |
+| Rosetta excerpts and analytical notes | `src/leaves.ts`, `content/rosetta.json`, `content/technical-gloss.json` |
+| Reading aids | `src/readingAids.ts`, `src/ReadingAids.tsx` |
+| Practice and prior exposure | `src/courseSession.ts`, `src/independentSession.ts`, `src/firstReading.ts`, `src/exposure.ts` |
+| Learning history and word review | `src/learningEvents.ts`, `src/useLearning.ts`, `src/learning.ts`, `src/Progress.tsx` |
+| D6–D8 text and word analyses | `content/d6.json`, `content/d7.json`, `content/d8.json`, `content/lexicon.json`, `src/lexicon.ts` |
+| Backup compatibility | `src/journal.ts`, `src/legacy.ts`, `content/legacy-v1.json` |
 
-Try `#/focus/irk/evening/2` for the second sign of *kečä*. **Tam görünüm / Full viewer** opens the same sign on the page. **Devam et / Continue** on the home screen resumes the last view in this browser. Matching is ungraded. See [sources, conventions and image limits](research/FOCUS.md).
+## Try Build 29
 
-## From stone to paper
+From [the home page](http://127.0.0.1:5173/#/start), choose any of the eight lines of Kül Tigin. Tap a word in the excerpt to see how it is built, then open the same group in the reader. **Continue reading** keeps your place in the last document.
 
-Open **Alıştırma / Practice** and choose **Taştan kâğıda / From stone to paper** at `#/course`. Nine ungraded exercises connect Kül Tigin D1 to *Irk Bitig* 02. Select a sign on a plate or use the typeset buttons, try a Latin reading, compare two forms of *r* and assemble a verb. Finally, compare two spellings and decide what the word means in each passage.
+Try the ungraded reading on D8 **before** opening the full line. Read groups 2–6 from the image alone, write your first reading and compare it with the edition. This browser records prior exposure, the first response, hint use and the explanation separately. Your four reading preferences and the D2/D6 exercise schedule stay intact.
 
-After each attempt, select the Latin reading below the image to inspect the original in context. Return to the lesson to resume. The summary keeps first-round results by skill. Review repeats only missed or assisted questions. Switch between first and latest answers in the summary to compare your spelling with the reading. Starting a new round clears these results. Progress lives in the current browser, separately from the notebook and the twelve-word exercise.
+[Start D8](http://127.0.0.1:5173/#/line/orkhon-e8/submitted) with the verb that completes D7. Compare [*kağanka* on D7](http://127.0.0.1:5173/#/line/orkhon-e7/to-khagan) with [*kağanka teği* on D8](http://127.0.0.1:5173/#/line/orkhon-e8/eastern-khagan). Then search `D8 birmiş` in the dictionary. In which of the four examples does the verb itself mean “gave”?
+
+## Explore the suffix studies
+
+Open [D5 group 19](http://127.0.0.1:5173/#/line/orkhon-e5/unwise-rulers). With **Transliteration** and **Grammar** enabled, tap **+siz** under the signs. Read the explanation, then choose **Compare** and open group 29. The same adjective now functions as a predicate with a supplied verb. **Return to start** restores the original sign. **Try a question** is optional and ungraded.
+
+**Practice** lists all four studies. Try [two successive endings](http://127.0.0.1:5173/#/line/orkhon-e2/quarters), [agreement and its absence](http://127.0.0.1:5173/#/line/orkhon-e3/accord) and [eight uses of bodun](http://127.0.0.1:5173/#/line/orkhon-e1b/people). The 14 examples keep their existing source addresses. See the [developer notes](docs/development.md) for the data model and verification steps.
+
+## Read D7
+
+[Read Kül Tigin D7](http://127.0.0.1:5173/#/line/orkhon-e7/enthroned) from group 189 to 216. Compare *oğlın* at 9 and 14 in the dictionary. The same reading has a written vowel in one place and a supplied vowel in the other. **Cümleyi çöz / Try the sentence** compares the last four groups of D6 with the first four of D7. Opening it records D6 exposure and leaves the seven-day practice schedule intact.
+
+## Research view
+
+Open the [Rosetta Stone reader](http://127.0.0.1:5173/#/leaf/rosetta/1). The reader opens first. The six Greek excerpts on G1, G2, G3, G4, G7 and G10 contain 20 selectable words. Compare *βασιλείαν* in G1 and G10. The spelling stays the same, but its grammatical role changes.
+
+1. Choose **Araştır / Research** to see the [whole surviving stone](http://127.0.0.1:5173/#/research/rosetta). Switch between the colour photograph and high-contrast plate. Focus on the hieroglyphic, Demotic or Greek region.
+2. Compare [Ptolemy’s name and title](http://127.0.0.1:5173/#/research/rosetta/compare/3) across the three scripts, then inspect [the closing instruction](http://127.0.0.1:5173/#/research/rosetta/compare/4). For word-level analysis, try [*ἐνάτου* on G4](http://127.0.0.1:5173/#/research/rosetta/greek/12).
+3. On [Radloff XVIII](http://127.0.0.1:5173/#/research/orkhon), locate all eight Kül Tigin lines on the full plate. The 244 mapped groups use the same reading order as the dictionary. In the Greek and Latin Gospels, dinar, Ottoman print and tughra, research view adds 23 notes on words, lines and calligraphic forms.
+
+Pinch to zoom and drag to pan. With the image focused, use **+** or **−** to zoom, the arrow keys to pan and **0** to fit the whole image.
+
+## Review your learning history
+
+Open [My progress](http://127.0.0.1:5173/#/progress) (**İlerlemem**). Compare [the history for *teŋri*](http://127.0.0.1:5173/#/progress/orkhon/sky) with [its source](http://127.0.0.1:5173/#/line/orkhon/sky). A selection or dictionary lookup records interest. To test yourself, try [the single-word exercise](http://127.0.0.1:5173/#/recall/1/3) from the plate. The history separates first answers, hints and retries. Seeing the transcription just beforehand affects whether the answer counts toward mastery.
+
+## Read Kül Tigin
+
+1. Open [Kül Tigin D1](http://127.0.0.1:5173/#/line/orkhon/above) and move **left** along the plate. The Latin transcription reads left to right. The first sentence ends at group 12. Continue to group 13 on the next crop of the same line.
+2. Compare [*buluŋ*](http://127.0.0.1:5173/#/line/orkhon-e2/direction) with [*buluŋdakı*](http://127.0.0.1:5173/#/line/orkhon-e2/quarters). Select **Sözlük / Dictionary**, then the other occurrence. The dictionary explains what **+da** and **+kı** do in this sentence.
+3. Open [Kül Tigin D3](http://127.0.0.1:5173/#/line/orkhon-e3/idi). Read the 39 groups as one continuous passage. Tap *⟨iti⟩* to inspect Tekin’s suggested addition after *türük*. In the dictionary, search `D3 ermiş` to compare six occurrences on the same line.
+4. Cross from [D4’s final *kağan*](http://127.0.0.1:5173/#/line/orkhon-e4/successor-title) to [D5’s opening *bolmış*](http://127.0.0.1:5173/#/line/orkhon-e5/became-first). Read the succession passage with translation hidden. Near the end, compare the editor’s *⟨ermiş⟩* after group 29 with [the written form at group 32](http://127.0.0.1:5173/#/line/orkhon-e5/were-end).
+5. Open [*teŋri*](http://127.0.0.1:5173/#/line/orkhon/sky) and follow its link to *Irk Bitig*. The source stays visible. You can switch original script, transliteration, translation and grammar on or off independently. This browser remembers your choices across documents.
+6. Return to **Oku / Read**. **Okumaya devam et / Continue reading** remembers the last document in this browser. Practice has its own resume control.
+
+The English interface uses E for the east face and Turkish uses D for *doğu*. All eight lines, D1–D8, are available from the start. The sentence beginning with *ekin ara* at the end of D2 continues into D3. D3’s closing words, *özi ança*, lead into *kergek bolmış* on D4.
+
+| East face | Groups | Place in the reader | Coverage |
+| --- | ---: | ---: | --- |
+| D1 / E1 | 31 | 1–31 | Opening sentence and first khagans, on two crops |
+| D2 / E2 | 29 | 32–60 | Four directions, ending at the physical line break |
+| D3 / E3 | 39 | 61–99 | Rulers, officials, people and customary law |
+| D4 / E4 | 31 | 100–130 | Mourners, visiting peoples and the succession |
+| D5 / E5 | 33 | 131–163 | Successors, their fathers and their officials |
+| D6 / E6 | 25 | 164–188 | Loss of the state. The sentence continues into D7. |
+| D7 / E7 | 28 | 189–216 | Loss of the khagan, enslavement and changes of title. The last clause continues into D8. |
+| D8 / E8 | 28 | 217–244 | Fifty years of service, the eastern and western campaigns and the beginning of a sentence that continues into D9. |
+
+**Try D6.** Open [D6 group 1](http://127.0.0.1:5173/#/line/orkhon-e6/lords) and step left twice. Compare the third group with [*tüz* in D3](http://127.0.0.1:5173/#/line/orkhon-e3/accord). The dictionary shows how **+süz** expresses the absence of the accord described in D3.
+
+**Prior exposure.** [Reading practice](http://127.0.0.1:5173/#/independent) schedules the second exercise 168 hours after the first D2 submission. The reader, dictionary and search include D6 immediately. Opening any D6 group in the reader, research view or word practice, or seeing its text in a transcription or dictionary result, marks exposure in this browser. Seeing the tab alone has no effect. The app records exposure before or during a new attempt and preserves earlier submissions.
+
+The dictionary covers **244 occurrences, 148 displayed forms, 146 normalized forms and 113 headwords**. One written group can include several lexical words, as in *temir kapığka*. The [six-word exercise](http://127.0.0.1:5173/#/practice/orkhon-e3) still covers D3 groups 8–13. The four-group drills retain D4 groups 1–4 and D5 groups 3–6, including earlier progress. Independent review of the readings and frames remains open.
+
+## Find a feature
+
+| Task | Open in the app | What to expect |
+| --- | --- | --- |
+| Browse works | [Collection](http://127.0.0.1:5173/#/collection) | 32 works, with filters for period and medium |
+| Search catalogues | [Books](http://127.0.0.1:5173/#/discover/books) or [Text archive](http://127.0.0.1:5173/#/discover/archive) | 46 book records and 101 archive samples. Full reading coverage varies by record. |
+| Inspect a sign | [*teŋri* on XVII](http://127.0.0.1:5173/#/item/orkhon/sky/p2/s4) or [*Irk Bitig*](http://127.0.0.1:5173/#/focus/irk/sky/1) | Compare normalized signs with their locations in the image |
+| Practise a passage | [Practice](http://127.0.0.1:5173/#/read) | Two courses of 9 and 7 steps, four line drills, sign practice and a two-passage reading activity |
+| Study a word family | [Roots](http://127.0.0.1:5173/#/words/mektep) or [Text studies](http://127.0.0.1:5173/#/texts) | Compare forms, sources and competing interpretations across four studies |
+| Transfer notes | [Notebook](http://127.0.0.1:5173/#/notes) | Download a JSON backup, review an import and merge it |
+| Verify script support | [Device check](http://127.0.0.1:5173/#/check) | Copy and paste an Old Turkic sign and an Arabic word with its vowel marks |
 
 ## Rulers and people
 
@@ -68,110 +138,18 @@ Open **Kağanlar ve halk / Rulers and people** at `#/course/continuation`. Seven
 
 ## Read independently
 
-Choose **Bağımsız okuma** or **Independent reading** on the course page, or open `#/independent`. Find the first word of a fresh passage on the plate, enter a reading for each group, choose the meaning of the clause and explain a supplied vowel. Select a frame to magnify a word. The typeset hint records help. Blank fields count as skipped. After submission, expand a word to compare your input, transcription, gloss and Unicode sign names.
+Start [Independent reading](http://127.0.0.1:5173/#/independent) in a fresh browser profile. Locate the first word, enter the reading, choose the meaning and explain a supplied vowel. An optional hint and previous exposure are recorded separately. Compare the first submission with the latest retry.
 
-The first attempt stays available alongside the latest retry. A second passage unlocks 168 hours after the first submission, using the device clock. The same browser remembers both passages, hints and local dates under `ya.independent.v1`. Clearing browser storage removes this history. It is separate from notebook exports and the image recognition schedule. Both readings remain ungraded. This is a local study exercise and its sources are visible in the code.
+The first D2 submission starts the 168-hour interval for D6. Reading D6 early can flag exposure. Retry dates do not restart the interval. Submitted word responses enter learning history, while drafts and the original schedule stay in the browser. The separate downloadable passage report is for inspection only.
 
-Each skill that needs work opens a short practice question in place. Closing it returns to the same result without changing either lesson or the independent record. Practice resumes unfinished readings before opening a newly available second passage.
+## Keep your work
 
-The results page can download a local JSON record of submitted responses. It includes typed answers, skill comparisons, passage and revision IDs, help flags, retries and device timestamps in milliseconds. The extra meaning question has its own revision. Older answers show “Not asked” and keep the original retest date. Drafts and unattempted passages stay out of the export. This record is for review only. A clean first attempt means the learner reported no prior exposure and did not use the typeset hint. It cannot certify prior knowledge or elapsed time.
+Notebook v2 transfers learning history alongside notes, bookmarks and compatible attempts. Earlier v1 backups still import. The **separate passage report** preserves the first and latest submissions for inspection. Active course and drill sessions, drafts, reading positions, preferences, the D2 and D6 exposure flags, the D8 trial record and the exercise timer stay in the browser. See [backup and recovery](docs/reading.md#backup) before switching devices or clearing site data.
 
-## Compare two descriptions of earlier rulers
+## Maintain the edition
 
-Open **Alıştırma / Practice** and choose **Kül Tigin · İki niteleme / Two descriptions**, or go to `#/practice/orkhon-e3`. The comparison accepts both *bil⟨g⟩e* and *bilge*. Entering *bile* or *BILE* identifies just the visible traces. Read six words on plate XVIII, then compare the two occurrences of *kağan* and *ermiş*. Select a sign in the first *kağan* and follow **Aynı işaret / Same sign** to its counterpart.
+- [Architecture and checks](docs/development.md) explains routes, evidence rules, backup migration, plate alignment and release checks.
+- [Reading notes and source images](research/FACSIMILES.md) documents the plates, coordinate transforms, uncertainty and image credits. The [opening alignment](research/KT-E1-alignment.json) records the original pixel boxes.
+- [Roadmap](ROADMAP.md) sets the order for Builds 30–31. Expand the Rosetta reading and use the Old Turkic examples for adaptive review. [The research notebook](research/atlas.ipynb) explores the text studies and the word network.
 
-The brackets in *bil⟨g⟩e* mark a restored letter. Enter either *bile* or *bilge* to see the distinction. No sign frame is assigned to the supplied g. The last verb is uncertain on the plate and excluded from automatic retries. See [the alignment and source notes](research/KT-E3.md).
-
-Use the east-face line selector in the reader or practice to switch between D1 and D3. Each remembers its own position in the current browser. The additional excerpt leaves the original 68 notebook selections unchanged.
-
-## Read the opening sentence
-
-Choose **Cümleyi oku** or **Read the line** for the twelve words of Kül Tigin D1. You can also reach the exercise from **Alıştırma / Practice**, or visit `#/practice/orkhon`.
-
-1. Read the framed word from right to left. Use the zoom control to see its surroundings. Compare the enhanced reproduction on XVIII with the impression on XVII. A dashed frame warns of a worn area.
-2. Type a reading in Latin letters. The first hint shows the normalized signs. The second adds the meaning. Choose **Yanıtı göster** or **Reveal** to study a word before retrying it.
-3. Compare the answer with Tekin’s reading. Common keyboard substitutions, including *tengri* for *teŋri*, are displayed alongside it. An alternative from another edition is labeled separately. A vowel in parentheses has no separate sign. Select a sign to locate it, then open the reader to inspect its Unicode name.
-4. At the end, hide the reading and reread the whole sentence. The review round repeats words with hints, revealed answers, unmatched readings and attempts on heavily worn areas. The first round stays available until a new full reading begins.
-
-This is ungraded practice. The current word, draft, hints, plate, selected sign and attempts are stored locally in this browser. They are separate from the notebook backup and image recognition schedule. A browser that blocks local storage will show a warning. See [the reading notes](research/FACSIMILES.md) for editorial choices.
-
-## Try one sign
-
-The *Irk Bitig* viewer uses a low-resolution preview. Open the full manuscript from the link under the image to inspect the ink.
-
-Open `#/item/orkhon/sky/p2/s4` in the running app. The final sign of *teŋri* is 𐰃 (U+10C03), at the left of the word. Copy the sign, switch between plates XVII and XVIII, then reload. Follow **Aynı işaret** or **Same sign** to see its counterpart on paper in *Irk Bitig*. The back button returns to the selected plate.
-
-**Resume a document.** Select the button next to the title in the detailed viewer. The **Devam et** or **Resume** label shows the last region and selected sign for each document. Returning from image practice restores the reading view. The collection filter, plate, manual pan and zoom, and hidden readings stay in this browser. They are separate from notebook backups. Opening another bookmark takes you to the requested word.
-
-**Read a column.** Open *teŋri* and choose **Dikey** or **Column**. The four rows follow reading order. The first row reads *t(e)*, where the parentheses mark a supplied vowel. Tap row four to inspect U+10C03, copy just that sign or compare it with the manuscript. Switching layouts leaves the plate and selection intact. The column is a study aid. Consult the image for the original arrangement. In *Irk Bitig* the rows give sign values from the catalogue.
-
-**Hide the reading.** Check yourself before revealing the Latin text. If the Old Turkic font fails to load, Unicode codes keep the positions selectable in the reader. Copying still uses the original character.
-
-All 22 Old Turkic selections support character inspection. Positions count written signs from the right. Plate XVIII has approximate frames for all 44 sign occurrences in the opening sentence. The *Irk Bitig* close-ups have approximate frames for all 32 positions. On plate XVII only *teŋri* has individual frames. The other frames on that plate mark whole words.
-
-**Source edition.** Nine records include local images. The two Birmingham records use edited Arabic text with links to the originals. All 68 selections keep their original IDs, including 17 text-only selections. See [image sources](research/FACSIMILES.md) and [the public media register](research/MEDIA.md). Never commit private-study originals, personal journals or an old release archive.
-
-## Development cycle
-
-One developer selects the smallest ready task, runs the focused test immediately and uses `npm run check` at each checkpoint after installing the dependencies below. This checks the data, media inventory, tests and production build. Stop on failure. Keep independent review for assessed historical readings, permissions, migrations and release decisions.
-
-See the [release targets](ROADMAP.md). Validation runs on pull requests and pushes to main when GitHub Actions is enabled. A new push on the same branch cancels its superseded run. No workflow publishes the app.
-
-## Reading images in v0.3
-
-1. Open **Koleksiyon** and choose Kül Tigin, or go to `#/item/orkhon/sky`. Zoom in on *teŋri*. Read the four signs from the right and compare the two plates. Use **Karşılaştır** to find the same signs in *Irk Bitig*.
-2. Select **Kaynaklar** for the image credit, edition and limits of the reading. The boxes are hand-placed guides. Typeset signs and vowel marks reflect editorial choices.
-3. Choose **Bul** or open `#/test/orkhon/sky`. Select a frame or its number. An unassisted correct answer schedules review in 1, 7, then 30 days. Early practice does not advance the schedule. A miss or hint makes the region due immediately.
-4. Bookmark a region or add a note. Reopen the image from **Defter**, export Markdown for reading or save a JSON backup for transfer.
-
-## Word network
-
-Open **Kökler** or the route `#/words/mektep`. Select **Ek getir** to compare mektep → mektebi, kitap → kitabı, kâtip → kâtibi and mektup → mektubu. Select a word to see its immediate neighbours, or an arrow to inspect the claim and its citations. The list button presents the same 15 relationships as rows.
-
-1. Follow mektep → maktab → K–T–B → kitāb. The diagram distinguishes Arabic word formation from borrowing into Turkish.
-2. Select **Sami dilleri** to compare kitāb with Hebrew kəṯāḇ and Aramaic kəṯāḇā. Dotted lines indicate shared root consonants. A comparison alone leaves the direction of transmission open. Expand **Harfler ve Unicode** to inspect consonants and vowel marks.
-3. Select **Belgeler** to open the word in Al-Kahf 18:27 or inspect the Redhouse entry. The graph, reading and map share the publication filter. The İstanbul pin locates the lexicon’s publication.
-4. Search for مكتب to see Arabic and Ottoman entries side by side. Save an explanation to the notebook and use **Ağda aç** to reopen its evidence. **Kendini dene** offers four questions with source feedback. Its score lasts for one round.
-
-## Guided readings
-
-Choose **Gılgamış ve Aga**, select the Uruk phrase and look for the raised ᵏⁱ. Visit the map, then return to the same selection. Search for **U+10C03** to find the Orkhon reading. In **Mektebin izinde**, change the cutoff from 1800 to 1890 and then exclude Redhouse. Save either result to a note and export a JSON backup from **Defter**. Switch to English with **EN**.
-
-| Reading | What is being compared | Evidence boundary |
-| --- | --- | --- |
-| Gilgamesh and Aga | Two Sumerian phrases from line 2 and a comparison with line 8 | ETCSL composite text in transliteration. KI is a typeset sign. The map traces a story. |
-| Al-Kahf 18:27 | The vocalized form kitābi and the K–T–B root | The catalogue identifies the Birmingham witness. The radiocarbon interval dates the parchment. The reading comes from a separate corpus. |
-| Kül Tigin, east face, line 1 | Four right-to-left Old Turkic characters and the omitted vowel | The guided lesson is ungraded. Compare Tekin’s 1998 reading with two Radloff plates of the same line in **Koleksiyon**. |
-| Maktab, mekteb, mektep | Arabic derivation, borrowing and the 1890 Ottoman dictionary | İstanbul locates a publication. The source set cannot reconstruct a travel route or date the borrowing. |
-
-## Development
-
-Use Node.js 24, npm, and Python 3.12. No application API key, database or paid service is needed. Run each command from the project root.
-
-| Command | Purpose |
-| --- | --- |
-| `npm ci` | Install the exact dependencies in the lockfile. |
-| `npm run dev -- --host 127.0.0.1` | Run the Vite development server on the local machine. |
-| `npm test` | Test Unicode, search, provenance filtering and backup recovery. |
-| `python -m pip install -r tools/requirements.txt` | Install the schema validator in your Python environment. |
-| `python -B tools/verify.py` | Validate the collection, Unicode names and publication fixtures. |
-| `npm run check` | Run the data checks, tests, media verification and production build together. |
-| `npm run build` | Type-check the app and produce the static site in `dist/`. |
-| `npm run preview` | Serve the production build for a local check. |
-| `npm run portable` | Create a self-contained HTML copy under `.artifacts/` with embedded fonts, images, map, and notices. |
-| `python -m pip install -r tools/browser-requirements.txt` | Install the optional Playwright driver for the browser check. |
-| `python -m playwright install chromium` | Install the test browser, or set `CHROME_BIN` to a local Chrome or Chromium executable. |
-| `python tests/reader_browser.py` | Test the built app on a temporary loopback server with fresh profiles at 360 and 1366 pixels. |
-
-The HTML file can be opened in a browser with JavaScript enabled. If a mobile file viewer disables scripts or storage, use the hosted version. Source links need a connection.
-
-## Content and privacy
-
-- `content/collection.json` holds the bilingual text, prompts, source IDs, source families and links. Its version stays at 0.1.0 for notebook compatibility. Lesson IDs and graded question indices are unchanged. For new tokens, update `content/characters.json` with the official Unicode names.
-- `content/facsimiles.json` links each image to its sources, readings and normalized region boxes. Notebook entries use stable IDs such as `ms/orkhon/sky`. Existing lesson backups remain compatible. See [the alignment record](research/KT-E1-alignment.json) for the full-plate coordinates.
-- `content/roots.json` is versioned separately. It contains 19 display nodes, including repeated forms for the three views, 15 claims and 11 additional sources. A claim ID in a note such as `[#/words/C-031]` resolves inside the app. Only known IDs become links.
-- `research/atlas.ipynb` checks the lesson collection and word network. The release script tests structural invariants. Independent editorial review is still needed for historical interpretation.
-- `src/Geo.tsx` contains simplified modern geography from Natural Earth 1:50m, with representative coordinates. The site loads no external map tiles. AI-generated lesson illustrations are teaching artwork. The image reader uses documented scans and photographs. Runtime license notices are in `public/licenses/`.
-- Notes, bookmarks and answer history use IndexedDB. The last reading and language use local storage. The current selection and filters use session storage. The JSON backup includes notes, bookmarks and recorded attempts for this collection version. Save comparison settings to a note before moving devices. Markdown is for reading. Re-importing the same backup does not duplicate attempts.
-- The source edition has no authentication. Use appropriate host access controls for private installations. Keep personal notebook backups outside this repository.
-- Remaining pilot checks include physical Android copy and paste, text zoom, screen reader testing, interrupted writes, source review and fresh transfer questions. The checks run locally and support continuous integration. Deployment is separate.
+**Documentation baseline** · 18 December 2026 · Build 29 reader and roadmap · app package `0.4.0-rc.1`. Hosting revision, reader build, package version, content editions and backup schema advance independently.

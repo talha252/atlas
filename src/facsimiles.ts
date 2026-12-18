@@ -2,14 +2,28 @@ import archive from '../content/facsimiles.json' with { type: 'json' }
 import paper from '../content/irk-signs.json' with { type: 'json' }
 import passages from '../content/passages.json' with { type: 'json' }
 import extra from '../content/excerpts.json' with { type: 'json' }
+import continuation from '../content/east.json' with { type: 'json' }
+import thirdRow from '../content/d3.json' with { type: 'json' }
+import fourthRow from '../content/d4.json' with { type: 'json' }
+import fifthRow from '../content/d5.json' with { type: 'json' }
+import sixthRow from '../content/d6.json' with { type: 'json' }
+import eighthRow from '../content/d8.json' with { type: 'json' }
+import seventhRow from '../content/d7.json' with { type: 'json' }
 import { normalize } from './search.ts'
 
 export const { objects, edition } = archive
-export const names: Record<string, string> = archive.names
+export const names: Record<string, string> = {
+  ...archive.names,
+  '𐰶': 'OLD TURKIC LETTER ORKHON IQ',
+  '𐰡': 'OLD TURKIC LETTER ORKHON ELT',
+  '𐰪': 'OLD TURKIC LETTER ORKHON ENY',
+  '𐱁': 'OLD TURKIC LETTER ORKHON ESH',
+  '𐰜': 'OLD TURKIC LETTER ORKHON OEK',
+}
 export type Artifact = (typeof objects)[number]
 export type Region = Artifact['regions'][number]
-// Keep persistent study IDs stable when the edition has no permission to ship a scan.
-export const hasScan = (o: Artifact) => o.id !== 'birmingham' && o.id !== 'taha'
+// Keep study IDs stable for the two text-only manuscripts.
+export const hasScan = (o: Artifact) => o.id !== 'birmingham' && o.id !== 'taha' && o.pages.length > 0
 export const regionKey = (o: string, r: string) => 'ms/' + o + '/' + r
 export const entries = objects.flatMap((o) =>
   o.regions.map((r) => ({ o, r, id: regionKey(o.id, r.id) })),
@@ -24,16 +38,49 @@ type Excerpt = Omit<(typeof passages.lines)[number], 'words'> & {
   overview: Text
   warning: Text
   guidance: Text
+  stops?: number[]
+  clauseBreaks?: number[]
+  trailing?: string
+  supply?: typeof thirdRow.supply
   comparisonUrl: string
   words: (Region & {
     units: string
     edges?: Record<string, number[]>
     editorial?: string
+    restored?: number[]
     caution?: Text
   })[]
 }
-export const excerpts: Excerpt[] = extra
-const views = excerpts.map((e): Artifact => {
+export const drills: Excerpt[] = extra
+const eastPage = { image: 'orkhon-east', width: 8100, height: 1680 }
+
+// The exercises keep their original numbering, word order and crop. Both
+// images of XVIII share the upper right corner and scale, so within-word
+// offsets are unchanged when we place these groups on the wider image.
+function fullRow(row: number, data: typeof thirdRow | typeof fourthRow | typeof fifthRow): Excerpt {
+  const drill = drills.find((e) => e.id === 'orkhon-e' + row)!
+  const { opening, continuation, ...details } = data
+  const narrow = objects.find((o) => o.id === drill.parent)!.pages[0]
+  const offset = eastPage.width - narrow.width
+  const middle = drill.words.map((word, index) => {
+    const [x, y, width, height] = word.boxes[0]
+    const n = opening.length + index + 1
+    const edges = word.edges?.[narrow.image]
+    return {
+      ...word,
+      loc: { tr: 'D' + row + ' · ' + n + '. sözcük grubu', en: 'E' + row + ' · word group ' + n },
+      boxes: [[(offset + x * narrow.width) / eastPage.width, y, width * narrow.width / eastPage.width, height]],
+      edges: edges ? { [eastPage.image]: edges } : undefined,
+    }
+  })
+  return {
+    ...drill, ...details, images: [eastPage.image],
+    words: [...opening, ...middle, ...continuation],
+  }
+}
+export const east: Excerpt[] = [...continuation, fullRow(3, thirdRow), fullRow(4, fourthRow), fullRow(5, fifthRow), sixthRow, seventhRow, eighthRow]
+const excerpts = [...east, ...drills.filter((d) => !east.some((e) => e.id === d.id))]
+export function passageView(e: Excerpt): Artifact {
   const parent = objects.find((o) => o.id === e.parent)!
   return {
     ...parent,
@@ -42,7 +89,9 @@ const views = excerpts.map((e): Artifact => {
     unit: e.unit,
     overview: e.overview,
     warning: e.warning,
-    pages: e.images.map((image) => parent.pages.find((p) => p.image === image)!),
+    pages: e.images.map((image) =>
+      image === eastPage.image ? eastPage : parent.pages.find((p) => p.image === image)!,
+    ),
     first: e.words[0].id,
     regions: e.words,
     links: [
@@ -50,7 +99,8 @@ const views = excerpts.map((e): Artifact => {
       { label: e.comparison, url: e.comparisonUrl },
     ],
   }
-})
+}
+const views = excerpts.map(passageView)
 export const collectionId = (o: Artifact) => excerpts.find((e) => e.object === o.id)?.parent ?? o.id
 export const studyOnly = (o: Artifact) => collectionId(o) !== o.id
 export const findObject = (id: string) =>
@@ -224,7 +274,7 @@ export function fitArea(view: Frame, base: Frame, boxes: number[][], maxZoom = 1
 // Percentages run from the left edge of each word. Indices follow logical reading order.
 const ink: Record<string, Record<string, number[]>> = passages.signEdges
 const excerptWords = new Map<Region, Excerpt['words'][number]>(
-  excerpts.flatMap((e) => e.words.map((w) => [w, w] as const)),
+  [...excerpts, ...drills].flatMap((e) => e.words.map((w) => [w, w] as const)),
 )
 export const excerptWord = (r: Region) => excerptWords.get(r)
 // Coordinates on the manuscript are measured separately. The punctuation

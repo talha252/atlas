@@ -1,0 +1,52 @@
+.reading-aids {
+  display: flex;
+  container-type: inline-size;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  margin-block: 0 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.reading-aids button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 1 0 auto;
+  min-height: 44px;
+  padding-inline: 9px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: .95rem;
+  font-weight: 550;
+}
+.reading-aids button span {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 5px;
+  border: 1px solid currentColor;
+}
+.reading-aids button[aria-pressed='true'] {
+  color: #ffcea1;
+  background: #352d29;
+}
+.reading-aids button[aria-pressed='true'] span {
+  color: #231b15;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+@container (max-width: 505px) {
+  .reading-aids button {
+    flex: 1 1 46%;
+    padding-inline: 4px;
+    font-size: .91rem;
+  }
+}
+@container (max-width: 265px) {
+  .reading-aids button { flex-basis: 100%; }
+}

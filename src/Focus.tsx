@@ -1,10 +1,15 @@
+import { useVisit } from './useLearning'
 import { useEffect, useState } from 'react'
 import { ScanSearch, Scan, ChevronDown, Check, BookOpen, RotateCcw } from 'lucide-react'
 import { type Lang, tr } from './data'
 import { media } from './media'
-import { stripUrl } from './inscription'
+import { lastPlateForWord, stripUrl } from './inscription'
 import { CopySign, useScriptFont } from './SignReader'
-import { remember } from './readingPlace'
+import ReadingAids, { useReadingAids } from './ReadingAids'
+import type { Aids } from './readingAids'
+import ReadingNote from './ReadingNote'
+import Connections from './Connections'
+import { markDocument, remember } from './readingPlace'
 import { defaultLine } from './linePractice'
 import {
   atSign,
@@ -24,14 +29,19 @@ type Panel = {
   active: number
   choose: (i: number) => void
   missing: boolean
+  aids?: Aids
   testing?: boolean
   wrong?: boolean
 }
-function DetailImage({ word, lang, active, choose, missing, testing, wrong }: Panel) {
+function DetailImage({ word, lang, active, choose, missing, aids, testing, wrong }: Panel) {
   const t = tr(lang),
     { page, r, signs, o } = word
   const [failed, fail] = useState(false)
   const preview = page.image === 'irk-sm'
+  // The other panel is an exercise. Its answers are revealed only by the
+  // exercise itself, regardless of how the learner configured the reader.
+  const latin = !testing && (aids?.latin ?? true)
+  const script = !testing && (aids?.script ?? true)
   const [, , w, h] = word.view.split(' ').map(Number)
   return (
     <div className="detail-photo">
@@ -87,18 +97,12 @@ function DetailImage({ word, lang, active, choose, missing, testing, wrong }: Pa
             aria-pressed={active === index}
             data-wrong={wrong && active === index}
             className={gap ? 'split' : ''}
-            aria-label={
-              t('İşaret ', 'Sign ') + (index + 1) + (testing ? '' : ' · ' + reading + ' · ' + code)
-            }
+            aria-label={[t('İşaret ', 'Sign ') + (index + 1), latin && reading, script && code]
+              .filter(Boolean).join(' · ')}
           >
-            {testing ? (
-              <span>{index + 1}</span>
-            ) : (
-              <>
-                {missing ? <small>{code}</small> : <bdi>{glyph}</bdi>}
-                <span dir="ltr">{reading}</span>
-              </>
-            )}
+            {!script && !latin && <span>{index + 1}</span>}
+            {script && (missing ? <small>{code}</small> : <bdi>{glyph}</bdi>)}
+            {latin && <span dir="ltr">{reading}</span>}
           </button>
         ))}
       </div>
@@ -199,11 +203,14 @@ function Match({
 
 export default function Focus({ initial, lang }: { initial: Cursor; lang: Lang }) {
   const t = tr(lang)
+  const [aids, toggle] = useReadingAids()
   const [cursor, set] = useState(initial)
   const { word, index, href } = cursor
   const { o, r, signs } = word
+  useVisit(o.id + '/' + r.id, 0, index, aids)
   const [match, compare] = useState(false)
   const sign = signs[index]
+  const { x, y, width, height } = sign.rect
   const missing = useScriptFont(signs[0].glyph)
   const peers = examples(word, index)
   const paperWord = o.id === 'irk'
@@ -217,11 +224,9 @@ export default function Focus({ initial, lang }: { initial: Cursor; lang: Lang }
   }
   useEffect(() => {
     remember('focus.' + o.id, href)
-    try {
-      localStorage.setItem('ya.lastView', href)
-    } catch {}
-    document.title = r.latin + ' · ' + o.title[lang] + ' · Yazı Atlası'
-  }, [href, o, r, lang])
+    markDocument(href)
+    document.title = (aids.latin ? r.latin : r.loc[lang]) + ' · ' + o.title[lang] + ' · Yazı Atlası'
+  }, [href, o, r, lang, aids.latin])
   return (
     <article className="detail-view">
       <div className="folio-head">
@@ -245,7 +250,7 @@ export default function Focus({ initial, lang }: { initial: Cursor; lang: Lang }
                 .filter((w) => w.o === o)
                 .map((w) => (
                   <option key={w.base} value={w.base}>
-                    {w.index + 1} · {w.r.latin}
+                    {w.index + 1} · {aids.latin ? w.r.latin : w.r.loc[lang]}
                   </option>
                 ))}
             </select>
@@ -253,21 +258,23 @@ export default function Focus({ initial, lang }: { initial: Cursor; lang: Lang }
           <button onClick={() => go(adjacent(word, 1))}>{t('Sonraki', 'Next')}</button>
         </div>
       </div>
+      {!matching && <ReadingAids aids={aids} toggle={toggle} lang={lang} />}
       <div className="detail-grid">
         <section className="detail-study">
           <div className="detail-subtitle">
-            <h2>{r.latin}</h2>
-            <span>{r.gloss[lang]}</span>
+            <h2>{aids.latin ? r.latin : t('Sözcük ', 'Word ') + (word.index + 1)}</h2>
+            {aids.translation && <span>{r.gloss[lang]}</span>}
           </div>
           <DetailImage
             word={word}
             lang={lang}
             active={index}
+            aids={aids}
             missing={missing}
             choose={(i) => go(atSign(word, i))}
             key={word.base}
           />
-          {missing && (
+          {aids.script && missing && (
             <small role="status">
               {t(
                 'Yazı tipi yüklenemedi. Unicode kodları gösteriliyor.',
@@ -296,26 +303,35 @@ export default function Focus({ initial, lang }: { initial: Cursor; lang: Lang }
               {t('Sağdan sola', 'Right to left')} · {index + 1} / {signs.length}
             </span>
             <div className="detail-unit">
-              {!missing && <bdi>{sign.glyph}</bdi>}
-              <strong>{sign.reading}</strong>
-              <CopySign key={href} glyph={sign.glyph} lang={lang} />
+              {!aids.script && !aids.latin && (
+                <svg viewBox={[x, y, width, height].join(' ')} height={146}
+                  style={{ maxWidth: '100%', borderRadius: 6, overflow: 'hidden' }}
+                  role="img" aria-label={t('Seçili işaret', 'Selected sign') + ' · ' + (index + 1)}>
+                  <image href={media('/' + word.page.image + '.webp')}
+                    width={word.page.width} height={word.page.height} />
+                </svg>
+              )}
+              {aids.script && !missing && <bdi>{sign.glyph}</bdi>}
+              {aids.latin && <strong>{sign.reading}</strong>}
+              {aids.script && <CopySign key={href} glyph={sign.glyph} lang={lang} />}
             </div>
-            <div className="detail-value">
-              {sign.value && (
+            {(aids.script || aids.latin) && <div className="detail-value">
+              {aids.latin && sign.value && (
                 <span>
                   {t('İşaret değeri', 'Sign value')} <b>{sign.value}</b>
                 </span>
               )}
-              <span>{sign.code}</span>
-            </div>
-            <small>{sign.name}</small>
-            {parts ? (
+              {aids.script && <span>{sign.code}</span>}
+            </div>}
+            {aids.script && aids.latin && <small>{sign.name}</small>}
+            {aids.grammar && aids.latin && (parts ? (
               <p>
                 <em>{parts}</em> {t('ünlüsü okurken eklenir.', 'is supplied in the reading.')}
               </p>
             ) : (
-              sign.note && <p>{sign.note[lang]}</p>
-            )}
+              aids.script && aids.translation && sign.note && <p>{sign.note[lang]}</p>
+            ))}
+            <ReadingNote o={o} r={r} aids={aids} lang={lang} />
             {!peers.length && (
               <p>
                 {t('Bu işaret seçkide bir kez geçiyor.', 'This sign occurs once in the selection.')}
@@ -325,20 +341,20 @@ export default function Focus({ initial, lang }: { initial: Cursor; lang: Lang }
         )}
       </div>
       {!paperWord && (
-        <a className="detail-line" href={stripUrl(defaultLine, r, 0, index)}>
+        <a className="detail-line" href={stripUrl(defaultLine, r, lastPlateForWord(defaultLine, r.id), index)}>
           <BookOpen size={18} />
           {t('Satırın tamamını oku', 'Read the whole line')}
         </a>
       )}
+      {!matching && <Connections o={o} r={r} href={href} aids={aids} lang={lang} />}
       <details className="folio-source" key={word.base}>
         <summary>{t('Okuma notu ve kaynaklar', 'Reading note and sources')}</summary>
-        <p>{r.explain[lang]}</p>
-        <p>
+        {aids.latin && aids.grammar && <p>
           {t(
             'İşaret değerlerinde ¹ kalın, ² ince ünlülü diziyi belirtir. Parantezdeki ünlü ayrıca yazılmaz.',
             'In sign values, ¹ marks the back-vowel series and ² the front-vowel series. Vowels in parentheses have no separate written sign.',
           )}
-        </p>
+        </p>}
         <small>
           {o.credit} ·{' '}
           {t('Çerçeveler yaklaşık konumu gösterir.', 'Frames indicate approximate positions.')}

@@ -1,0 +1,147 @@
+{
+  "greek": {
+    "reference": "Bible Hub · Jn 1.1",
+    "url": "https://biblehub.com/text/john/1-1.htm",
+    "items": [
+      {
+        "lemma": "ἐν",
+        "tr": "Burada zaman bildiren ἐν edatı, ardından gelen ἀρχῇ sözcüğünü datif hâlinde alır. Latince in aynı anlamı ablatifle verir.",
+        "en": "Here ἐν marks time and takes the dative ἀρχῇ. The corresponding Latin preposition in takes the ablative."
+      },
+      {
+        "lemma": "ἀρχή",
+        "tr": "Dişil adın tekil datif biçimi ἀρχῇ. Dizgide η harfinin altındaki küçük iota, buradaki büyük harfli ΑΡΧΗ yazımında görünmez.",
+        "en": "Feminine dative singular. The small iota beneath η in the normalized form ἀρχῇ is absent from the capitals ΑΡΧΗ here."
+      },
+      {
+        "lemma": "εἰμί",
+        "tr": "“Olmak” fiilinin bildirme kipinde, imperfekt zamanda üçüncü tekil kişi biçimi. Özne olan λόγος ile uyumludur. Latincede karşılığı erat.",
+        "en": "Third-person singular imperfect indicative of “to be”. Its subject λόγος follows the verb, as Verbum follows erat in Latin."
+      },
+      {
+        "lemma": "ὁ",
+        "tr": "Eril, tekil, yalın hâldeki belirli tanımlık, λόγος ile uyum gösterir. Latince metinde tanımlığa karşılık gelen ayrı bir sözcük yoktur.",
+        "en": "Masculine nominative singular article agreeing with λόγος. The Latin text has no separate word corresponding to the article."
+      },
+      {
+        "lemma": "λόγος",
+        "tr": "Eril, tekil, yalın hâlde. ὁ λόγος, ἦν fiilinin öznesidir. Sondaki Ϲ, sigmanın hilal biçimidir.",
+        "en": "Masculine nominative singular. The phrase ὁ λόγος is the subject of ἦν. The final Ϲ is a crescent-shaped or lunate sigma."
+      }
+    ]
+  },
+  "latin": {
+    "reference": "Nova Vulgata · Io 1.1",
+    "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-ioannem_lt.html",
+    "items": [
+      {
+        "lemma": "in",
+        "tr": "Burada zaman bildiren in edatı ablatif ister. Yunancada aynı öbek ἐν ve datif ile kurulur.",
+        "en": "In this expression of time, in takes the ablative. Compare Greek ἐν followed by the dative."
+      },
+      {
+        "lemma": "principium",
+        "tr": "İkinci çekimden nötr ad. Tekilde hem datif hem ablatif -ō ile biter. Burada in edatı, principiō biçiminin ablatif olduğunu gösterir.",
+        "en": "Second-declension neuter noun. Both dative and ablative singular end in -ō. The preposition in identifies principiō here as ablative."
+      },
+      {
+        "lemma": "sum",
+        "tr": "“Olmak” fiilinin bildirme kipinde, imperfekt zamanda üçüncü tekil kişi biçimi. Yunanca ἦν ile zamanı ve kişisi aynıdır.",
+        "en": "Third-person singular imperfect indicative of “to be”. Greek ἦν has the same tense, person and number."
+      },
+      {
+        "lemma": "verbum",
+        "tr": "Nötr tekil adlarda yalın hâl ve belirtme hâli aynı biçimdedir. Burada Verbum, erat fiilinin öznesi olduğu için yalın hâldedir.",
+        "en": "Neuter singular nominative and accusative forms coincide. Verbum is nominative here because it is the subject of erat."
+      }
+    ]
+  },
+  "dinar": {
+    "reference": "Cf. Ashmolean · HCR10023",
+    "url": "https://hcr.ashmus.ox.ac.uk/coin/hcr10023",
+    "items": [
+      {
+        "lemma": "إله · ilāh",
+        "tr": "Cinsin tamamını olumsuzlayan lā’dan sonra ilāha, tenvinsiz -a ile okunur. İstisnayı başlatan illā’dan sonra okumayı ikinci satırda sürdürün.",
+        "en": "After lā negates the entire class, ilāha ends in -a without nunation. The exception introduced by illā continues on the second line."
+      },
+      {
+        "lemma": "وحد · waḥd",
+        "tr": "Allāh ilk satırdaki istisnayı tamamlar. Waḥda-hu, “tek başına” anlamında hâl görevindedir. -hu zamiri Allah’a gönderme yapar.",
+        "en": "Allāh completes the exception. Waḥda-hu is a circumstantial accusative meaning “alone”. The suffix -hu refers to Allāh."
+      },
+      {
+        "lemma": "شريك · sharīk",
+        "tr": "İlk satırdaki lā kalıbı sharīka ile yinelenir. La-hu, bir edat ve ona bitişen zamirden oluşur. Bu öbek cümlenin haberidir.",
+        "en": "The first line’s lā construction recurs with sharīka. La-hu, literally “to him”, combines a preposition and a pronoun and serves as the predicate."
+      }
+    ]
+  },
+  "ottoman": {
+    "reference": "TDK · İstiklal Marşı",
+    "url": "https://tdk.gov.tr/genel/istiklal-marsi-ve-genclige-hitabe/",
+    "items": [
+      {
+        "lemma": "kork-",
+        "tr": "Kork-ma, ikinci tekil kişiye yöneltilmiş olumsuz emirdir. Kişi eki yoktur. İlk hecedeki و harfi o sesini gösterir.",
+        "en": "Kork-ma is a negative command to one person. There is no overt person ending. The letter و represents o in the first syllable."
+      },
+      {
+        "lemma": "sön-",
+        "tr": "Sön-mez, geniş zamanın olumsuz üçüncü tekil kişi biçimidir. Özne dizenin sonundaki sancak sözcüğüne kadar uzanır. Burada و, ö okunur.",
+        "en": "Sön-mez is third-person singular negative aorist. The subject phrase extends to sancak at the end of the line. Here و represents ö."
+      },
+      {
+        "lemma": "bu",
+        "tr": "İşaret sıfatı bu, çoğul şafaklar adını belirtir ve çoğul eki almaz. Burada و, u okunur.",
+        "en": "The demonstrative bu modifies the plural noun şafaklar and stays uninflected. Here و represents u."
+      },
+      {
+        "lemma": "şafak",
+        "tr": "Şafak-lar-da biçiminde çoğul ekini bulunma hâli eki izler. Bu şafaklarda öbeği, sancağın nerede yüzdüğünü belirtir.",
+        "en": "In şafak-lar-da the locative follows the plural suffix. The phrase bu şafaklarda sets the scene for yüzen, describing where the flag floats."
+      },
+      {
+        "lemma": "yüz-",
+        "tr": "Yüz-en sözcüğündeki -en sıfat-fiil eki, fiili sancak adını niteleyen bir biçime sokar. Burada و, ü okunur.",
+        "en": "The participle suffix -en in yüz-en lets the verb modify sancak, the flag that floats. Here و represents ü."
+      },
+      {
+        "lemma": "al",
+        "tr": "Al, sancak adını niteleyen renk sıfatıdır. Sözcük başındaki آ işaretinde elifin üzerindeki meddeye dikkat edin.",
+        "en": "The colour adjective al modifies sancak. Look for the small curved mark called a madda above the initial alif in آ."
+      },
+      {
+        "lemma": "sancak",
+        "tr": "Yalın hâldeki sancak, sönmez yükleminin öznesini oluşturan öbeğin baş sözcüğüdür. Son k sesi ق ile yazılır.",
+        "en": "The unmarked singular noun sancak heads the subject phrase of sönmez. The final k is written with ق (qāf)."
+      }
+    ]
+  },
+  "tugra": {
+    "reference": "M. Uğur Derman · TDV",
+    "url": "https://islamansiklopedisi.org.tr/tugra",
+    "items": [
+      {
+        "lemma": "sere · kürsü",
+        "tr": "Tuğranın altındaki sık yazı gövdesidir. Burada padişahın adı Süleyman ile babasının adı Selim üst üste yerleşir. Aradaki bin “oğlu” demektir.",
+        "en": "The dense base contains the stacked names of the sultan, Süleyman, and his father, Selim. The linking word bin means “son of”."
+      },
+      {
+        "lemma": "beyze · beyza",
+        "tr": "Sereden sola açılan iç ve dış kavsi ayrı ayrı izleyin. Bu iki kavis sağa doğru uzanarak tuğranın kollarını oluşturur.",
+        "en": "Trace the inner and outer loops separately from the base to the left. Their extensions to the right form the arms of the tughra."
+      },
+      {
+        "lemma": "tuğ",
+        "tr": "Tuğ sayısı, metindeki elif sayısı değişse de üçtür. Her tuğun tepesinden sola doğru kıvrılarak inen çizgiye zülfe denir.",
+        "en": "There are three uprights regardless of the number of alifs in the text. The stroke curling down to the left from each tip is called a zülfe."
+      },
+      {
+        "lemma": "kol · hançer",
+        "tr": "Sağ uçtan başlayıp aşağı eğimli çizgileri sola doğru izleyin. Tuğları kesen bu çizgiler, soldaki beyzaların devamıdır.",
+        "en": "Start at the right tips and follow the sloping strokes back to the left. They cross the uprights and continue into the loops on the left."
+      }
+    ]
+  }
+}

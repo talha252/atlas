@@ -1,0 +1,1032 @@
+{
+  "title": {
+    "tr": "Kül Tigin · Kardeşler ve oğullar",
+    "en": "Kül Tigin · Brothers and sons"
+  },
+  "translation": {
+    "tr": "…olmuşlar kuşkusuz. Oğulları da kuşkusuz kağan olmuşlar. Sonra küçük kardeşler ağabeyleri gibi, oğullar da babaları gibi yaratılmamış kuşkusuz. Akılsız kağanlar tahta oturmuş, kötü kağanlar tahta oturmuş. Komutanları da kuşkusuz akılsızmış, kötüymüş.",
+    "en": "…surely became khagans, and their sons too became khagans. The younger brothers, it seems, were not made like their elder brothers, nor the sons like their fathers. Unwise khagans took the throne, then wicked khagans. Their commanders too were surely unwise and wicked."
+  },
+  "overview": {
+    "tr": "İlk iki grup D4’teki tahta geçişi tamamlar. İki teğ kılınmaduk cümlesi kardeşlerle oğulları önceki kuşakla karşılaştırır. D3’ün bilge ve alp sözlerinin yerini biliğsiz ve yablak alır.",
+    "en": "The opening completes the succession in E4. The two clauses with teğ kılınmaduk compare brothers and sons with the previous generation. Biliğsiz and yablak now occupy the positions of bilge and alp in E3."
+  },
+  "guidance": {
+    "tr": "İki biliğsiz yazımını karşılaştır. Birinde son ünlü yazılıdır. Tekin ilk yargıya ⟨ermiş⟩ ekler. İkinci yargıdaki ermiş ise levhada görülür.",
+    "en": "Compare the spellings of biliğsiz. Only one writes the final vowel. Tekin supplies ⟨ermiş⟩ in the first judgement about the commanders. In the second it is visible on the plate."
+  },
+  "warning": {
+    "tr": "Radloff’un XVIII. levhasında satır 36. Bazı ayırıcılar belirsiz. 14, 17, 21 ve 22. gruplardaki izler yer yer kesiliyor. Çerçeveler sözcük gruplarını yaklaşık olarak gösterir.",
+    "en": "Row 36 on Radloff’s plate XVIII. Some dividers are indistinct. Strokes in groups 14, 17, 21 and 22 are interrupted in places. Frames approximate the extent of each written group."
+  },
+  "breaks": [
+    2,
+    13,
+    22,
+    30
+  ],
+  "stops": [
+    6,
+    18,
+    26,
+    33
+  ],
+  "trailing": ".",
+  "supply": {
+    "after": "unwise-commanders",
+    "form": "⟨ermiş⟩",
+    "compare": "orkhon-e5/were-end",
+    "gloss": {
+      "tr": "Biliğsiz ermiş sözü “akılsızmış” anlamındadır. Er- fiili burada -miş ekini alır.",
+      "en": "Biliğsiz ermiş means “they were said to be unwise”. The verb er- takes the ending -miş."
+    },
+    "reason": {
+      "tr": "Tekin, 29. gruptan sonra ⟨ermiş⟩ okur. Levhada biliğsiz ile erinç arasında bu fiile ait bir grup yok. Hemen ardından gelen yablak ermiş erinç sözünde ise aynı fiil yazılıdır.",
+      "en": "Tekin supplies ⟨ermiş⟩ after group 29. There is no written group for the verb between biliğsiz and erinç. The very next clause, yablak ermiş erinç, writes it out."
+    },
+    "reference": "https://altaica.ru/LIBRARY/Tekin%20Talat/Tekin_Orhon%20T%C3%BCrkcesi%20Grameri%202003.pdf#page=162"
+  },
+  "plates": [
+    {
+      "label": "XVIII",
+      "caption": {
+        "tr": "Belirginleştirilmiş kopya",
+        "en": "Enhanced reproduction"
+      },
+      "worn": [
+        "offspring",
+        "unlike-fathers",
+        "enthroned-unwise",
+        "surely-unwise",
+        "were-end",
+        "surely-end"
+      ]
+    }
+  ],
+  "opening": [
+    {
+      "id": "became-first",
+      "glyph": "𐰉𐰆𐰞𐰢𐰾",
+      "units": "b o l m(ı) ş",
+      "latin": "bolmış",
+      "variant": "bolmıs",
+      "gloss": {
+        "tr": "olmuşlar",
+        "en": "they became"
+      },
+      "explain": {
+        "tr": "D4’ün sonundaki inisi kağan sözünü buraya bağla. Anlatıcı, ölen kağanların küçük kardeşlerinin başa geçtiğini söylüyor.",
+        "en": "Carry inisi kağan over from the end of E4. The younger brothers of the former rulers are the ones who took power."
+      },
+      "values": [
+        "b¹",
+        "o/u",
+        "l¹",
+        "m",
+        "s²"
+      ],
+      "boxes": [
+        [
+          0.946296296,
+          0.230357143,
+          0.026790123,
+          0.060119048
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 1. sözcük grubu",
+        "en": "E5 · word group 1"
+      },
+      "related": ""
+    },
+    {
+      "id": "surely-first",
+      "glyph": "𐰼𐰨",
+      "units": "(e)r (i)nç",
+      "latin": "erinç",
+      "gloss": {
+        "tr": "kuşkusuz",
+        "en": "surely"
+      },
+      "explain": {
+        "tr": "Biraz ileride aynı bolmış erinç dizisini yeniden göreceksin. İkinci kez kimin kağan olduğunu önceki sözcüklerden bul.",
+        "en": "You will see bolmış erinç again in a moment. Look back from that pair to see who became khagans the second time."
+      },
+      "values": [
+        "r²",
+        "nç"
+      ],
+      "boxes": [
+        [
+          0.933209877,
+          0.232738095,
+          0.01308642,
+          0.057738095
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 2. sözcük grubu",
+        "en": "E5 · word group 2"
+      },
+      "related": ""
+    }
+  ],
+  "continuation": [
+    {
+      "id": "then",
+      "glyph": "𐰦𐰀",
+      "units": "(a)nt a",
+      "latin": "anta",
+      "variant": "anda",
+      "gloss": {
+        "tr": "ondan",
+        "en": "from that"
+      },
+      "explain": {
+        "tr": "D4’teki anta kisre sözü burada yineleniyor. Bu kez anlatıcı yeni kağanları kendilerinden önce gelenlerle karşılaştırıyor.",
+        "en": "Anta kisre recurs from E4. This time it introduces a comparison between the new khagans and their predecessors."
+      },
+      "values": [
+        "nt",
+        "a/ä"
+      ],
+      "boxes": [
+        [
+          0.798148148,
+          0.226785714,
+          0.016419753,
+          0.061904762
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 7. sözcük grubu",
+        "en": "E5 · word group 7"
+      },
+      "related": ""
+    },
+    {
+      "id": "after",
+      "glyph": "𐰚𐰃𐰾𐰼𐰀",
+      "units": "k i s r e",
+      "latin": "kisre",
+      "gloss": {
+        "tr": "sonra",
+        "en": "after"
+      },
+      "explain": {
+        "tr": "Anta kisre’yi bir bütün olarak oku. “Ondan sonra” sözüyle tahta geçiş öyküsünden iki aile karşılaştırmasına geçiyoruz.",
+        "en": "Read anta kisre as a unit. “After that” takes us from the succession to two comparisons within families."
+      },
+      "values": [
+        "k²",
+        "ı/i",
+        "s²",
+        "r²",
+        "a/ä"
+      ],
+      "boxes": [
+        [
+          0.765925926,
+          0.228571429,
+          0.031851852,
+          0.064880952
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 8. sözcük grubu",
+        "en": "E5 · word group 8"
+      },
+      "related": ""
+    },
+    {
+      "id": "younger-brothers",
+      "glyph": "𐰃𐰤𐰃𐰾𐰃",
+      "units": "i n i s i",
+      "latin": "inisi",
+      "gloss": {
+        "tr": "küçük erkek kardeşleri",
+        "en": "their younger brothers"
+      },
+      "explain": {
+        "tr": "D4’ün sonunda küçük kardeşlerin kağan olduğunu okudun. Şimdi aynı kişiler ağabeyleriyle karşılaştırılıyor.",
+        "en": "The end of E4 introduced the younger brothers as successors. Now the account compares them with their elder brothers."
+      },
+      "values": [
+        "ı/i",
+        "n²",
+        "ı/i",
+        "s²",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.737777778,
+          0.232142857,
+          0.024814815,
+          0.061904762
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 9. sözcük grubu",
+        "en": "E5 · word group 9"
+      },
+      "related": ""
+    },
+    {
+      "id": "elder-brothers",
+      "glyph": "𐰲𐰃𐰾𐰃𐰤",
+      "units": "(e)ç i s i n",
+      "latin": "eçisin",
+      "gloss": {
+        "tr": "ağabeyleri",
+        "en": "their elder brothers"
+      },
+      "explain": {
+        "tr": "İnisi sözüyle yan yana gelen eçi burada ailenin büyük erkek kardeşini anlatır. Sonraki teğ ile “ağabeyleri gibi” diye oku.",
+        "en": "Paired with ini, eçi refers to an elder brother here. Read eçisin together with teğ as “like their elder brothers”."
+      },
+      "values": [
+        "č",
+        "ı/i",
+        "s²",
+        "ı/i",
+        "n²"
+      ],
+      "boxes": [
+        [
+          0.702592593,
+          0.238095238,
+          0.029753086,
+          0.066071429
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 10. sözcük grubu",
+        "en": "E5 · word group 10"
+      },
+      "related": ""
+    },
+    {
+      "id": "like-brothers",
+      "glyph": "𐱅𐰏",
+      "units": "t(e) ğ",
+      "latin": "teğ",
+      "variant": "teg",
+      "gloss": {
+        "tr": "gibi",
+        "en": "like"
+      },
+      "explain": {
+        "tr": "D2’deki teği bir sınır gösteriyordu. Buradaki teğ, küçük kardeşlerle ağabeyler arasında bir benzerlik arıyor.",
+        "en": "In E2 teği marked a limit. Here teğ introduces a comparison between younger and elder brothers."
+      },
+      "values": [
+        "t²",
+        "g²"
+      ],
+      "boxes": [
+        [
+          0.688765432,
+          0.242261905,
+          0.01382716,
+          0.067857143
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 11. sözcük grubu",
+        "en": "E5 · word group 11"
+      },
+      "related": ""
+    },
+    {
+      "id": "unlike-brothers",
+      "glyph": "𐰴𐰃𐰞𐰣𐰢𐰑𐰸",
+      "units": "k ı l(ı) n m(a) d uk",
+      "latin": "kılınmaduk",
+      "gloss": {
+        "tr": "yaratılmamışlar",
+        "en": "they were not made"
+      },
+      "explain": {
+        "tr": "D1’de insanın yaratılışını anlatan kılınmış’ı hatırla. Burada aynı fiil, küçük kardeşlerin ağabeylerine benzemediğini anlatır.",
+        "en": "Recall kılınmış in the creation account in E1. The same verb here says that the younger brothers were made unlike their elders."
+      },
+      "values": [
+        "k¹",
+        "ı/i",
+        "l¹",
+        "n¹",
+        "m",
+        "d¹",
+        "ok/uk"
+      ],
+      "boxes": [
+        [
+          0.636296296,
+          0.245238095,
+          0.048888889,
+          0.068452381
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 12. sözcük grubu",
+        "en": "E5 · word group 12"
+      },
+      "related": ""
+    },
+    {
+      "id": "surely-brothers",
+      "glyph": "𐰼𐰨",
+      "units": "(e)r (i)nç",
+      "latin": "erinç",
+      "gloss": {
+        "tr": "kuşkusuz",
+        "en": "surely"
+      },
+      "explain": {
+        "tr": "İlk karşılaştırma burada biter. Bundan sonra inisi’nin yerini oğlı alır. İki cümlenin sonundaki sözcükleri karşılaştır.",
+        "en": "The first comparison ends here. Oğlı now takes the place of inisi. Compare the final words of the two clauses."
+      },
+      "values": [
+        "r²",
+        "nç"
+      ],
+      "boxes": [
+        [
+          0.621111111,
+          0.254166667,
+          0.015185185,
+          0.060119048
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 13. sözcük grubu",
+        "en": "E5 · word group 13"
+      },
+      "related": ""
+    },
+    {
+      "id": "offspring",
+      "glyph": "𐰆𐰍𐰞𐰃",
+      "units": "o ğ l ı",
+      "latin": "oğlı",
+      "variant": "oglı",
+      "gloss": {
+        "tr": "oğulları",
+        "en": "their sons"
+      },
+      "explain": {
+        "tr": "Satırın başındaki oğlıtı ile bu yazımı karşılaştır. Oğulların tahta geçişini öğrendik. Şimdi babalarına ne kadar benzediklerini okuyacağız.",
+        "en": "Compare this spelling with oğlıtı near the start of the line. We have heard that the sons became khagans. Now we learn how they compared with their fathers."
+      },
+      "values": [
+        "o/u",
+        "ğ¹",
+        "l¹",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.589382716,
+          0.253571429,
+          0.028518519,
+          0.066666667
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 14. sözcük grubu",
+        "en": "E5 · word group 14"
+      },
+      "related": ""
+    },
+    {
+      "id": "fathers",
+      "glyph": "𐰴𐰭𐰃𐰤",
+      "units": "k(a) ŋ ı n",
+      "latin": "kaŋın",
+      "gloss": {
+        "tr": "babaları",
+        "en": "their fathers"
+      },
+      "explain": {
+        "tr": "Kaŋ “baba” demektir. Önceki cümlede eçisin’in durduğu yerde şimdi kaŋın var. Her iki sözü de teğ izler.",
+        "en": "Kaŋ means “father”. Kaŋın now occupies the place of eçisin in the first comparison. Both words are followed by teğ."
+      },
+      "values": [
+        "k¹",
+        "ŋ",
+        "ı/i",
+        "n²"
+      ],
+      "boxes": [
+        [
+          0.559259259,
+          0.263095238,
+          0.026666667,
+          0.066071429
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 15. sözcük grubu",
+        "en": "E5 · word group 15"
+      },
+      "related": ""
+    },
+    {
+      "id": "like-fathers",
+      "glyph": "𐱅𐰏",
+      "units": "t(e) ğ",
+      "latin": "teğ",
+      "variant": "teg",
+      "gloss": {
+        "tr": "gibi",
+        "en": "like"
+      },
+      "explain": {
+        "tr": "İlk teğ ağabeyleri, ikincisi babaları karşılaştırmaya katıyor. Bu iki işaretin arasındaki e sesini okurken tamamla.",
+        "en": "The first teğ introduced the elder brothers and the second introduces the fathers. Supply e between the two written consonants."
+      },
+      "values": [
+        "t²",
+        "g²"
+      ],
+      "boxes": [
+        [
+          0.543209877,
+          0.267857143,
+          0.016049383,
+          0.06547619
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 16. sözcük grubu",
+        "en": "E5 · word group 16"
+      },
+      "related": ""
+    },
+    {
+      "id": "unlike-fathers",
+      "glyph": "𐰴𐰃𐰞𐰣𐰢𐰑𐰸",
+      "units": "k ı l(ı) n m(a) d uk",
+      "latin": "kılınmaduk",
+      "gloss": {
+        "tr": "yaratılmamışlar",
+        "en": "they were not made"
+      },
+      "explain": {
+        "tr": "Yedi işaret de ilk kılınmaduk ile aynı sırada. En sondaki 𐰸 tek başına uk okunur.",
+        "en": "All seven signs recur in the same order as in the first kılınmaduk. The last sign 𐰸 alone stands for uk."
+      },
+      "values": [
+        "k¹",
+        "ı/i",
+        "l¹",
+        "n¹",
+        "m",
+        "d¹",
+        "ok/uk"
+      ],
+      "boxes": [
+        [
+          0.488148148,
+          0.270833333,
+          0.051358025,
+          0.073214286
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 17. sözcük grubu",
+        "en": "E5 · word group 17"
+      },
+      "related": ""
+    },
+    {
+      "id": "surely-sons",
+      "glyph": "𐰼𐰨",
+      "units": "(e)r (i)nç",
+      "latin": "erinç",
+      "gloss": {
+        "tr": "kuşkusuz",
+        "en": "surely"
+      },
+      "explain": {
+        "tr": "Böylece iki kuşak arasındaki karşılaştırma tamamlanır. Şimdi anlatıcı yeni kağanlara hangi özellikleri yakıştırdığını açıklıyor.",
+        "en": "This ends the comparison across generations. The narrator now names the qualities he sees in the new khagans."
+      },
+      "values": [
+        "r²",
+        "nç"
+      ],
+      "boxes": [
+        [
+          0.469135802,
+          0.279761905,
+          0.019012346,
+          0.06547619
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 18. sözcük grubu",
+        "en": "E5 · word group 18"
+      },
+      "related": ""
+    },
+    {
+      "id": "unwise-rulers",
+      "glyph": "𐰋𐰃𐰠𐰏𐰾𐰃𐰔",
+      "units": "b i l(i) ğ s i z",
+      "latin": "biliğsiz",
+      "variant": "biligsiz",
+      "gloss": {
+        "tr": "akılsız, bilgelikten yoksun",
+        "en": "unwise"
+      },
+      "explain": {
+        "tr": "D3’te bilge diye anılan ilk kağanları hatırla. Burada aynı bil- kökünden gelen başka bir sözcük, yeni kağanların bilgelikten yoksun olduğunu söyler.",
+        "en": "Recall the first khagans, called bilge in E3. Here another word from bil-, “to know”, says that the new rulers lacked wisdom."
+      },
+      "values": [
+        "b²",
+        "ı/i",
+        "l²",
+        "g²",
+        "s²",
+        "ı/i",
+        "z"
+      ],
+      "boxes": [
+        [
+          0.420740741,
+          0.282142857,
+          0.047407407,
+          0.064285714
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 19. sözcük grubu",
+        "en": "E5 · word group 19"
+      },
+      "related": ""
+    },
+    {
+      "id": "khagans-unwise",
+      "glyph": "𐰴𐰍𐰣",
+      "units": "k(a) ğ(a) n",
+      "latin": "kağan",
+      "variant": "kagan",
+      "gloss": {
+        "tr": "kağanlar",
+        "en": "khagans"
+      },
+      "explain": {
+        "tr": "Satırın başında kimlerin kağan olduğunu okuduk. Bu kez kağan sözü, başına gelen biliğsiz ile hükümdarların niteliğini de anlatıyor.",
+        "en": "The opening told us who became khagans. Here the title comes with biliğsiz, an assessment of the rulers."
+      },
+      "values": [
+        "k¹",
+        "ğ¹",
+        "n¹"
+      ],
+      "boxes": [
+        [
+          0.395185185,
+          0.283333333,
+          0.021728395,
+          0.070238095
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 20. sözcük grubu",
+        "en": "E5 · word group 20"
+      },
+      "related": ""
+    },
+    {
+      "id": "enthroned-unwise",
+      "glyph": "𐰆𐰞𐰺𐰢𐰾",
+      "units": "o l(u) r m(ı) ş",
+      "latin": "olurmış",
+      "gloss": {
+        "tr": "tahta oturmuşlar",
+        "en": "they took the throne"
+      },
+      "explain": {
+        "tr": "D1’de Bumın ile İştemi’nin tahta çıkışını da olurmış anlatır. Orada son işaret 𐱁, burada 𐰾. İkisi de bu ekte ş okunur.",
+        "en": "Olurmış also describes Bumın and İştemi taking the throne in E1. The final sign is 𐱁 there and 𐰾 here. Both give ş in this ending."
+      },
+      "values": [
+        "o/u",
+        "l¹",
+        "r¹",
+        "m",
+        "s²"
+      ],
+      "boxes": [
+        [
+          0.360246914,
+          0.288690476,
+          0.034938272,
+          0.066071429
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 21. sözcük grubu",
+        "en": "E5 · word group 21"
+      },
+      "related": ""
+    },
+    {
+      "id": "surely-unwise",
+      "glyph": "𐰼𐰨",
+      "units": "(e)r (i)nç",
+      "latin": "erinç",
+      "gloss": {
+        "tr": "kuşkusuz",
+        "en": "surely"
+      },
+      "explain": {
+        "tr": "Kağan olurmış erinç sözleri birazdan tekrarlanacak. İki öbeğin başında hangi sıfat değişiyor?",
+        "en": "Kağan olurmış erinç is about to recur. Which adjective changes at the start of the two clauses?"
+      },
+      "values": [
+        "r²",
+        "nç"
+      ],
+      "boxes": [
+        [
+          0.345802469,
+          0.2875,
+          0.014444444,
+          0.060714286
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 22. sözcük grubu",
+        "en": "E5 · word group 22"
+      },
+      "related": ""
+    },
+    {
+      "id": "bad-rulers",
+      "glyph": "𐰖𐰉𐰞𐰴",
+      "units": "y(a) b l(a) k",
+      "latin": "yablak",
+      "gloss": {
+        "tr": "kötü",
+        "en": "wicked"
+      },
+      "explain": {
+        "tr": "Biliğsiz’in ardından yeni bir sıfat geliyor. Yablak da hemen ardından gelen kağan sözüne bağlanır.",
+        "en": "This is the second adjective used to describe the new khagans. Like biliğsiz, it goes with the title kağan that follows it."
+      },
+      "values": [
+        "y¹",
+        "b¹",
+        "l¹",
+        "k¹"
+      ],
+      "boxes": [
+        [
+          0.312839506,
+          0.293452381,
+          0.029135802,
+          0.066071429
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 23. sözcük grubu",
+        "en": "E5 · word group 23"
+      },
+      "related": ""
+    },
+    {
+      "id": "khagans-bad",
+      "glyph": "𐰴𐰍𐰣",
+      "units": "k(a) ğ(a) n",
+      "latin": "kağan",
+      "variant": "kagan",
+      "gloss": {
+        "tr": "kağanlar",
+        "en": "khagans"
+      },
+      "explain": {
+        "tr": "Kağan unvanı bu satırda üçüncü kez yazılıyor. Üçünde de iki a sesini k, ğ ve n işaretlerinin arasına sen yerleştirirsin.",
+        "en": "This is the third written kağan on the line. Each time you supply two a vowels between the signs for k, ğ and n."
+      },
+      "values": [
+        "k¹",
+        "ğ¹",
+        "n¹"
+      ],
+      "boxes": [
+        [
+          0.287654321,
+          0.29702381,
+          0.021975309,
+          0.064285714
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 24. sözcük grubu",
+        "en": "E5 · word group 24"
+      },
+      "related": ""
+    },
+    {
+      "id": "enthroned-bad",
+      "glyph": "𐰆𐰞𐰺𐰢𐰾",
+      "units": "o l(u) r m(ı) ş",
+      "latin": "olurmış",
+      "gloss": {
+        "tr": "tahta oturmuşlar",
+        "en": "they took the throne"
+      },
+      "explain": {
+        "tr": "Satır başındaki bolmış ile olurmış’ı karşılaştır. Kağan bol- “kağan olmak”, kağan olur- ise “kağan olarak tahta oturmak” demektir.",
+        "en": "Compare olurmış with bolmış at the start. Kağan bol- means “to become a khagan” and kağan olur- means “to take the throne as khagan”."
+      },
+      "values": [
+        "o/u",
+        "l¹",
+        "r¹",
+        "m",
+        "s²"
+      ],
+      "boxes": [
+        [
+          0.249135802,
+          0.3,
+          0.035185185,
+          0.06547619
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 25. sözcük grubu",
+        "en": "E5 · word group 25"
+      },
+      "related": ""
+    },
+    {
+      "id": "surely-bad",
+      "glyph": "𐰼𐰨",
+      "units": "(e)r (i)nç",
+      "latin": "erinç",
+      "gloss": {
+        "tr": "kuşkusuz",
+        "en": "surely"
+      },
+      "explain": {
+        "tr": "Burada kağanları anlatan ikinci cümle biter. Sıradaki buyrukı yeme sözü aynı eleştiriyi komutanlara yöneltir.",
+        "en": "This closes the second statement about the khagans. Buyrukı yeme now extends the same criticism to their commanders."
+      },
+      "values": [
+        "r²",
+        "nç"
+      ],
+      "boxes": [
+        [
+          0.234197531,
+          0.304166667,
+          0.014938272,
+          0.06547619
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 26. sözcük grubu",
+        "en": "E5 · word group 26"
+      },
+      "related": ""
+    },
+    {
+      "id": "commanders",
+      "glyph": "𐰉𐰆𐰖𐰺𐰸𐰃",
+      "units": "b u y r uk ı",
+      "latin": "buyrukı",
+      "gloss": {
+        "tr": "komutanları",
+        "en": "their commanders"
+      },
+      "explain": {
+        "tr": "Türk Bitig, dördüncü işareti 𐰴 olarak dizip sözcüğü buyrukı okur. Radloff’un 36. sırasındaki 𐰺 ile Tekin’in okuması burada r’yi destekler.",
+        "en": "Türk Bitig shows 𐰴 in fourth position and transcribes the word as buyrukı. The 𐰺 in row 36 of Radloff’s plate and Tekin’s reading support r here."
+      },
+      "values": [
+        "b¹",
+        "o/u",
+        "y¹",
+        "r¹",
+        "ok/uk",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.192716049,
+          0.307142857,
+          0.039135802,
+          0.064880952
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 27. sözcük grubu",
+        "en": "E5 · word group 27"
+      },
+      "related": ""
+    },
+    {
+      "id": "also-commanders",
+      "glyph": "𐰘𐰢𐰀",
+      "units": "y(e) m e",
+      "latin": "yeme",
+      "variant": "yime",
+      "gloss": {
+        "tr": "da, de",
+        "en": "too, also"
+      },
+      "explain": {
+        "tr": "D3’te de buyrukı yeme sözleriyle sıra komutanlara gelmişti. İki satırda bu sözlerin ardından gelen sıfatları karşılaştır.",
+        "en": "Buyrukı yeme also introduced the commanders in E3. Compare the adjectives following that phrase in the two lines."
+      },
+      "values": [
+        "y²",
+        "m",
+        "a/ä"
+      ],
+      "boxes": [
+        [
+          0.162716049,
+          0.311309524,
+          0.026049383,
+          0.064285714
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 28. sözcük grubu",
+        "en": "E5 · word group 28"
+      },
+      "related": ""
+    },
+    {
+      "id": "unwise-commanders",
+      "glyph": "𐰋𐰃𐰠𐰏𐰾𐰔",
+      "units": "b i l(i) ğ s(i) z",
+      "latin": "biliğsiz",
+      "variant": "biligsiz",
+      "gloss": {
+        "tr": "akılsız, bilgelikten yoksun",
+        "en": "unwise"
+      },
+      "explain": {
+        "tr": "İlk biliğsiz’de son iki işaret 𐰃𐰔 idi. Burada s ile z arasında 𐰃 yazılmamış. Her iki yazımı da biliğsiz diye oku.",
+        "en": "The first biliğsiz ended in 𐰃𐰔. Here 𐰃 is absent between s and z. Both spellings are read biliğsiz."
+      },
+      "values": [
+        "b²",
+        "ı/i",
+        "l²",
+        "g²",
+        "s²",
+        "z"
+      ],
+      "boxes": [
+        [
+          0.115061728,
+          0.313690476,
+          0.045308642,
+          0.066071429
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 29. sözcük grubu",
+        "en": "E5 · word group 29"
+      },
+      "related": ""
+    },
+    {
+      "id": "surely-commanders",
+      "glyph": "𐰼𐰨",
+      "units": "(e)r (i)nç",
+      "latin": "erinç",
+      "gloss": {
+        "tr": "kuşkusuz",
+        "en": "surely"
+      },
+      "explain": {
+        "tr": "Levhadaki biliğsiz’den hemen sonra bu iki işaret gelir. Tekin’in araya koyduğu ⟨ermiş⟩ için sıradaki yablak ermiş erinç dizisine bak.",
+        "en": "On the plate these two signs follow biliğsiz directly. For the ⟨ermiş⟩ that Tekin supplies between them, compare the following yablak ermiş erinç."
+      },
+      "values": [
+        "r²",
+        "nç"
+      ],
+      "boxes": [
+        [
+          0.092592593,
+          0.320238095,
+          0.022469136,
+          0.066071429
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 30. sözcük grubu",
+        "en": "E5 · word group 30"
+      },
+      "related": ""
+    },
+    {
+      "id": "bad-commanders",
+      "glyph": "𐰖𐰉𐰞𐰴",
+      "units": "y(a) b l(a) k",
+      "latin": "yablak",
+      "gloss": {
+        "tr": "kötü",
+        "en": "wicked"
+      },
+      "explain": {
+        "tr": "Yablak’ı ilk kez kağan’ın önünde okudun. Şimdi ardından ermiş geliyor. Cümlenin öznesini bulmak için buyrukı’ya dön.",
+        "en": "You first read yablak before kağan. Now it is followed by ermiş. Look back to buyrukı for the subject."
+      },
+      "values": [
+        "y¹",
+        "b¹",
+        "l¹",
+        "k¹"
+      ],
+      "boxes": [
+        [
+          0.059135802,
+          0.320833333,
+          0.02962963,
+          0.066666667
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 31. sözcük grubu",
+        "en": "E5 · word group 31"
+      },
+      "related": ""
+    },
+    {
+      "id": "were-end",
+      "glyph": "𐰼𐰢𐰾",
+      "units": "(e)r m(i) ş",
+      "latin": "ermiş",
+      "gloss": {
+        "tr": "imişler",
+        "en": "they were"
+      },
+      "explain": {
+        "tr": "Burada ermiş üç işaretle yazılıdır. Bu işaretleri, önceki cümlede Tekin’in tamamladığı ⟨ermiş⟩ ile karşılaştır.",
+        "en": "Here three signs spell ermiş. Compare them with the editorial ⟨ermiş⟩ in the previous clause."
+      },
+      "values": [
+        "r²",
+        "m",
+        "s²"
+      ],
+      "boxes": [
+        [
+          0.034567901,
+          0.32797619,
+          0.024567901,
+          0.063690476
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 32. sözcük grubu",
+        "en": "E5 · word group 32"
+      },
+      "related": ""
+    },
+    {
+      "id": "surely-end",
+      "glyph": "𐰼𐰨",
+      "units": "(e)r (i)nç",
+      "latin": "erinç",
+      "gloss": {
+        "tr": "kuşkusuz",
+        "en": "surely"
+      },
+      "explain": {
+        "tr": "Bu, satırdaki sekizinci erinç. İkişer kez bolmış, kılınmaduk ve olurmış’ı izler. Son ikisi komutanları anlatan sözleri bitirir.",
+        "en": "This is the eighth erinç on the line. It follows bolmış, kılınmaduk and olurmış twice each. The last two close the statements about the commanders."
+      },
+      "values": [
+        "r²",
+        "nç"
+      ],
+      "boxes": [
+        [
+          0.021481481,
+          0.333928571,
+          0.01308642,
+          0.061904762
+        ]
+      ],
+      "loc": {
+        "tr": "D5 · 33. sözcük grubu",
+        "en": "E5 · word group 33"
+      },
+      "related": ""
+    }
+  ]
+}

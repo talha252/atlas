@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build 29 quality review · Yazı Atlası</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/docs/guide.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="/docs/index.html"><img src="/mark.svg" width="34" height="34" alt=""> Yazı Atlası</a>
+      <a class="launch" href="/#/start">Open app <span aria-hidden="true">↗</span></a>
+    </div>
+    <nav class="wrap chapters" aria-label="Documentation">
+      <a href="/docs/index.html">Developer guide</a>
+      <a href="/docs/handover.html">Handover</a>
+      <a href="/docs/quality.html" aria-current="page">Quality checks</a>
+      <a href="/docs/owner.html">Phone checklist</a>
+      <a href="/docs/roadmap.html">Roadmap</a>
+      <a href="/docs/sources.html">Sources</a>
+      <a href="/docs/okuma.html" lang="tr">Okuma rehberi</a>
+      <a href="/docs/reading.html" lang="en">Reader guide</a>
+    </nav>
+  </header>
+  <div class="wrap layout">
+    <aside>
+      <details open>
+        <summary>On this page</summary>
+        <nav aria-label="Sections"><ul>
+<li><a href="#repeat-the-checks">Repeat the checks</a></li>
+<li><a href="#evidence-from-the-original-build-29-review">Evidence from the original Build 29 review</a></li>
+<li><a href="#browser-observation">Browser observation</a></li>
+<li><a href="#findings-reproduced-on-synthetic-data">Findings reproduced on synthetic data</a></li>
+<li><a href="#confirmed-browser-issue">Confirmed browser issue</a></li>
+<li><a href="#cases-to-reproduce-in-the-browser">Cases to reproduce in the browser</a></li>
+<li><a href="#remaining-checks">Remaining checks</a></li>
+</ul></nav>
+      </details>
+      <p>Public source edition<br>v0.4.0-rc.1</p>
+    </aside>
+    <main id="main">
+      <div class="eyebrow">Verification and open issues</div>
+      <h1>Build 29 quality review</h1>
+      <details class="mobile">
+        <summary>On this page</summary>
+        <nav aria-label="Sections"><ul>
+<li><a href="#repeat-the-checks">Repeat the checks</a></li>
+<li><a href="#evidence-from-the-original-build-29-review">Evidence from the original Build 29 review</a></li>
+<li><a href="#browser-observation">Browser observation</a></li>
+<li><a href="#findings-reproduced-on-synthetic-data">Findings reproduced on synthetic data</a></li>
+<li><a href="#confirmed-browser-issue">Confirmed browser issue</a></li>
+<li><a href="#cases-to-reproduce-in-the-browser">Cases to reproduce in the browser</a></li>
+<li><a href="#remaining-checks">Remaining checks</a></li>
+</ul></nav>
+      </details>
+      <p><strong>18 December 2026 · Build 29</strong>. The checks cover source consistency, release packaging, navigation and recovery. The public and hosted editions use different assets and test fixtures. A successful run cannot establish historical accuracy or a successful physical-device upgrade.</p>
+      <p><a href="/docs/handover.html">Developer handover</a> · <a href="/docs/owner.html">Phone checklist</a> · <a href="/docs/sources.html">Source evidence</a></p>
+      <h2 id="repeat-the-checks">Repeat the checks</h2>
+      <p>From the project root with Node 24, Python 3.12, the locked dependencies and Pandoc 3.1.11.1, run <strong><code>npm run quality</code></strong>. This includes both release checks and a separate report on three open questions. A failing check stops the command. Lines marked <strong>REVIEW</strong> are findings to assess even when the command exits successfully.</p>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>Command</th>
+      <th>Expected evidence</th>
+      <th>If it fails</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td><code>npm run check:docs</code></td>
+      <td data-label="Expected evidence">Regenerates the eight guide pages in memory, checks their bytes and compares inventory hashes.</td>
+      <td data-label="If it fails">Inspect the Markdown, template, stylesheet and Pandoc version. Run <code>python -B tools/render_docs.py</code> after reviewing changes.</td>
+      </tr>
+      <tr class="even">
+      <td><code>npm run check:source</code></td>
+      <td data-label="Expected evidence">Checks repository text, JSON keys and translations, Python syntax, guide references, negative fixtures, schema and Unicode data.</td>
+      <td data-label="If it fails">Fix the named input. A duplicate key can hide the first definition.</td>
+      </tr>
+      <tr class="odd">
+      <td><code>npm test</code></td>
+      <td data-label="Expected evidence">Runs all Node suites, including the new evidence and journal checks.</td>
+      <td data-label="If it fails">Reproduce a single failure with <code>node --experimental-strip-types --test tests/visitRoundtrip.test.mjs</code> or substitute the failing file.</td>
+      </tr>
+      <tr class="even">
+      <td><code>npm run build</code></td>
+      <td data-label="Expected evidence">Checks every approved public asset, runs strict TypeScript and Vite, then writes the release manifest.</td>
+      <td data-label="If it fails">Investigate unexpected files, a missing license or a content hash change before updating the inventory.</td>
+      </tr>
+      <tr class="odd">
+      <td><code>npm run check:release</code></td>
+      <td data-label="Expected evidence">Recomputes the manifest without writing and checks ordinary output files, HTML references and app entry points.</td>
+      <td data-label="If it fails">Compare the build, content and lockfile. Rebuild from source if stale. Do not repair the record by editing hashes.</td>
+      </tr>
+      <tr class="even">
+      <td><code>npm run review</code></td>
+      <td data-label="Expected evidence">Prints Q1–Q3 when reproduced. <code>npm run review -- --strict</code> returns a nonzero code if any remain.</td>
+      <td data-label="If it fails">Compare the output to the findings below. Recheck the relevant screen before closing an issue.</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>The <a href="https://github.com/talha252/atlas/actions">public workflow</a> runs <code>npm run check</code> and the Chrome suite on pushes to main and pull requests. The check includes a second independent Vite build via <code>tools/recheck.mjs</code>. Compare the exact commit before relying on a run. Pandoc regeneration, <code>npm run review</code>, portable export, Android builds and deployment are separate.</p>
+      <h2 id="evidence-from-the-original-build-29-review">Evidence from the original Build 29 review</h2>
+      <p>The following measurements describe the original study installation before preparing the public source. Its asset totals and test counts differ from a clean public checkout. For current public results use the commands above and the workflow log for your commit.</p>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>Area</th>
+      <th>Verified result</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>Before edits</td>
+      <td>The existing 167 Node tests passed. All five original guide pages matched their Markdown.</td>
+      </tr>
+      <tr class="even">
+      <td>After edits</td>
+      <td>All 173 Node tests and three Python checks passed. All eight guides matched their sources. The original private build had 231 approved assets and 290 output files. Three diagnostic probes reported open findings.</td>
+      </tr>
+      <tr class="odd">
+      <td>Browser sample</td>
+      <td>Checked all three new pages at 360, 390 and 424 CSS pixels respectively. The desktop handover, Turkish guide link, whole-stone link and both G4 word 12 links opened correctly.</td>
+      </tr>
+      <tr class="even">
+      <td>Source and data</td>
+      <td>Scanned 91 files under <code>src/</code> and the project’s data, tests, tools and documentation. Checked 1,914 Turkish/English field pairs across 24 content JSON files. A populated pair still needs a human translation check.</td>
+      </tr>
+      <tr class="odd">
+      <td>Kül Tigin</td>
+      <td>244 occurrences, 113 headwords, 1,013 written sign positions and 1,313 addressable selections. The opening 44 Unicode sign identities and 24 word frames agree with the original D1 records on both plates.</td>
+      </tr>
+      <tr class="even">
+      <td>Rosetta</td>
+      <td>The 20 published Greek word numbers resolve to their frozen lines, frames, glyphs, readings, lemmas and bilingual meanings. The fixture also checks the shared research decoder. Browser navigation is a separate test.</td>
+      </tr>
+      <tr class="odd">
+      <td>Recovery</td>
+      <td>2,626 synthetic read/display events across all 1,313 positions survived serialization and repeated merges without gaining recall credit. A mixed import containing an unknown E8 occurrence was rejected without changing the original.</td>
+      </tr>
+      <tr class="even">
+      <td>Android Live 1.0.0</td>
+      <td>All 30 archived source files matched the working sources. Ten route checks and four shortcut targets passed using the existing compiled test. The manifest identifies API 26 minimum, target 35 and no requested permissions. No native rebuild, signer continuity check or physical upgrade was performed.</td>
+      </tr>
+      <tr class="odd">
+      <td>Research notebook</td>
+      <td>Four code cells ran against the original four-case collection, word graph and Unicode example. The inscription corpus has its own tests.</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>The D1 and Rosetta tests (<code>tests/evidenceBaseline.test.mjs</code>) protect published identities. Never regenerate the address fixture (<code>tests/fixtures/rosetta-addresses.json</code>) merely to clear failures after inserting a word. Record evidence for a correction and review it independently. Keep the history tests (<code>tests/visitRoundtrip.test.mjs</code>) separate from the drill and course fixtures.</p>
+      <h2 id="browser-observation">Browser observation</h2>
+      <p>A live viewport resize while D1 was open in Chromium 133 produced a ResizeObserver warning. Cold loads at 320, 360 and 390 CSS pixels passed. Recheck orientation changes on a physical device before treating live resizing as verified.</p>
+      <h2 id="findings-reproduced-on-synthetic-data">Findings reproduced on synthetic data</h2>
+      <p><strong>Q1 · Search destinations differ.</strong> The header returns Rosetta word 17 for <code>G10</code> and word 12 for <em>ἐνάτου</em>. In a clean profile Collection returns no G10 match and opens word 1 for <em>ἐνάτου</em>. Compare <code>leafResults</code> in <code>src/leaves.ts</code> with <code>selectWorks</code> in <code>src/library.ts</code>. Use the header or a direct word link today. Before expanding Rosetta, decide whether Collection should deep-link or remain a catalogue. Test both paths with a saved position as well as a fresh one.</p>
+      <p><strong>Q2 · An old report can overstate unaided reading.</strong> In <code>src/independentSession.ts</code>, a legacy submission with no exposure field, no declared familiarity and no hint yields both <code>seenInAtlas = null</code> and <code>unaidedFirst = true</code>. Treat these rows as exposure unknown. Exclude them from claims about unseen material. Future reporting should distinguish unknown from a recorded false value and preserve earlier answers.</p>
+      <p><strong>Q3 · Alternate spellings overlap keyboard rules.</strong> Of 77 occurrences with an alternate spelling, submitting that exact spelling returned 41 variant, 35 keyboard and one surface match. For example, <em>yişka</em> can pass through keyboard matching for <em>yışka</em>. Check <code>compareLatin</code> in <code>src/linePractice.ts</code> and eligibility in <code>src/learning.ts</code>. Decide which spelling distinctions matter before adaptive review. Existing scoring stays unchanged.</p>
+      <p><strong>Recovery risk · Build 28 cannot read D8 events.</strong> A synthetic D7-only control loaded under both releases. Adding a D8 event made the older parser reject the notebook. Keep the previous Build 29 artifact and use the <a href="/docs/handover.html">recovery procedure</a>. Never clear site data as a first response.</p>
+      <h2 id="confirmed-browser-issue">Confirmed browser issue</h2>
+      <p><strong>Q4 · G1 can keep the wrong word selected.</strong> In the local Chrome preview, open <a href="/#/leaf/rosetta/1">Rosetta word 1</a>, select word 2 (<em>ΤΗΝ</em>), then search for <code>G1</code> in the header and choose Rosetta. The URL returned to word 1 but the highlight and counter still showed word 2. Reloading restored word 1. This differs from Q1, where the search result itself points to another address.</p>
+      <p>Reload the page if the counter and URL disagree. Before adding Greek words, check how <code>src/LeafReader.tsx</code> replaces the URL and how <code>src/main.tsx</code> tracks the active hash. Retest the original selection, browser back and the saved bookmark. This was reproduced manually and is outside the three command-line probes.</p>
+      <h2 id="cases-to-reproduce-in-the-browser">Cases to reproduce in the browser</h2>
+      <p>These are source-review findings. They remain open until someone records a result with a browser version, profile, date and exact steps.</p>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>Priority</th>
+      <th>Procedure</th>
+      <th>What to inspect</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>Before practice analytics</td>
+      <td data-label="Procedure">Open the D8 trial in one tab. Open D8 group 2 in another tab on the same origin, then submit in the first.</td>
+      <td data-label="What to inspect"><code>src/FirstReading.tsx</code> reads the exposure flag on mount. Check whether the first response missed exposure in the second tab.</td>
+      </tr>
+      <tr class="even">
+      <td>Before adaptive review</td>
+      <td data-label="Procedure">View the home transcription without selecting a group. Immediately recall <em>süleyü</em> in the same profile.</td>
+      <td data-label="What to inspect"><code>src/LivePassage.tsx</code> records explicit choices. Verify that a visible answer cannot count as a fresh recall. Avoid counting a passive view as a completed reading.</td>
+      </tr>
+      <tr class="odd">
+      <td>Before phone sign-off</td>
+      <td data-label="Procedure">Withhold the plate image in a local test environment. Open the D8 trial.</td>
+      <td data-label="What to inspect"><code>src/PassageCrop.tsx</code> lacks an image-load error state. Verify that a missing image cannot silently produce a meaningless first attempt.</td>
+      </tr>
+      <tr class="even">
+      <td>Before transfer</td>
+      <td data-label="Procedure">Interrupt an IndexedDB write in a disposable profile, reopen, then import a synthetic notebook twice.</td>
+      <td data-label="What to inspect">Confirm a warning, a readable backup and consistent counts. A pure data round trip cannot establish durable browser writes.</td>
+      </tr>
+      </tbody>
+      </table>
+      <h2 id="remaining-checks">Remaining checks</h2>
+      <ul>
+      <li><strong>Browser regression.</strong> The expanded <code>tests/reader_browser.py</code> covers the Build 29 home, exercise, hints, retry, D2 draft isolation, four reading aids and exact comparison links. Verify the browser step in Actions or follow the <a href="/docs/index.html">developer guide</a> locally. A passing Node suite by itself gives no browser result.</li>
+      <li><strong>Owner and editorial sign-off.</strong> Run the <a href="/docs/owner.html">phone checklist</a> on a physical Android device, try the four launcher shortcuts, the widget and return from sign-in. Check TalkBack, large text, rotation and an actual delayed D6 reading. Arrange independent review of D8 groups 2–5 and 26–28, uncertain dividers, supplied vowels and the two grammatical comparisons.</li>
+      <li><strong>Performance.</strong> Vite reports a JavaScript chunk over its 500 kB warning threshold. Record compressed transfer size and cold start on a real device before deciding whether to split the initial bundle.</li>
+      <li><strong>Limits.</strong> No external link availability scan, dependency vulnerability assessment, penetration test or analysis of personal study data was performed. The release check compares files with local hashes. It cannot authenticate an untrusted manifest.</li>
+      </ul>
+      <p>For each unresolved issue record the app build, source revision, device/browser, language, steps, expected result, actual result and evidence. Keep notebook contents and identifying screenshots out of tickets.</p>
+      <footer>
+        <a href="#top">Back to top ↑</a>
+        <a href="/#/start">Yazı Atlası ↗</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

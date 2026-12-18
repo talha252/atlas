@@ -1,0 +1,973 @@
+{
+  "title": {
+    "tr": "Kül Tigin · Yas tutan halklar",
+    "en": "Kül Tigin · The peoples in mourning"
+  },
+  "translation": {
+    "tr": "…vefat etmişler. Doğuda, gün doğusundan başlayarak Bükli Çöl halkı, Çinliler, Tibetliler, Avarlar, Bizanslılar, Kırgızlar, Üç Kurıkan, Otuz Tatar, Kıtaylar ve Tatabılar… Bunca halk yasçı ve ağıtçı olarak gelip gözyaşı dökmüş, cenaze töreni yapmış. Öylesine ünlü kağanlarmış. Ardından küçük kardeşleri kağan…",
+    "en": "…passed away. Beginning in the east, where the sun rises, the mourners were the people of the Bükli Desert, the Chinese, Tibetans, Avars, Byzantines, Kyrgyz, Three Kurıkan, Thirty Tatars, Khitans and Tatabı. All these peoples came as mourners and lamenters. They wept and held funeral rites. Such was the renown of the khagans. Then their younger brothers…"
+  },
+  "overview": {
+    "tr": "D3’teki özi ança sözünü kergek bolmış tamamlar. Yoğçı ve sığıtçı ile başlayan uzun cümlenin özneleri tek tek sayılır. Bunça bodun bu halkların tümünü yeniden bir araya getirir.",
+    "en": "Kergek bolmış completes özi ança at the end of E3. The long sentence opens with the mourners and lists the peoples one by one. Bunça bodun gathers them back into a single subject."
+  },
+  "guidance": {
+    "tr": "Çeviri, halk adlarında Tekin’in yorumunu izler. Bükli, Çöllüğ el, Apar ve Purum maddelerinde farklı görüşleri karşılaştır. D4’ün sonundaki inisi kağan sözünü D5’in ilk iki grubuyla birlikte oku.",
+    "en": "The translation follows Tekin for the names of peoples. Compare other interpretations under Bükli, Çöllüğ el, Apar and Purum. Read the last two groups, inisi kağan, with the first two groups of E5."
+  },
+  "warning": {
+    "tr": "Radloff’un XVIII. levhasında satır 37. Purum ile Kırkız arasındaki ayırıcı aşınmış. Son iki grubun sınırı yaklaşık. Çöllüğ el, Üç Kurıkan ve Otuz Tatar ayrı ayrı birer çerçevede gösterilir.",
+    "en": "Row 37 on Radloff’s plate XVIII. The divider between Purum and Kırkız is worn. The last two groups touch. Çöllüğ el, Üç Kurıkan and Otuz Tatar each occupy a single frame."
+  },
+  "breaks": [
+    5,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    22,
+    29
+  ],
+  "stops": [
+    2,
+    23,
+    27
+  ],
+  "trailing": "…",
+  "plates": [
+    {
+      "label": "XVIII",
+      "caption": {
+        "tr": "Belirginleştirilmiş kopya",
+        "en": "Enhanced reproduction"
+      },
+      "worn": [
+        "tabgach",
+        "purum",
+        "kyrgyz",
+        "so-many",
+        "mourned",
+        "younger-brother",
+        "successor-title"
+      ]
+    }
+  ],
+  "opening": [],
+  "continuation": [
+    {
+      "id": "eastward",
+      "glyph": "𐰇𐰭𐰼𐰀",
+      "latin": "öŋre",
+      "units": "ö ŋ r e",
+      "gloss": {
+        "tr": "doğuda, önde",
+        "en": "in the east, in front"
+      },
+      "explain": {
+        "tr": "Gün doğumuna döndüğünde önün doğudur. Radloff’un levhasında son işaret 𐰀, yani e’dir. Türk Bitig burada 𐰃 basar, ama öŋre okur.",
+        "en": "Face the sunrise and east is in front of you. The final 𐰀 on Radloff’s plate reads e. Türk Bitig prints 𐰃 here but also reads öŋre."
+      },
+      "values": [
+        "ö/ü",
+        "ŋ",
+        "r²",
+        "a/ä"
+      ],
+      "boxes": [
+        [
+          0.810740741,
+          0.29047619,
+          0.025679012,
+          0.061904762
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 5. sözcük grubu",
+        "en": "E4 · word group 5"
+      },
+      "related": ""
+    },
+    {
+      "id": "sun",
+      "glyph": "𐰜𐰇𐰤",
+      "latin": "kün",
+      "units": "k ü n",
+      "gloss": {
+        "tr": "güneş",
+        "en": "sun"
+      },
+      "explain": {
+        "tr": "Kün tuğsık sözüyle doğuyu güneşin hareketinden tanıyabilirsin. İlk işaret 𐰜 burada yalnızca k okunur. Ü ayrıca yazılmıştır.",
+        "en": "Kün tuğsık locates the east by the movement of the sun. Read the first sign 𐰜 as k here. The ü has its own sign."
+      },
+      "values": [
+        "k (ök/ük)",
+        "ö/ü",
+        "n²"
+      ],
+      "boxes": [
+        [
+          0.788024691,
+          0.292261905,
+          0.02,
+          0.061904762
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 6. sözcük grubu",
+        "en": "E4 · word group 6"
+      },
+      "related": ""
+    },
+    {
+      "id": "sunrise",
+      "glyph": "𐱃𐰆𐰍𐰽𐰴𐰑𐰀",
+      "latin": "tuğsıkda",
+      "units": "t u ğ s(ı) k d a",
+      "variant": "togsıkda",
+      "gloss": {
+        "tr": "doğduğu yerden",
+        "en": "from where it rises"
+      },
+      "explain": {
+        "tr": "Tekin, kün tuğsıkda sözünü “gün doğusundan” diye çevirir. Levhada sondaki 𐰀 a okunur. Türk Bitig’in dizgisinde 𐰃 var, okuması ise -da ile biter.",
+        "en": "Tekin takes kün tuğsıkda to mean “from the east”. The last sign on the plate is 𐰀, read a. Türk Bitig prints 𐰃 but ends its reading in da."
+      },
+      "values": [
+        "t¹",
+        "o/u",
+        "ğ¹",
+        "s¹",
+        "k¹",
+        "d¹",
+        "a/ä"
+      ],
+      "boxes": [
+        [
+          0.734320988,
+          0.294642857,
+          0.050987654,
+          0.064880952
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 7. sözcük grubu",
+        "en": "E4 · word group 7"
+      },
+      "related": ""
+    },
+    {
+      "id": "bukli",
+      "glyph": "𐰋𐰇𐰚𐰠𐰃",
+      "latin": "bükli",
+      "units": "b ü k l i",
+      "variant": "bökli",
+      "gloss": {
+        "tr": "Bükli",
+        "en": "Bükli"
+      },
+      "explain": {
+        "tr": "Radloff’un levhasında sondan ikinci işaret 𐰠, yani l’dir. Türk Bitig burada 𐰲 basar, ancak Bökli okur. 𐰇 hem ö hem ü gösterebilir.",
+        "en": "The penultimate sign on Radloff’s plate is 𐰠, l. Türk Bitig prints 𐰲 here but reads Bökli. The sign 𐰇 can stand for either ö or ü."
+      },
+      "values": [
+        "b²",
+        "ö/ü",
+        "k²",
+        "l²",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.69617284,
+          0.304166667,
+          0.03345679,
+          0.070833333
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 8. sözcük grubu",
+        "en": "E4 · word group 8"
+      },
+      "related": ""
+    },
+    {
+      "id": "desert-people",
+      "glyph": "𐰲𐰇𐰠𐰏𐰠",
+      "latin": "çöllüğ el",
+      "units": "ç ö l(l)(ü) ğ (e)l",
+      "variant": "çölüg il",
+      "gloss": {
+        "tr": "Çöl halkı",
+        "en": "people of the desert"
+      },
+      "explain": {
+        "tr": "Tekin’in okumasında tek bir 𐰠 iki l sesini karşılar. En sondaki 𐰠 ise ayrı bir sözcüktür. El’in e’sini okurken tamamlarız.",
+        "en": "In Tekin’s reading, a single 𐰠 does duty for both l sounds in çöllüğ. The last 𐰠 stands for a separate word, el, whose initial vowel we supply."
+      },
+      "values": [
+        "č",
+        "ö/ü",
+        "l²",
+        "g²",
+        "l²"
+      ],
+      "boxes": [
+        [
+          0.660493827,
+          0.310714286,
+          0.032469136,
+          0.060119048
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 9. sözcük grubu",
+        "en": "E4 · word group 9"
+      },
+      "related": ""
+    },
+    {
+      "id": "tabgach",
+      "glyph": "𐱃𐰉𐰍𐰲",
+      "latin": "tabgaç",
+      "units": "t(a) b g(a) ç",
+      "gloss": {
+        "tr": "Çinliler",
+        "en": "the Chinese"
+      },
+      "explain": {
+        "tr": "Tekin burada “Çinliler” der. Li, bu adın özellikle Kuzey Qi hanedanına işaret edebileceğini öne sürer.",
+        "en": "Tekin translates the name as “the Chinese”. Li suggests that it may refer specifically to the Northern Qi dynasty."
+      },
+      "values": [
+        "t¹",
+        "b¹",
+        "g¹",
+        "č"
+      ],
+      "boxes": [
+        [
+          0.629876543,
+          0.31547619,
+          0.028518519,
+          0.060714286
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 10. sözcük grubu",
+        "en": "E4 · word group 10"
+      },
+      "related": ""
+    },
+    {
+      "id": "tibetans",
+      "glyph": "𐱅𐰇𐰯𐰇𐱅",
+      "latin": "tüpüt",
+      "units": "t ü p ü t",
+      "gloss": {
+        "tr": "Tibetliler",
+        "en": "the Tibetans"
+      },
+      "explain": {
+        "tr": "Bu adı iki ucundaki 𐱅 işaretinden tanıyabilirsin. Ü seslerinin ikisi de ayrı ayrı yazılmıştır.",
+        "en": "Look for a 𐱅 at each end of this name. Both ü vowels have their own signs."
+      },
+      "values": [
+        "t²",
+        "ö/ü",
+        "p",
+        "ö/ü",
+        "t²"
+      ],
+      "boxes": [
+        [
+          0.595061728,
+          0.32202381,
+          0.033333333,
+          0.063095238
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 11. sözcük grubu",
+        "en": "E4 · word group 11"
+      },
+      "related": ""
+    },
+    {
+      "id": "apar",
+      "glyph": "𐰯𐰺",
+      "latin": "apar",
+      "units": "(a)p(a) r",
+      "gloss": {
+        "tr": "Avarlar (Tekin’e göre)",
+        "en": "Avars (in Tekin’s reading)"
+      },
+      "explain": {
+        "tr": "Tekin, Apar adını Avarlarla eşleştirir. Cinar ve Kenzheakhmet ise Apar ile Purum’u Toharistan’da arar. Kimlikleri tartışmalıdır.",
+        "en": "Tekin identifies Apar with the Avars. Cinar and Kenzheakhmet place both Apar and Purum in Tokharistan. The identification is disputed."
+      },
+      "values": [
+        "p",
+        "r¹"
+      ],
+      "boxes": [
+        [
+          0.580123457,
+          0.327380952,
+          0.012592593,
+          0.054761905
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 12. sözcük grubu",
+        "en": "E4 · word group 12"
+      },
+      "related": ""
+    },
+    {
+      "id": "purum",
+      "glyph": "𐰯𐰆𐰺𐰢",
+      "latin": "purum",
+      "units": "p u r(u) m",
+      "gloss": {
+        "tr": "Bizanslılar (Tekin’e göre)",
+        "en": "Byzantines (in Tekin’s reading)"
+      },
+      "explain": {
+        "tr": "Tekin’in çevirisinde bu ad Doğu Romalıları gösterir. Cinar ve Kenzheakhmet, Purum için Toharistan’da bir devlet önermiştir.",
+        "en": "Tekin takes this to be a name for the Eastern Romans. Cinar and Kenzheakhmet propose a state in Tokharistan instead."
+      },
+      "values": [
+        "p",
+        "o/u",
+        "r¹",
+        "m"
+      ],
+      "boxes": [
+        [
+          0.550246914,
+          0.32797619,
+          0.027777778,
+          0.060119048
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 13. sözcük grubu",
+        "en": "E4 · word group 13"
+      },
+      "related": ""
+    },
+    {
+      "id": "kyrgyz",
+      "glyph": "𐰶𐰃𐰺𐰴𐰔",
+      "latin": "kırkız",
+      "units": "k ı r k(ı) z",
+      "gloss": {
+        "tr": "Kırgızlar",
+        "en": "the Kyrgyz"
+      },
+      "explain": {
+        "tr": "Tekin okumada Kırkız, çeviride Kırgızlar yazar. İkinci hecenin başındaki 𐰴 işaretini k olarak oku.",
+        "en": "Tekin transcribes Kırkız and uses modern Kırgızlar in translation. Read 𐰴 at the start of the second syllable as k."
+      },
+      "values": [
+        "k (ık/kı)",
+        "ı/i",
+        "r¹",
+        "k¹",
+        "z"
+      ],
+      "boxes": [
+        [
+          0.516049383,
+          0.335119048,
+          0.032098765,
+          0.064285714
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 14. sözcük grubu",
+        "en": "E4 · word group 14"
+      },
+      "related": ""
+    },
+    {
+      "id": "three-kurikan",
+      "glyph": "𐰇𐰲𐰸𐰆𐰺𐰃𐰴𐰣",
+      "latin": "üç kurıkan",
+      "units": "ü ç k u r ı k(a) n",
+      "gloss": {
+        "tr": "Üç Kurıkan",
+        "en": "Three Kurıkan"
+      },
+      "explain": {
+        "tr": "Üç ile Kurıkan arasına ayraç konmamış. İlk iki işaret üç, geriye kalan altısı Kurıkan okunur.",
+        "en": "There is no divider between the two words. Read the first two signs as üç and the remaining six as Kurıkan."
+      },
+      "values": [
+        "ö/ü",
+        "č",
+        "k (ok/uk)",
+        "o/u",
+        "r¹",
+        "ı/i",
+        "k¹",
+        "n¹"
+      ],
+      "boxes": [
+        [
+          0.465061728,
+          0.34047619,
+          0.048395062,
+          0.064880952
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 15. sözcük grubu",
+        "en": "E4 · word group 15"
+      },
+      "related": ""
+    },
+    {
+      "id": "thirty-tatar",
+      "glyph": "𐰆𐱃𐰔𐱃𐱃𐰺",
+      "latin": "otuz tatar",
+      "units": "o t(u) z t(a) t(a) r",
+      "gloss": {
+        "tr": "Otuz Tatar",
+        "en": "Thirty Tatars"
+      },
+      "explain": {
+        "tr": "İlk üç işareti otuz, son üç işareti Tatar oku. Tatar’daki iki a’nın da ayrı işareti yoktur.",
+        "en": "Read the first three signs as otuz and the last three as Tatar. Both a vowels in Tatar are supplied in reading."
+      },
+      "values": [
+        "o/u",
+        "t¹",
+        "z",
+        "t¹",
+        "t¹",
+        "r¹"
+      ],
+      "boxes": [
+        [
+          0.415679012,
+          0.347619048,
+          0.045925926,
+          0.060119048
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 16. sözcük grubu",
+        "en": "E4 · word group 16"
+      },
+      "related": ""
+    },
+    {
+      "id": "khitan",
+      "glyph": "𐰶𐰃𐱃𐰪",
+      "latin": "kıtañ",
+      "units": "k ı t(a) ñ",
+      "variant": "kıtany",
+      "gloss": {
+        "tr": "Kıtaylar",
+        "en": "the Khitans"
+      },
+      "explain": {
+        "tr": "Kırkız adının başındaki iki işaret burada da kı okunur. Sondaki 𐰪 için Tekin’in birleşik ny yazımını ñ ile gösteriyoruz.",
+        "en": "The first two signs read kı, as in Kırkız. We use ñ for the final 𐰪, which Tekin transcribes with a joined ny."
+      },
+      "values": [
+        "k (ık/kı)",
+        "ı/i",
+        "t¹",
+        "ñ (ny)"
+      ],
+      "boxes": [
+        [
+          0.387654321,
+          0.351785714,
+          0.024444444,
+          0.05952381
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 17. sözcük grubu",
+        "en": "E4 · word group 17"
+      },
+      "related": ""
+    },
+    {
+      "id": "tatabi",
+      "glyph": "𐱃𐱃𐰉𐰃",
+      "latin": "tatabı",
+      "units": "t(a) t(a) b ı",
+      "gloss": {
+        "tr": "Tatabılar",
+        "en": "the Tatabı"
+      },
+      "explain": {
+        "tr": "Adların sonuncusu Tatabı’dır. Li, Kıtañ ile Tatabı’nın Kül Tigin’in kendi cenazesini anlatan bölümde de yan yana geçtiğine dikkat çeker.",
+        "en": "Tatabı closes the list. Li notes that Kıtañ and Tatabı appear together again in the account of Kül Tigin’s own funeral."
+      },
+      "values": [
+        "t¹",
+        "t¹",
+        "b¹",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.357160494,
+          0.355952381,
+          0.027407407,
+          0.054761905
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 18. sözcük grubu",
+        "en": "E4 · word group 18"
+      },
+      "related": ""
+    },
+    {
+      "id": "so-many",
+      "glyph": "𐰉𐰆𐰨𐰀",
+      "latin": "bunça",
+      "units": "b u nç a",
+      "gloss": {
+        "tr": "bunca, bu kadar",
+        "en": "all these, this many"
+      },
+      "explain": {
+        "tr": "Uzun ad dizisini bunça bodun sözüyle yeniden bir araya getir. D3’teki ança ile burada aynı 𐰨 işaretini görebilirsin.",
+        "en": "Bunça bodun gathers the long list of names into a single phrase. Look for the same 𐰨 sign in ança in E3."
+      },
+      "values": [
+        "b¹",
+        "o/u",
+        "nç",
+        "a/ä"
+      ],
+      "boxes": [
+        [
+          0.32962963,
+          0.358928571,
+          0.025555556,
+          0.054166667
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 19. sözcük grubu",
+        "en": "E4 · word group 19"
+      },
+      "related": ""
+    },
+    {
+      "id": "peoples",
+      "glyph": "𐰉𐰆𐰑𐰣",
+      "latin": "bodun",
+      "units": "b o d(u) n",
+      "gloss": {
+        "tr": "halk, halklar",
+        "en": "people, peoples"
+      },
+      "explain": {
+        "tr": "D3’te bodunı sözü kağanların halkını gösteriyordu. Burada iyelik eki yok. Sözcük farklı yerlerden gelen toplulukların tümünü kapsar.",
+        "en": "In E3 bodunı meant the khagans’ own people. Here the possessive ending is absent. The word covers all the groups who came from different places."
+      },
+      "values": [
+        "b¹",
+        "o/u",
+        "d¹",
+        "n¹"
+      ],
+      "boxes": [
+        [
+          0.304567901,
+          0.363690476,
+          0.025061728,
+          0.054166667
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 20. sözcük grubu",
+        "en": "E4 · word group 20"
+      },
+      "related": ""
+    },
+    {
+      "id": "arriving",
+      "glyph": "𐰚𐰠𐰯𐰤",
+      "latin": "kelipen",
+      "units": "k(e) l(i) p(e) n",
+      "gloss": {
+        "tr": "gelip, gelerek",
+        "en": "having come"
+      },
+      "explain": {
+        "tr": "Adları sayılan halklar ne yaptı? Kelipen’den sonraki iki fiil, geldiklerinde nasıl yas tuttuklarını anlatır.",
+        "en": "What did the peoples just named do? The two verbs after kelipen tell us how they mourned when they arrived."
+      },
+      "values": [
+        "k²",
+        "l²",
+        "p",
+        "n²"
+      ],
+      "boxes": [
+        [
+          0.273209877,
+          0.364285714,
+          0.028271605,
+          0.058333333
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 21. sözcük grubu",
+        "en": "E4 · word group 21"
+      },
+      "related": ""
+    },
+    {
+      "id": "lamented",
+      "glyph": "𐰽𐰃𐰍𐱃𐰀𐰢𐰾",
+      "latin": "sığtamış",
+      "units": "s ı ğ t a m(ı) ş",
+      "gloss": {
+        "tr": "ağlamışlar, ağıt yakmışlar",
+        "en": "they wept, they lamented"
+      },
+      "explain": {
+        "tr": "Satırın başındaki sığıtçı ağıt yakan kişiydi. Şimdi aynı yasın nasıl dile getirildiğini fiille okuyoruz.",
+        "en": "Sığıtçı near the start of the line named the person who lamented. Here the verb tells us what the mourners did."
+      },
+      "values": [
+        "s¹",
+        "ı/i",
+        "ğ¹",
+        "t¹",
+        "a/ä",
+        "m",
+        "s²"
+      ],
+      "boxes": [
+        [
+          0.223703704,
+          0.369642857,
+          0.04308642,
+          0.055952381
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 22. sözcük grubu",
+        "en": "E4 · word group 22"
+      },
+      "related": ""
+    },
+    {
+      "id": "mourned",
+      "glyph": "𐰖𐰆𐰍𐰞𐰀𐰢𐰾",
+      "latin": "yoğlamış",
+      "units": "y o ğ l a m(ı) ş",
+      "variant": "yuglamış",
+      "gloss": {
+        "tr": "yas tutmuşlar",
+        "en": "they mourned"
+      },
+      "explain": {
+        "tr": "Başta yoğçı, ardından sığıtçı gelmişti. Fiiller ters sırada karşımıza çıkar. Önce sığtamış, sonra yoğlamış.",
+        "en": "At the start, yoğçı came before sığıtçı. The verbs reverse the order. First comes sığtamış, then yoğlamış."
+      },
+      "values": [
+        "y¹",
+        "o/u",
+        "ğ¹",
+        "l¹",
+        "a/ä",
+        "m",
+        "s²"
+      ],
+      "boxes": [
+        [
+          0.18382716,
+          0.371428571,
+          0.037160494,
+          0.058333333
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 23. sözcük grubu",
+        "en": "E4 · word group 23"
+      },
+      "related": ""
+    },
+    {
+      "id": "such",
+      "glyph": "𐰦𐰍",
+      "latin": "antağ",
+      "units": "(a)nt(a) ğ",
+      "gloss": {
+        "tr": "öylesine, o kadar",
+        "en": "so, to that extent"
+      },
+      "explain": {
+        "tr": "Onca halkın bir araya gelmesi, kağanların ününü gösterir. Anlatıcı, antağ ile az önce saydığı topluluklara geri döner.",
+        "en": "The gathering of so many peoples shows how far the khagans’ fame reached. Antağ points back to the list we have just read."
+      },
+      "values": [
+        "nt",
+        "ğ¹"
+      ],
+      "boxes": [
+        [
+          0.167777778,
+          0.373809524,
+          0.013703704,
+          0.054761905
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 24. sözcük grubu",
+        "en": "E4 · word group 24"
+      },
+      "related": ""
+    },
+    {
+      "id": "renowned",
+      "glyph": "𐰚𐰇𐰠𐰏",
+      "latin": "külüğ",
+      "units": "k ü l(ü) ğ",
+      "variant": "külüg",
+      "gloss": {
+        "tr": "ünlü, şanlı",
+        "en": "renowned, illustrious"
+      },
+      "explain": {
+        "tr": "D3’te aynı unvanın önünde bilge ve alp vardı. Burada kağanlar, ünlerinin ne kadar yayıldığıyla anılır.",
+        "en": "In E3 the words before this title were bilge and alp. Here the khagans are remembered for the reach of their fame."
+      },
+      "values": [
+        "k²",
+        "ö/ü",
+        "l²",
+        "g²"
+      ],
+      "boxes": [
+        [
+          0.142469136,
+          0.377380952,
+          0.022962963,
+          0.057738095
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 25. sözcük grubu",
+        "en": "E4 · word group 25"
+      },
+      "related": ""
+    },
+    {
+      "id": "rulers",
+      "glyph": "𐰴𐰍𐰣",
+      "latin": "kağan",
+      "units": "k(a) ğ(a) n",
+      "gloss": {
+        "tr": "kağanlar",
+        "en": "khagans"
+      },
+      "explain": {
+        "tr": "Cenazeye gelen halkların ardından sözü yeniden önceki hükümdarlara getiriyoruz. Bunlar D1’de adı geçen Bumın ile İştemi’dir.",
+        "en": "After naming the mourners, the account returns to the earlier rulers, Bumın and İştemi, named in E1."
+      },
+      "values": [
+        "k¹",
+        "ğ¹",
+        "n¹"
+      ],
+      "boxes": [
+        [
+          0.122592593,
+          0.381547619,
+          0.016790123,
+          0.056547619
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 26. sözcük grubu",
+        "en": "E4 · word group 26"
+      },
+      "related": ""
+    },
+    {
+      "id": "were",
+      "glyph": "𐰼𐰢𐰾",
+      "latin": "ermiş",
+      "units": "(e)r m(i) ş",
+      "gloss": {
+        "tr": "imişler",
+        "en": "they were"
+      },
+      "explain": {
+        "tr": "Bilge kağan ermiş, alp kağan ermiş ve külüğ kağan ermiş dizilerinde değişen sözcüğü bul. Üçünde de unvanla ek fiil aynı kalır.",
+        "en": "Compare bilge kağan ermiş, alp kağan ermiş and külüğ kağan ermiş. The description changes each time, while the title and copula stay the same."
+      },
+      "values": [
+        "r²",
+        "m",
+        "s²"
+      ],
+      "boxes": [
+        [
+          0.10345679,
+          0.386309524,
+          0.019135802,
+          0.051785714
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 27. sözcük grubu",
+        "en": "E4 · word group 27"
+      },
+      "related": ""
+    },
+    {
+      "id": "after-that",
+      "glyph": "𐰦𐰀",
+      "latin": "anta",
+      "units": "(a)nt a",
+      "variant": "anda",
+      "gloss": {
+        "tr": "ondan",
+        "en": "from that"
+      },
+      "explain": {
+        "tr": "Anta ve biraz önceki antağ aynı 𐰦 işaretiyle başlar. Sondaki 𐰀, bu kez anta okuman için ipucudur.",
+        "en": "Anta and the earlier antağ both begin with 𐰦. The final 𐰀 tells you to read anta this time."
+      },
+      "values": [
+        "nt",
+        "a/ä"
+      ],
+      "boxes": [
+        [
+          0.082716049,
+          0.385119048,
+          0.018024691,
+          0.058333333
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 28. sözcük grubu",
+        "en": "E4 · word group 28"
+      },
+      "related": ""
+    },
+    {
+      "id": "afterwards",
+      "glyph": "𐰚𐰃𐰾𐰼𐰀",
+      "latin": "kisre",
+      "units": "k i s r e",
+      "gloss": {
+        "tr": "sonra",
+        "en": "after"
+      },
+      "explain": {
+        "tr": "Burada kağanların ölümünden tahta geçecek kişilere geçilir. D5’te aynı iki sözcüğü başka bir cümlenin başında yeniden göreceksin.",
+        "en": "The focus now shifts from the khagans’ deaths to their successors. The same two words open another sentence in E5."
+      },
+      "values": [
+        "k²",
+        "ı/i",
+        "s²",
+        "r²",
+        "a/ä"
+      ],
+      "boxes": [
+        [
+          0.059876543,
+          0.3875,
+          0.022592593,
+          0.058928571
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 29. sözcük grubu",
+        "en": "E4 · word group 29"
+      },
+      "related": ""
+    },
+    {
+      "id": "younger-brother",
+      "glyph": "𐰃𐰤𐰃𐰾𐰃",
+      "latin": "inisi",
+      "units": "i n i s i",
+      "gloss": {
+        "tr": "küçük erkek kardeşleri",
+        "en": "their younger brothers"
+      },
+      "explain": {
+        "tr": "İlk sırada kağanların küçük kardeşleri anılır. D5’te oğlıtı “oğulları” ile ikinci bir akrabalık adı gelir.",
+        "en": "The khagans’ younger brothers come first. In E5, oğlıtı, “their sons”, names a second group of relatives."
+      },
+      "values": [
+        "ı/i",
+        "n²",
+        "ı/i",
+        "s²",
+        "ı/i"
+      ],
+      "boxes": [
+        [
+          0.039876543,
+          0.391666667,
+          0.018395062,
+          0.056547619
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 30. sözcük grubu",
+        "en": "E4 · word group 30"
+      },
+      "related": ""
+    },
+    {
+      "id": "successor-title",
+      "glyph": "𐰴𐰍𐰣",
+      "latin": "kağan",
+      "units": "k(a) ğ(a) n",
+      "gloss": {
+        "tr": "kağan",
+        "en": "khagan"
+      },
+      "explain": {
+        "tr": "Satır unvanla biter, cümle D5’teki bolmış erinç ile tamamlanır. İki satırı birleştirince kimin tahta geçtiğini görebilirsin.",
+        "en": "The line ends with the title. The sentence continues with bolmış erinç in E5. Read across the line break to see who took the throne."
+      },
+      "values": [
+        "k¹",
+        "ğ¹",
+        "n¹"
+      ],
+      "boxes": [
+        [
+          0.025802469,
+          0.394642857,
+          0.014074074,
+          0.058333333
+        ]
+      ],
+      "loc": {
+        "tr": "D4 · 31. sözcük grubu",
+        "en": "E4 · word group 31"
+      },
+      "related": ""
+    }
+  ]
+}

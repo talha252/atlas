@@ -9,7 +9,7 @@ export function checkPortable(html, approved = inventory) {
   const expected = new Set(Object.keys(approved).filter((name) => /\.(webp|svg)$/i.test(name)))
   if (!expected.size) throw new Error('No approved portable images')
   const total = expected.size
-  const pattern = /"\/([\w.-]+)"\s*:\s*"data:image\/(webp|svg\+xml);base64,([A-Za-z0-9+/]+={0,2})"/g
+  const pattern = /"\/([\w./-]+)"\s*:\s*"data:image\/(webp|svg\+xml);base64,([A-Za-z0-9+/]+={0,2})"/g
   for (const [, name, type, payload] of html.matchAll(pattern)) {
     if (!expected.delete(name)) throw new Error('Unapproved or duplicate portable image: ' + name)
     const mime = name.endsWith('.svg') ? 'svg+xml' : 'webp'

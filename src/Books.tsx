@@ -11,7 +11,7 @@ import {
 } from 'lucide-react'
 import { type Lang, tr } from './data'
 import { decodeTerm } from './library'
-import { preference, remember } from './readingPlace'
+import { markDocument, preference, remember } from './readingPlace'
 import { readCompressed } from './discovery'
 import {
   heading,
@@ -67,7 +67,14 @@ function Rights({ lang }: { lang: Lang }) {
 }
 function Heading({ lang }: { lang: Lang }) {
   const t = tr(lang)
-  const [index, set] = useState(0)
+  const [index, set] = useState(() => {
+    const saved = Number(preference('heading.57943'))
+    return Number.isInteger(saved) && heading[saved] ? saved : 0
+  })
+  useEffect(() => {
+    markDocument(volumeUrl(57943))
+    remember('heading.57943', String(index))
+  }, [index])
   const [test, quiz] = useState(false)
   const [input, type] = useState('')
   const [result, check] = useState('')
@@ -323,7 +330,10 @@ function VolumeReader({ lang, vol, position }: { lang: Lang; vol: Volume; positi
     return () => controller.abort()
   }, [id, available, retry, vol.pages])
   useEffect(() => {
-    if (available) remember(lastKey, id + '/' + page)
+    if (available) {
+      remember(lastKey, id + '/' + page)
+      markDocument(volumeUrl(id, page))
+    }
   }, [id, page, available])
   return (
     <section className="volume">
