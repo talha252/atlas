@@ -3,6 +3,7 @@ import { media } from './media'
 import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
+  CircleHelp,
   BookOpen,
   NotebookPen,
   Search,
@@ -45,6 +46,8 @@ import { lines, defaultLine } from './linePractice'
 import { findRegions, urlOf, findObject } from './facsimiles'
 import { readCursor } from './focusWords'
 import { stripPlace } from './inscription'
+import { hasSeenTour, initialGuide, nearbyTopic, type GuideMode } from './tutorial'
+import AtlasGuide from './AtlasGuide'
 const Research = lazy(() => import('./Research'))
 const Progress = lazy(() => import('./Progress'))
 const Inscription = lazy(() => import('./Inscription'))
@@ -89,10 +92,20 @@ function App() {
     t = tr(lang)
   const [hash, setHash] = useState(location.hash),
     [search, setSearch] = useState(false)
-  const [page = 'start', id = '', focus = '', ...position] = hash
+  const [route = 'start', id = '', focus = '', ...position] = hash
     .replace(/^#\//, '')
     .split('/')
     .filter(Boolean)
+  const guideRoute = route === 'guide' || route === 'tutorial'
+  const page = guideRoute ? 'start' : route
+  const [guide, showGuide] = useState<GuideMode | undefined>(() => initialGuide(route, hasSeenTour()))
+  function closeGuide() {
+    showGuide(undefined)
+    if (guideRoute) {
+      history.replaceState(history.state, '', '#/start')
+      setHash('#/start')
+    }
+  }
   const journal = useJournal()
   const evidence = useScope()
   const [last, setLast] = useState(memory('last'))
@@ -118,6 +131,8 @@ function App() {
   useEffect(() => {
     function onChange() {
       setHash(location.hash)
+      const route = location.hash.split('/')[1]
+      showGuide(route === 'tutorial' || route === 'guide' ? initialGuide(route, true) : undefined)
       setSearch(false)
       const keep =
         location.hash.startsWith('#/item/') &&
@@ -135,6 +150,13 @@ function App() {
         e.target.closest('textarea,input,select,dialog,[contenteditable]')
       )
         return
+      if (document.querySelector('dialog[open]')) return
+      if (e.key === '?' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault()
+        setSearch(false)
+        showGuide('index')
+        return
+      }
       if (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
         e.preventDefault()
         setSearch(true)
@@ -251,6 +273,12 @@ function App() {
               <Search size={18} />
               <span>{t('Ara', 'Search')}</span>
               <kbd>/</kbd>
+            </button>
+            <button className="guide-launch" aria-haspopup="dialog"
+              aria-label={t('Kullanım rehberi', 'How to use Yazı Atlası')}
+              title={t('Kullanım rehberi', 'How to use Yazı Atlası')}
+              onClick={() => showGuide('index')}>
+              <CircleHelp size={20}/><span>{t('Rehber', 'Guide')}</span>
             </button>
             <div className="language" aria-label="Language">
               {(['tr', 'en'] as const).map((l) => (
@@ -440,6 +468,8 @@ function App() {
         )}
       </main>
       <div className="mobile-nav">{nav}</div>
+      {guide && <AtlasGuide key={guide} lang={lang} language={setLang} mode={guide}
+        nearby={nearbyTopic(page,id)} close={closeGuide}/>}
       {search && <Find lang={lang} roots={roots} open={open} close={() => setSearch(false)} />}
     </LearningContext.Provider>
   )

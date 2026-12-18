@@ -30,6 +30,7 @@
       <details open>
         <summary>On this page</summary>
         <nav aria-label="Sections"><ul>
+<li><a href="#guided-introduction">Guided introduction</a></li>
 <li><a href="#local-setup">Local setup</a></li>
 <li><a href="#architecture">Architecture</a></li>
 <li><a href="#trace-one-word">Trace one word</a></li>
@@ -51,6 +52,7 @@
       <details class="mobile">
         <summary>On this page</summary>
         <nav aria-label="Sections"><ul>
+<li><a href="#guided-introduction">Guided introduction</a></li>
 <li><a href="#local-setup">Local setup</a></li>
 <li><a href="#architecture">Architecture</a></li>
 <li><a href="#trace-one-word">Trace one word</a></li>
@@ -66,6 +68,9 @@
       </details>
       <p>Yazı Atlası is a Turkish-first React application for reading historical documents. The browser connects a selected word to the source image, its grammatical analysis and other uses. Vite builds a static site. The host controls access and the browser stores study history.</p>
       <p><a href="/docs/handover.html">Developer handover</a> · <a href="/docs/quality.html">Quality checks and open issues</a> · <a href="/docs/owner.html">Phone checklist</a></p>
+      <h2 id="guided-introduction">Guided introduction</h2>
+      <p>The <a href="/#/tutorial">interactive tour</a> and <a href="/#/guide">help index</a> share a native dialog in <code>src/AtlasGuide.tsx</code>. The header button opens help over the current page without replacing its route. Press <strong>?</strong> outside text fields and dialogs to do the same. Use <code>src/tutorialTopics.ts</code> for bilingual instructions and canonical links. Check the links with <code>tests/tutorial.test.mjs</code>.</p>
+      <p>Automatic startup applies only to an initial Home load. The browser stores <code>done</code> or <code>skipped</code> under <code>ya.guide.v1</code> with a session fallback. With both storage APIs unavailable, a fresh load may show the tour again. Each example uses local component state. Keep journal, exposure, scoring and reading preference writers out of this dialog. Verify replay on a populated notebook and a fresh direct link in <code>tests/reader_browser.py</code>.</p>
       <h2 id="local-setup">Local setup</h2>
       <p>Use <strong>Node.js 24</strong>, npm and <strong>Python 3.12</strong> to match CI. The package declares Node.js 22.14 or later. Start in the project root with an isolated Python environment active. No application API key or database server is required.</p>
       <ol type="1">

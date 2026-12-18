@@ -2,6 +2,12 @@
 
 [Koleksiyon](http://127.0.0.1:5173/#/collection) bölümünden bir belge seçtiğinde önce okuma ekranı açılır. Kaynağın tamamını ve açıklamaları görmek için **Araştır**’a dokun. Üst menüdeki **TR** ve **EN** düğmeleriyle dili değiştirebilirsin.
 
+## Önce araçları dene
+
+[Ana sayfadaki hızlı tur](http://127.0.0.1:5173/#/tutorial) ilk ziyaretinde açılır. Çerçevenin yerini görmek için *teŋri* sözcüğüne dokun. *Biliğsiz* sözcüğünün çevirisini kapatıp aç. Rosetta Taşı’nda Eski Yunancayı seç ve örnek yer imini dene. Bu örnekler defterini, puanlarını, okuma geçmişini veya okuma desteklerini değiştirmez. **Atla** ile turu kapatabilir, son adımda **Bitir** ile sayfana dönebilirsin.
+
+Her sayfanın üstündeki **?** simgesinden [kullanım rehberini](http://127.0.0.1:5173/#/guide) aç. Bulunduğun bölüme ait konu ilk sırada yer alır. Adımları görmek için başlığa, örnekleri yeniden denemek için **Etkileşimli turu başlat** düğmesine dokun. Rehberdeki okuma ve alıştırma bağlantıları gerçek metni açar. Bu sayfalarda ilerlemen her zamanki gibi kaydedilir.
+
 ## Yeni satırı ana sayfada dene
 
 [Ana sayfayı aç](http://127.0.0.1:5173/#/start). **Taştan oku** bölümünde D8’deki *süleyü* ile başla. Levhada veya hemen altındaki dizide *kağanka* sözcüğüne dokun. Çerçevenin nasıl yer değiştirdiğini izle. Sözcüğün XVIII. levhadaki yerini görmek için **Tüm levha**’ya, bu gruptan başlayarak okumak için **Satırı aç**’a dokun. Sözcüklerin yerine sayılar görünüyorsa okuma ekranında Latin harfli okumayı aç. Sekiz düğme farklı satırlardan örnekler gösterir. D6’yı seçersen yedi günlük alıştırmada “önceden görüldü” kaydı oluşur. **Okumaya devam et** son açtığın belgeye döner.

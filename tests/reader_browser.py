@@ -22,8 +22,87 @@ class Static(SimpleHTTPRequestHandler):
             pass
 
 
+def finish_tour(page):
+    """Exercise the demo controls without changing any personal study state."""
+    guide = page.locator("dialog.atlas-guide")
+    state = "() => Object.entries(localStorage).filter(([k]) => k !== 'ya.guide.v1').sort()"
+    origin = page.url
+
+    def step(number):
+        expect(guide.locator(f".tour-step[data-step='{number}']")).to_be_visible()
+        assert guide.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+    step(1)
+    before = page.evaluate(state)
+    words = guide.locator(".tour-word")
+    expect(words).to_have_count(3)
+    words.nth(1).click()
+    guide.locator(".tour-next").click()
+    step(2)
+    guide.locator(".tour-back").click()
+    step(1)
+    guide.locator(".tour-next").click()
+    step(2)
+    aids = guide.locator(".reading-aids button[data-aid]")
+    expect(aids).to_have_count(4)
+    translation = guide.locator('button[data-aid="translation"]')
+    previous = translation.get_attribute("aria-pressed")
+    translation.click()
+    expect(translation).to_have_attribute("aria-pressed", "false" if previous == "true" else "true")
+    guide.locator(".tour-next").click()
+    step(3)
+    zones = guide.locator(".tour-zone")
+    expect(zones).to_have_count(3)
+    zones.first.click()
+    zones.last.click()
+    guide.locator(".tour-next").click()
+    step(4)
+    guide.locator(".tour-bookmark").click()
+    guide.locator(".tour-next").click()
+    expect(guide).to_be_hidden()
+    expect(page).to_have_url(origin)
+    page.wait_for_function("localStorage.getItem('ya.guide.v1') === 'done'")
+    assert page.evaluate(state) == before
+
+
+def guided_tour(browser, root, width):
+    mobile = width < 600
+    with browser.new_context(
+        viewport={"width": width, "height": 740 if mobile else 850},
+        has_touch=mobile, is_mobile=mobile,
+    ) as fresh:
+        page = fresh.new_page()
+        page.set_default_timeout(5000)
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
+        guide = page.locator("dialog.atlas-guide")
+        page.goto(root + "#/start")
+        finish_tour(page)
+        page.reload()
+        expect(page.locator(".room-resume")).to_be_visible()
+        expect(guide).to_be_hidden()
+        assert page.evaluate("localStorage.getItem('ya.guide.v1')") == "done"
+        page.locator(".guide-launch").click()
+        expect(guide.locator(".tour-replay")).to_be_visible()
+        topics = guide.locator("details.guide-topic")
+        expect(topics.first).to_be_visible()
+        closed = guide.locator("details.guide-topic:not([open]) summary").first
+        closed.click()
+        expect(guide.locator("details.guide-topic[open] summary").first).to_be_visible()
+        guide.locator(".guide-close").click()
+        expect(guide).to_be_hidden()
+        assert not errors, errors
+        print(f"Verified the interactive tour, local settings, guide topics and completion at {width}px")
+
+
 def course(page, root, mobile):
     page.goto(root)
+    guide = page.locator("dialog.atlas-guide")
+    guide.locator(".tour-skip").click()
+    expect(guide).to_be_hidden()
+    page.wait_for_function("localStorage.getItem('ya.guide.v1') === 'skipped'")
     expect(page.locator(".room-resume")).to_have_attribute("href", "#/line/orkhon/above")
     expect(page.locator(".resume-action")).to_have_text("Yazıtı oku")
     nav = page.locator(".mobile-nav nav" if mobile else ".navwrap nav")
@@ -44,6 +123,8 @@ def course(page, root, mobile):
     expect(page.locator(".room-feature")).to_have_attribute("href", "#/leaf/rosetta/1")
     page.reload()
     expect(page.locator(".room-feature")).to_have_attribute("href", "#/leaf/greek/1")
+    expect(guide).to_be_hidden()
+    assert page.evaluate("localStorage.getItem('ya.guide.v1')") == "skipped"
     page.locator(".shelf-title a").click()
     expect(page.locator(".work-shelf a")).to_have_count(32)
     expect(page.locator(".work-shelf a:not([data-work^='book-'])")).to_have_count(20)
@@ -356,6 +437,8 @@ def recovery(page, root):
     page.goto(root + "#/notes")
     picker = page.locator(".jn-backup input[type=file]")
     expect(picker).to_have_count(1)
+    # A first visit through a saved link should never block the requested tool.
+    expect(page.locator("dialog.atlas-guide")).to_be_hidden()
     sample = {
         "format": "yazi-atlasi", "version": 1, "collection": "0.1.0",
         "notes": [{"id": "ms/birmingham/book", "text": "كِتَابِ"}],
@@ -475,6 +558,13 @@ def recovery(page, root):
     restore(incoming)
     assert stored() == [{**edited, "bookmarks": ["ms/orkhon/sky", "tengri"]}, edited]
     other.close()
+    # Replay on a real, populated v2 notebook. Neither the notebook nor its
+    # pre-merge recovery copy should gain a demo bookmark or a history event.
+    baseline = stored()
+    page.locator(".guide-launch").click()
+    page.locator("dialog.atlas-guide .tour-replay").click()
+    finish_tour(page)
+    assert stored() == baseline
     print("Verified two-tab conflict, refusal, rollback preservation and successful retry")
 
 
@@ -876,6 +966,17 @@ def home_and_first_reading(browser, root, width):
             expect(trial.locator(".trial-solution, .trial-record, [role=status], bdi")).to_have_count(0)
             expect(trial).not_to_contain_text("eliğ")
             expect(trial.locator("button.copper")).to_be_disabled()
+
+        # Escape is an accessible equivalent to Skip, including after a reload.
+        page.goto(root)
+        guide = page.locator("dialog.atlas-guide")
+        expect(guide).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(guide).to_be_hidden()
+        page.wait_for_function("localStorage.getItem('ya.guide.v1') === 'skipped'")
+        page.reload()
+        expect(page.locator(".room-resume")).to_be_visible()
+        expect(guide).to_be_hidden()
 
         # A genuine unfinished E2 draft must survive all E8 interactions byte for byte.
         page.goto(root + "#/independent")
@@ -1344,6 +1445,7 @@ def missing_font(browser, root, width):
 
 
 def verify(browser, root, width):
+    guided_tour(browser, root, width)
     mobile = width < 600
     context = browser.new_context(
         viewport={"width": width, "height": 850},

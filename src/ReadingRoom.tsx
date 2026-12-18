@@ -255,6 +255,8 @@ export function Start({ lang, last, saved }: Props & { last: string; saved: stri
         })}
       </div>
       <footer className="room-docs">
+        <a href="#/tutorial">{t('Etkileşimli tur', 'Interactive tour')}</a>
+        <a href="#/guide">{t('Kullanım rehberi', 'How to use Yazı Atlası')}</a>
         <a href="/docs/index.html">{t('Geliştirici rehberi', 'Developer guide')}</a>
         <a href={lang === 'tr' ? '/docs/okuma.html' : '/docs/reading.html'}>
           {t('Okuma rehberi', 'Reader guide')}

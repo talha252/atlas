@@ -2,6 +2,12 @@
 
 Open a document in [Collection](http://127.0.0.1:5173/#/collection) to start in the reader. Choose **Research** to examine the full image and its annotations. Use **EN** or **TR** in the header to switch languages.
 
+## Try the controls first
+
+The [quick tour](http://127.0.0.1:5173/#/tutorial) starts on your first visit to Home. Tap *teŋri* to see its frame, hide and reveal the translation of *biliğsiz*, select Greek on the Rosetta Stone and try a sample bookmark. The examples do not change your notebook, practice scores, exposure or reading preferences. **Skip** closes the tour. **Finish** returns to your page.
+
+Choose **?** at the top of any page for the [task guide](http://127.0.0.1:5173/#/guide). The most relevant topic appears first. Expand it for directions, or choose **Start the interactive tour** to repeat the examples. Links to the reader and exercises open the real material, where normal progress tracking applies.
+
 ## Try the new line from home
 
 [Open the home page](http://127.0.0.1:5173/#/start). Under **Read the stone**, start with *süleyü* in E8. Tap *kağanka* on the plate or in the row below. Watch the frame move. Select **Full plate** to locate it on Radloff XVIII or **Open line** to read from that group. If you see numbers instead of words, enable **Transliteration** in the reader. The eight buttons switch excerpts. Selecting E6 records prior exposure for the seven-day exercise. **Continue reading** takes you back to the last document you opened.

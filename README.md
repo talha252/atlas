@@ -6,6 +6,10 @@ Read a historical text alongside its source image. Select a word to locate it on
 
 > **Build 29 · Public source edition.** Includes Kül Tigin D1–D8, the dictionary, suffix studies, Rosetta Stone research views and a compact sample catalogue. The hosted study edition stays private. Access control belongs to the host.
 
+## Learn the controls
+
+The [four-step tour](http://127.0.0.1:5173/#/tutorial) opens once on Home. Try a word on Kül Tigin, toggle reading aids, inspect a region of the Rosetta Stone and try a temporary bookmark. Skip at any point. Open **?** for [nine reading and study topics](http://127.0.0.1:5173/#/guide) and the replay control. Links from the guide open the real reader. Direct document links bypass automatic onboarding.
+
 ## Taking over the project
 
 Use the [developer handover](docs/handover.md) to set up a fresh checkout and protect existing notebooks. Review [known issues](docs/quality.md), the [release register](STATUS.md) and the [five-step phone check](docs/owner.md) before sign-off.

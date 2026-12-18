@@ -50,7 +50,7 @@ test('the handbook links to available assets, sections and canonical reader posi
       }
       else if (route === 'read') assert.ok(cases.some((entry) => entry.id === id), link)
       else if (route === 'words') assert.ok(validTarget(id), link)
-      else assert.match(hash, /^#\/(start|notes|check|collection|course(\/continuation)?|independent|discover\/(books|archive))$/)
+      else assert.match(hash, /^#\/(start|tutorial|guide|notes|check|collection|course(\/continuation)?|independent|discover\/(books|archive))$/)
     }
   }
 })

@@ -4,6 +4,12 @@ Yazı Atlası is a Turkish-first React application for reading historical docume
 
 [Developer handover](handover.md) · [Quality checks and open issues](quality.md) · [Phone checklist](owner.md)
 
+## Guided introduction
+
+The [interactive tour](http://127.0.0.1:5173/#/tutorial) and [help index](http://127.0.0.1:5173/#/guide) share a native dialog in `src/AtlasGuide.tsx`. The header button opens help over the current page without replacing its route. Press **?** outside text fields and dialogs to do the same. Use `src/tutorialTopics.ts` for bilingual instructions and canonical links. Check the links with `tests/tutorial.test.mjs`.
+
+Automatic startup applies only to an initial Home load. The browser stores `done` or `skipped` under `ya.guide.v1` with a session fallback. With both storage APIs unavailable, a fresh load may show the tour again. Each example uses local component state. Keep journal, exposure, scoring and reading preference writers out of this dialog. Verify replay on a populated notebook and a fresh direct link in `tests/reader_browser.py`.
+
 ## Local setup
 
 Use **Node.js 24**, npm and **Python 3.12** to match CI. The package declares Node.js 22.14 or later. Start in the project root with an isolated Python environment active. No application API key or database server is required.
