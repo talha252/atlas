@@ -554,6 +554,15 @@ export default function Inscription({
             {!next && <p className="strip-boundary" role="status">{line.id === 'orkhon-e8'
               ? t('Seçkinin sonu · Cümle D9’da sürer.', 'End of selection · The sentence continues on E9.')
               : t('Seçkinin sonu', 'End of selection')}</p>}
+            {aids.grammar && aids.script && aids.latin && aids.translation && (
+              <details className="strip-note folio-source" key={href + '/evidence'}>
+                <summary>{t('Metin ve yorum', 'Text and interpretation')}</summary>
+                <p><strong>{t('Metinde var', 'In the text')}</strong> · {word.r.loc[lang]} · <bdi dir="rtl" lang="otk">{word.r.glyph}</bdi> · {t('Edisyondaki işaret dizisi; çerçeve yaklaşık.', 'Signs as represented in the edition; the frame is approximate.')}</p>
+                <p><strong>{t('Yorum / öneri', 'Interpretation / hypothesis')}</strong> · {text}. {word.caution?.[lang] ?? word.r.explain[lang]}</p>
+                {box.worn && <p>{t('Aşınmış bölüm; görüntü kesin bir okuma sağlamaz.', 'Worn area; the image does not establish a certain reading.')}</p>}
+                <a href={line.source.url} target="_blank" rel="noreferrer">{line.source.label}</a>
+              </details>
+            )}
             {word.editorial && aids.grammar && aids.latin && aids.translation && aids.script ? (
               <p className="strip-note">{word.r.explain[lang]}</p>
             ) : word.caution && aids.latin && aids.script ? (

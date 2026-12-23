@@ -6,6 +6,10 @@ Read a historical text alongside its source image. Select a word to locate it on
 
 > **Build 29 · Public source edition.** Includes Kül Tigin D1–D8, the dictionary, suffix studies, Rosetta Stone research views and a compact sample catalogue. The hosted study edition stays private. Access control belongs to the host.
 
+## Read Anabasis
+
+[Open the mapped passage](http://127.0.0.1:5173/#/anabasis/2/5) or [start Book I](http://127.0.0.1:5173/#/anabasis/1). All 205 sections are available in ancient Greek and English. The interactive map and evidence notes cover 1.2.5–6; the exact Maeander crossing is not plotted. [Source editions and map credits](research/ANABASIS.md).
+
 ## Learn the controls
 
 The [four-step tour](http://127.0.0.1:5173/#/tutorial) opens once on Home. Try a word on Kül Tigin, toggle reading aids, inspect a region of the Rosetta Stone and try a temporary bookmark. Skip at any point. Open **?** for [nine reading and study topics](http://127.0.0.1:5173/#/guide) and the replay control. Links from the guide open the real reader. Direct document links bypass automatic onboarding.
@@ -125,7 +129,7 @@ The dictionary covers **244 occurrences, 148 displayed forms, 146 normalized for
 
 | Task | Open in the app | What to expect |
 | --- | --- | --- |
-| Browse works | [Collection](http://127.0.0.1:5173/#/collection) | 32 works, with filters for period and medium |
+| Browse works | [Collection](http://127.0.0.1:5173/#/collection) | 33 works, with filters for period and medium |
 | Search catalogues | [Books](http://127.0.0.1:5173/#/discover/books) or [Text archive](http://127.0.0.1:5173/#/discover/archive) | 46 book records and 101 archive samples. Full reading coverage varies by record. |
 | Inspect a sign | [*teŋri* on XVII](http://127.0.0.1:5173/#/item/orkhon/sky/p2/s4) or [*Irk Bitig*](http://127.0.0.1:5173/#/focus/irk/sky/1) | Compare normalized signs with their locations in the image |
 | Practise a passage | [Practice](http://127.0.0.1:5173/#/read) | Two courses of 9 and 7 steps, four line drills, sign practice and a two-passage reading activity |

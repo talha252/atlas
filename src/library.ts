@@ -12,6 +12,7 @@ import { inventory, localPhoto } from './leafPhotos.ts'
 import { readCursor, resumeFocus } from './focusWords.ts'
 import { readingPlace, resumeUrl } from './readingPlace.ts'
 import { pageNumber, volumeUrl } from './books.ts'
+import { anabasisRoute, routeExample } from './anabasisRoute.ts'
 
 export const periods = [
   {
@@ -203,7 +204,13 @@ export function works(): Work[] {
       ],
     }
   })
-  return [...texts, ...records, ...tablets, ...volumes].sort((a, b) => a.order - b.order)
+  const anabasisWork: Work = {
+    id: 'book-anabasis', title: common('Anabasis · I'), date: {tr: 'MÖ 401 seferi', en: '401 BCE narrative'},
+    language: {tr: 'Antik Yunanca · İngilizce', en: 'Ancient Greek · English'}, kind: 'book',
+    href: routeExample, order: -401, photo: '', glyph: 'Ἀνάβασις',
+    keywords: ['Ksenophon', 'Xenophon', 'Onbinler', 'Ten Thousand', 'Sardes', 'Sardis', 'Maeander', 'Menderes', 'Kolossai', 'Colossae', 'Ἀνάβασις'],
+  }
+  return [...texts, ...records, ...tablets, ...volumes, anabasisWork].sort((a, b) => a.order - b.order)
 }
 export const eraOf = (work: Work) => periods.find((p) => work.order <= p.end)!
 
@@ -223,6 +230,10 @@ export function savedDocument(all: Work[], last: string, saved = ''): Work | und
     return
   }
   const [root, section, kind, id, page] = last.split('/')
+  if (root === '#' && section === 'anabasis' && !page && anabasisRoute(kind, id || '') === last) {
+    const work = find('book-anabasis')
+    if (work) return {...work, href: last}
+  }
   if (root === '#' && section === 'discover' && kind === 'books' && page) {
     const volume = books.focus.find((v) => String(v.id) === id)
     if (volume && volumeUrl(volume.id, pageNumber(page, volume)) === last)

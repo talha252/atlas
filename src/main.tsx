@@ -55,6 +55,7 @@ const Focus = lazy(() => import('./Focus'))
 const Explore = lazy(() => import('./Explore'))
 const Words = lazy(() => import('./Words'))
 const Atlas = lazy(() => import('./Atlas'))
+const AnabasisReader = lazy(() => import('./AnabasisReader'))
 const groups = [
   ['start', BookOpen, 'Oku', 'Read'],
   ['collection', LibraryBig, 'Koleksiyon', 'Collection'],
@@ -121,7 +122,7 @@ function App() {
           (page === 'read' && !id) ||
           (page === 'discover' && id === 'signs')
         ? 'read'
-        : ['start', 'line', 'item', 'home', 'focus', 'leaf', 'research'].includes(page)
+        : ['start', 'line', 'item', 'home', 'focus', 'leaf', 'research', 'anabasis'].includes(page)
           ? 'start'
           : 'collection'
   const practiceLine = lines.find((l) => l.id === id) ?? defaultLine
@@ -181,6 +182,10 @@ function App() {
       return
     }
     if (strip || cursor) return
+    if (page === 'anabasis') {
+      document.title = 'Anabasis I · Yazı Atlası'
+      return
+    }
     if (page === 'check') {
       document.title = t('Cihaz kontrolü', 'Device check') + ' · Yazı Atlası'
       return
@@ -307,6 +312,8 @@ function App() {
           <Suspense fallback={<p>…</p>}>
             <Progress key={hash} lang={lang} id={id} focus={focus} recall={page === 'recall'} />
           </Suspense>
+        ) : page === 'anabasis' ? (
+          <Suspense fallback={<p>…</p>}><AnabasisReader key={hash} lang={lang} chapter={id || '1'} section={focus} /></Suspense>
         ) : page === 'start' ? (
           <Start lang={lang} last={memory('lastView')} saved={memory('facsimile')} />
         ) : strip ? (
