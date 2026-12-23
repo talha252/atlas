@@ -19,21 +19,21 @@ import inventory from '../content/public-files.json' with { type: 'json' }
 import { remember } from '../src/readingPlace.ts'
 
 const collection = works()
-test('the timeline includes all twenty entries, a printed heading and eleven editions exactly once', () => {
-  assert.equal(collection.length, 32)
-  assert.equal(new Set(collection.map((w) => w.href)).size, 32)
+test('the timeline includes all twenty entries, a printed heading and twelve editions exactly once', () => {
+  assert.equal(collection.length, 33)
+  assert.equal(new Set(collection.map((w) => w.href)).size, 33)
   assert.equal(collection.filter((w) => w.kind !== 'book').length, 20)
   assert.deepEqual(
     collection.map((w) => w.order),
     [
-      -3100, -2112, -2090, -2045, -2041, -2041, -196, 568, 568, 701, 716, 732, 801, 901, 1496, 1555,
+      -3100, -2112, -2090, -2045, -2041, -2041, -401, -196, 568, 568, 701, 716, 732, 801, 901, 1496, 1555,
       1687, 1862, 1884, 1885, 1886, 1890, 1890, 1890, 1890, 1901, 1901, 1903, 1909, 1914, 1919,
       1921,
     ],
   )
   assert.deepEqual(
     periods.map((p) => collection.filter((w) => eraOf(w) === p).length),
-    [7, 7, 3, 15],
+    [8, 7, 3, 15],
   )
   for (const p of periods)
     assert.ok(collection.some((w) => w.id === p.cover && eraOf(w) === p && w.photo))

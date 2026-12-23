@@ -113,7 +113,9 @@ function Shelf({ list, lang }: Props & { list: Work[] }) {
           <span>
             {work.language[lang]}
             {work.kind === 'book' &&
-              (work.id === 'book-57943'
+              (work.id === 'book-anabasis'
+                ? ' · Perseus'
+                : work.id === 'book-57943'
                 ? ' · ' + t('Gotik yazı', 'Blackletter')
                 : ' · ' + (work.photo ? 'PDF' : 'Gutenberg'))}
           </span>
@@ -207,6 +209,7 @@ export function Start({ lang, last, saved }: Props & { last: string; saved: stri
     <div className="room">
       <ReadingBookmark lang={lang} work={reading} returning={!!previous} />
       <LivePassage lang={lang} />
+      <a className="room-anabasis" href="#/anabasis/2/5"><Map size={28}/><span><h3>Anabasis · {t('Haritalı okuma', 'Mapped reading')}</h3><small>{t('Ksenophon · I. Kitap · Yunanca ve İngilizce', 'Xenophon · Book I · Greek and English')}</small></span><BookOpen size={20}/></a>
       <ProgressLink lang={lang} />
       <a
         href={feature.href}

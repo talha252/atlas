@@ -1,0 +1,55 @@
+.anabasis-reader { max-width: 1080px; margin: 0 auto; padding: 8px 0 32px; }
+.anabasis-back,.anabasis-heading a,.anabasis-controls a { display:inline-flex; align-items:center; gap:6px; color:var(--accent); min-height:44px; }
+.anabasis-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; padding:14px 0 20px; border-bottom:1px solid var(--line); }
+.anabasis-heading h1 { margin:5px 0; }
+.anabasis-kicker { font-weight:600; font-size:.78rem; letter-spacing:.12em; color:var(--accent); }
+.anabasis-controls { display:grid; grid-template-columns:1fr auto 1fr auto; align-items:center; gap:8px; padding:10px 0; }
+.anabasis-controls a:nth-child(3) { justify-self:end; }
+.anabasis-controls label,.anabasis-controls select { color:var(--ink); }
+.anabasis-controls select,.anabasis-controls button,.anabasis-place-list button { border:1px solid var(--line); background:var(--panel2); padding:9px 12px; border-radius:8px; min-height:44px; }
+.anabasis-controls button[aria-pressed=true],.anabasis-place-list button[aria-pressed=true] { background:var(--accent); color:var(--bg); }
+.anabasis-edition { margin:6px 0 18px; font-size:.95rem; }
+.anabasis-edition a,.anabasis-sources a,.anabasis-evidence a {color:var(--accent); text-decoration:underline; text-underline-offset:3px;}
+.anabasis-passage { padding:18px 0; border-bottom:1px solid var(--line); scroll-margin-top:80px; }
+.anabasis-passage h3 { font:600 .9rem var(--sans); color:var(--muted); margin-bottom:10px; }
+.anabasis-parallel { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.anabasis-parallel.single { grid-template-columns:1fr; }
+.anabasis-parallel p { line-height:1.75; font-size:1.08rem; overflow-wrap:anywhere; }
+.anabasis-parallel .anabasis-original { font:400 1.2rem/1.8 var(--serif); color:var(--ink); }
+.anabasis-place { display:inline; color:var(--accent); text-decoration:underline; text-underline-offset:4px; font:inherit; padding:2px 1px; }
+.anabasis-place[aria-pressed=true] { background:var(--accent); color:var(--bg); border-radius:3px; }
+.anabasis-turkish { padding:10px 12px; margin-top:12px; background:var(--panel2); border-radius:8px; font-size:.95rem; }
+.anabasis-mapped { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); border:1px solid var(--line); background:var(--panel); border-radius:14px; margin:18px 0; overflow:hidden; scroll-margin-top:75px; }
+.anabasis-mapped-text { grid-column:1; grid-row:1; padding:0 15px 14px; }
+.anabasis-mapped-text .anabasis-parallel { grid-template-columns:1fr; gap:12px; }
+.anabasis-map-panel { grid-column:2; grid-row:1; padding:14px; border-left:1px solid var(--line); }
+.anabasis-map-title { display:flex; gap:8px; align-items:center; color:var(--accent); margin-bottom:10px; }
+.anabasis-map-title h2 { font-size:1.2rem; color:var(--ink); }
+.anabasis-map { height:300px; border-radius:10px; overflow:hidden; }
+.anabasis-place-list { display:flex; flex-wrap:wrap; gap:5px; margin:10px 0; }
+.anabasis-place-list button { font-size:.9rem; padding:7px 10px; min-height:44px; }
+.anabasis-evidence { border:1px solid var(--line); padding:12px; border-radius:10px; background:var(--bg); }
+.anabasis-evidence h3 { font-size:1.3rem; margin-bottom:8px; }
+.anabasis-evidence p { font-size:.95rem; margin:8px 0; }
+.anabasis-evidence p b { color:var(--ink); display:block; font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; }
+.anabasis-evidence a { display:inline-flex; align-items:center; gap:5px; min-height:44px; }
+.anabasis-map-panel small {display:block; margin-top:10px; color:var(--muted);}
+.anabasis-inline-evidence {display:none;}
+.anabasis-sources { margin-top:24px; padding:18px; border:1px solid var(--line); border-radius:12px; background:var(--panel); }
+.anabasis-sources p { margin:12px 0; }
+.anabasis-sources a { display:block; margin:8px 0; overflow-wrap:anywhere; }
+.anabasis-entry {display:flex; gap:14px; align-items:center; border:1px solid var(--line); background:var(--panel); padding:16px; border-radius:12px;}
+.anabasis-entry h3 {font-size:1.35rem;}
+.anabasis-entry small {display:block;color:var(--muted);}
+.anabasis-entry > svg {color:var(--accent);}
+@media(max-width:700px) {
+ .anabasis-heading {align-items:flex-start; flex-direction:column; gap:5px;}
+ .anabasis-controls {grid-template-columns:1fr auto 1fr;}
+ .anabasis-controls button {grid-column:1/-1;}
+ .anabasis-parallel {grid-template-columns:1fr; gap:8px;}
+ .anabasis-mapped {display:flex; flex-direction:column;}
+ .anabasis-map-panel {border:0; border-bottom:1px solid var(--line);}
+ .anabasis-map {height:270px;}
+ .anabasis-inline-evidence {display:block; margin-top:12px;}
+ .anabasis-inline-evidence > button {min-height:44px;color:var(--accent); padding:8px 0;}
+}

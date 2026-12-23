@@ -3,12 +3,13 @@ import type { PointerEvent } from 'react'
 import { Maximize, Minus, Plus } from 'lucide-react'
 import './geo.css'
 
-type Props = { lang: 'tr' | 'en'; active: string; onSelect: (id: string) => void; visible: string[] }
+export type GeoPlace = { id: string; x: number; y: number; tr: string; en: string }
+type Props = { lang: 'tr' | 'en'; active: string; onSelect: (id: string) => void; visible: string[]; locations?: GeoPlace[] }
 type Point = { x: number; y: number }
 type Camera = Point & { scale: number }
 type Box = Point & { w: number; h: number }
 type Size = { w: number; h: number }
-const mercator = (lat: number) => (-Math.asinh(Math.tan((lat * Math.PI) / 180)) * 180) / Math.PI
+export const mercator = (lat: number) => (-Math.asinh(Math.tan((lat * Math.PI) / 180)) * 180) / Math.PI
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n))
 
 // Representative locations, not archaeological boundaries or reconstructed routes.
@@ -53,24 +54,24 @@ function bound(view: Camera, size: Size) {
     ry = size.h / scale / 2
   return { scale, x: clamp(view.x, -64 + rx, 164 - rx), y: clamp(view.y, -162 + ry, 49 - ry) }
 }
-function frame(size: Size, active: string, visible: string[]) {
-  const filtered = places.filter((p) => visible.includes(p.id))
-  const focus = filtered.find((p) => p.id === active) ?? (filtered.length === 1 ? filtered[0] : null)
+function frame(size: Size, active: string, visible: string[], locations = places) {
+  const filtered = locations.filter((p) => visible.includes(p.id))
+  const focus = locations === places ? (filtered.find((p) => p.id === active) ?? (filtered.length === 1 ? filtered[0] : null)) : null
   const { w, h } = size
   if (focus) {
     const pair = focus.id === 'kish' || focus.id === 'uruk'
     return bound({ ...focus, scale: pair ? Math.min(w / 8, h / 6.8) : Math.min(w / 16, h / 15) }, size)
   }
-  const points = filtered.length ? filtered : places
+  const points = filtered.length ? filtered : locations
   const xs = points.map((p) => p.x),
     ys = points.map((p) => p.y)
   const left = Math.min(...xs),
     right = Math.max(...xs)
   const top = Math.min(...ys),
     bottom = Math.max(...ys)
-  const scale = Math.min((w - 108) / (right - left), (h - 176) / (bottom - top), w / 8, h / 6.8)
+  const scale = Math.min((w - 108) / (right - left), (h - 176) / (bottom - top), w / (locations === places ? 8 : 5.4), h / (locations === places ? 6.8 : 3.2))
   return bound(
-    { x: (left + right) / 2 + 18 / scale, y: (top + bottom) / 2 + (w > 440 ? 20 : 0) / scale, scale },
+    { x: (left + right) / 2 + (locations === places ? 18 / scale : -0.6), y: (top + bottom) / 2 + (w > 440 ? 20 : 0) / scale, scale },
     size,
   )
 }
@@ -110,12 +111,12 @@ function markers(points: (Point & { id: string; text: string })[], { w, h }: Siz
   })
 }
 
-export default function Geo({ lang, active, visible, onSelect }: Props) {
+export default function Geo({ lang, active, visible, onSelect, locations = places }: Props) {
   const tr = lang === 'tr'
   const key = useId().replace(/[^a-z0-9]/gi, '')
   const root = useRef<HTMLDivElement>(null)
   const [size, resize] = useState({ w: 680, h: 420 })
-  const [camera, move] = useState(() => frame(size, active, visible))
+  const [camera, move] = useState(() => frame(size, active, visible, locations))
   const { w, h } = size
   const { min, max } = limits(size)
   const pointers = useRef(new Map<number, Point>())
@@ -131,8 +132,8 @@ export default function Geo({ lang, active, visible, onSelect }: Props) {
     return () => observer.disconnect()
   }, [])
   useLayoutEffect(() => {
-    move(frame(size, active, subset.split(' ')))
-  }, [size, active, subset])
+    move(frame(size, active, subset.split(' '), locations))
+  }, [size, active, subset, locations])
 
   function navigate(a: Point, b: Point, ratio = 1) {
     move((old) => {
@@ -183,7 +184,7 @@ export default function Geo({ lang, active, visible, onSelect }: Props) {
     { x: w - 65, y: 4, w: 65, h: 146 },
     { x: 0, y: h - 54, w, h: 54 },
   ]
-  const shown = places
+  const shown = locations
     .filter((p) => visible.includes(p.id))
     .map((p) => ({ id: p.id, text: p[lang], x: x(p.x), y: y(p.y) }))
     .filter((p) => p.x >= 0 && p.x <= w && p.y >= 0 && p.y <= h)
@@ -384,7 +385,7 @@ export default function Geo({ lang, active, visible, onSelect }: Props) {
         </button>
         <button
           type="button"
-          onClick={() => move(frame(size, '', visible))}
+          onClick={() => move(frame(size, '', visible, locations))}
           title={fit}
           aria-label={fit}
         >

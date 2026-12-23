@@ -126,7 +126,7 @@ def course(page, root, mobile):
     expect(guide).to_be_hidden()
     assert page.evaluate("localStorage.getItem('ya.guide.v1')") == "skipped"
     page.locator(".shelf-title a").click()
-    expect(page.locator(".work-shelf a")).to_have_count(32)
+    expect(page.locator(".work-shelf a")).to_have_count(33)
     expect(page.locator(".work-shelf a:not([data-work^='book-'])")).to_have_count(20)
     if mobile:
         page.locator(".medium-select select").select_option("ms")
@@ -658,7 +658,7 @@ def browse_periods(page, root, mobile):
     expect(page.locator(".period-covers a")).to_have_count(4)
     page.locator(".period-covers a").first.click()
     cards = page.locator(".era-section [data-work]")
-    expect(cards).to_have_count(7)
+    expect(cards).to_have_count(8)
     expect(cards.first).to_have_attribute("data-work", "grain")
     expect(cards.last).to_have_attribute("data-work", "rosetta")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -683,7 +683,7 @@ def browse_periods(page, root, mobile):
     expect(page.locator(".press-archive input")).to_have_value("31935")
     expect(page.locator(".press-archive .archive-entry")).to_contain_text("Sumerian Liturgies", timeout=15000)
     page.goto(root + "#/collection")
-    expect(cards).to_have_count(32)
+    expect(cards).to_have_count(33)
     expect(cards.last).to_have_attribute("data-work", "ottoman")
     expect(page.locator(".era-section")).to_have_count(4)
     # The hash transition remounts the search field. Type into the selected period.
@@ -742,7 +742,7 @@ def closeups(page, root, mobile):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     expect(first.locator(".detail-foot button")).to_have_count(0)
     page.goto(root + "#/focus/irk/sky/99")
-    expect(page.locator(".work-shelf a")).to_have_count(32)
+    expect(page.locator(".work-shelf a")).to_have_count(33)
     print("Verified close-ups, image matching, reading vs sign value and exact resume")
 
 
@@ -934,7 +934,7 @@ def continuous_reader(page, root):
     expect(page).to_have_url(root + "#/line/orkhon/blue/p1/s3")
     expect(signs.last).to_have_attribute("aria-pressed", "true")
     page.goto(root + "#/line/orkhon-e3/wise/p1/s5")
-    expect(page.locator(".work-shelf a")).to_have_count(32)
+    expect(page.locator(".work-shelf a")).to_have_count(33)
     assert page.evaluate(saved) == previous
     print("Verified eight lines across nine sections, 244 groups, RTL navigation and plate resume")
 
@@ -1543,6 +1543,44 @@ def verify(browser, root, width):
     print(f"Passed reader checks at {width}px")
 
 
+def verify_anabasis(browser, root, width):
+    """Open the new book from the existing collection. Check evidence and resume."""
+    with browser.new_context(viewport={"width": width, "height": 844}, is_mobile=width<600, has_touch=width<600) as context:
+        page = context.new_page()
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(root + "#/collection")
+        page.locator(".browse-controls input").fill("Ksenophon")
+        card = page.locator('[data-work="book-anabasis"]')
+        expect(card).to_have_count(1)
+        card.click()
+        expect(page.locator(".anabasis-passage")).to_have_count(27)
+        expect(page.locator(".anabasis-map .geo-label")).to_have_count(2)
+        expect(page.locator(".anabasis-map-panel .anabasis-evidence")).to_contain_text("geçiş noktası belirsiz")
+        page.locator(".anabasis-map button.geo-label").filter(has_text="Sardes").click()
+        expect(page.locator(".anabasis-map-panel .anabasis-evidence h3")).to_have_text("Sardes")
+        page.locator('[data-ref="1.2.6"] button').filter(has_text="Κολοσσάς").click()
+        expect(page.locator(".anabasis-map-panel .anabasis-evidence h3")).to_have_text("Kolossai")
+        if width < 600:
+            expect(page.locator(".anabasis-inline-evidence")).to_be_visible()
+            page.get_by_role("button", name="Notu kapat").click()
+            expect(page.locator(".anabasis-inline-evidence")).to_have_count(0)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator(".anabasis-controls select").select_option("10")
+        expect(page.locator(".anabasis-passage")).to_have_count(19)
+        expect(page.locator(".anabasis-map")).to_have_count(0)
+        page.locator(".brand").click()
+        expect(page.locator(".room-resume")).to_have_attribute("href", "#/anabasis/10")
+        page.locator(".room-resume").click()
+        expect(page.locator(".anabasis-passage")).to_have_count(19)
+        page.goto(root + "#/line/orkhon-e3/idi")
+        page.get_by_text("Metin ve yorum", exact=True).click()
+        expect(page.get_by_text("Metinde var", exact=True)).to_be_visible()
+        expect(page.get_by_text("Yorum / öneri", exact=True)).to_be_visible()
+        assert not errors, errors
+    print(f"Verified Anabasis and Kül Tigin evidence at {width}px")
+
+
 if __name__ == "__main__":
     dist = Path(__file__).resolve().parents[1] / "dist"
     assert (dist / "index.html").exists(), "Build the app first with npm run build"
@@ -1552,6 +1590,7 @@ if __name__ == "__main__":
             with sync_playwright() as playwright:
                 browser = playwright.chromium.launch(executable_path=os.getenv("CHROME_BIN"))
                 for width in [360, 1366]:
+                    verify_anabasis(browser, f"http://127.0.0.1:{server.server_port}/", width)
                     verify(browser, f"http://127.0.0.1:{server.server_port}/", width)
                 browser.close()
         finally:
