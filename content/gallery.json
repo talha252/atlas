@@ -1,0 +1,50 @@
+[
+  {
+    "id": "grain",
+    "image": "grain.webp",
+    "story": {
+      "tr": "Kildeki yuvarlak izler birer sayı. Büyük ihtimalle bir tahıl hesabı. Hangi dilde okunduğunu ise bilmiyoruz.",
+      "en": "The round marks in the clay are numbers. It is probably a grain account. We do not know which language it was read in."
+    }
+  },
+  {
+    "id": "nippur",
+    "image": "nippur.webp",
+    "story": {
+      "tr": "Bu damga Ur-Nammu’yu Ur, Sümer ve Akad kralı olarak anar. Son iki satır, Enlil’in tapınağını onun inşa ettiğini söyler.",
+      "en": "This stamp names Ur-Nammu as king of Ur, Sumer and Akkad. The last two lines say that he built Enlil’s temple."
+    }
+  },
+  {
+    "id": "rosetta",
+    "image": "leaves/rosetta.webp",
+    "story": {
+      "tr": "Taşta üç yazı ve iki dil var. Üstteki iki bölüm Mısırca, en alttaki Yunanca. Burada Yunanca bölümden bir ayrıntı görüyorsun.",
+      "en": "The stone carries three scripts and two languages. The top two sections are Egyptian and the bottom one is Greek. This is a detail of the Greek."
+    }
+  },
+  {
+    "id": "orkhon",
+    "image": "orkhon.webp",
+    "story": {
+      "tr": "Yazıt göğün, yerin ve ikisinin arasında insanın yaratılışıyla başlar. Eski Türkçe satırlar sağdan sola okunur.",
+      "en": "The inscription opens with the creation of the sky, the earth and humankind between them. The Old Turkic lines read from right to left."
+    }
+  },
+  {
+    "id": "tugra",
+    "image": "tugra.webp",
+    "story": {
+      "tr": "Tuğra, padişahın yetkisini gösteren yazılı bir alamettir. Bunda “Süleyman bin Selim Han, el-muzaffer dâimâ” yazar.",
+      "en": "A tughra is a written emblem of the sultan’s authority. This one reads “Süleyman, son of Selim Khan, ever victorious”."
+    }
+  },
+  {
+    "id": "redhouse",
+    "image": "redhouse.webp",
+    "story": {
+      "tr": "Bu sayfada aynı harflerle yazılan iki madde var. Biri okulu, öbürü yazı öğreten kişiyi anlatır.",
+      "en": "Two entries on this page share the same consonants. One describes a school, the other a writing master."
+    }
+  }
+]

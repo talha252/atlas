@@ -34,7 +34,7 @@ export function manifest(folder = 'dist') {
   for (const name of files) {
     if (
       !Object.hasOwn(assets, name) &&
-      name !== 'index.html' &&
+      !/^((oku|ogren|muze)\/)?index\.html$/.test(name) &&
       !/^assets\/[\w.-]+\.(js|css|woff2?)$/.test(name)
     )
       throw new Error('Unclassified build file: ' + name)

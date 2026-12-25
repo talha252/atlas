@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+:root {
+  --sans: 'Source Sans 3 Variable', system-ui, sans-serif;
+  --serif: 'Source Serif 4 Variable', Georgia, serif;
+}
+body { margin: 0; font: 1.125rem/1.45 var(--sans); -webkit-text-size-adjust: 100%; }
+h1, h2, p { margin: 0; }
+button, a { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid #ff9d3c; outline-offset: 2px; }
+.app { max-width: 560px; min-height: 100dvh; margin: auto; position: relative; }
+.lang { min-width: 48px; min-height: 48px; font-size: 1rem; font-weight: 600; opacity: .75; }
+.main-button {
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  border-radius: 16px;
+  font-weight: 650;
+  font-size: 1.25rem;
+}
+.main-button:active { transform: scale(.98); }
+.stone { display: block; width: 100%; background: #393a3d; }
+.stone rect { fill: transparent; }
+.stone rect.on { stroke: #ffb35c; stroke-width: 2.5px; }
+.glyph { font-family: 'Noto Sans Old Turkic', sans-serif; }
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise .18s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+}

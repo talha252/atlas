@@ -13,6 +13,7 @@ Reviewed 18 December 2026 against [the pinned file hashes](../content/public-fil
 | `leaves/rosetta.webp` | Gary Todd, 2017. [Greek detail and image credits](FACSIMILES.md), CC0 1.0. |
 | `public/docs/guide.css`, `public/docs/index.html`, `public/docs/reading.html`, `public/docs/okuma.html`, `public/docs/sources.html`, `public/docs/roadmap.html`, `public/docs/handover.html`, `public/docs/owner.html`, `public/docs/quality.html` | Project handbook and stylesheet. Regenerate the eight HTML pages with `python -B tools/render_docs.py`. |
 | `mark.svg` | Project icon with geometric paths. |
+| `apps/oku.png`, `apps/ogren.png`, `apps/muze.png`, `apps/oku.webmanifest`, `apps/ogren.webmanifest`, `apps/muze.webmanifest` | Icons and install details for the three small apps. The icons are drawn for this project. |
 | `licenses/idb-keyval.txt`, `licenses/lucide-react.txt`, `licenses/react-dom.txt`, `licenses/react.txt`, `licenses/scheduler.txt` | Preserve the bundled notices from these dependencies. |
 | `licenses/noto-naskh-arabic.txt`, `licenses/noto-sans-cuneiform.txt`, `licenses/noto-sans-hebrew.txt`, `licenses/noto-sans-old-turkic.txt`, `licenses/source-sans-3.txt`, `licenses/source-serif-4.txt` | Preserve the font notices distributed with the packages. |
 

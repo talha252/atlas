@@ -6,6 +6,18 @@ Read a historical text alongside its source image. Select a word to locate it on
 
 > **Build 29 · Public source edition.** Includes Kül Tigin D1–D8, the dictionary, suffix studies, Rosetta Stone research views and a compact sample catalogue. The hosted study edition stays private. Access control belongs to the host.
 
+## Three small apps
+
+Each app does one thing and has its own page, name and icon. On a deployed site, open one on a phone and add it to the home screen.
+
+| App | Address | What it does |
+| --- | --- | --- |
+| Yazı Oku | [`/oku/`](http://127.0.0.1:5173/oku/) | Read Kül Tigin D1–D8. Tap a word for its meaning. |
+| Yazı Öğren | [`/ogren/`](http://127.0.0.1:5173/ogren/) | 30 short lessons, four words each, with questions from the stone. |
+| Yazı Müzesi | [`/muze/`](http://127.0.0.1:5173/muze/) | Six objects and their stories in time order. |
+
+`src/apps/shared.tsx` holds what they have in common: saved state, language and the stone image. Texts, readings and images come from the same `content/` and `public/` files as the full atlas, so a corrected reading reaches all of them. An app adds one `.tsx` and one `.css` file in `src/apps/`, a page folder and a manifest in `public/apps/`. The museum texts are in `content/gallery.json`. `npm run portable -- oku.html oku` exports one app as a single file.
+
 ## Read Anabasis
 
 [Open the mapped passage](http://127.0.0.1:5173/#/anabasis/2/5) or [start Book I](http://127.0.0.1:5173/#/anabasis/1). All 205 sections are available in ancient Greek and English. The interactive map and evidence notes cover 1.2.5–6; the exact Maeander crossing is not plotted. [Source editions and map credits](research/ANABASIS.md).
