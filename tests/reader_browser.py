@@ -22,11 +22,18 @@ class Static(SimpleHTTPRequestHandler):
             pass
 
 
-def finish_tour(page):
+def unfold(page, selector):
+    """Open a folded section the way a reader does. Leave an open one alone."""
+    fold = page.locator(selector)
+    if fold.get_attribute("open") is None:
+        fold.locator("> summary").click()
+
+
+def finish_tour(page, destination=None):
     """Exercise the demo controls without changing any personal study state."""
     guide = page.locator("dialog.atlas-guide")
-    state = "() => Object.entries(localStorage).filter(([k]) => k !== 'ya.guide.v1').sort()"
-    origin = page.url
+    state = "() => Object.entries(localStorage).sort()"
+    origin = destination or page.url
 
     def step(number):
         expect(guide.locator(f".tour-step[data-step='{number}']")).to_be_visible()
@@ -62,7 +69,6 @@ def finish_tour(page):
     guide.locator(".tour-next").click()
     expect(guide).to_be_hidden()
     expect(page).to_have_url(origin)
-    page.wait_for_function("localStorage.getItem('ya.guide.v1') === 'done'")
     assert page.evaluate(state) == before
 
 
@@ -79,11 +85,12 @@ def guided_tour(browser, root, width):
         page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
         guide = page.locator("dialog.atlas-guide")
         page.goto(root + "#/start")
-        finish_tour(page)
-        page.reload()
         expect(page.locator(".room-resume")).to_be_visible()
-        expect(guide).to_be_hidden()
-        assert page.evaluate("localStorage.getItem('ya.guide.v1')") == "done"
+        expect(guide).to_have_count(0)
+        page.locator(".room-docs a").click()
+        guide.locator(".tour-replay").click()
+        # The guide route returns to Home when the tour closes.
+        finish_tour(page, root + "#/start")
         page.locator(".guide-launch").click()
         expect(guide.locator(".tour-replay")).to_be_visible()
         topics = guide.locator("details.guide-topic")
@@ -100,9 +107,7 @@ def guided_tour(browser, root, width):
 def course(page, root, mobile):
     page.goto(root)
     guide = page.locator("dialog.atlas-guide")
-    guide.locator(".tour-skip").click()
-    expect(guide).to_be_hidden()
-    page.wait_for_function("localStorage.getItem('ya.guide.v1') === 'skipped'")
+    expect(guide).to_have_count(0)
     expect(page.locator(".room-resume")).to_have_attribute("href", "#/line/orkhon/above")
     expect(page.locator(".resume-action")).to_have_text("Yazıtı oku")
     nav = page.locator(".mobile-nav nav" if mobile else ".navwrap nav")
@@ -123,8 +128,6 @@ def course(page, root, mobile):
     expect(page.locator(".room-feature")).to_have_attribute("href", "#/leaf/rosetta/1")
     page.reload()
     expect(page.locator(".room-feature")).to_have_attribute("href", "#/leaf/greek/1")
-    expect(guide).to_be_hidden()
-    assert page.evaluate("localStorage.getItem('ya.guide.v1')") == "skipped"
     page.locator(".shelf-title a").click()
     expect(page.locator(".work-shelf a")).to_have_count(33)
     expect(page.locator(".work-shelf a:not([data-work^='book-'])")).to_have_count(20)
@@ -569,6 +572,7 @@ def recovery(page, root):
 
 
 def reading_aid(page, key):
+    unfold(page, ".aids-menu")
     return page.locator(f'.reading-aids button[data-aid="{key}"]')
 
 
@@ -654,7 +658,6 @@ def resume_reader(page, root, mobile):
 
 def browse_periods(page, root, mobile):
     page.goto(root + "#/start")
-    expect(page.locator(".stacks a")).to_have_count(2)
     expect(page.locator(".period-covers a")).to_have_count(4)
     page.locator(".period-covers a").first.click()
     cards = page.locator(".era-section [data-work]")
@@ -673,12 +676,14 @@ def browse_periods(page, root, mobile):
     page.go_back()
     expect(field).to_have_value("Newton")
     field.fill("P233915")
+    unfold(page, ".more-sources")
     page.locator(".stacks a").last.click()
     expect(page.locator(".archive-grid")).to_contain_text("P233915", timeout=15000)
     expect(page.locator(".archive input")).to_have_value("P233915")
     page.go_back()
     expect(field).to_have_value("P233915")
     field.fill("31935")
+    unfold(page, ".more-sources")
     page.locator(".stacks a").first.click()
     expect(page.locator(".press-archive input")).to_have_value("31935")
     expect(page.locator(".press-archive .archive-entry")).to_contain_text("Sumerian Liturgies", timeout=15000)
@@ -704,6 +709,7 @@ def closeups(page, root, mobile):
     page.goto(root + "#/collection")
     page.locator(".work-shelf a[data-work='orkhon']").click()
     page.locator(".strip-reading[data-current=true] .strip-text button").nth(2).click()
+    unfold(page, ".strip-more")
     page.locator(".strip-detail").click()
     expect(page.locator(".detail-unit strong")).to_have_text("t(e)")
     expect(page.locator(".detail-value")).to_contain_text("t²")
@@ -775,6 +781,7 @@ def continuous_reader(page, root):
     saved = "() => Object.entries(localStorage).filter(([k]) => k.startsWith('ya.line.')).sort()"
     previous = page.evaluate(saved)
     page.goto(root + "#/read")
+    unfold(page, ".study-drills")
     page.locator(".study-lines a").click()
     expect(page).to_have_url(root + "#/line/orkhon/sky")
     current = page.locator(".strip-reading[data-current=true]")
@@ -792,6 +799,7 @@ def continuous_reader(page, root):
     expect(check).to_have_count(0)
     page.reload()
     expect(translation).to_have_attribute("aria-pressed", "false")
+    unfold(page, ".aids-menu")
     translation.click()
     expect(check).to_be_visible()
     for passage, (count, start, end) in enumerate([
@@ -908,6 +916,7 @@ def continuous_reader(page, root):
     expect(check).to_be_visible()
     page.reload()
     expect(page.locator(".strip-selected")).to_have_count(1)
+    unfold(page, ".strip-more")
     page.locator(".strip-links .plate-locator").click()
     expect(page).to_have_url(root + "#/item/orkhon/sky/p2/s4")
     page.locator(".passage-read").click()
@@ -919,6 +928,7 @@ def continuous_reader(page, root):
     expect(page.locator(".room-resume")).to_contain_text("XVII")
     page.locator(".room-resume").click()
     expect(page.locator(".strip-inspect")).to_contain_text("U+10C03")
+    unfold(page, ".strip-more")
     page.locator(".strip-detail").click()
     page.locator(".detail-line").click()
     expect(page).to_have_url(root + "#/line/orkhon/sky/p2/s4")
@@ -959,7 +969,8 @@ def home_and_first_reading(browser, root, width):
             return json.loads(stored(prefix + "d8.2-6.first.v1"))
 
         def open_trial():
-            page.locator(".trial-start").click()
+            # On Practice the same exercise also sits in the closed drill list.
+            page.locator(".trial-start:visible").click()
             expect(trial).to_be_visible()
             expect(trial.locator(".trial-rail image")).to_have_attribute("href", "/orkhon-east.webp")
             expect(trial.locator("input")).to_have_value("")
@@ -967,15 +978,14 @@ def home_and_first_reading(browser, root, width):
             expect(trial).not_to_contain_text("eliğ")
             expect(trial.locator("button.copper")).to_be_disabled()
 
-        # Escape is an accessible equivalent to Skip, including after a reload.
+        # The first visit goes straight to Home. Escape closes help opened on request.
         page.goto(root)
         guide = page.locator("dialog.atlas-guide")
+        expect(page.locator(".room-resume")).to_be_visible()
+        expect(guide).to_have_count(0)
+        page.locator(".guide-launch").click()
         expect(guide).to_be_visible()
         page.keyboard.press("Escape")
-        expect(guide).to_be_hidden()
-        page.wait_for_function("localStorage.getItem('ya.guide.v1') === 'skipped'")
-        page.reload()
-        expect(page.locator(".room-resume")).to_be_visible()
         expect(guide).to_be_hidden()
 
         # A genuine unfinished E2 draft must survive all E8 interactions byte for byte.
@@ -984,7 +994,8 @@ def home_and_first_reading(browser, root, width):
         page.locator(".solo-form input").first.fill("tort")
         draft = stored("ya.independent.v1")
         assert draft and "tort" in draft
-        page.locator(".brand").click()
+        page.goto(root + "#/read")
+        unfold(page, ".study-live")
         home = page.locator(".live")
         trial = page.locator("dialog .trial")
         expect(home).to_be_visible()
@@ -1045,6 +1056,7 @@ def home_and_first_reading(browser, root, width):
         expect(trial.locator(".trial-record")).to_contain_text(text)
         expect(trial.locator("[role=status]")).to_contain_text("second attempt")
         page.reload()
+        unfold(page, ".study-live")
         open_trial()
         expect(trial.locator(".trial-meta")).to_contain_text(seen)
         assert attempt() == {"first": first, "hint": True, "explanation": True}
@@ -1071,6 +1083,8 @@ def home_and_first_reading(browser, root, width):
             expect(reading_aid(page, key)).to_have_attribute("aria-pressed", expected)
         page.locator(".brand").click()
         expect(page.locator(".room-resume")).to_have_attribute("href", "#/line/orkhon-e8/campaign-east")
+        page.goto(root + "#/read")
+        unfold(page, ".study-live")
         expect(home.locator(".live-form bdi, .live-form span")).to_have_count(0)
         home.locator(".live-words button").nth(1).click()
         home.locator(".live-actions > a").click()
@@ -1124,6 +1138,7 @@ def phone_controls(page, root):
         page.goto(root + "#/read")
         resume = page.locator(".study-lines a")
         expect(resume).to_have_attribute("href", "#/line/orkhon/when/p1/s7")
+        unfold(page, ".study-drills")
         resume.tap()
         expect(page.locator(".strip-inspect")).to_contain_text("U+10C00")
     page.goto("about:blank")
@@ -1319,6 +1334,7 @@ def discoveries(page, root, mobile):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.go_back()
     nav.locator("a[href='#/collection']").click()
+    unfold(page, ".more-sources")
     page.locator(".library-tools a[href='#/discover/archive']").click()
     for index, token in [(1, "Gen.1.1"), (3, "ISic000001"), (2, "1000281"), (0, "P233915")]:
         page.locator(".archive .examples button").nth(index).click()

@@ -1,0 +1,25 @@
+{
+  "id": "/ogren/",
+  "name": "Yazı Öğren",
+  "short_name": "Yazı Öğren",
+  "lang": "tr",
+  "start_url": "/ogren/",
+  "scope": "/ogren/",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#f6f4ee",
+  "icons": [
+    {
+      "src": "/apps/ogren.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apps/ogren.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

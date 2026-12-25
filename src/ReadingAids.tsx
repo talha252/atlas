@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check } from 'lucide-react'
+import { Check, SlidersHorizontal } from 'lucide-react'
 import { tr, type Lang } from './data'
 import { aidOrder, readAids, toggleAid, type Aid, type Aids } from './readingAids'
 import './readingAids.css'
@@ -10,12 +10,30 @@ export function useReadingAids() {
   return [aids, toggle] as const
 }
 
-export default function ReadingAids({ aids, toggle, lang, unavailable = [] }: {
+type Props = {
   unavailable?: Aid[]
   aids: Aids
   toggle: (key: Aid) => void
   lang: Lang
-}) {
+}
+
+// Closed by default. The count keeps a hidden translation from looking like a missing one.
+export function AidsMenu(props: Props) {
+  const { aids, lang, unavailable = [] } = props
+  const keys = aidOrder.filter((key) => !unavailable.includes(key))
+  return (
+    <details className="fold aids-menu">
+      <summary>
+        <SlidersHorizontal size={17} />
+        {tr(lang)('Okuma destekleri', 'Reading aids')}
+        <small>{keys.filter((key) => aids[key]).length} / {keys.length}</small>
+      </summary>
+      <ReadingAids {...props} />
+    </details>
+  )
+}
+
+export default function ReadingAids({ aids, toggle, lang, unavailable = [] }: Props) {
   const t = tr(lang)
   const labels = {
     script: t('Özgün yazı', 'Original script'),

@@ -34,3 +34,4 @@ jobs:
         run: |
           python -m pip install -r tools/browser-requirements.txt
           CHROME_BIN="$(command -v google-chrome)" python tests/reader_browser.py
+          CHROME_BIN="$(command -v google-chrome)" python tests/apps_browser.py

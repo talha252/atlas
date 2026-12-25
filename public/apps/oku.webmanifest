@@ -1,0 +1,25 @@
+{
+  "id": "/oku/",
+  "name": "Yazı Oku",
+  "short_name": "Yazı Oku",
+  "lang": "tr",
+  "start_url": "/oku/",
+  "scope": "/oku/",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#f6f4ee",
+  "icons": [
+    {
+      "src": "/apps/oku.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apps/oku.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

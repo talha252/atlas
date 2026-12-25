@@ -45,7 +45,7 @@ import {
 } from './facsimiles'
 import Surface from './Surface'
 import SignReader, { useScriptFont } from './SignReader'
-import ReadingAids, { useReadingAids } from './ReadingAids'
+import { AidsMenu, useReadingAids } from './ReadingAids'
 import ReadingNote from './ReadingNote'
 import Connections from './Connections'
 import { useVisit } from './useLearning'
@@ -663,7 +663,7 @@ function Desk({
           ) : tab === 'reading' ? (
             <>
               <div className="ms-info" ref={sequence}>
-                <ReadingAids aids={aids} toggle={toggle} lang={lang} />
+                <AidsMenu aids={aids} toggle={toggle} lang={lang} />
                 <div className="ms-counter">
                   <span>{r.loc[lang]}</span>
                   <div>

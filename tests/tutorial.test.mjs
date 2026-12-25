@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { initialGuide, nearbyTopic, hasSeenTour, recordTour } from '../src/tutorial.ts'
+import { initialGuide, nearbyTopic } from '../src/tutorial.ts'
 import { topics } from '../src/tutorialTopics.ts'
 import { occurrences } from '../src/lexicon.ts'
 import { stripPlace } from '../src/inscription.ts'
@@ -9,40 +9,11 @@ import { validTarget } from '../src/roots.ts'
 import { findObject } from '../src/facsimiles.ts'
 import { readingPlace } from '../src/readingPlace.ts'
 
-test('first launch is limited to Home and explicit tour links stay replayable', () => {
-  assert.equal(initialGuide('start',false), 'tour')
-  assert.equal(initialGuide('start',true), undefined)
-  for (const seen of [false,true]) {
-    for (const route of ['line','research','leaf','notes','independent','read','course','progress'])
-      assert.equal(initialGuide(route,seen), undefined)
-    assert.equal(initialGuide('tutorial',seen), 'tour')
-    assert.equal(initialGuide('guide',seen), 'index')
-  }
-})
-
-test('skip and finish write only the tutorial flag and survive partial storage failures', () => {
-  const before = Object.getOwnPropertyDescriptor(globalThis,'window')
-  const failing = { getItem() { throw Error('blocked') }, setItem() { throw Error('quota') } }
-  const data = new Map([['ya.lang','tr'],['ya.lastView','#/line/orkhon/sky']])
-  const storage = { getItem: key => data.get(key), setItem: (key,value) => data.set(key,value) }
-  try {
-    for (const mode of ['done','skipped']) {
-      for (const local of [storage,failing]) {
-        data.delete('ya.guide.v1')
-        globalThis.window = {localStorage:local,sessionStorage:local === failing ? storage : failing}
-        assert.equal(hasSeenTour(),false)
-        recordTour(mode)
-        assert.equal(hasSeenTour(),true)
-        assert.deepEqual([...data], [['ya.lang','tr'],['ya.lastView','#/line/orkhon/sky'],['ya.guide.v1',mode]])
-      }
-    }
-    globalThis.window = {localStorage:failing, sessionStorage:failing}
-    assert.doesNotThrow(() => recordTour('skipped'))
-    assert.equal(hasSeenTour(),false)
-  } finally {
-    if (before) Object.defineProperty(globalThis, 'window', before)
-    else delete globalThis.window
-  }
+test('help opens only from its own links, never over another page', () => {
+  for (const route of ['start','line','research','leaf','notes','independent','read','course','progress'])
+    assert.equal(initialGuide(route), undefined)
+  assert.equal(initialGuide('tutorial'), 'tour')
+  assert.equal(initialGuide('guide'), 'index')
 })
 
 test('contextual help has bilingual steps and valid reader destinations', () => {

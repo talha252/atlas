@@ -10,7 +10,7 @@
 2. Use Node 24 and Python 3.12 in a virtual environment. Run `npm ci` for the locked frontend packages and `python -m pip install -r tools/requirements.txt` for the validator. Pandoc 3.1.11.1 reproduces the handbook. No app credentials or personal notebooks are needed for local tests.
 3. Run `npm run quality` to compare the rendered guides, check source and data, run tests, build, verify the release and print the open review items. Without Pandoc, run `npm run check` and `npm run review` separately. Record the missing document comparison.
 4. Use `npm run dev -- --host 127.0.0.1` in a local checkout. The links in Markdown assume port 5173. Use a disposable browser profile, since simply reading a test passage can mark it as previously seen.
-5. Select **D8 → süleyü** from the home page. Open the plate and verify printed row 33, group 13. Return to the reader, compare [D8 group 11](http://127.0.0.1:5173/#/line/orkhon-e8/eastern-khagan) with D7 group 28 and return to position 227/244. If the counts differ, check the revision before changing fixtures.
+5. In Practice, open **Read the stone** and select **D8 → süleyü**. Open the plate and verify printed row 33, group 13. Return to the reader, compare [D8 group 11](http://127.0.0.1:5173/#/line/orkhon-e8/eastern-khagan) with D7 group 28 and return to position 227/244. If the counts differ, check the revision before changing fixtures.
 
 ## Where a change belongs
 
@@ -18,7 +18,7 @@
 | --- | --- | --- |
 | Add an inscription line | `content/d8.json` → `src/facsimiles.ts` → `src/linePractice.ts` → `src/lexicon.ts` → `src/Inscription.tsx` | Existing word IDs, one-based links, layer and sign selection, drill order and revision. Keep a source frame and both languages for each new group. |
 | Edit a definition or ending | `content/lexicon.json`, `src/Dictionary.tsx`, `src/morphology.ts`, `src/SuffixStudy.tsx` | Separate the normalized reading, supplied letters, alternate spelling, analysis and uncertainty. Some groups contain multiple lexical words. |
-| Change the home exercise | `src/LivePassage.tsx`, `src/PassageCrop.tsx`, `src/FirstReading.tsx`, `src/firstReading.ts`, `src/exposure.ts` | The preview covers D8 groups 10–14. Groups 2–6 open without aids. Revealing a solution creates display events. Preserve the first response and leave D2/D6 timing alone. |
+| Change the Read the stone exercise | `src/LivePassage.tsx`, `src/PassageCrop.tsx`, `src/FirstReading.tsx`, `src/firstReading.ts`, `src/exposure.ts` | The preview covers D8 groups 10–14. Groups 2–6 open without aids. Revealing a solution creates display events. Preserve the first response and leave D2/D6 timing alone. |
 | Work on Rosetta | `content/rosetta.json`, `src/leaves.ts`, `src/LeafReader.tsx`, `src/Research.tsx`, `src/researchData.ts` | All 20 existing word links and saved positions. Keep detail-photo coordinates separate from whole-stone comparison regions. |
 | Change navigation or discovery | `src/main.tsx`, `src/ReadingRoom.tsx`, `src/library.ts`, `src/connections.ts` | Check header search, Collection, direct links, browser back, reload and return to a sign separately. |
 | Change recorded progress | `src/journal.ts`, `src/learningEvents.ts`, `src/learning.ts`, `src/independentSession.ts`, `src/Notebook.tsx` | Both notebook formats, unknown dates, exposure and first submissions. A view must never confer mastery. |

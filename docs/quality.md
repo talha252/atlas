@@ -64,7 +64,7 @@ These are source-review findings. They remain open until someone records a resul
 | Priority | Procedure | What to inspect |
 | --- | --- | --- |
 | Before practice analytics | Open the D8 trial in one tab. Open D8 group 2 in another tab on the same origin, then submit in the first. | `src/FirstReading.tsx` reads the exposure flag on mount. Check whether the first response missed exposure in the second tab. |
-| Before adaptive review | View the home transcription without selecting a group. Immediately recall *süleyü* in the same profile. | `src/LivePassage.tsx` records explicit choices. Verify that a visible answer cannot count as a fresh recall. Avoid counting a passive view as a completed reading. |
+| Before adaptive review | View the **Read the stone** transcription in Practice without selecting a group. Immediately recall *süleyü* in the same profile. | `src/LivePassage.tsx` records explicit choices. Verify that a visible answer cannot count as a fresh recall. Avoid counting a passive view as a completed reading. |
 | Before phone sign-off | Withhold the plate image in a local test environment. Open the D8 trial. | `src/PassageCrop.tsx` lacks an image-load error state. Verify that a missing image cannot silently produce a meaningless first attempt. |
 | Before transfer | Interrupt an IndexedDB write in a disposable profile, reopen, then import a synthetic notebook twice. | Confirm a warning, a readable backup and consistent counts. A pure data round trip cannot establish durable browser writes. |
 

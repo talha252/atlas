@@ -8,7 +8,7 @@ Open [Yazı Atlası](http://127.0.0.1:5173/#/start) on the test device in the in
 
 1. **Open the right version.** Tap **Sürüm 29**. You should see links to D8, comparisons, endings and the Rosetta Stone. If the menu is missing, reload once and confirm the browser profile.
 2. **Try D8 first, if you want a fresh attempt.** Tap **D8 · Yardımsız dene** before opening the full line. The image should appear without an answer. Save a reading, reveal the explanation and retry. The input should be blank again. The first reading should still appear after revealing. This creates a local record, so skip this step if you want to keep the attempt unused.
-3. **Follow a word.** On the home plate tap *kağanka*. Look for *kağan+ka*. Open **Satırı aç** and check **227 / 244**. Visit D7 through **Bağlantılı metinler** and return. Rotate the phone and check that the same word remains selected.
+3. **Follow a word.** In **Alıştırma** open **Taştan oku** and tap *kağanka*. Look for *kağan+ka*. Open **Satırı aç** and check **227 / 244**. Visit D7 through **Bağlantılı metinler** and return. Rotate the phone and check that the same word remains selected.
 4. **Inspect a whole document.** Open [Rosetta on the full stone](http://127.0.0.1:5173/#/research/rosetta). Pinch to zoom, pan and return to the full image. If a Greek word stays highlighted after selecting a different result in search, reload once. Try [Device check](http://127.0.0.1:5173/#/check) for copied signs and Arabic vowel marks. Repeat with larger system text if needed.
 5. **Protect your notes.** In [Defter / Notebook](http://127.0.0.1:5173/#/notes), choose **Yedeği indir / Download backup**. Confirm a dated JSON file appears in Downloads. Keep it private. Use a disposable profile for a trial import.
 

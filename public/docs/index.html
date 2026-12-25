@@ -70,7 +70,7 @@
       <p><a href="/docs/handover.html">Developer handover</a> · <a href="/docs/quality.html">Quality checks and open issues</a> · <a href="/docs/owner.html">Phone checklist</a></p>
       <h2 id="guided-introduction">Guided introduction</h2>
       <p>The <a href="/#/tutorial">interactive tour</a> and <a href="/#/guide">help index</a> share a native dialog in <code>src/AtlasGuide.tsx</code>. The header button opens help over the current page without replacing its route. Press <strong>?</strong> outside text fields and dialogs to do the same. Use <code>src/tutorialTopics.ts</code> for bilingual instructions and canonical links. Check the links with <code>tests/tutorial.test.mjs</code>.</p>
-      <p>Automatic startup applies only to an initial Home load. The browser stores <code>done</code> or <code>skipped</code> under <code>ya.guide.v1</code> with a session fallback. With both storage APIs unavailable, a fresh load may show the tour again. Each example uses local component state. Keep journal, exposure, scoring and reading preference writers out of this dialog. Verify replay on a populated notebook and a fresh direct link in <code>tests/reader_browser.py</code>.</p>
+      <p>The tour opens only on request, from the header button, the link at the foot of Home or its own address. It stores nothing. An old <code>ya.guide.v1</code> value in a browser is ignored. Each example uses local component state. Keep journal, exposure, scoring and reading preference writers out of this dialog. Verify replay on a populated notebook and a fresh direct link in <code>tests/reader_browser.py</code>.</p>
       <h2 id="local-setup">Local setup</h2>
       <p>Use <strong>Node.js 24</strong>, npm and <strong>Python 3.12</strong> to match CI. The package declares Node.js 22.14 or later. Start in the project root with an isolated Python environment active. No application API key or database server is required.</p>
       <ol type="1">
@@ -110,7 +110,7 @@
       <td data-label="Responsibility">Resolve script regions, comparisons and readings. Project the selected source rectangle into a movable, zoomable viewport.</td>
       </tr>
       <tr class="even">
-      <td>Home and D8 practice</td>
+      <td>Read the stone and D8 practice</td>
       <td data-label="Entry points"><code>src/LivePassage.tsx</code>, <code>src/PassageCrop.tsx</code>, <code>src/FirstReading.tsx</code>, <code>src/firstReading.ts</code></td>
       <td data-label="Responsibility">Reuse the reader’s frames for eight excerpts. Reserve D8 groups 2–6 for a separate ungraded response.</td>
       </tr>
@@ -402,9 +402,9 @@
       <li>Search <code>E7 oğlın</code>. With original script, transliteration and grammar active, compare groups 9 and 14. <code>vowelPair()</code> matches the same form on the same line only when removing one written 𐰃 makes the two sequences identical. Check D5 groups 19 and 29 as a second example.</li>
       <li><strong>Try the sentence</strong> uses groups 22–25 on D6 and 1–4 on D7. The comparison marks D6 exposure when opened. Displaying the Latin readings records display events to protect the recall interval. It never writes a scored answer. Check D6 group 23 and D7 group 2, then follow the second explanation to the dictionary at 190/244.</li>
       </ol>
-      <h3 id="check-d8-from-the-home-page">Check D8 from the home page</h3>
+      <h3 id="check-d8-from-practice">Check D8 from Practice</h3>
       <ol type="1">
-      <li>Start in a fresh browser at <a href="/#/start">home</a>. Tap a group on the D8 plate and a different one in the transcription. Check that the frame, analysis and link to the full reader agree. Change lines and confirm that previewing a word preserves the existing <strong>Continue reading</strong> destination.</li>
+      <li>Start in a fresh browser at <a href="/#/read">Practice</a> and open <strong>Read the stone</strong>. Tap a group on the D8 plate and a different one in the transcription. Check that the frame, analysis and link to the full reader agree. Change lines and confirm that previewing a word preserves the existing <strong>Continue reading</strong> destination.</li>
       <li>Before opening D8 in full, try groups 2–6. Check that the image opens without reading aids. Enter a response, inspect the explanation and retry. The first response should survive a reload. In separate profiles, try a hint before answering and read <a href="/#/line/orkhon-e8/fifty">D8 group 2</a> before starting. Verify that prior exposure and help are distinguishable and that the D2/D6 timer and reader preferences stay unchanged.</li>
       <li>Move left from <a href="/#/line/orkhon-e7/to-khagan">D7 group 28</a> to <a href="/#/line/orkhon-e8/submitted">D8 group 1</a> at 217/244. Check all 28 groups on printed row 33 in Research. The last group is <em>kamağ</em>, at 244/244. Its sentence continues on D9.</li>
       <li>In each language, follow the comparison from D7 group 28 to <a href="/#/line/orkhon-e8/eastern-khagan">D8 group 11</a> and back. Search <code>E8 birmiş</code> and check four results. Compare <a href="/#/line/orkhon-e8/gave">group 6</a> with <a href="/#/line/orkhon-e8/served-east">group 14</a> and <a href="/#/line/orkhon-e1b/governed">D1 group 29</a>. Return to the original group after each comparison.</li>
@@ -537,7 +537,7 @@
       <tbody>
       <tr class="odd">
       <td>Build 29</td>
-      <td>Select a group on the home page, read D8, compare <em>+ka</em> and <em>bir-</em> in context and try five groups without aids.</td>
+      <td>Select a group under <strong>Read the stone</strong> in Practice, read D8, compare <em>+ka</em> and <em>bir-</em> in context and try five groups without aids.</td>
       </tr>
       <tr class="even">
       <td>Build 28</td>

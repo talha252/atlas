@@ -1,0 +1,25 @@
+{
+  "id": "/muze/",
+  "name": "Yazı Müzesi",
+  "short_name": "Yazı Müzesi",
+  "lang": "tr",
+  "start_url": "/muze/",
+  "scope": "/muze/",
+  "display": "standalone",
+  "background_color": "#0b0b0c",
+  "theme_color": "#0b0b0c",
+  "icons": [
+    {
+      "src": "/apps/muze.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apps/muze.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -6,13 +6,25 @@ Read a historical text alongside its source image. Select a word to locate it on
 
 > **Build 29 · Public source edition.** Includes Kül Tigin D1–D8, the dictionary, suffix studies, Rosetta Stone research views and a compact sample catalogue. The hosted study edition stays private. Access control belongs to the host.
 
+## Three small apps
+
+Each app does one thing and has its own page, name and icon. One main action is always in view, and everything else is one tap deeper. All three share the same bottom tabs, settings (language, light or dark, text size) and transitions, and open without a connection after the first visit. On a deployed site, open one on a phone and add it to the home screen.
+
+| App | Address | What it does |
+| --- | --- | --- |
+| Yazı Oku | [`/oku/`](http://127.0.0.1:5173/oku/) | Read Kül Tigin D1–D8 from a list of parts. Tap a word for its meaning, its grammar and the other places it occurs, and save it for later. |
+| Yazı Öğren | [`/ogren/`](http://127.0.0.1:5173/ogren/) | A path of 30 lessons, four words each. Three kinds of question, and a review of the words you missed. |
+| Yazı Müzesi | [`/muze/`](http://127.0.0.1:5173/muze/) | Six objects and their stories in time order. Look closer to explore the marked details of each one. |
+
+`src/apps/shared.tsx` holds what they have in common: saved state, screens and transitions, settings, word details and the stone image. `public/sw.js` serves the copy each app keeps for offline use. Texts, readings and images come from the same `content/` and `public/` files as the full atlas, so a corrected reading reaches all of them. An app adds one `.tsx` and one `.css` file in `src/apps/`, a page folder and a manifest in `public/apps/`. The museum texts are in `content/gallery.json`. `npm run portable -- oku.html oku` exports one app as a single file.
+
 ## Read Anabasis
 
 [Open the mapped passage](http://127.0.0.1:5173/#/anabasis/2/5) or [start Book I](http://127.0.0.1:5173/#/anabasis/1). All 205 sections are available in ancient Greek and English. The interactive map and evidence notes cover 1.2.5–6; the exact Maeander crossing is not plotted. [Source editions and map credits](research/ANABASIS.md).
 
 ## Learn the controls
 
-The [four-step tour](http://127.0.0.1:5173/#/tutorial) opens once on Home. Try a word on Kül Tigin, toggle reading aids, inspect a region of the Rosetta Stone and try a temporary bookmark. Skip at any point. Open **?** for [nine reading and study topics](http://127.0.0.1:5173/#/guide) and the replay control. Links from the guide open the real reader. Direct document links bypass automatic onboarding.
+Home opens straight to your text. The [four-step tour](http://127.0.0.1:5173/#/tutorial) starts only when you ask for it. Try a word on Kül Tigin, toggle reading aids, inspect a region of the Rosetta Stone and try a temporary bookmark. Skip at any point. Open **?** for [nine reading and study topics](http://127.0.0.1:5173/#/guide) and the replay control. Links from the guide open the real reader.
 
 ## Taking over the project
 
@@ -67,7 +79,7 @@ The browser joins a stable passage and word ID to a plate region and a dictionar
 
 ## Try Build 29
 
-From [the home page](http://127.0.0.1:5173/#/start), choose any of the eight lines of Kül Tigin. Tap a word in the excerpt to see how it is built, then open the same group in the reader. **Continue reading** keeps your place in the last document.
+In [Practice](http://127.0.0.1:5173/#/read), open **Read the stone** and choose any of the eight lines of Kül Tigin. Tap a word in the excerpt to see how it is built, then open the same group in the reader. **Continue reading** on Home keeps your place in the last document.
 
 Try the ungraded reading on D8 **before** opening the full line. Read groups 2–6 from the image alone, write your first reading and compare it with the edition. This browser records prior exposure, the first response, hint use and the explanation separately. Your four reading preferences and the D2/D6 exercise schedule stay intact.
 

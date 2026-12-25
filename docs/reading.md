@@ -4,17 +4,17 @@ Open a document in [Collection](http://127.0.0.1:5173/#/collection) to start in 
 
 ## Try the controls first
 
-The [quick tour](http://127.0.0.1:5173/#/tutorial) starts on your first visit to Home. Tap *teŋri* to see its frame, hide and reveal the translation of *biliğsiz*, select Greek on the Rosetta Stone and try a sample bookmark. The examples do not change your notebook, practice scores, exposure or reading preferences. **Skip** closes the tour. **Finish** returns to your page.
+Open the [quick tour](http://127.0.0.1:5173/#/tutorial) whenever you want it. It never starts by itself. Tap *teŋri* to see its frame, hide and reveal the translation of *biliğsiz*, select Greek on the Rosetta Stone and try a sample bookmark. The examples do not change your notebook, practice scores, exposure or reading preferences. **Skip** closes the tour. **Finish** returns to your page.
 
 Choose **?** at the top of any page for the [task guide](http://127.0.0.1:5173/#/guide). The most relevant topic appears first. Expand it for directions, or choose **Start the interactive tour** to repeat the examples. Links to the reader and exercises open the real material, where normal progress tracking applies.
 
-## Try the new line from home
+## Try the new line in Practice
 
-[Open the home page](http://127.0.0.1:5173/#/start). Under **Read the stone**, start with *süleyü* in E8. Tap *kağanka* on the plate or in the row below. Watch the frame move. Select **Full plate** to locate it on Radloff XVIII or **Open line** to read from that group. If you see numbers instead of words, enable **Transliteration** in the reader. The eight buttons switch excerpts. Selecting E6 records prior exposure for the seven-day exercise. **Continue reading** takes you back to the last document you opened.
+[Open Practice](http://127.0.0.1:5173/#/read) and tap **Read the stone**. Start with *süleyü* in E8. Tap *kağanka* on the plate or in the row below. Watch the frame move. Select **Full plate** to locate it on Radloff XVIII or **Open line** to read from that group. If you see numbers instead of words, enable **Transliteration** in the reader. The eight buttons switch excerpts. Selecting E6 records prior exposure for the seven-day exercise. **Continue reading** takes you back to the last document you opened.
 
 Tap **Build 29** for direct links to the new line and its two comparisons. You can also return to the interactive endings and the full Rosetta Stone from that list.
 
-To try E8 without seeing the answer, start the five-group exercise from home before opening the full line. It is also available in **Practice** and on E8. Read from right to left. Write your first reading, ask for a hint if needed and compare your answer with the explanation. This ungraded exercise records the first reading, prior exposure and use of help in this browser. Closing it leaves your reading settings and the E2 and E6 schedule unchanged.
+To try E8 without seeing the answer, start the five-group exercise in the same section before opening the full line. It is also available on E8. Read from right to left. Write your first reading, ask for a hint if needed and compare your answer with the explanation. This ungraded exercise records the first reading, prior exposure and use of help in this browser. Closing it leaves your reading settings and the E2 and E6 schedule unchanged.
 
 ## Read the Rosetta Stone
 
@@ -42,13 +42,13 @@ Start with the first three words of Kül Tigin. The image reads from **right to 
 1. [Open the first word](http://127.0.0.1:5173/#/line/orkhon/above). Find *üze* on the right. Use the **left arrow** to reach *kök* and then *teŋri*. The right arrow takes you back.
 2. Tap *teŋri* in the transcription. Its four sign buttons read **t(e) · ŋ · r · i**. The vowel in parentheses is supplied when reading. The last sign sits at the left edge of the word.
 3. Select that sign, switch to **XVII** and use **Full plate**. The [same position](http://127.0.0.1:5173/#/item/orkhon/sky/p2/s4) has code **U+10C03**. **Read line** returns to the word. Compare the spelling in [*Irk Bitig*](http://127.0.0.1:5173/#/focus/irk/sky/1).
-4. Turn **Translation** off and reread the opening. On a phone, **All lines** shows the other passages. **Read** on the home menu brings back **Continue reading** in this browser.
+4. Open **Reading aids**, turn **Translation** off and reread the opening. On a phone, **All lines** shows the other passages. **Read** on the home menu brings back **Continue reading** in this browser.
 
 The first sentence ends at group 12. One more step brings you to *kişi* at group 13 on a wider crop of the same line. Plate XVII covers the opening only. XVIII is Radloff’s enhanced reproduction. The counter follows 244 groups across E1–E8.
 
 ## Choose the help you want
 
-Try reading *teŋri* without looking at its Latin spelling. Turn off **Transliteration** and leave **Original script** on. Hide **Translation** and **Grammar** separately if you want to work out the meaning and endings yourself. To read from the image alone, hide **Original script** too. The source stays available.
+Try reading *teŋri* without looking at its Latin spelling. Tap **Reading aids** above the plate. Turn off **Transliteration** and leave **Original script** on. Hide **Translation** and **Grammar** separately if you want to work out the meaning and endings yourself. To read from the image alone, hide **Original script** too. The source stays available.
 
 Follow [*teŋri* on stone](http://127.0.0.1:5173/#/line/orkhon/sky) to *Irk Bitig*. The same four choices follow you across documents in this browser. Turn transliteration back on to compare *teŋri* with *täŋri*. Both readings supply the first vowel. The written signs alone cannot settle how it sounded. Practice has separate hints and scoring.
 
@@ -68,7 +68,7 @@ Follow [*teŋri* on stone](http://127.0.0.1:5173/#/line/orkhon/sky) to *Irk Biti
 ## Review a word from the plate
 
 1. Open [*teŋri*](http://127.0.0.1:5173/#/line/orkhon/sky). In **Dictionary**, choose **Word history**. Return to the entry and choose **Read from plate**. Read the framed group and type your answer before checking the spelling.
-2. On the home page or in **Notebook**, open **My progress → Vocabulary** and find the form you just tried. Compare your answer with the reading and follow it back to the plate. A wrong ending on *buluŋdakı* stays separate from your record for *buluŋ*. Both belong to one headword.
+2. In **Practice** or **Notebook**, open **My progress → Vocabulary** and find the form you just tried. Compare your answer with the reading and follow it back to the plate. A wrong ending on *buluŋdakı* stays separate from your record for *buluŋ*. Both belong to one headword.
 3. In **History**, compare your results with and without hints. Check first answers and retries separately. Guided lessons and passage readings also appear in your history. Selecting a word or opening its dictionary entry shows interest. Hiding every reading aid leaves your practice scores unchanged.
 
 **Why didn’t this count toward mastery?** The example above starts in the dictionary. Allow 30 minutes after a lookup, a visible transcription, a previous answer or seeing the form in your history. Then try a clear group in a line drill or a single-word exercise without hints. Only first answers can count. The app accepts keyboard equivalents and keeps uncertain readings, variants and undated answers separate.

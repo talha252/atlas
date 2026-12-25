@@ -46,7 +46,7 @@ import { lines, defaultLine } from './linePractice'
 import { findRegions, urlOf, findObject } from './facsimiles'
 import { readCursor } from './focusWords'
 import { stripPlace } from './inscription'
-import { hasSeenTour, initialGuide, nearbyTopic, type GuideMode } from './tutorial'
+import { initialGuide, nearbyTopic, type GuideMode } from './tutorial'
 import AtlasGuide from './AtlasGuide'
 const Research = lazy(() => import('./Research'))
 const Progress = lazy(() => import('./Progress'))
@@ -99,7 +99,7 @@ function App() {
     .filter(Boolean)
   const guideRoute = route === 'guide' || route === 'tutorial'
   const page = guideRoute ? 'start' : route
-  const [guide, showGuide] = useState<GuideMode | undefined>(() => initialGuide(route, hasSeenTour()))
+  const [guide, showGuide] = useState<GuideMode | undefined>(() => initialGuide(route))
   function closeGuide() {
     showGuide(undefined)
     if (guideRoute) {
@@ -133,7 +133,7 @@ function App() {
     function onChange() {
       setHash(location.hash)
       const route = location.hash.split('/')[1]
-      showGuide(route === 'tutorial' || route === 'guide' ? initialGuide(route, true) : undefined)
+      showGuide(initialGuide(route))
       setSearch(false)
       const keep =
         location.hash.startsWith('#/item/') &&

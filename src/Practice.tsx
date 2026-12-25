@@ -59,14 +59,15 @@ export function PassageTabs({
   if (choices.length < 2) return null
   const t = tr(lang)
   return (
-    <div role="navigation" className="passage-tabs" aria-label={t('Metin seç', 'Choose passage')}>
+    <div role="navigation" className={'passage-tabs' + (reader ? ' compact' : '')} aria-label={t('Metin seç', 'Choose passage')}>
       {choices.map((l) => (
         <a
           key={l.id}
+          aria-label={l.o.unit[lang]}
           aria-current={l === line ? 'page' : undefined}
           href={l === line ? undefined : reader ? resumeUrl(l.o) : lineUrl(l)}
         >
-          {l.o.unit[lang]}
+          {reader ? l.reference.split(' · ')[lang === 'tr' ? 0 : 1].replace(/^KT /, '') + (l.id === 'orkhon-e1b' ? '+' : '') : l.o.unit[lang]}
         </a>
       ))}
       <a className="passage-read" href={strip}>

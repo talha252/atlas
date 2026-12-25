@@ -1,4 +1,4 @@
-import ReadingAids, { useReadingAids } from './ReadingAids'
+import { AidsMenu, useReadingAids } from './ReadingAids'
 import { SourceLinks } from './Facsimile'
 import { media } from './media'
 import { useState, useEffect } from 'react'
@@ -194,7 +194,7 @@ export default function Reader({
           {(quiz || !lex || latin) && <p>{e.locator[lang]}</p>}
         </div>
       </div>
-      {!quiz && <ReadingAids aids={aids} toggle={toggle} lang={lang} />}
+      {!quiz && <AidsMenu aids={aids} toggle={toggle} lang={lang} />}
       {!quiz && active && <SourceLinks lang={lang} id={e.id} latin={latin} />}
       {quiz ? (
         <div className="lessonbox test">
