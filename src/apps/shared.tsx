@@ -1,9 +1,10 @@
-import { StrictMode, useEffect, useState, type ComponentType } from 'react'
+import { StrictMode, useEffect, useLayoutEffect, useState, type ComponentType, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/source-serif-4'
 import '@fontsource-variable/source-sans-3'
 import '@fontsource/noto-sans-old-turkic/400.css'
 import { tr, type Lang } from '../data'
+import type { Occurrence } from '../lexicon'
 import type { Line } from '../linePractice'
 import { media } from '../media'
 import './shared.css'
@@ -31,6 +32,31 @@ export function useSaved(key: string, size: number) {
   return [value, (n: number) => { write(key, String(n)); set(n) }] as const
 }
 
+// A short list of ids, such as saved words or finished lessons.
+export function useList(key: string) {
+  const [list, set] = useState(() => read(key).split(' ').filter(Boolean))
+  return [list, (id: string, on: boolean) => set((old) => {
+    const next = old.filter((x) => x !== id).concat(on ? id : [])
+    write(key, next.join(' '))
+    return next
+  })] as const
+}
+
+// Screens live in the address, so the phone's back button works.
+const path = () => location.hash.slice(2)
+export const open = (to: string | number = '') => { location.hash = '/' + to }
+export function usePath() {
+  const [at, set] = useState(path)
+  useEffect(() => {
+    const change = () => set(path())
+    window.addEventListener('hashchange', change)
+    return () => window.removeEventListener('hashchange', change)
+  }, [])
+  // Braces matter: Chrome returns a promise from scrollTo and React would call it as a cleanup.
+  useLayoutEffect(() => { window.scrollTo(0, 0) }, [at])
+  return at
+}
+
 export type AppProps = { lang: Lang; toggle: () => void }
 export function mount(App: ComponentType<AppProps>) {
   function Root() {
@@ -48,6 +74,23 @@ export function mount(App: ComponentType<AppProps>) {
 export function LangButton({ lang, toggle }: AppProps) {
   return <button className="lang" onClick={toggle} aria-label={tr(lang)('Switch to English', 'Türkçeye geç')}>
     {lang === 'tr' ? 'EN' : 'TR'}</button>
+}
+
+/** What a curious reader asks next about a word. Closed until tapped. */
+export function Details({ hit, lang, children }: { hit: Occurrence; lang: Lang; children?: ReactNode }) {
+  const t = tr(lang)
+  const { pos, parse, modern, grammar } = hit.entry
+  return <details className="details">
+    <summary>{t('Ayrıntılar', 'Details')}</summary>
+    <dl>
+      <div><dt>{t('Okunuşu', 'Say it')}</dt><dd>{hit.pronunciation}</dd></div>
+      <div><dt>{t('Türü', 'Type')}</dt><dd>{pos[lang]}</dd></div>
+      {parse !== hit.form && <div><dt>{t('Yapısı', 'Parts')}</dt><dd>{parse}</dd></div>}
+      {modern && <div><dt>{t('Bugün', 'Today')}</dt><dd lang="tr">{modern}</dd></div>}
+    </dl>
+    <p>{grammar[lang]}</p>
+    {children}
+  </details>
 }
 
 /** The plate around one word. `ratio` is width / height, `zoom` is how much of the height the word fills. */

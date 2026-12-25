@@ -27,3 +27,20 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   .rise { animation: rise .18s ease-out; }
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 }
+.icon { min-width: 48px; min-height: 48px; display: grid; place-items: center; border-radius: 14px; }
+.icon:disabled { opacity: .3; cursor: default; }
+.icon[aria-pressed='true'] svg { fill: currentColor; }
+.home { padding: 14px 24px 40px; }
+.home header { display: flex; align-items: center; justify-content: space-between; margin-right: -12px; }
+.home header b { font-weight: 650; }
+.home h1 { font: 600 2.1rem/1.15 var(--serif); margin: 16px 0 6px; }
+.home h2 { font-size: 1.15rem; font-weight: 650; margin: 32px 0 6px; }
+.home .stone { border-radius: 20px; margin: 18px 0; }
+.home ol { list-style: none; margin: 0; padding: 0; }
+.details summary { min-height: 48px; display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; list-style: none; }
+.details summary::-webkit-details-marker { display: none; }
+.details summary::after { content: '+'; font-size: 1.5rem; font-weight: 400; }
+.details[open] summary::after { content: '−'; }
+.details dl { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 4px 0 12px; }
+.details dt { font-size: .95rem; opacity: .75; }
+.details dd { margin: 0; font-weight: 600; }

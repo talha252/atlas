@@ -34,3 +34,17 @@ export function choices(target: Occurrence) {
   const place = target.number % 3
   return [...others.slice(0, place), target, ...others.slice(place)]
 }
+
+export type Ask = 'meaning' | 'stone' | 'reading'
+export type Step = { word: Occurrence; ask?: Ask }
+// Meet two words, answer them, meet two more, then come back to all four another way.
+export function plan([a, b, c, d]: Occurrence[]): Step[] {
+  return [
+    { word: a }, { word: b }, { word: b, ask: 'meaning' }, { word: a, ask: 'stone' },
+    { word: c }, { word: d }, { word: c, ask: 'meaning' }, { word: d, ask: 'stone' },
+    { word: a, ask: 'reading' }, { word: c, ask: 'stone' }, { word: b, ask: 'reading' }, { word: d, ask: 'meaning' },
+  ]
+}
+/** One round over missed words, at most eight at a time. */
+export const review = (missed: string[]): Step[] => words.filter((w) => missed.includes(w.id)).slice(0, 8)
+  .map((word, i) => ({ word, ask: (['meaning', 'stone', 'reading'] as const)[i % 3] }))

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import gallery from '../content/gallery.json' with { type: 'json' }
 import inventory from '../content/public-files.json' with { type: 'json' }
-import { lessons, choices, size } from '../src/apps/lessons.ts'
+import { lessons, choices, plan, review, size } from '../src/apps/lessons.ts'
 import { findObject } from '../src/facsimiles.ts'
 import { leafById } from '../src/leaves.ts'
 
@@ -18,6 +18,20 @@ test('each lesson teaches four new words with three clearly different meanings',
     for (const lang of ['tr', 'en'])
       assert.equal(new Set(options.map((o) => o.word.r.gloss[lang])).size, 3, word.id)
   }
+})
+
+test('a lesson meets each word before asking it in two ways, and a review asks only missed words', () => {
+  for (const lesson of lessons) {
+    const steps = plan(lesson)
+    for (const word of lesson) {
+      const own = steps.filter((s) => s.word === word).map((s) => s.ask)
+      assert.equal(own[0], undefined)
+      assert.equal(new Set(own).size, 3)
+    }
+  }
+  const missed = lessons.flat().slice(0, 10).map((w) => w.id)
+  assert.deepEqual(review(missed).map((s) => s.word.id), missed.slice(0, 8))
+  assert.deepEqual(review(['gone']), [])
 })
 
 test('museum objects use approved local images and known records', () => {

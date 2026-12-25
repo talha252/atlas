@@ -1,5 +1,6 @@
 """Use the three small apps the way a reader does, on a phone and on a desktop."""
 import os
+import re
 import threading
 from functools import partial
 from http.server import ThreadingHTTPServer
@@ -22,65 +23,140 @@ def fits(page):
 
 def reading(page, root, tag):
     page.goto(root + "oku/")
+    parts = page.locator("ol button")
+    expect(parts).to_have_count(9)
+    shot(page, f"{tag}-oku-home")
+    fits(page)
+    page.locator(".main-button").click()
     words = page.locator(".text button")
     expect(words).to_have_count(12)
     shot(page, f"{tag}-oku")
     words.nth(2).click()
     sheet = page.locator(".sheet")
     expect(sheet.locator("h2")).to_have_text("teŋri")
-    expect(sheet.locator("p")).to_have_text("gök")
+    expect(sheet.locator(".word p")).to_have_text("gök")
     fits(page)
     shot(page, f"{tag}-oku-word")
     page.locator(".stone rect").nth(1).click()
     expect(sheet.locator("h2")).to_have_text("kök")
-    sheet.locator(".main-button").click()
-    expect(sheet).to_have_count(0)
-    page.locator("nav .main-button").click()
-    expect(words).to_have_count(19)
-    page.reload()
-    expect(words).to_have_count(19)
-    page.locator(".lang").click()
-    expect(page.locator("h1")).to_have_text("Kül Tigin Inscription")
-    page.locator(".lang").click()
-    for count in (29, 39, 31, 33, 25, 28, 28):
-        page.locator("nav .main-button").click()
-        expect(words).to_have_count(count)
-        fits(page)
-    page.locator("nav .main-button").click()
+    tools = sheet.locator(".tools button")
+    for _ in range(7):
+        tools.nth(1).click()
+    expect(sheet.locator("h2")).to_have_text("ara")
+    tools.nth(2).click()
+    expect(tools.nth(2)).to_have_attribute("aria-pressed", "true")
+    sheet.locator("summary").click()
+    expect(sheet.locator("dl")).to_contain_text("Edat")
+    shot(page, f"{tag}-oku-details")
+    # The same word in another part is one tap away, and the back button returns.
+    sheet.locator(".saved button").first.click()
+    expect(words).to_have_count(29)
+    expect(sheet.locator("h2")).to_have_text("ara")
+    # The chosen word stays readable between the pinned picture and the sheet.
+    page.wait_for_function("""() => {
+      const word = document.querySelector('.text [aria-pressed=true]').getBoundingClientRect()
+      return word.top >= document.querySelector('.plate').getBoundingClientRect().bottom - 1
+        && word.bottom <= document.querySelector('.sheet').getBoundingClientRect().top + 1 }""")
+    page.go_back()
     expect(words).to_have_count(12)
+    page.locator("header .icon").click()
+    expect(page.locator(".saved button")).to_have_count(1)
+    parts.first.click()
+    page.locator(".translation summary").click()
+    for count in (19, 29, 39, 31, 33, 25, 28, 28):
+        page.locator(".read > .main-button").click()
+        expect(words).to_have_count(count)
+        expect(page.locator(".translation")).not_to_have_attribute("open", "")
+        fits(page)
+    page.reload()
+    expect(words).to_have_count(28)
+    page.locator(".lang").click()
+    expect(page.locator("h1")).to_have_text("Fifty years of service")
+    page.locator(".lang").click()
+    page.locator(".read > .main-button").click()
+    expect(page.locator("ol svg[aria-label=Okundu]")).to_have_count(9)
+    shot(page, f"{tag}-oku-home-done")
+
+
+PICTURES = {}
+GLOSS = {"üze": "yukarıda", "kök": "mavi, gök rengi", "teŋri": "gök", "asra": "aşağıda"}
+
+
+def answer(page, right=True):
+    """Answer the open question. Pictures carry no text, so they are learned from the first correction."""
+    choices = page.locator(".choices")
+    options = choices.locator("button")
+    kind = choices.get_attribute("data-ask")
+    target = page.locator("h1").inner_text()
+    if kind == "stone":
+        pick = PICTURES.get(target, 0)
+    else:
+        known = GLOSS.values() if kind == "meaning" else GLOSS
+        pick = next(i for i, text in enumerate(options.all_inner_texts()) if (text in known) == right)
+    options.nth(pick).click()
+    page.locator(".main-button").click()
+    correct = page.locator("[role=status]").inner_text().startswith("Doğru!")
+    if kind == "stone":
+        PICTURES[target] = options.evaluate_all("all => all.findIndex((x) => x.dataset.result === 'right')")
+    page.locator(".main-button").click()
+    return correct
 
 
 def learning(page, root, tag):
     page.goto(root + "ogren/")
     go = page.locator(".main-button")
-    options = page.locator(".choices button")
+    expect(page.locator("ol button")).to_have_count(30)
+    fits(page)
+    shot(page, f"{tag}-ogren-home")
+    go.click()
     expect(page.locator("h1")).to_have_text("üze")
+    page.locator("summary").click()
+    expect(page.locator("dl")).to_be_visible()
     shot(page, f"{tag}-ogren")
-    go.click()
-    expect(page.locator("h1")).to_have_text("kök")
-    go.click()
-    expect(options).to_have_count(3)
-    expect(go).to_be_disabled()
-    # A mistake shows the right meaning and brings the word back at the end.
-    options.filter(has_not_text="mavi").first.click()
-    go.click()
-    expect(page.locator("[role=status]")).to_contain_text("mavi")
-    shot(page, f"{tag}-ogren-wrong")
     fits(page)
     go.click()
-    answers = {"yukarıda", "mavi, gök rengi", "gök", "aşağıda"}
+    go.click()
+    expect(page.locator(".choices button")).to_have_count(3)
+    expect(go).to_be_disabled()
+    shot(page, f"{tag}-ogren-meaning")
+    # A mistake shows the right meaning and brings the word back at the end.
+    assert not answer(page, right=False)
+    kinds = set()
     asked = 0
+    misses = 1
     while page.locator(".done").count() == 0:
-        if options.count():
+        if page.locator(".choices").count():
+            kind = page.locator(".choices").get_attribute("data-ask")
+            if kind not in kinds:
+                shot(page, f"{tag}-ogren-{kind}")
+                fits(page)
+            kinds.add(kind)
             asked += 1
-            texts = options.all_inner_texts()
-            options.nth(next(i for i, text in enumerate(texts) if text in answers)).click()
+            correct = answer(page)
+            assert correct or kind == "stone"
+            misses += not correct
+        else:
             go.click()
-            expect(page.locator("[role=status]")).to_have_text("Doğru!")
-        go.click()
-    assert asked == 6, asked
+    assert kinds == {"meaning", "stone", "reading"}, kinds
+    assert asked == 7 + misses, (asked, misses)
     expect(page.locator(".done li")).to_have_count(4)
     shot(page, f"{tag}-ogren-done")
+    page.locator(".done .second-button").click()
+    expect(page.locator("svg[aria-label=Bitti]")).to_have_count(1)
+    expect(page.locator(".home > p")).to_contain_text("4")
+    shot(page, f"{tag}-ogren-home-review")
+    # Reviewing a missed word correctly takes it off the list.
+    review = page.locator(".second-button")
+    before = int(re.search(r"\((\d)\)", review.inner_text())[1])
+    review.click()
+    assert page.locator(".choices").get_attribute("data-ask") == "meaning"
+    assert answer(page)
+    page.locator("header .icon").click()
+    expect(page.locator(".home > p")).to_be_visible()
+    if before > 1:
+        expect(review).to_contain_text(f"({before - 1})")
+    else:
+        expect(review).to_have_count(0)
     go.click()
     expect(page.locator("h1")).to_have_text("yağız")
     page.reload()
@@ -91,19 +167,40 @@ def museum(page, root, tag):
     page.goto(root + "muze/")
     dots = page.locator("nav button")
     expect(dots).to_have_count(6)
-    for i in range(6):
+    shown = page.locator("article[aria-hidden=false]")
+    for i, marks in enumerate((3, 5, 3, 12, 4, 5)):
         dots.nth(i).click()
         expect(dots.nth(i)).to_have_attribute("aria-current", "true")
-        shown = page.locator("article[aria-hidden=false]")
         expect(shown).to_have_count(1)
         page.wait_for_function("i => { const r = document.querySelector('.rail'); return Math.abs(r.scrollLeft - i * r.clientWidth) < 2 }", arg=i)
         assert shown.locator("img").evaluate("img => img.decode().then(() => img.naturalWidth > 1000)")
         shot(page, f"{tag}-muze-{i}")
+        shown.locator(".main-button").click()
+        expect(page.locator(".marks button")).to_have_count(marks)
+        shot(page, f"{tag}-muze-{i}-close")
+        page.locator(".marks button").nth(1).click()
+        expect(page.locator(".close rect.on")).to_have_count(1)
+        # The chosen detail ends up inside the picture, not under the text.
+        page.wait_for_function("""() => {
+          const a = document.querySelector('.close rect.on').getBoundingClientRect()
+          const b = document.querySelector('.close svg:not(.lucide)').getBoundingClientRect()
+          return Math.abs((a.left + a.right) - (b.left + b.right)) < 4 && a.top >= b.top - 1 && a.bottom <= b.bottom + 1 }""")
+        shot(page, f"{tag}-muze-{i}-detail")
+        fits(page)
+        page.locator(".tools button").last.click()
+        expect(page.locator(".marks")).to_be_visible()
+        page.go_back()
+        expect(dots.nth(i)).to_have_attribute("aria-current", "true")
     page.reload()
     expect(dots.nth(5)).to_have_attribute("aria-current", "true")
     page.wait_for_function("document.querySelector('.rail').scrollLeft > 0")
-    page.locator("article[aria-hidden=false] .picture").click(position={"x": 40, "y": 90})
-    expect(page.locator("article[aria-hidden=false] .story")).to_be_hidden()
+    shown.locator(".picture").click(position={"x": 200, "y": 90})
+    expect(shown.locator(".story")).to_be_hidden()
+    page.locator(".all").click()
+    expect(page.locator(".overview li")).to_have_count(6)
+    shot(page, f"{tag}-muze-all")
+    page.locator(".overview li button").nth(1).click()
+    expect(dots.nth(1)).to_have_attribute("aria-current", "true")
     fits(page)
 
 

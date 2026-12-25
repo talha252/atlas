@@ -1,18 +1,28 @@
 body { background: #f7f5f0; color: #1d1c1a; }
 .read { padding-bottom: 24px; }
-.read[data-sheet='true'] { padding-bottom: 270px; }
-.read header { display: flex; align-items: center; gap: 12px; padding: 10px 12px 8px 24px; }
-.read h1 { font-size: 1.15rem; font-weight: 650; flex: 1; }
+.read[data-sheet='true'] { padding-bottom: 300px; }
+.read:not(.home) > header { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; }
+.read:not(.home) h1 { font-size: 1.15rem; font-weight: 650; flex: 1; }
 .read header span { color: #6b6862; }
 .read .plate { position: sticky; top: 0; z-index: 1; }
 .read .stone rect { cursor: pointer; }
 .read .text { padding: 20px 24px 0; font: 460 1.85rem/1.55 var(--serif); }
-.read .text button { min-height: 44px; border-radius: 8px; padding: 0 5px; margin: 0 -5px; }
+.read .text button { min-height: 44px; border-radius: 8px; padding: 0 5px; margin: 0 -5px; scroll-margin: 210px 0 270px; }
 .read .text button[aria-pressed='true'] { background: #1f4d8f; color: #fff; }
-.read .translation { padding: 14px 24px 26px; font-size: 1.2rem; color: #55524c; }
-.read nav { display: flex; gap: 10px; padding: 0 24px; }
+.read:not(.home) > .details { margin: 0 24px; border-top: 1px solid #dcd7cb; }
+.read .translation { margin-top: 16px !important; }
+.read > .details p { font-size: 1.2rem; color: #55524c; padding-bottom: 16px; }
 .read .main-button { background: #1f4d8f; color: #fff; }
-.read .back { min-width: 60px; border-radius: 16px; background: #e8e4da; display: grid; place-items: center; }
+.read:not(.home) > .main-button { width: calc(100% - 48px); margin: 12px 24px 0; }
+.read.home > p, .read small { color: #6b6862; }
+.read ol button { width: 100%; min-height: 68px; display: flex; align-items: center; gap: 16px; text-align: left; border-bottom: 1px solid #dcd7cb; }
+.read ol span { flex: 1; font-size: 1.2rem; font-weight: 550; line-height: 1.25; }
+.read ol small { display: block; font-size: 1rem; font-weight: 400; }
+.read ol i { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 600; background: #e8e4da; }
+.read ol [aria-current='true'] i { background: #1f4d8f; color: #fff; }
+.read ol button > svg { color: #8d897f; }
+.saved { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.saved button { min-height: 48px; padding: 6px 14px; border-radius: 14px; background: #e8e4da; text-align: left; }
 .read .sheet {
   position: fixed;
   z-index: 2;
@@ -24,7 +34,11 @@ body { background: #f7f5f0; color: #1d1c1a; }
   border-radius: 26px 26px 0 0;
   box-shadow: 0 -8px 34px #0003;
 }
-.read .sheet div { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.read .sheet { max-height: 64dvh; overflow: auto; padding-bottom: 0; }
+.read .word { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 16px; }
 .read .sheet h2 { font: 600 2.2rem/1.15 var(--serif); }
 .read .sheet bdi { font-size: 1.9rem; color: #1f4d8f; }
-.read .sheet p { font-size: 1.35rem; margin: 4px 0 18px; }
+.read .word p { font-size: 1.35rem; grid-column: 1 / -1; margin: 4px 0; }
+.read .sheet .details p { margin-bottom: 14px; }
+.read .tools { position: sticky; bottom: 0; display: flex; justify-content: space-between; margin: 0 -12px; padding: 4px 0 max(10px, env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid #e8e4da; }
+.read .tools .icon { min-width: 60px; color: #1f4d8f; }
