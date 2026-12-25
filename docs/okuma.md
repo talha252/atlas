@@ -4,17 +4,17 @@
 
 ## Önce araçları dene
 
-[Ana sayfadaki hızlı tur](http://127.0.0.1:5173/#/tutorial) ilk ziyaretinde açılır. Çerçevenin yerini görmek için *teŋri* sözcüğüne dokun. *Biliğsiz* sözcüğünün çevirisini kapatıp aç. Rosetta Taşı’nda Eski Yunancayı seç ve örnek yer imini dene. Bu örnekler defterini, puanlarını, okuma geçmişini veya okuma desteklerini değiştirmez. **Atla** ile turu kapatabilir, son adımda **Bitir** ile sayfana dönebilirsin.
+[Hızlı turu](http://127.0.0.1:5173/#/tutorial) istediğin zaman aç. Kendiliğinden açılmaz. Çerçevenin yerini görmek için *teŋri* sözcüğüne dokun. *Biliğsiz* sözcüğünün çevirisini kapatıp aç. Rosetta Taşı’nda Eski Yunancayı seç ve örnek yer imini dene. Bu örnekler defterini, puanlarını, okuma geçmişini veya okuma desteklerini değiştirmez. **Atla** ile turu kapatabilir, son adımda **Bitir** ile sayfana dönebilirsin.
 
 Her sayfanın üstündeki **?** simgesinden [kullanım rehberini](http://127.0.0.1:5173/#/guide) aç. Bulunduğun bölüme ait konu ilk sırada yer alır. Adımları görmek için başlığa, örnekleri yeniden denemek için **Etkileşimli turu başlat** düğmesine dokun. Rehberdeki okuma ve alıştırma bağlantıları gerçek metni açar. Bu sayfalarda ilerlemen her zamanki gibi kaydedilir.
 
-## Yeni satırı ana sayfada dene
+## Yeni satırı alıştırmalarda dene
 
-[Ana sayfayı aç](http://127.0.0.1:5173/#/start). **Taştan oku** bölümünde D8’deki *süleyü* ile başla. Levhada veya hemen altındaki dizide *kağanka* sözcüğüne dokun. Çerçevenin nasıl yer değiştirdiğini izle. Sözcüğün XVIII. levhadaki yerini görmek için **Tüm levha**’ya, bu gruptan başlayarak okumak için **Satırı aç**’a dokun. Sözcüklerin yerine sayılar görünüyorsa okuma ekranında Latin harfli okumayı aç. Sekiz düğme farklı satırlardan örnekler gösterir. D6’yı seçersen yedi günlük alıştırmada “önceden görüldü” kaydı oluşur. **Okumaya devam et** son açtığın belgeye döner.
+[Alıştırma sayfasını aç](http://127.0.0.1:5173/#/read) ve **Taştan oku**’ya dokun. D8’deki *süleyü* ile başla. Levhada veya hemen altındaki dizide *kağanka* sözcüğüne dokun. Çerçevenin nasıl yer değiştirdiğini izle. Sözcüğün XVIII. levhadaki yerini görmek için **Tüm levha**’ya, bu gruptan başlayarak okumak için **Satırı aç**’a dokun. Sözcüklerin yerine sayılar görünüyorsa okuma ekranında Latin harfli okumayı aç. Sekiz düğme farklı satırlardan örnekler gösterir. D6’yı seçersen yedi günlük alıştırmada “önceden görüldü” kaydı oluşur. **Okumaya devam et** son açtığın belgeye döner.
 
 **Sürüm 29** düğmesi yeni satırı ve iki karşılaştırmayı listeler. Önceki sürümlerdeki ek çalışmalarına ve Rosetta Taşı’nın tamamına da bu listeden ulaşabilirsin.
 
-D8’i yanıtı görmeden denemek için satırın tamamını açmadan önce ana sayfadaki beş grupluk alıştırmayı başlat. Aynı alıştırmayı D8’den veya alıştırmalar bölümünden de açabilirsin. Sağdan sola oku. İlk okuyuşunu yaz, gerekirse ipucu al ve yanıtını açıklamayla karşılaştır. Bu puansız alıştırma ilk yanıtını, parçayı önceden görüp görmediğini ve aldığın yardımı bu tarayıcıda saklar. Alıştırmayı kapattığında okuma ayarların ve D2 ile D6’nın takvimi değişmez.
+D8’i yanıtı görmeden denemek için satırın tamamını açmadan önce aynı bölümdeki beş grupluk alıştırmayı başlat. Aynı alıştırmayı D8’den de açabilirsin. Sağdan sola oku. İlk okuyuşunu yaz, gerekirse ipucu al ve yanıtını açıklamayla karşılaştır. Bu puansız alıştırma ilk yanıtını, parçayı önceden görüp görmediğini ve aldığın yardımı bu tarayıcıda saklar. Alıştırmayı kapattığında okuma ayarların ve D2 ile D6’nın takvimi değişmez.
 
 ## Rosetta Taşı’nı oku
 
@@ -42,13 +42,13 @@ Kül Tigin’in ilk üç sözcüğüyle başla. Levhadaki işaretler **sağdan s
 1. [İlk sözcüğü aç](http://127.0.0.1:5173/#/line/orkhon/above). Sağdaki *üze* sözcüğünü bul. **Sol oka** iki kez dokunarak önce *kök*, sonra *teŋri* sözcüğüne geç. Sağ ok seni önceki sözcüğe götürür.
 2. Çevriyazıda *teŋri* sözcüğüne dokun. Dört işaretin okunuşu **t(e) · ŋ · r · i**. Parantez içindeki ünlüyü okurken sen tamamlarsın. Son işaret sözcüğün en solundadır.
 3. Son işareti seç, **XVII**’ye geç ve **Levhanın tamamı** bağlantısını aç. [Seçtiğin işaretin](http://127.0.0.1:5173/#/item/orkhon/sky/p2/s4) kodu **U+10C03**. **Satırı oku** ile metne dönebilirsin. Sözcüğün [*Irk Bitig*’deki yazımıyla](http://127.0.0.1:5173/#/focus/irk/sky/1) karşılaştır.
-4. **Çeviri** düğmesiyle Türkçe metni gizle ve ilk cümleyi yeniden oku. Telefonda diğer bölümleri görmek için **Tüm satırlar** düğmesine dokun. Ana sayfaya döndüğünde **Okumaya devam et** aynı tarayıcıda kaldığın yeri açar.
+4. **Okuma destekleri**’ni aç, **Çeviri** düğmesiyle Türkçe metni gizle ve ilk cümleyi yeniden oku. Telefonda diğer bölümleri görmek için **Tüm satırlar** düğmesine dokun. Ana sayfaya döndüğünde **Okumaya devam et** aynı tarayıcıda kaldığın yeri açar.
 
 İlk cümle 12. grupta biter. Bir adım daha ilerlediğinde aynı satırın devamındaki *kişi* sözcüğüne gelirsin. Bu, 13. gruptur. XVII. levha yalnızca girişte kullanılabilir. XVIII. levhada Radloff’un belirginleştirdiği izleri görürsün. Sayaç D1–D8 arasındaki 244 grubu sırayla gösterir.
 
 ## Okuma desteklerini seç
 
-*Teŋri* sözcüğünü Latin harflerine bakmadan okumayı dene. **Çevriyazı** düğmesini kapat, **Özgün yazı** açık kalsın. Anlamı ve ekleri kendin çözmek için **Çeviri** ile **Dil bilgisi** seçeneklerini ayrı ayrı kapatabilirsin. Sadece görselden okumak istersen özgün yazıyı da gizle. Levha ekranda kalır.
+*Teŋri* sözcüğünü Latin harflerine bakmadan okumayı dene. Levhanın üstündeki **Okuma destekleri**’ne dokun. **Çevriyazı** düğmesini kapat, **Özgün yazı** açık kalsın. Anlamı ve ekleri kendin çözmek için **Çeviri** ile **Dil bilgisi** seçeneklerini ayrı ayrı kapatabilirsin. Sadece görselden okumak istersen özgün yazıyı da gizle. Levha ekranda kalır.
 
 [Yazıttaki *teŋri* sözcüğünden](http://127.0.0.1:5173/#/line/orkhon/sky) *Irk Bitig*’e geç. Bu tarayıcı dört tercihini de belgeler arasında korur. Çevriyazıyı yeniden açıp *teŋri* ve *täŋri* okunuşlarını karşılaştır. Her iki okumada da ilk ünlüyü okur tamamlar. İşaretler tek başına bu ünlünün nasıl söylendiğini göstermez. Alıştırmaların ipuçları ve puanlaması ayrıdır.
 
@@ -68,7 +68,7 @@ Sözlüğün **Ara** düğmesiyle sözcük, kök, işaret, Türkçe veya İngili
 ## Bir sözcüğü levhadan yeniden oku
 
 1. [*Teŋri* sözcüğünü aç](http://127.0.0.1:5173/#/line/orkhon/sky). **Sözlük** bölümünde **Sözcük geçmişim**’e dokun. Sözlüğe dön ve **Levhadan oku**’yu seç. Çerçevedeki grubu oku ve çevriyazıya bakmadan yanıtını yaz.
-2. Ana sayfadan veya **Defter**’den **İlerlemem → Sözcükler** bölümüne geç ve biraz önce okuduğun biçimi bul. Yanıtını metindeki okunuşla karşılaştır ve aynı gruba dön. Örneğin *buluŋdakı* sözcüğünde bir eki yanlış yazarsan bu hata *buluŋ* biçimini etkilemez. İkisini aynı madde başı altında ayrı ayrı inceleyebilirsin.
+2. **Alıştırma**’dan veya **Defter**’den **İlerlemem → Sözcükler** bölümüne geç ve biraz önce okuduğun biçimi bul. Yanıtını metindeki okunuşla karşılaştır ve aynı gruba dön. Örneğin *buluŋdakı* sözcüğünde bir eki yanlış yazarsan bu hata *buluŋ* biçimini etkilemez. İkisini aynı madde başı altında ayrı ayrı inceleyebilirsin.
 3. **Geçmiş** bölümünde ipucuyla ve ipucu almadan verdiğin yanıtların sonuçlarını karşılaştır. İlk yanıtına ve tekrardaki yanıtına ayrı ayrı bak. Dersler ve parça okumaları da geçmişinde yer alır. Bir sözcüğü seçmen veya sözlükte açman o sözcükle ilgilendiğini gösterir. Bütün okuma desteklerini kapatman alıştırma puanlarını değiştirmez.
 
 **Doğru okuduğum sözcük neden henüz “Kalıcı” görünmüyor?** Bu örnekte önce sözlüğü açtın. Aynı biçimi sözlükte inceledikten, çevriyazıda veya geçmişinde gördükten ya da bir yanıt verdikten sonra 30 dakika bekle. Sonra satır ya da tek sözcük alıştırmasında net görülen bir grubu ipucu almadan oku. Yalnızca ilk yanıt sayılabilir. Uygulama klavyeyle yazılan eşdeğer biçimleri kabul eder. Belirsiz okumaları, farklı okunuşları ve tarihsiz yanıtları ayrı tutar.

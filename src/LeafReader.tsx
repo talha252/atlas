@@ -10,7 +10,7 @@ import {
   RotateCcw,
 } from 'lucide-react'
 import { tr, type Lang } from './data'
-import ReadingAids, { useReadingAids } from './ReadingAids'
+import { AidsMenu, useReadingAids } from './ReadingAids'
 import { localPhoto } from './leafPhotos'
 import { media } from './media'
 import { markDocument, remember, preference } from './readingPlace'
@@ -119,7 +119,7 @@ export default function LeafReader({
         </div>
       </div>
       {!quiz && (
-        <ReadingAids
+        <AidsMenu
           aids={aids}
           unavailable={parts ? ['script', 'grammar'] : ['grammar']}
           toggle={(key) => {

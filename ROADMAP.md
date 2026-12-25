@@ -1,6 +1,6 @@
 # Yazı Atlası roadmap
 
-**18 December 2026 · Build 29** brings [Kül Tigin to the home page](http://127.0.0.1:5173/#/start). Choose an excerpt, select a word on the plate and inspect its analysis. The reader now covers eight lines, 244 groups and 113 dictionary headwords.
+**18 December 2026 · Build 29** brings **Read the stone** to [Practice](http://127.0.0.1:5173/#/read). Choose an excerpt, select a word on the plate and inspect its analysis. The reader now covers eight lines, 244 groups and 113 dictionary headwords.
 
 **Maintenance checkpoint** · The [handover](docs/handover.md), [quality review](docs/quality.md) and [owner checklist](docs/owner.md) are ready. Feature work is paused at Build 29. Publishing source does not update the hosted reader.
 
@@ -42,7 +42,7 @@ Builds 27–30 expand the material available for close reading. Adaptive review 
 
 **Delivered.** [D8](http://127.0.0.1:5173/#/line/orkhon-e8/submitted) adds 28 groups, 124 normalized signs and eight new headwords. Its 22 headwords include 14 already seen on D1–D7. The first verb completes the sentence on D7. The final phrase continues into D9.
 
-1. **Read from the plate.** The home page opens on a D8 excerpt and offers one excerpt from each earlier line. Select a group on the image or in the transcription to inspect its meaning and analysis. Open the reader at that group to continue.
+1. **Read from the plate.** **Read the stone** in Practice opens on a D8 excerpt and offers one excerpt from each earlier line. Select a group on the image or in the transcription to inspect its meaning and analysis. Open the reader at that group to continue.
 2. **Try the five groups.** Start the ungraded D8 exercise from home or the reader. Groups 2–6 open without aids. The first reading, prior exposure, hint use and explanation stay in this browser. The exercise leaves the four reader preferences and scheduled D2/D6 pair unchanged.
 3. **Follow the ending.** Compare [D7 group 28](http://127.0.0.1:5173/#/line/orkhon-e7/to-khagan) with [D8 group 11](http://127.0.0.1:5173/#/line/orkhon-e8/eastern-khagan). The same *+ka* marks allegiance to a ruler in the first phrase. With *teği* it marks how far the army went.
 4. **Follow the verb.** Compare *bir-* as the main verb at [D8 group 6](http://127.0.0.1:5173/#/line/orkhon-e8/gave) with its auxiliary use at [D8 group 14](http://127.0.0.1:5173/#/line/orkhon-e8/served-east) and [D1 group 29](http://127.0.0.1:5173/#/line/orkhon-e1b/governed). Follow each comparison back to the original group.

@@ -208,9 +208,6 @@ export function Start({ lang, last, saved }: Props & { last: string; saved: stri
   return (
     <div className="room">
       <ReadingBookmark lang={lang} work={reading} returning={!!previous} />
-      <LivePassage lang={lang} />
-      <a className="room-anabasis" href="#/anabasis/2/5"><Map size={28}/><span><h3>Anabasis · {t('Haritalı okuma', 'Mapped reading')}</h3><small>{t('Ksenophon · I. Kitap · Yunanca ve İngilizce', 'Xenophon · Book I · Greek and English')}</small></span><BookOpen size={20}/></a>
-      <ProgressLink lang={lang} />
       <a
         href={feature.href}
         className={'room-feature' + (feature.id === 'tugra' ? ' on-paper' : '')}
@@ -233,7 +230,6 @@ export function Start({ lang, last, saved }: Props & { last: string; saved: stri
           {t('Alıştırmaya dön', 'Resume practice')} · {exercise.title[lang]}
         </a>
       )}
-      <Stacks lang={lang} />
       <div className="shelf-title">
         <h2>{t('Dönemlere göre', 'Browse by period')}</h2>
         <a href="#/collection">
@@ -258,12 +254,7 @@ export function Start({ lang, last, saved }: Props & { last: string; saved: stri
         })}
       </div>
       <footer className="room-docs">
-        <a href="#/tutorial">{t('Etkileşimli tur', 'Interactive tour')}</a>
-        <a href="#/guide">{t('Kullanım rehberi', 'How to use Yazı Atlası')}</a>
-        <a href="/docs/index.html">{t('Geliştirici rehberi', 'Developer guide')}</a>
-        <a href={lang === 'tr' ? '/docs/okuma.html' : '/docs/reading.html'}>
-          {t('Okuma rehberi', 'Reader guide')}
-        </a>
+        <a href="#/guide">{t('Nasıl kullanılır?', 'How does it work?')}</a>
       </footer>
     </div>
   )
@@ -307,8 +298,19 @@ export function Collection({
     <section className="room library">
       <div className="library-row">
         <h1>{t('Koleksiyon', 'Collection')}</h1>
-        <Stacks lang={lang} query={q.trim()} />
       </div>
+      <details className="fold more-sources">
+        <summary>{t('Kitaplar, arşiv ve harita', 'Books, archive and map')}</summary>
+        <Stacks lang={lang} query={q.trim()} />
+        <div className="library-tools side-studies">
+          {links.map(([href, Icon, a, b]) => (
+            <a href={href} key={href}>
+              <Icon size={17} />
+              {t(a, b)}
+            </a>
+          ))}
+        </div>
+      </details>
       <div className="browse-controls">
         <label className="findinput">
           <Search size={19} />
@@ -418,14 +420,6 @@ export function Collection({
           })}
         </div>
       </div>
-      <div className="library-tools side-studies">
-        {links.map(([href, Icon, a, b]) => (
-          <a href={href} key={href}>
-            <Icon size={17} />
-            {t(a, b)}
-          </a>
-        ))}
-      </div>
     </section>
   )
 }
@@ -525,8 +519,6 @@ export function Study({ lang }: Props) {
   return (
     <section className="room study">
       <h1>{t('Alıştırmalar', 'Practice')}</h1>
-      <ProgressLink lang={lang} />
-      <InscriptionLink lang={lang} />
       <div className="study-options">
         <a href="#/course">
           <GraduationCap />
@@ -558,8 +550,21 @@ export function Study({ lang }: Props) {
           </span>
         </a>
       </div>
-      <section className="study-endings">
-        <h2>{t('Kül Tigin · Sözcük yapısı', 'Kül Tigin · Word structure')}</h2>
+      <ProgressLink lang={lang} />
+      <details className="fold study-drills">
+        <summary>{t('Kül Tigin’den satırlar', 'Lines from Kül Tigin')}</summary>
+        <InscriptionLink lang={lang} />
+        <FirstReading lang={lang} />
+        {lines.map((line) => (
+          <PracticeLink key={line.id} line={line} lang={lang} />
+        ))}
+      </details>
+      <details className="fold study-live">
+        <summary>{t('Taştan oku', 'Read the stone')}</summary>
+        <LivePassage lang={lang} />
+      </details>
+      <details className="fold study-endings">
+        <summary>{t('Sözcük yapısı', 'Word structure')}</summary>
         {aids.grammar && aids.latin ? <>
           <p>{t('Levhada bir sözcük aç ve işaretlerin altındaki tabana veya eke dokun. Sorular isteğe bağlıdır.',
             'Open a word on the plate. Tap a stem or ending below the signs to see how it works. Questions are optional.')}</p>
@@ -572,12 +577,7 @@ export function Study({ lang }: Props) {
         </> : <p>{t('Ekleri incelemek için okuyucuda Çevriyazı ve Dil bilgisi seçeneklerini aç.',
           'Enable Transliteration and Grammar in the reader to study endings.')} <a href={studies[0].start.href}>
           {t('Okuyucuyu aç', 'Open reader')}</a></p>}
-      </section>
-      <h2>{t('Orhun’dan satırlar', 'Lines from Orkhon')}</h2>
-      <FirstReading lang={lang} />
-      {lines.map((line) => (
-        <PracticeLink key={line.id} line={line} lang={lang} />
-      ))}
+      </details>
     </section>
   )
 }

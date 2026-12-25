@@ -8,7 +8,7 @@ Yazı Atlası is a Turkish-first React application for reading historical docume
 
 The [interactive tour](http://127.0.0.1:5173/#/tutorial) and [help index](http://127.0.0.1:5173/#/guide) share a native dialog in `src/AtlasGuide.tsx`. The header button opens help over the current page without replacing its route. Press **?** outside text fields and dialogs to do the same. Use `src/tutorialTopics.ts` for bilingual instructions and canonical links. Check the links with `tests/tutorial.test.mjs`.
 
-Automatic startup applies only to an initial Home load. The browser stores `done` or `skipped` under `ya.guide.v1` with a session fallback. With both storage APIs unavailable, a fresh load may show the tour again. Each example uses local component state. Keep journal, exposure, scoring and reading preference writers out of this dialog. Verify replay on a populated notebook and a fresh direct link in `tests/reader_browser.py`.
+The tour opens only on request, from the header button, the link at the foot of Home or its own address. It stores nothing. An old `ya.guide.v1` value in a browser is ignored. Each example uses local component state. Keep journal, exposure, scoring and reading preference writers out of this dialog. Verify replay on a populated notebook and a fresh direct link in `tests/reader_browser.py`.
 
 ## Local setup
 
@@ -32,7 +32,7 @@ Start with the type of change you want to make. Paths below are relative to the 
 | Navigation | `src/main.tsx`, `src/ReadingRoom.tsx`, `src/library.ts` | Parse hash routes, select the active view, search the collection and recover the last document. |
 | Source images | `src/facsimiles.ts`, `src/Facsimile.tsx`, `src/signReading.ts` | Resolve stable objects, temporary study views, normalized regions and sign readings. |
 | Research view | `src/Research.tsx`, `src/researchData.ts`, `src/PlateViewer.tsx`, `src/plateGeometry.ts` | Resolve script regions, comparisons and readings. Project the selected source rectangle into a movable, zoomable viewport. |
-| Home and D8 practice | `src/LivePassage.tsx`, `src/PassageCrop.tsx`, `src/FirstReading.tsx`, `src/firstReading.ts` | Reuse the reader’s frames for eight excerpts. Reserve D8 groups 2–6 for a separate ungraded response. |
+| Read the stone and D8 practice | `src/LivePassage.tsx`, `src/PassageCrop.tsx`, `src/FirstReading.tsx`, `src/firstReading.ts` | Reuse the reader’s frames for eight excerpts. Reserve D8 groups 2–6 for a separate ungraded response. |
 | Continuous text | `src/linePractice.ts`, `src/inscription.ts`, `src/Inscription.tsx` | Assemble the reading order, calculate adjacent positions and keep the source crop aligned with the transcription. |
 | Dictionary | `src/lexicon.ts`, `src/Dictionary.tsx`, `src/search.ts` | Join occurrence IDs to annotations, group by lemma and rank search results. |
 | Reading aids | `src/readingAids.ts`, `src/ReadingAids.tsx` | Recall four per-browser display choices across documents while keeping the source image available. |
@@ -151,9 +151,9 @@ D5 supplies *⟨ermiş⟩* after group 29. Its comparison opens the [written for
 2. Search `E7 oğlın`. With original script, transliteration and grammar active, compare groups 9 and 14. `vowelPair()` matches the same form on the same line only when removing one written 𐰃 makes the two sequences identical. Check D5 groups 19 and 29 as a second example.
 3. **Try the sentence** uses groups 22–25 on D6 and 1–4 on D7. The comparison marks D6 exposure when opened. Displaying the Latin readings records display events to protect the recall interval. It never writes a scored answer. Check D6 group 23 and D7 group 2, then follow the second explanation to the dictionary at 190/244.
 
-### Check D8 from the home page
+### Check D8 from Practice
 
-1. Start in a fresh browser at [home](http://127.0.0.1:5173/#/start). Tap a group on the D8 plate and a different one in the transcription. Check that the frame, analysis and link to the full reader agree. Change lines and confirm that previewing a word preserves the existing **Continue reading** destination.
+1. Start in a fresh browser at [Practice](http://127.0.0.1:5173/#/read) and open **Read the stone**. Tap a group on the D8 plate and a different one in the transcription. Check that the frame, analysis and link to the full reader agree. Change lines and confirm that previewing a word preserves the existing **Continue reading** destination.
 2. Before opening D8 in full, try groups 2–6. Check that the image opens without reading aids. Enter a response, inspect the explanation and retry. The first response should survive a reload. In separate profiles, try a hint before answering and read [D8 group 2](http://127.0.0.1:5173/#/line/orkhon-e8/fifty) before starting. Verify that prior exposure and help are distinguishable and that the D2/D6 timer and reader preferences stay unchanged.
 3. Move left from [D7 group 28](http://127.0.0.1:5173/#/line/orkhon-e7/to-khagan) to [D8 group 1](http://127.0.0.1:5173/#/line/orkhon-e8/submitted) at 217/244. Check all 28 groups on printed row 33 in Research. The last group is *kamağ*, at 244/244. Its sentence continues on D9.
 4. In each language, follow the comparison from D7 group 28 to [D8 group 11](http://127.0.0.1:5173/#/line/orkhon-e8/eastern-khagan) and back. Search `E8 birmiş` and check four results. Compare [group 6](http://127.0.0.1:5173/#/line/orkhon-e8/gave) with [group 14](http://127.0.0.1:5173/#/line/orkhon-e8/served-east) and [D1 group 29](http://127.0.0.1:5173/#/line/orkhon-e1b/governed). Return to the original group after each comparison.
@@ -228,7 +228,7 @@ Serve all of `dist/` at the origin root, including `leaves/`, `plates/` and `doc
 
 | Identifier | Current meaning |
 | --- | --- |
-| Build 29 | Select a group on the home page, read D8, compare *+ka* and *bir-* in context and try five groups without aids. |
+| Build 29 | Select a group under **Read the stone** in Practice, read D8, compare *+ka* and *bir-* in context and try five groups without aids. |
 | Build 28 | Explore 14 occurrences in four bilingual studies with optional, ungraded questions. |
 | Build 27 | Complete D7, compare two spellings and follow the D6–D7 sentence on the plate. |
 | Build 26 | [Roadmap for Builds 27–31](../ROADMAP.md). This documentation release leaves the reader, the corpus, scoring and notebook format unchanged. |

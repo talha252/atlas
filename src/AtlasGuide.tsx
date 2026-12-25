@@ -10,7 +10,7 @@ import { media } from './media'
 import PassageCrop from './PassageCrop'
 import ReadingAids from './ReadingAids'
 import type { Aids } from './readingAids'
-import { recordTour, type GuideMode } from './tutorial'
+import type { GuideMode } from './tutorial'
 import { topics } from './tutorialTopics'
 import './guide.css'
 
@@ -105,14 +105,6 @@ export default function AtlasGuide({ lang, language, mode, nearby, close }: Prop
     heading.current!.focus({ preventScroll: true })
   }, [step])
 
-  function leave() {
-    if (step) recordTour('skipped')
-    close()
-  }
-  function index() {
-    if (step) recordTour(step === 4 ? 'done' : 'skipped')
-    setStep(0)
-  }
   function replay() {
     pick(example[0])
     setAids({ script: true, latin: true, translation: true, grammar: true })
@@ -121,19 +113,15 @@ export default function AtlasGuide({ lang, language, mode, nearby, close }: Prop
     explain(false)
     setStep(1)
   }
-  function finish() {
-    recordTour('done')
-    close()
-  }
   return <dialog ref={dialog} className="atlas-guide" aria-labelledby="guide-title"
-    onCancel={e => { e.preventDefault(); leave() }}
-    onClick={e => { if (e.target === e.currentTarget) leave() }}>
+    onCancel={e => { e.preventDefault(); close() }}
+    onClick={e => { if (e.target === e.currentTarget) close() }}>
     <div className="guide-shell">
       <div className="guide-bar">
         <span><Compass size={19}/>{step ? t('Hızlı tur', 'Quick tour') + ' · ' + step + ' / 4' : 'Yazı Atlası'}</span>
         <button className="guide-lang" onClick={() => language(lang === 'tr' ? 'en' : 'tr')}
           aria-label={t('Switch to English', 'Türkçeye geç')}>{t('EN', 'TR')}</button>
-        {step ? <button className="tour-skip" onClick={leave}>{t('Atla', 'Skip')}</button>
+        {step ? <button className="tour-skip" onClick={close}>{t('Atla', 'Skip')}</button>
           : <button className="guide-close" onClick={close} aria-label={t('Kapat', 'Close')}><X size={20}/></button>}
       </div>
       {step > 0 && <div className="tour-track" aria-hidden="true">
@@ -217,7 +205,7 @@ export default function AtlasGuide({ lang, language, mode, nearby, close }: Prop
               <p className="tour-tip"><BookMarked/>{t('Cihaz değiştirmeden önce Defter’den yedeğini indir.',
                 'Download a backup from Notebook before switching devices.')}</p>
             </>}
-            {step === 4 && <a href="#/line/orkhon/above" onClick={finish} className="guide-manual">
+            {step === 4 && <a href="#/line/orkhon/above" onClick={close} className="guide-manual">
               <BookOpen size={18}/>{t('D1’i okuyucuda aç', 'Open E1 in the reader')}
             </a>}
             <small className="tour-safe">{step === 4 ? t('Turu tekrar açmak için üst menüdeki ? simgesine dokun.',
@@ -227,8 +215,8 @@ export default function AtlasGuide({ lang, language, mode, nearby, close }: Prop
       </div>
       {!!step && <div className="guide-actions">
         {step > 1 && <button className="tour-back" onClick={() => setStep(step-1)}>{t('Geri', 'Back')}</button>}
-        <button className="tour-index" onClick={index}>{t('Tüm konular', 'All topics')}</button>
-        <button className="tour-next" onClick={() => step === 4 ? finish() : setStep(step+1)}>
+        <button className="tour-index" onClick={() => setStep(0)}>{t('Tüm konular', 'All topics')}</button>
+        <button className="tour-next" onClick={() => step === 4 ? close() : setStep(step+1)}>
           {step === 4 ? t('Bitir', 'Finish') : t('İleri', 'Next')}</button>
       </div>}
     </div>

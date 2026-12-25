@@ -12,7 +12,7 @@ Read a historical text alongside its source image. Select a word to locate it on
 
 ## Learn the controls
 
-The [four-step tour](http://127.0.0.1:5173/#/tutorial) opens once on Home. Try a word on Kül Tigin, toggle reading aids, inspect a region of the Rosetta Stone and try a temporary bookmark. Skip at any point. Open **?** for [nine reading and study topics](http://127.0.0.1:5173/#/guide) and the replay control. Links from the guide open the real reader. Direct document links bypass automatic onboarding.
+Home opens straight to your text. The [four-step tour](http://127.0.0.1:5173/#/tutorial) starts only when you ask for it. Try a word on Kül Tigin, toggle reading aids, inspect a region of the Rosetta Stone and try a temporary bookmark. Skip at any point. Open **?** for [nine reading and study topics](http://127.0.0.1:5173/#/guide) and the replay control. Links from the guide open the real reader.
 
 ## Taking over the project
 
@@ -67,7 +67,7 @@ The browser joins a stable passage and word ID to a plate region and a dictionar
 
 ## Try Build 29
 
-From [the home page](http://127.0.0.1:5173/#/start), choose any of the eight lines of Kül Tigin. Tap a word in the excerpt to see how it is built, then open the same group in the reader. **Continue reading** keeps your place in the last document.
+In [Practice](http://127.0.0.1:5173/#/read), open **Read the stone** and choose any of the eight lines of Kül Tigin. Tap a word in the excerpt to see how it is built, then open the same group in the reader. **Continue reading** on Home keeps your place in the last document.
 
 Try the ungraded reading on D8 **before** opening the full line. Read groups 2–6 from the image alone, write your first reading and compare it with the edition. This browser records prior exposure, the first response, hint use and the explanation separately. Your four reading preferences and the D2/D6 exercise schedule stay intact.
 

@@ -60,7 +60,7 @@
       <li>Use Node 24 and Python 3.12 in a virtual environment. Run <code>npm ci</code> for the locked frontend packages and <code>python -m pip install -r tools/requirements.txt</code> for the validator. Pandoc 3.1.11.1 reproduces the handbook. No app credentials or personal notebooks are needed for local tests.</li>
       <li>Run <code>npm run quality</code> to compare the rendered guides, check source and data, run tests, build, verify the release and print the open review items. Without Pandoc, run <code>npm run check</code> and <code>npm run review</code> separately. Record the missing document comparison.</li>
       <li>Use <code>npm run dev -- --host 127.0.0.1</code> in a local checkout. The links in Markdown assume port 5173. Use a disposable browser profile, since simply reading a test passage can mark it as previously seen.</li>
-      <li>Select <strong>D8 → süleyü</strong> from the home page. Open the plate and verify printed row 33, group 13. Return to the reader, compare <a href="/#/line/orkhon-e8/eastern-khagan">D8 group 11</a> with D7 group 28 and return to position 227/244. If the counts differ, check the revision before changing fixtures.</li>
+      <li>In Practice, open <strong>Read the stone</strong> and select <strong>D8 → süleyü</strong>. Open the plate and verify printed row 33, group 13. Return to the reader, compare <a href="/#/line/orkhon-e8/eastern-khagan">D8 group 11</a> with D7 group 28 and return to position 227/244. If the counts differ, check the revision before changing fixtures.</li>
       </ol>
       <h2 id="where-a-change-belongs">Where a change belongs</h2>
       <table>
@@ -83,7 +83,7 @@
       <td data-label="Protect">Separate the normalized reading, supplied letters, alternate spelling, analysis and uncertainty. Some groups contain multiple lexical words.</td>
       </tr>
       <tr class="odd">
-      <td>Change the home exercise</td>
+      <td>Change the Read the stone exercise</td>
       <td data-label="Trace the behavior"><code>src/LivePassage.tsx</code>, <code>src/PassageCrop.tsx</code>, <code>src/FirstReading.tsx</code>, <code>src/firstReading.ts</code>, <code>src/exposure.ts</code></td>
       <td data-label="Protect">The preview covers D8 groups 10–14. Groups 2–6 open without aids. Revealing a solution creates display events. Preserve the first response and leave D2/D6 timing alone.</td>
       </tr>

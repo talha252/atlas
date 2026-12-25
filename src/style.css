@@ -1161,3 +1161,29 @@ kbd {
   .progress-link { gap: 7px; }
   .progress-link span { font-size: .87rem; }
 }
+
+/* Optional tools stay one tap away. */
+.fold { border-top: 1px solid var(--line); }
+.fold + .fold { margin-top: 0; }
+.fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 550;
+  list-style: none;
+}
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin: -4px 5px 0 auto;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.fold[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
+.fold > summary:hover, .fold[open] > summary { color: var(--accent); }

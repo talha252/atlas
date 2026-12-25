@@ -1,31 +1,9 @@
-// Tutorial flags are intentionally separate from the journal and reading preferences.
-export type TourResult = 'done' | 'skipped'
 export type GuideMode = 'tour' | 'index'
-const key = 'ya.guide.v1'
 
-export function initialGuide(page: string, seen: boolean): GuideMode | undefined {
+// Help opens only on request, never over the home page.
+export function initialGuide(page: string): GuideMode | undefined {
   if (page === 'tutorial') return 'tour'
   if (page === 'guide') return 'index'
-  return page === 'start' && !seen ? 'tour' : undefined
-}
-
-export function hasSeenTour(): boolean {
-  for (const storage of ['localStorage', 'sessionStorage'] as const) {
-    try {
-      const value = window[storage].getItem(key)
-      if (value === 'done' || value === 'skipped') return true
-    } catch { /* Privacy settings can disable either storage API. */ }
-  }
-  return false
-}
-
-export function recordTour(result: TourResult) {
-  for (const storage of ['localStorage', 'sessionStorage'] as const) {
-    try {
-      window[storage].setItem(key, result)
-      return
-    } catch { /* The dialog can always close even when storage is blocked. */ }
-  }
 }
 
 export function nearbyTopic(page: string, id: string) {

@@ -18,7 +18,7 @@ import { readingUrl } from './facsimiles'
 import { defaultLine, lineUrl, type Line } from './linePractice'
 import Dictionary, { EditorialSupply } from './Dictionary'
 import { inOpening, recordOpening, useOpeningVisibility } from './exposure'
-import ReadingAids, { useReadingAids } from './ReadingAids'
+import { AidsMenu, useReadingAids } from './ReadingAids'
 import type { Aids } from './readingAids'
 import Connections from './Connections'
 import FirstReading from './FirstReading'
@@ -386,7 +386,7 @@ export default function Inscription({
       <div className="document-layout">
         <div className="document-source">
           <div className="document-plate">
-            <ReadingAids aids={aids} toggle={toggle} lang={lang} />
+            <AidsMenu aids={aids} toggle={toggle} lang={lang} />
             <div className="strip-tools">
               <div className="strip-plates" role="group" aria-label={t('Levha', 'Plate')}>
                 {line.plates.length > 1 ? (
@@ -405,10 +405,6 @@ export default function Inscription({
                 <span>{plate.caption[lang]}</span>
               </div>
               <div className="strip-utilities">
-                <a className="research-plate" href="#/research/orkhon" aria-label={t('Araştır · XVIII. levhanın tamamı', 'Research · Complete plate XVIII')}
-                  title={t('Araştır · Levhanın tamamı', 'Research · Complete plate')}>
-                  <Scan size={20} />
-                </a>
                 <button
                   className="strip-zoom"
                   onClick={() => zoom(!close)}
@@ -587,6 +583,8 @@ export default function Inscription({
                 ))}
               </div>
             )}
+            <details className="fold strip-more">
+              <summary>{t('Daha fazla', 'More')}</summary>
             <div className="strip-links">
               <a href="#/research/orkhon"><Scan size={18}/>{t('Araştır · XVIII. levhanın tamamı', 'Research · Complete plate XVIII')}</a>
               <PlateLocator place={place} lang={lang} />
@@ -632,6 +630,7 @@ export default function Inscription({
                   </a>
                 ))}
               </div>
+            </details>
             </details>
           </div>
         </div>

@@ -14,8 +14,8 @@ export const topics: TutorialTopic[] = [
     id: 'library',
     title: t('Bir metin bul ve kaldığın yere dön', 'Find a text and pick up where you left off'),
     steps: [
-      t('Oku bölümünde Taştan oku başlığının altındaki bir sözcüğe dokun. Satırı aç ile o sözcükten başla.',
-        'Under Read the stone on the Read tab, tap a word. Choose Open line to start there.'),
+      t('Oku bölümünde üstteki düğme Kül Tigin’i veya son okuduğun metni açar.',
+        'On the Read tab, the top button opens Kül Tigin or the last text you read.'),
       t('Koleksiyon’da dönemi ve belge türünü seç. Aramayı genişletmek için Tümünü göster’e dokun.',
         'In Collection, choose a period and document type. Tap Show all to clear the filters.'),
       t('Üstteki büyüteçle “Rosetta” ara. TR ve EN ile arayüz dilini değiştirebilirsin.',
@@ -88,8 +88,8 @@ export const topics: TutorialTopic[] = [
     steps: [
       t('Alıştırma’da Taştan kâğıda ile rehberli derse başla. Tek tek işaretlerle çalışmak için İşareti bul’u seç.',
         'In Practice, choose From stone to paper for a guided lesson. Choose Spot a sign to practise individual signs.'),
-      t('D8’i ilk kez yardımsız okumak istiyorsan tam satırı açmadan önce ana sayfada D8 · Yardımsız dene’ye dokun.',
-        'For a first attempt at E8 without help, tap E8 · Try unaided on the home page before opening the full line.'),
+      t('D8’i ilk kez yardımsız okumak istiyorsan tam satırı açmadan önce Alıştırma’da Kül Tigin’den satırlar altındaki D8 · Yardımsız dene’ye dokun.',
+        'For a first attempt at E8 without help, tap E8 · Try unaided under Lines from Kül Tigin in Practice before opening the full line.'),
       t('Okuma alıştırması için D2’nin ilk beş grubunu veya D6’nın herhangi bir bölümünü önceden görmek kayda geçer. Yedi günlük süre ve önceki yanıtların değişmez.',
         'Reading practice records prior exposure to the first five groups of E2 or any part of E6. Earlier answers and the seven-day schedule stay intact.'),
     ],

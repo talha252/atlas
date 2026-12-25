@@ -5,7 +5,7 @@ import { type Lang, tr } from './data'
 import { media } from './media'
 import { lastPlateForWord, stripUrl } from './inscription'
 import { CopySign, useScriptFont } from './SignReader'
-import ReadingAids, { useReadingAids } from './ReadingAids'
+import { AidsMenu, useReadingAids } from './ReadingAids'
 import type { Aids } from './readingAids'
 import ReadingNote from './ReadingNote'
 import Connections from './Connections'
@@ -258,7 +258,7 @@ export default function Focus({ initial, lang }: { initial: Cursor; lang: Lang }
           <button onClick={() => go(adjacent(word, 1))}>{t('Sonraki', 'Next')}</button>
         </div>
       </div>
-      {!matching && <ReadingAids aids={aids} toggle={toggle} lang={lang} />}
+      {!matching && <AidsMenu aids={aids} toggle={toggle} lang={lang} />}
       <div className="detail-grid">
         <section className="detail-study">
           <div className="detail-subtitle">

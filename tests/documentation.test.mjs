@@ -48,9 +48,9 @@ test('the handbook links to available assets, sections and canonical reader posi
         assert.equal(hash, route === 'leaf' ? canonical :
           canonical.replace('#/leaf/rosetta/', '#/research/rosetta/greek/'), link)
       }
-      else if (route === 'read') assert.ok(cases.some((entry) => entry.id === id), link)
+      else if (route === 'read' && id) assert.ok(cases.some((entry) => entry.id === id), link)
       else if (route === 'words') assert.ok(validTarget(id), link)
-      else assert.match(hash, /^#\/(start|tutorial|guide|notes|check|collection|course(\/continuation)?|independent|discover\/(books|archive))$/)
+      else assert.match(hash, /^#\/(start|read|tutorial|guide|notes|check|collection|course(\/continuation)?|independent|discover\/(books|archive))$/)
     }
   }
 })
