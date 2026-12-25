@@ -1,10 +1,10 @@
 {
   "apps/muze.png": "12045052a406cd5f98458108dce697f354704d0d328b36f4b675e266b9cd0eca",
-  "apps/muze.webmanifest": "8ffb9e3cedc31b13bec11331fd9b92fee7cad5104318e67fac71481f258dcf03",
+  "apps/muze.webmanifest": "34a1918c76a18208bacf2ce5cd784aa8c7ca4842f950bb92c2e24bf5debcd92e",
   "apps/ogren.png": "13415541928713de267ad98517181903fb8bd75a944c1f3a456d284bbad2b286",
-  "apps/ogren.webmanifest": "bb52cd807f1a989f1ed8cef8e7153fb98f8ffa2b9561f5716973cc4b26d52065",
+  "apps/ogren.webmanifest": "1820d3b47747ab5e8c6ebb140e5cf7ad906cb4fddc12229bc27f17f295b572e4",
   "apps/oku.png": "eb2d257cd45bfc2f802d9a99fe874d46d164408a8a6437caf794bcc35ef619e1",
-  "apps/oku.webmanifest": "b85304b31026b789a42552d9bb31814effada60a5e9d6808ead2fc13a4d5b930",
+  "apps/oku.webmanifest": "50d1c91d737ca3cfdfdce20a630b2a0705901df10a35550396e18160556da60d",
   "book.webp": "d287264e277f173005a5389cec5c411f56fb63325c0c5dc964962898b253cd35",
   "clay.webp": "1275739cea11ec91a80d2ad9e72483e5070555a08e697617ca49e4eae40f4208",
   "cover.webp": "35b4de49ad96de4abc80e947e67365369f1397e31ddf54fc14bbf451e330e744",
@@ -55,6 +55,7 @@
   "redhouse-sm.webp": "0e11dc5d0ecaac84ba497fd35835ffbba843630f7385a936fd8d334da8e7fd7a",
   "redhouse.webp": "8f42cc02930884b5c519b08e8a2216aa93fdc62ea1bb224ffd5b30b5dcfc3abb",
   "stone.webp": "45d170c3e8191be67470f1ce6e7c31b764c91abde14dc6698a36dcd316ceec4f",
+  "sw.js": "69dcd7c4a6a6001f6123f0f69f0032e453e08dc48cddf3ffb3131d09439e77d5",
   "tugra-sm.webp": "e8b18f4364e969d0475d44b2f60aedfd5ba5989354a481433c25c528cdf5d9ef",
   "tugra.webp": "cb584f94f68674504b1cb7322f53f58714222daec6182578942f770341dc5e7e"
 }

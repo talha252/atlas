@@ -8,7 +8,7 @@ Read a historical text alongside its source image. Select a word to locate it on
 
 ## Three small apps
 
-Each app does one thing and has its own page, name and icon. One main action is always in view, and everything else is one tap deeper. On a deployed site, open one on a phone and add it to the home screen.
+Each app does one thing and has its own page, name and icon. One main action is always in view, and everything else is one tap deeper. All three share the same bottom tabs, settings (language, light or dark, text size) and transitions, and open without a connection after the first visit. On a deployed site, open one on a phone and add it to the home screen.
 
 | App | Address | What it does |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Each app does one thing and has its own page, name and icon. One main action is 
 | Yazı Öğren | [`/ogren/`](http://127.0.0.1:5173/ogren/) | A path of 30 lessons, four words each. Three kinds of question, and a review of the words you missed. |
 | Yazı Müzesi | [`/muze/`](http://127.0.0.1:5173/muze/) | Six objects and their stories in time order. Look closer to explore the marked details of each one. |
 
-`src/apps/shared.tsx` holds what they have in common: saved state, screens, language, word details and the stone image. Texts, readings and images come from the same `content/` and `public/` files as the full atlas, so a corrected reading reaches all of them. An app adds one `.tsx` and one `.css` file in `src/apps/`, a page folder and a manifest in `public/apps/`. The museum texts are in `content/gallery.json`. `npm run portable -- oku.html oku` exports one app as a single file.
+`src/apps/shared.tsx` holds what they have in common: saved state, screens and transitions, settings, word details and the stone image. `public/sw.js` serves the copy each app keeps for offline use. Texts, readings and images come from the same `content/` and `public/` files as the full atlas, so a corrected reading reaches all of them. An app adds one `.tsx` and one `.css` file in `src/apps/`, a page folder and a manifest in `public/apps/`. The museum texts are in `content/gallery.json`. `npm run portable -- oku.html oku` exports one app as a single file.
 
 ## Read Anabasis
 

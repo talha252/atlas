@@ -15,19 +15,75 @@ def shot(page, name):
     if folder := os.getenv("SHOTS"):
         page.wait_for_timeout(500)
         page.screenshot(path=f"{folder}/{name}.png")
+        if "muze" not in name:
+            page.emulate_media(color_scheme="dark")
+            page.wait_for_timeout(250)
+            page.screenshot(path=f"{folder}/{name}-dark.png")
+            page.emulate_media(color_scheme="light")
 
 
 def fits(page):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
+def tab(page, index):
+    page.locator(".tabs button").nth(index).click()
+    expect(page.locator(".tabs button").nth(index)).to_have_attribute("aria-current", "page")
+
+
+def settings(page, tag, name):
+    tab(page, 2)
+    shot(page, f"{tag}-{name}-settings")
+    fits(page)
+    page.get_by_role("button", name="English").click()
+    expect(page.locator(".settings h1")).to_have_text("Settings")
+    page.get_by_role("button", name="Türkçe").click()
+    if name != "muze":
+        light = page.evaluate("getComputedStyle(document.body).backgroundColor")
+        page.get_by_role("button", name="Koyu").click()
+        assert page.evaluate("getComputedStyle(document.body).backgroundColor") != light
+        assert page.locator("meta[name=theme-color]").get_attribute("content") != light
+    page.get_by_role("button", name="Büyük").click()
+    page.reload()
+    expect(page.get_by_role("button", name="Büyük")).to_have_attribute("aria-pressed", "true")
+    fits(page)
+    # Every tab still fits with large text.
+    for index in (0, 1, 2):
+        tab(page, index)
+        fits(page)
+    shot(page, f"{tag}-{name}-settings-dark")
+    erase = page.get_by_role("button", name="Baştan başla")
+    erase.click()
+    page.get_by_role("button", name="Emin misin").click()
+    expect(page.locator(".tabs button").first).to_have_attribute("aria-current", "page")
+
+
+def offline(page, root, tag):
+    """After one visit, an app opens without a connection. Only the files it needs are kept."""
+    for app, ready in (("oku", ".hero image"), ("ogren", ".now image"), ("muze", "article img")):
+        page.goto(root + app + "/")
+        page.wait_for_function("app => navigator.serviceWorker.getRegistration('/' + app + '/').then(r => !!r?.active)", arg=app)
+        page.wait_for_function("app => caches.open('yazi-' + app).then(c => c.match('/' + app + '/')).then(r => !!r)", arg=app)
+        page.context.set_offline(True)
+        page.reload()
+        expect(page.locator(ready).first).to_be_attached()
+        assert page.evaluate("document.fonts.ready.then(() => document.fonts.check('20px \"Source Serif 4 Variable\"'))")
+        page.context.set_offline(False)
+
+
 def reading(page, root, tag):
     page.goto(root + "oku/")
     parts = page.locator("ol button")
     expect(parts).to_have_count(9)
+    tab(page, 1)
+    expect(page.locator(".empty")).to_be_visible()
+    shot(page, f"{tag}-oku-empty")
+    fits(page)
+    page.locator(".empty button").click()
     shot(page, f"{tag}-oku-home")
     fits(page)
     page.locator(".main-button").click()
+    expect(page.locator(".hint")).to_be_visible()
     words = page.locator(".text button")
     expect(words).to_have_count(12)
     shot(page, f"{tag}-oku")
@@ -49,7 +105,7 @@ def reading(page, root, tag):
     expect(sheet.locator("dl")).to_contain_text("Edat")
     shot(page, f"{tag}-oku-details")
     # The same word in another part is one tap away, and the back button returns.
-    sheet.locator(".saved button").first.click()
+    sheet.locator(".chips button").first.click()
     expect(words).to_have_count(29)
     expect(sheet.locator("h2")).to_have_text("ara")
     # The chosen word stays readable between the pinned picture and the sheet.
@@ -60,22 +116,31 @@ def reading(page, root, tag):
     page.go_back()
     expect(words).to_have_count(12)
     page.locator("header .icon").click()
-    expect(page.locator(".saved button")).to_have_count(1)
+    tab(page, 1)
+    saved = page.locator(".word-row")
+    expect(saved).to_have_count(1)
+    shot(page, f"{tag}-oku-saved")
+    saved.click()
+    expect(sheet.locator("h2")).to_have_text("ara")
+    page.go_back()
+    tab(page, 0)
     parts.first.click()
     page.locator(".translation summary").click()
     for count in (19, 29, 39, 31, 33, 25, 28, 28):
-        page.locator(".read > .main-button").click()
+        page.locator(".next").click()
         expect(words).to_have_count(count)
         expect(page.locator(".translation")).not_to_have_attribute("open", "")
         fits(page)
     page.reload()
     expect(words).to_have_count(28)
-    page.locator(".lang").click()
-    expect(page.locator("h1")).to_have_text("Fifty years of service")
-    page.locator(".lang").click()
-    page.locator(".read > .main-button").click()
+    page.locator(".next").click()
+    expect(page.locator(".finish .stats b")).to_have_text(["244", "1"])
+    shot(page, f"{tag}-oku-finish")
+    page.locator(".finish .main-button").click()
     expect(page.locator("ol svg[aria-label=Okundu]")).to_have_count(9)
     shot(page, f"{tag}-oku-home-done")
+    settings(page, tag, "oku")
+    expect(page.locator("ol svg[aria-label=Okundu]")).to_have_count(0)
 
 
 PICTURES = {}
@@ -108,6 +173,9 @@ def learning(page, root, tag):
     expect(page.locator("ol button")).to_have_count(30)
     fits(page)
     shot(page, f"{tag}-ogren-home")
+    tab(page, 1)
+    expect(page.locator(".empty")).to_be_visible()
+    tab(page, 0)
     go.click()
     expect(page.locator("h1")).to_have_text("üze")
     page.locator("summary").click()
@@ -124,7 +192,7 @@ def learning(page, root, tag):
     kinds = set()
     asked = 0
     misses = 1
-    while page.locator(".done").count() == 0:
+    while page.locator(".finish").count() == 0:
         if page.locator(".choices").count():
             kind = page.locator(".choices").get_attribute("data-ask")
             if kind not in kinds:
@@ -139,33 +207,39 @@ def learning(page, root, tag):
             go.click()
     assert kinds == {"meaning", "stone", "reading"}, kinds
     assert asked == 7 + misses, (asked, misses)
-    expect(page.locator(".done li")).to_have_count(4)
+    expect(page.locator(".finish li")).to_have_count(4)
     shot(page, f"{tag}-ogren-done")
-    page.locator(".done .second-button").click()
+    page.locator(".finish .second-button").click()
     expect(page.locator("svg[aria-label=Bitti]")).to_have_count(1)
-    expect(page.locator(".home > p")).to_contain_text("4")
+    expect(page.locator(".now p b")).to_have_text("4 / 120")
     shot(page, f"{tag}-ogren-home-review")
     # Reviewing a missed word correctly takes it off the list.
-    review = page.locator(".second-button")
-    before = int(re.search(r"\((\d)\)", review.inner_text())[1])
+    review = page.locator(".card > .row")
+    before = int(re.search(r"(\d) sözcük", review.inner_text())[1])
     review.click()
     assert page.locator(".choices").get_attribute("data-ask") == "meaning"
     assert answer(page)
-    page.locator("header .icon").click()
-    expect(page.locator(".home > p")).to_be_visible()
+    page.locator("header .icon, .finish button").click()
+    expect(page.locator(".now")).to_be_visible()
     if before > 1:
-        expect(review).to_contain_text(f"({before - 1})")
+        expect(review).to_contain_text(f"{before - 1} sözcük")
     else:
         expect(review).to_have_count(0)
     go.click()
     expect(page.locator("h1")).to_have_text("yağız")
     page.reload()
     expect(page.locator("h1")).to_have_text("yağız")
+    page.locator("header .icon").click()
+    tab(page, 1)
+    expect(page.locator(".words > li")).to_have_count(4)
+    shot(page, f"{tag}-ogren-words")
+    settings(page, tag, "ogren")
+    expect(page.locator(".now p b")).to_have_text("0 / 120")
 
 
 def museum(page, root, tag):
     page.goto(root + "muze/")
-    dots = page.locator("nav button")
+    dots = page.locator(".explore nav button")
     expect(dots).to_have_count(6)
     shown = page.locator("article[aria-hidden=false]")
     for i, marks in enumerate((3, 5, 3, 12, 4, 5)):
@@ -196,12 +270,14 @@ def museum(page, root, tag):
     page.wait_for_function("document.querySelector('.rail').scrollLeft > 0")
     shown.locator(".picture").click(position={"x": 200, "y": 90})
     expect(shown.locator(".story")).to_be_hidden()
-    page.locator(".all").click()
+    tab(page, 1)
     expect(page.locator(".overview li")).to_have_count(6)
     shot(page, f"{tag}-muze-all")
     page.locator(".overview li button").nth(1).click()
     expect(dots.nth(1)).to_have_attribute("aria-current", "true")
     fits(page)
+    settings(page, tag, "muze")
+    expect(dots.nth(0)).to_have_attribute("aria-current", "true")
 
 
 if __name__ == "__main__":
@@ -212,7 +288,7 @@ if __name__ == "__main__":
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(executable_path=os.getenv("CHROME_BIN"))
             for tag, width, height in (("phone", 360, 740), ("desktop", 1366, 800)):
-                for app in (reading, learning, museum):
+                for app in (reading, learning, museum, offline):
                     phone = width < 600
                     with browser.new_context(viewport={"width": width, "height": height},
                                              is_mobile=phone, has_touch=phone) as context:

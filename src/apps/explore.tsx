@@ -1,14 +1,14 @@
 import '@fontsource/noto-naskh-arabic/400.css'
 import '@fontsource/noto-sans-cuneiform/400.css'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, LayoutGrid, X, ZoomIn } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Images, LayoutGrid, X, ZoomIn } from 'lucide-react'
 import gallery from '../../content/gallery.json'
-import { tr } from '../data'
+import { tr, type Lang } from '../data'
 import { findObject } from '../facsimiles'
 import { occurrences } from '../lexicon'
 import { greekWords, leafById, rosettaRows } from '../leaves'
 import { media } from '../media'
-import { LangButton, mount, open, usePath, useSaved, type AppProps } from './shared'
+import { mount, open, useSaved, type AppProps } from './shared'
 import './explore.css'
 
 type Mark = { box: number[]; gloss: Text; latin: string; glyph: string; explain: Text }
@@ -35,7 +35,7 @@ const items = gallery.map(({ id, image, story }) => {
 type Item = (typeof items)[number]
 
 /** One object with its marked details. Nothing chosen shows the whole object. */
-function Close({ item, lang, toggle }: AppProps & { item: Item }) {
+function Close({ item, lang }: { lang: Lang; item: Item }) {
   const t = tr(lang)
   const [at, look] = useState<number>()
   const { width, height, marks } = item
@@ -46,7 +46,6 @@ function Close({ item, lang, toggle }: AppProps & { item: Item }) {
     <header>
       <button className="icon" onClick={() => open()} aria-label={t('Müzeye dön', 'Back to the museum')}><ChevronLeft /></button>
       <h1>{item.title[lang]}</h1>
-      <LangButton lang={lang} toggle={toggle} />
     </header>
     <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={item.title[lang]}>
       <g style={{ transform: `translate(${width / 2 - zoom * (x + w / 2)}px, ${height / 2 - zoom * (y + h / 2)}px) scale(${zoom})` }}>
@@ -73,22 +72,18 @@ function Close({ item, lang, toggle }: AppProps & { item: Item }) {
   </main>
 }
 
-function Overview({ lang, toggle, show }: AppProps & { show: (i: number) => void }) {
+function Overview({ lang, show }: { lang: Lang; show: (i: number) => void }) {
   const t = tr(lang)
-  return <main className="overview"><div>
-    <header>
-      <button className="icon" onClick={() => open()} aria-label={t('Müzeye dön', 'Back to the museum')}><ChevronLeft /></button>
-      <h1>{t('Bütün eserler', 'All objects')}</h1>
-      <LangButton lang={lang} toggle={toggle} />
-    </header>
+  return <main className="app overview">
+    <h1>{t('Eserler', 'Objects')}</h1>
     <ol>{items.map((item, i) => <li key={item.id}><button onClick={() => show(i)}>
       <img src={media('/' + item.image)} alt="" />
       <span><small>{item.date[lang]}</small>{item.title[lang]}<small>{item.place[lang]}</small></span>
     </button></li>)}</ol>
-  </div></main>
+  </main>
 }
 
-function Rail({ lang, toggle, at, go }: AppProps & { at: number; go: (i: number) => void }) {
+function Rail({ lang, at, go }: { lang: Lang; at: number; go: (i: number) => void }) {
   const t = tr(lang)
   const [bare, setBare] = useState(false)
   const rail = useRef<HTMLDivElement>(null)
@@ -122,14 +117,12 @@ function Rail({ lang, toggle, at, go }: AppProps & { at: number; go: (i: number)
           <small>{item.place[lang]} · {item.date[lang]}</small>
           <h1>{item.title[lang]}</h1>
           <p>{item.story[lang]}</p>
-          <button className="main-button" tabIndex={i === at ? 0 : -1} onClick={() => open(item.id)}>
+          <div><button className="main-button" tabIndex={i === at ? 0 : -1} onClick={() => open(item.id)}>
             <ZoomIn aria-hidden />{t('Yakından bak', 'Look closer')}</button>
-          <a href={item.credit.url} target="_blank" rel="noreferrer" tabIndex={i === at ? 0 : -1}>{item.credit.label}</a>
+          <a href={item.credit.url} target="_blank" rel="noreferrer" tabIndex={i === at ? 0 : -1}>{item.credit.label}</a></div>
         </div>
       </article>)}
     </div>
-    <button className="icon all" onClick={() => open('hepsi')} aria-label={t('Bütün eserler', 'All objects')}><LayoutGrid /></button>
-    <LangButton lang={lang} toggle={toggle} />
     <nav aria-label={t('Zaman çizgisi', 'Timeline')}>
       {items.map((item, i) => <button key={item.id} aria-current={i === at} onClick={() => show(i, 'smooth')}
         aria-label={item.title[lang] + ' · ' + item.date[lang]}><i /></button>)}
@@ -137,12 +130,18 @@ function Rail({ lang, toggle, at, go }: AppProps & { at: number; go: (i: number)
   </main>
 }
 
-function Explore(props: AppProps) {
-  const path = usePath()
+function Explore({ lang, path }: AppProps) {
   const [at, go] = useSaved('muze.item', items.length)
   const item = items.find((i) => i.id === path)
-  if (item) return <Close key={path} {...props} item={item} />
-  if (path === 'hepsi') return <Overview {...props} show={(i) => { go(i); open() }} />
-  return <Rail {...props} at={at} go={go} />
+  if (item) return <Close key={path} lang={lang} item={item} />
+  if (path === 'eserler') return <Overview lang={lang} show={(i) => { go(i); open() }} />
+  return <Rail lang={lang} at={at} go={go} />
 }
-mount(Explore)
+mount(Explore, {
+  id: 'muze', name: 'Yazı Müzesi', dark: true,
+  about: { tr: 'Beş bin yıllık yazıdan altı eser. Her görüntünün kaynağı eserin sayfasında.',
+    en: 'Six objects from five thousand years of writing. Each picture’s source is on its page.' },
+  tabs: [{ path: '', icon: Images, label: { tr: 'Gez', en: 'Explore' } },
+    { path: 'eserler', icon: LayoutGrid, label: { tr: 'Eserler', en: 'Objects' } }],
+  images: items.map((item) => item.image),
+})
