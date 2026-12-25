@@ -56,6 +56,7 @@ The browser joins a stable passage and word ID to a plate region and a dictionar
 | Route, home page or search | `src/main.tsx`, `src/ReadingRoom.tsx`, `src/LivePassage.tsx`, `src/library.ts` |
 | Reader order or source alignment | `src/linePractice.ts`, `src/facsimiles.ts`, `src/inscription.ts` |
 | Interactive suffixes and roles | `src/morphology.ts`, `src/SuffixStudy.tsx`, `tests/morphology.test.mjs` |
+| Word database and tracing | `tools/words.mjs`, `src/wordForms.ts`, `tests/words.test.mjs` |
 | Word analysis and links | `src/lexicon.ts`, `src/Dictionary.tsx`, `src/connections.ts`, `src/Connections.tsx` |
 | Optional research view | `src/Research.tsx`, `src/researchData.ts`, `src/PlateViewer.tsx`, `src/plateGeometry.ts` |
 | Rosetta excerpts and analytical notes | `src/leaves.ts`, `content/rosetta.json`, `content/technical-gloss.json` |
@@ -64,6 +65,18 @@ The browser joins a stable passage and word ID to a plate region and a dictionar
 | Learning history and word review | `src/learningEvents.ts`, `src/useLearning.ts`, `src/learning.ts`, `src/Progress.tsx` |
 | D6–D8 text and word analyses | `content/d6.json`, `content/d7.json`, `content/d8.json`, `content/lexicon.json`, `src/lexicon.ts` |
 | Backup compatibility | `src/journal.ts`, `src/legacy.ts`, `content/legacy-v1.json` |
+
+## Trace a word across the texts
+
+`npm run words` splits every reading in `content/` into words and writes them to `.artifacts/words.sqlite`. `npm run words -- kitab` traces one word. Search by spelling, dictionary form, root consonants or meaning, in the original script or Latin letters.
+
+| Result | Basis |
+| --- | --- |
+| Matches | Same folded spelling, dictionary form or meaning. |
+| Same root | Kül Tigin roots follow the analyses in `content/lexicon.json`. Arabic, Hebrew, Aramaic and Ottoman loan roots marked `consonants` are guessed from three consonants and need checking. |
+| Similar spelling | Shared letters only. This does not show that two words are related. |
+
+Greek, Latin, Coptic and cuneiform words have no roots yet. Words that a papyrus or inscription splits across two lines are stored as two pieces.
 
 ## Try Build 29
 

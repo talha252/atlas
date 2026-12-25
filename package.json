@@ -20,6 +20,7 @@
     "check": "npm run check:source && npm test && npm run build && npm run check:release && node tools/recheck.mjs",
     "quality": "npm run check:docs && npm run check && npm run review",
     "prebuild": "node tools/check-media.mjs",
+    "words": "node --experimental-strip-types tools/words.mjs",
     "portable": "node tools/portable.mjs",
     "preportable": "node tools/check-media.mjs"
   },
