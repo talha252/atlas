@@ -88,7 +88,7 @@ function usePath(tabs: string[]) {
 
 type Tab = { path: string; icon: LucideIcon; label: Text }
 type Text = { tr: string; en: string }
-type Setup = { id: string; name: string; about: Text; tabs: Tab[]; images: string[]; dark?: boolean }
+type Setup = { id: string; name: string; about: Text; tabs: Tab[]; images: string[]; dark?: boolean; erase?: Text & { run: () => Promise<unknown> } }
 export type AppProps = { lang: Lang; path: string }
 
 // Keep a copy of this app for use without a connection. The worker in public/sw.js serves it.
@@ -107,16 +107,16 @@ async function keepOffline({ id, images }: Setup) {
   }
 }
 
-function Choice({ label, value, options, set }: {
+export function Choice({ label, value, options, set }: {
   label: string; value: string; options: [string, string][]; set: (value: string) => void
 }) {
   return <fieldset><legend>{label}</legend><div className="segments">{options.map(([id, text]) =>
     <button key={id} aria-pressed={id === value} onClick={() => set(id)}>{text}</button>)}</div></fieldset>
 }
-const apps = [['oku', 'Yazı Oku'], ['ogren', 'Yazı Öğren'], ['muze', 'Yazı Müzesi']]
+const apps = [['oku', 'Yazı Oku'], ['ogren', 'Yazı Öğren'], ['muze', 'Yazı Müzesi'], ['cevir', 'Yazı Çevir']]
 
 export function mount(App: ComponentType<AppProps>, setup: Setup) {
-  const { id, name, about, dark } = setup
+  const { id, name, about, dark, erase } = setup
   const tabs: Tab[] = [...setup.tabs, { path: 'ayarlar', icon: Gear, label: { tr: 'Ayarlar', en: 'Settings' } }]
   const top = tabs.map((tab) => tab.path)
   function Root() {
@@ -153,13 +153,14 @@ export function mount(App: ComponentType<AppProps>, setup: Setup) {
             options={[['normal', t('Normal', 'Normal')], ['large', t('Büyük', 'Large')]]} />
         </section>
         <section className="card">
-          <button className="row" onClick={() => {
+          <button className="row" onClick={async () => {
             if (!sure) return ask(true)
             clear(id + '.')
+            await erase?.run().catch(() => {})
             setReset(reset + 1)
             open()
           }}><RotateCcw aria-hidden /><span>{sure ? t('Emin misin? Silmek için yine dokun', 'Are you sure? Tap again to erase')
-            : t('Baştan başla', 'Start over')}<small>{t('Bu uygulamadaki ilerlemeni siler', 'Erases your progress in this app')}</small></span></button>
+            : t('Baştan başla', 'Start over')}<small>{erase?.[lang] ?? t('Bu uygulamadaki ilerlemeni siler', 'Erases your progress in this app')}</small></span></button>
         </section>
         {!portable && <section className="card">
           <h2>{t('Diğer uygulamalar', 'Other apps')}</h2>

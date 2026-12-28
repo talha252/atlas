@@ -1,4 +1,5 @@
-"""Use the three small apps the way a reader does, on a phone and on a desktop."""
+"""Use the four small apps the way a reader does, on a phone and on a desktop."""
+import json
 import os
 import re
 import threading
@@ -31,6 +32,118 @@ def tab(page, index):
     expect(page.locator(".tabs button").nth(index)).to_have_attribute("aria-current", "page")
 
 
+CLAUDE = "https://api.anthropic.com/v1/messages"
+LINES = [
+    {"arabic": "مكتب معلملرى", "latin": "Mekteb mu‘allimleri", "modern": "Mektep muallimleri", "doubtful": ["mu‘allimleri"]},
+    {"arabic": "كتاب اوقويور", "latin": "kitâb okuyor", "modern": "kitap okuyor.", "doubtful": []},
+]
+
+
+def stream(lines, stop="end_turn"):
+    """The events that Claude sends for one reply."""
+    usage = {"input_tokens": 1, "output_tokens": 1}
+    message = {"id": "msg_1", "type": "message", "role": "assistant", "model": "m", "content": [],
+               "stop_reason": None, "stop_sequence": None, "usage": usage}
+    events = [
+        {"type": "message_start", "message": message},
+        {"type": "content_block_start", "index": 0, "content_block": {"type": "text", "text": ""}},
+        {"type": "content_block_delta", "index": 0, "delta": {"type": "text_delta", "text": json.dumps({"lines": lines})}},
+        {"type": "content_block_stop", "index": 0},
+        {"type": "message_delta", "delta": {"stop_reason": stop, "stop_sequence": None}, "usage": usage},
+        {"type": "message_stop"},
+    ]
+    return "".join(f"event: {e['type']}\ndata: {json.dumps(e)}\n\n" for e in events)
+
+
+def converting(page, root, tag):
+    """Read a page with a made-up key. The model's replies are canned, so nothing leaves this machine."""
+    key = "sk-ant-test-0123456789abcd"
+    replies = [stream([]), stream(LINES, "max_tokens"), stream(LINES)]
+    asked = []
+
+    def answer(route):
+        asked.append(route.request)
+        route.fulfill(status=200, content_type="text/event-stream", headers={"access-control-allow-origin": "*"}, body=replies.pop(0))
+
+    page.route(CLAUDE + "*", answer)
+    page.goto(root + "cevir/")
+    field = page.locator(".key input")
+    go = page.locator(".main-button")
+    expect(go).to_be_disabled()
+    shot(page, f"{tag}-cevir-key")
+    field.fill("sk-proj-not-one-of-ours-000000")
+    expect(go).to_be_disabled()
+    field.fill(key)
+    expect(page.locator(".key [role=status]")).to_contain_text("Claude")
+    fits(page)
+    go.click()
+    expect(page.locator(".row small")).to_contain_text("…abcd")
+    tab(page, 1)
+    expect(page.locator(".empty")).to_be_visible()
+    page.locator(".empty button").click()
+    shot(page, f"{tag}-cevir-home")
+    fits(page)
+    chooser = page.locator("input[data-from=gallery]")
+    chooser.set_input_files({"name": "page.jpg", "mimeType": "image/jpeg", "buffer": b"not an image"})
+    expect(page.locator("[role=alert]")).to_be_visible()
+    chooser.set_input_files(str(Path(__file__).resolve().parents[1] / "public/redhouse.webp"))
+    expect(page.locator(".draft > img")).to_be_visible()
+    assert not asked, "Nothing is sent before the reader asks for it"
+    shot(page, f"{tag}-cevir-draft")
+    fits(page)
+    go.click()
+    expect(page.locator("[role=alert]")).to_contain_text("bulunamadı")
+    go.click()
+    expect(page.locator("[role=alert]")).to_contain_text("uzun")
+    shot(page, f"{tag}-cevir-problem")
+    go.click()
+    lines = page.locator(".line")
+    expect(lines).to_have_count(2)
+    expect(page.locator(".line mark")).to_have_text(["mu‘allimleri"])
+    request = asked[-1]
+    body = request.post_data_json
+    assert request.headers["x-api-key"] == key and body["model"] == "claude-opus-5-6"
+    assert body["messages"][0]["content"][0]["source"]["data"].startswith("/9j/"), "The picture is sent as a JPEG"
+    shot(page, f"{tag}-cevir-page")
+    fits(page)
+    page.locator(".scan").click()
+    expect(page.locator(".scan")).to_have_attribute("data-large", "true")
+    fits(page)
+    page.locator(".scan").click()
+    lines.first.click()
+    shot(page, f"{tag}-cevir-edit")
+    page.locator("textarea.latin").fill("Mekteb mu‘allimeleri")
+    page.locator("form .main-button").click()
+    expect(page.locator(".line mark")).to_have_count(0)
+    page.context.grant_permissions(["clipboard-read", "clipboard-write"])
+    page.locator("section .row").first.click()
+    expect(page.locator("section .row small").first).to_have_text("Kopyalandı")
+    assert page.evaluate("navigator.clipboard.readText()") == "Mekteb mu‘allimeleri\nkitâb okuyor"
+    # The page and its picture are still there after a reload.
+    page.reload()
+    expect(lines.first).to_contain_text("mu‘allimeleri")
+    expect(page.locator(".scan img")).to_be_visible()
+    page.go_back()
+    expect(page.locator(".draft")).to_have_count(0)
+    tab(page, 1)
+    expect(page.locator("ul .row")).to_have_count(1)
+    shot(page, f"{tag}-cevir-pages")
+    page.locator("ul .row").click()
+    page.locator("section .row").last.click()
+    page.locator("section .row").last.click()
+    expect(page.locator(".empty")).to_be_visible()
+    tab(page, 0)
+    page.locator(".row").click()
+    shot(page, f"{tag}-cevir-change-key")
+    page.locator(".key input").fill("AIza" + "x" * 35)
+    page.locator(".key .main-button").click()
+    expect(page.locator(".row small")).to_contain_text("Gemini")
+    settings(page, tag, "cevir")
+    # Starting over also removes the key.
+    expect(page.locator(".key input")).to_have_value("")
+    assert page.evaluate("Object.keys(localStorage).filter((k) => k.startsWith('ya.cevir')).length") == 0
+
+
 def settings(page, tag, name):
     tab(page, 2)
     shot(page, f"{tag}-{name}-settings")
@@ -60,7 +173,7 @@ def settings(page, tag, name):
 
 def offline(page, root, tag):
     """After one visit, an app opens without a connection. Only the files it needs are kept."""
-    for app, ready in (("oku", ".hero image"), ("ogren", ".now image"), ("muze", "article img")):
+    for app, ready in (("oku", ".hero image"), ("ogren", ".now image"), ("muze", "article img"), ("cevir", ".hero img")):
         page.goto(root + app + "/")
         page.wait_for_function("app => navigator.serviceWorker.getRegistration('/' + app + '/').then(r => !!r?.active)", arg=app)
         page.wait_for_function("app => caches.open('yazi-' + app).then(c => c.match('/' + app + '/')).then(r => !!r)", arg=app)
@@ -288,7 +401,7 @@ if __name__ == "__main__":
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(executable_path=os.getenv("CHROME_BIN"))
             for tag, width, height in (("phone", 360, 740), ("desktop", 1366, 800)):
-                for app in (reading, learning, museum, offline):
+                for app in (reading, learning, museum, converting, offline):
                     phone = width < 600
                     with browser.new_context(viewport={"width": width, "height": height},
                                              is_mobile=phone, has_touch=phone) as context:
@@ -299,6 +412,6 @@ if __name__ == "__main__":
                         page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
                         app(page, root, tag)
                         assert not errors, errors
-                print(f"Passed the three apps at {width}px")
+                print(f"Passed the four apps at {width}px")
             browser.close()
         server.shutdown()
