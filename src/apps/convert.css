@@ -1,0 +1,60 @@
+:root { --accent: light-dark(#6a3a86, #d3aeea); --on-accent: light-dark(#fff, #2c1239); }
+.hero { position: relative; overflow: hidden; height: 250px; background: #2a2430; }
+.hero img { position: absolute; width: 200%; max-width: none; left: -92%; top: -160px; filter: sepia(.25); }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0005, #000c 35%, #000e 70%); }
+.hero div { position: absolute; z-index: 1; inset: auto 24px 58px; color: #fff; }
+.hero h1 { font: 600 2rem/1.1 var(--serif); }
+.hero p { margin-top: 6px; font-size: 1.15rem; color: #ffffffd9; }
+.hero + .card { position: relative; z-index: 1; margin-top: -36px; box-shadow: 0 10px 30px #0000001f; }
+.convert .card > p { color: var(--soft); margin: 6px 0 16px; }
+.convert .start > p:only-child { margin: 0; }
+.convert .second-button { margin-top: 10px; }
+.convert .card:has(> .row) { padding-block: 4px; }
+.convert .row > svg:first-child { color: var(--accent); }
+.convert ul.card { padding-block: 6px; }
+.convert ul b { font-weight: 550; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.convert [role='alert'], .convert .card > [role='alert'] { color: light-dark(#9c2318, #ffb0a6); }
+.main-button:disabled { opacity: .45; cursor: default; }
+
+.convert > header:not(.hero) { display: flex; align-items: center; gap: 4px; padding: 6px 20px 6px 6px; }
+.convert > header:not(.hero) h1 { font-size: 1.15rem; line-height: 1.25; font-weight: 650; }
+.convert label { display: block; font-weight: 600; margin-bottom: 12px; }
+.convert input, .convert textarea { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; font: inherit; font-weight: 400; color: inherit; background: var(--bg); border: 1px solid var(--soft); border-radius: 14px; }
+.convert input[hidden] { display: none; }
+.convert textarea { resize: vertical; field-sizing: content; }
+.key p[role='status'] svg { width: 20px; height: 20px; vertical-align: -4px; color: var(--accent); }
+.key p a { display: inline-block; padding: 10px 4px; color: var(--accent); }
+.key fieldset { margin-bottom: 18px; }
+.key legend { font-weight: 600; padding: 0 0 8px; }
+.card.key > p:last-child { margin: 14px 0 0; font-size: 1rem; }
+.convert .forget { width: calc(100% - 32px); margin: 0 16px 24px; }
+
+.draft > img { display: block; width: 100%; max-height: 58dvh; object-fit: contain; background: var(--card); }
+.draft .action { padding: 16px; }
+.draft .action p { margin: 0 0 14px; }
+.draft .action small { display: block; margin-top: 4px; color: var(--soft); overflow-wrap: anywhere; }
+.draft .action [role='status'] { display: flex; align-items: center; gap: 14px; font-weight: 550; }
+.draft .action [role='status'] svg { flex: none; width: 30px; height: 30px; color: var(--accent); }
+.draft .action .main-button { margin-top: 10px; }
+
+.scan { position: sticky; top: 0; z-index: 1; display: block; width: 100%; height: 34dvh; overflow: auto; background: var(--card); border-block: 1px solid var(--line); cursor: zoom-in; }
+.scan img { display: block; width: 100%; }
+.scan[data-large='true'] { cursor: zoom-out; }
+.scan[data-large='true'] img { width: 230%; max-width: none; }
+.note { padding: 14px 20px; color: var(--soft); }
+mark { background: light-dark(#ffe39a, #6b4e00); color: inherit; border-radius: 5px; padding: 0 3px; margin: 0 -3px; }
+.reading ol.card { padding: 0 18px; }
+.reading li + li { border-top: 1px solid var(--line); }
+.line { position: relative; display: grid; gap: 4px; width: 100%; padding: 16px 28px 16px 0; text-align: left; overflow-wrap: anywhere; }
+.line > svg { position: absolute; right: 0; bottom: 18px; width: 18px; height: 18px; color: var(--soft); }
+.arabic { font-family: 'Noto Naskh Arabic', serif; font-size: 1.4rem; line-height: 1.9; }
+.line .arabic { text-align: right; margin-right: -28px; }
+.latin { font: 500 1.3rem/1.45 var(--serif); }
+.line .modern { color: var(--soft); }
+.reading form { padding: 16px 0; }
+.convert textarea.arabic { font: 400 1.4rem/1.9 'Noto Naskh Arabic', serif; }
+.reading .row small:empty { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .spin { animation: spin 1.1s linear infinite; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+}

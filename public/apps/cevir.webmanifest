@@ -1,0 +1,25 @@
+{
+  "id": "/cevir/",
+  "name": "Yazı Çevir",
+  "short_name": "Yazı Çevir",
+  "lang": "tr",
+  "start_url": "/cevir/",
+  "scope": "/cevir/",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#f6f4ee",
+  "icons": [
+    {
+      "src": "/apps/cevir.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apps/cevir.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

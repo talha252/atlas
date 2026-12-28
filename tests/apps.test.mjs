@@ -43,7 +43,7 @@ test('museum objects use approved local images and known records', () => {
 })
 
 test('each app installs from its own address with its own icon', () => {
-  for (const id of ['oku', 'ogren', 'muze']) {
+  for (const id of ['oku', 'ogren', 'muze', 'cevir']) {
     const manifest = JSON.parse(readFileSync(new URL(`../public/apps/${id}.webmanifest`, import.meta.url), 'utf8'))
     assert.equal(manifest.start_url, `/${id}/`)
     assert.equal(manifest.scope, `/${id}/`)

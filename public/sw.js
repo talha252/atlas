@@ -1,4 +1,4 @@
-// Lets the three small apps open without a connection. Each page fills its own cache (src/apps/shared.tsx).
+// Lets the small apps open without a connection. Each page fills its own cache (src/apps/shared.tsx).
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()))
 self.addEventListener('fetch', (event) => {

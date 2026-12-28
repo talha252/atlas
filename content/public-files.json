@@ -1,4 +1,6 @@
 {
+  "apps/cevir.png": "7b199e7e78a04b374f780a0ecad3be458de38c6b68f11d61407b5e48971741d7",
+  "apps/cevir.webmanifest": "e55a3940c7665e1228b6d68729d36f87af233ec9302fd853a200f20c944eeb22",
   "apps/muze.png": "12045052a406cd5f98458108dce697f354704d0d328b36f4b675e266b9cd0eca",
   "apps/muze.webmanifest": "34a1918c76a18208bacf2ce5cd784aa8c7ca4842f950bb92c2e24bf5debcd92e",
   "apps/ogren.png": "13415541928713de267ad98517181903fb8bd75a944c1f3a456d284bbad2b286",
@@ -27,6 +29,7 @@
   "kitab-sm.webp": "37c7e023e637fe760f7f153ad37903258b0618da3cbdbb3fd8cab968098ae545",
   "kitab.webp": "4c634b585012a6bc183ea0241cc22918b2a25dc5d2581e8ee1e0c0b406949647",
   "leaves/rosetta.webp": "0fa93306d2f95f65d213bc06b43ad6026eb0fa4df672ba238c6395f3fde7ec76",
+  "licenses/anthropic-sdk.txt": "016652e71ccbf8137a0b8878e7f26d43773da68817d3b833c235eeee9e408bfb",
   "licenses/idb-keyval.txt": "20c27d6339619eeb3113cb865d4e98a3f559e52964fc75caea9cb5fa72674565",
   "licenses/lucide-react.txt": "668dcc52803480e0a026b31140a4cae668772663cd764e5991d252eef03f98db",
   "licenses/noto-naskh-arabic.txt": "91053c23e8a0fe5fc9b5fdbe5ff74ceffd66f6f996c123f1a6ca4c23487c1fff",
@@ -55,7 +58,7 @@
   "redhouse-sm.webp": "0e11dc5d0ecaac84ba497fd35835ffbba843630f7385a936fd8d334da8e7fd7a",
   "redhouse.webp": "8f42cc02930884b5c519b08e8a2216aa93fdc62ea1bb224ffd5b30b5dcfc3abb",
   "stone.webp": "45d170c3e8191be67470f1ce6e7c31b764c91abde14dc6698a36dcd316ceec4f",
-  "sw.js": "69dcd7c4a6a6001f6123f0f69f0032e453e08dc48cddf3ffb3131d09439e77d5",
+  "sw.js": "b370e5a5ba390fbef150efcbef09ef4a308d94772a4c6bf8a95fc68ef0372b05",
   "tugra-sm.webp": "e8b18f4364e969d0475d44b2f60aedfd5ba5989354a481433c25c528cdf5d9ef",
   "tugra.webp": "cb584f94f68674504b1cb7322f53f58714222daec6182578942f770341dc5e7e"
 }

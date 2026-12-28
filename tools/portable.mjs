@@ -12,6 +12,7 @@ const plates = ['orkhon.webp', 'orkhon-east.webp']
 const appImages = {
   oku: plates,
   ogren: plates,
+  cevir: ['kitab.webp'],
   muze: JSON.parse(await readFile('content/gallery.json', 'utf8')).map((item) => item.image),
 }
 if (app && !Object.hasOwn(appImages, app)) throw Error('Unknown app: ' + app)
