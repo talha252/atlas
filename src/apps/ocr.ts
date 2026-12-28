@@ -1,7 +1,7 @@
 // Reads one Ottoman page with the reader's own API key. The browser calls the model directly, so there is no server.
 export type Line = { arabic: string; latin: string; modern: string; doubtful: string[] }
 export type Quality = 'careful' | 'fast'
-export type Problem = 'key' | 'limit' | 'long' | 'refused' | 'offline' | 'empty' | 'other'
+export type Problem = 'key' | 'limit' | 'long' | 'refused' | 'offline' | 'empty' | 'access' | 'other'
 export class ReadError extends Error {
   problem: Problem
   constructor(problem: Problem, detail = '') {
@@ -127,8 +127,56 @@ async function askGemini(key: string, model: string, image: string, signal: Abor
   return (answer.content?.parts ?? []).map((part: { text?: string; thought?: boolean }) => (part.thought ? '' : part.text ?? '')).join('')
 }
 
+// Inside a Claude artifact the page can ask Claude on the viewer's own subscription, and cannot reach any API.
+type Sample = {
+  (input: string, options: { images: Blob[]; modelTier: string; signal: AbortSignal }): Promise<{ text: string; truncated: boolean }>
+  limits(): Promise<{ images?: { maxCount: number } }>
+}
+const host = (globalThis as { claude?: { use?: (name: string) => Promise<Sample | null> } }).claude
+export const subscription = typeof host?.use === 'function'
+
+/** There, each image is shrunk to about 1.2 megapixels, so a page goes as overlapping strips that keep their detail. */
+export function strips(width: number, height: number, most: number) {
+  const overlap = Math.min(160, height / 8)
+  const tall = 1_150_000 / width
+  const count = Math.max(1, Math.min(most, tall >= height ? 1 : Math.ceil((height - overlap) / Math.max(1, tall - overlap))))
+  const step = (height - overlap) / count
+  return Array.from({ length: count }, (_, i) => ({ top: Math.round(i * step), height: Math.round(count === 1 ? height : step + overlap) }))
+}
+async function askSubscription(image: string, signal: AbortSignal) {
+  const sample = await host!.use!('sample')
+  const most = (await sample?.limits().catch(() => undefined))?.images?.maxCount
+  if (!sample || !most) throw new ReadError('access')
+  const page = await createImageBitmap(new Blob([Uint8Array.from(atob(image.slice(image.indexOf(',') + 1)), (c) => c.charCodeAt(0))]))
+  const images = await Promise.all(strips(page.width, page.height, most).map(({ top, height }) => {
+    const canvas = Object.assign(document.createElement('canvas'), { width: page.width, height })
+    canvas.getContext('2d')!.drawImage(page, 0, -top)
+    return new Promise<Blob>((resolve, reject) => canvas.toBlob((blob) => blob ? resolve(blob) : reject(new ReadError('other')), 'image/jpeg', .92))
+  }))
+  const parts = images.length > 1 ? `
+
+The page is cut into ${images.length} images, from top to bottom. Neighbouring images overlap, so a line may appear in two of them. Transcribe each line once.` : ''
+  const format = `
+
+Reply with only one JSON object in this form, and no other text:
+{"lines":[{"arabic":"…","latin":"…","modern":"…","doubtful":["…"]}]}`
+  try {
+    const { text, truncated } = await sample(prompt + parts + format, { images, modelTier: 'complex', signal })
+    if (truncated) throw new ReadError('long')
+    return text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)
+  } catch (error) {
+    if (error instanceof ReadError) throw error
+    const { code = '', message = '' } = error as { code?: string; message?: string }
+    if (code === 'rate_limited') throw new ReadError('limit', message)
+    if (code === 'refused') throw new ReadError('refused')
+    if (/^(not_|sampling_|capability_|images_|session_)/.test(code)) throw new ReadError('access', message)
+    throw new ReadError('other', message)
+  }
+}
+
 /** `image` is a JPEG data URL. */
 export async function readPage(key: string, quality: Quality, image: string, signal: AbortSignal) {
+  if (subscription) return parseLines(await askSubscription(image, signal))
   const provider = providerOf(key)
   if (!provider) throw new ReadError('key')
   const ask = provider === 'claude' ? askClaude : askGemini

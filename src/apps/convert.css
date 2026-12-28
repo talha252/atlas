@@ -7,6 +7,7 @@
 .hero p { margin-top: 6px; font-size: 1.15rem; color: #ffffffd9; }
 .hero + .card { position: relative; z-index: 1; margin-top: -36px; box-shadow: 0 10px 30px #0000001f; }
 .convert .card > p { color: var(--soft); margin: 6px 0 16px; }
+.convert .start > p:only-child { margin: 0; }
 .convert .second-button { margin-top: 10px; }
 .convert .card:has(> .row) { padding-block: 4px; }
 .convert .row > svg:first-child { color: var(--accent); }

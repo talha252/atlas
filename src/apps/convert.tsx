@@ -4,7 +4,7 @@ import { ArrowRight, Camera, Check, ChevronLeft, ChevronRight, Copy, FileText, I
 import '@fontsource/noto-naskh-arabic/400.css'
 import { tr, type Lang } from '../data'
 import { media } from '../media'
-import { marked, models, providerOf, readPage, ReadError, type Line, type Problem, type Quality } from './ocr'
+import { marked, models, providerOf, readPage, ReadError, subscription, type Line, type Problem, type Quality } from './ocr'
 import { Choice, Empty, mount, open, read, tap, write, type AppProps } from './shared'
 import './convert.css'
 
@@ -13,7 +13,8 @@ type Page = { id: number; lines: Line[] }
 const texts = createStore('yazi-cevir-pages', 'pages')
 const images = createStore('yazi-cevir-images', 'images')
 const pictures = new Map<number, string>()
-const go = (to: string | number) => location.replace('#/' + to)
+// The full address, because in an embedded page a bare #… can resolve against the outer page.
+const go = (to: string | number) => location.replace(location.href.split('#')[0] + '#/' + to)
 
 /** Upright, at most 2576 px on the long side. Neither model sees more detail than that. */
 async function prepare(file: File) {
@@ -39,6 +40,7 @@ function problemText(problem: Problem, lang: Lang) {
     refused: t('Model bu sayfayı okumadı. Başka bir bölüm ya da başka bir model dene.', 'The model did not read this page. Try another part or another model.'),
     offline: t('Bağlantı kesildi. İnternetini kontrol edip yeniden dene.', 'The connection was lost. Check it and try again.'),
     empty: t('Görselde Osmanlıca metin bulunamadı. Daha net bir görsel dene.', 'No Ottoman text was found. Try a clearer image.'),
+    access: t('Claude aboneliğin burada kullanılamadı. Sayfa sorduğunda izin ver ve claude.ai’de oturumunun açık olduğundan emin ol.', 'Your Claude subscription could not be used here. Allow it when the page asks, and check that you are signed in to claude.ai.'),
     other: t('Sayfa okunamadı.', 'The page could not be read.'),
   }[problem]
 }
@@ -81,7 +83,7 @@ function Home({ lang, apiKey, save, choose, failed }: { lang: Lang; apiKey: stri
       <div><h1>{t('Osmanlıca sayfayı oku', 'Read an Ottoman page')}</h1>
         <p>{t('Eski harflerden Latin harflerine', 'From Arabic script to Latin letters')}</p></div>
     </header>
-    {!provider ? <KeyForm lang={lang} value="" save={save} /> : <>
+    {!provider && !subscription ? <KeyForm lang={lang} value="" save={save} /> : <>
       <section className="card start">
         <h2>{t('Bir sayfa seç', 'Choose a page')}</h2>
         <p>{t('En iyi sonuç net, düz ve basılı bir sayfada çıkar. Büyük bir gazete sayfasını sütun sütun kırp.', 'A sharp, flat, printed page works best. Crop a large newspaper page column by column.')}</p>
@@ -91,8 +93,9 @@ function Home({ lang, apiKey, save, choose, failed }: { lang: Lang; apiKey: stri
         <input {...input} ref={gallery} data-from="gallery" />
         <input {...input} ref={camera} capture="environment" data-from="camera" />
       </section>
-      <section className="card"><button className="row" onClick={() => open('anahtar')}><KeyRound aria-hidden />
-        <span>{t('API anahtarı', 'API key')}<small>{models[provider].name} · …{apiKey.slice(-4)}</small></span><ChevronRight aria-hidden /></button></section>
+      {!provider || subscription ? <section className="card start"><p>{t('Bu deneme kopyası Claude aboneliğini kullanır. API anahtarı gerekmez, ilk sayfada izin ister.', 'This test copy uses your Claude subscription. It needs no API key, and asks for permission on the first page.')}</p></section>
+        : <section className="card"><button className="row" onClick={() => open('anahtar')}><KeyRound aria-hidden />
+        <span>{t('API anahtarı', 'API key')}<small>{models[provider].name} · …{apiKey.slice(-4)}</small></span><ChevronRight aria-hidden /></button></section>}
     </>}
   </main>
 }

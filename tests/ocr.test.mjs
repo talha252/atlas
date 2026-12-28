@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { marked, models, parseLines, providerOf, readPage } from '../src/apps/ocr.ts'
+import { marked, models, parseLines, providerOf, readPage, strips } from '../src/apps/ocr.ts'
 
 const gemini = 'AIza' + 'x'.repeat(35)
 const line = { arabic: 'قورقما', latin: 'Korkma, sönmez', modern: 'Korkma, sönmez', doubtful: ['sönmez'] }
@@ -22,6 +22,18 @@ test('a reply is kept only where it has the expected shape', () => {
     [line, { arabic: '', latin: 've', modern: '', doubtful: [] }])
   for (const [text, problem] of [['', 'other'], ['null', 'other'], ['{"lines":{}}', 'other'], ['{"lines":[]}', 'empty']])
     assert.throws(() => parseLines(text), { problem }, text)
+})
+
+test('strips cover the whole page, overlap, and keep the detail of each part', () => {
+  assert.deepEqual(strips(1000, 1000, 20), [{ top: 0, height: 1000 }])
+  for (const [width, height, most] of [[1800, 2576, 20], [2576, 1700, 20], [2576, 700, 20], [1800, 2576, 2]]) {
+    const all = strips(width, height, most)
+    assert.ok(all.length > 1 && all.length <= most)
+    assert.equal(all[0].top, 0)
+    assert.ok(Math.abs(all.at(-1).top + all.at(-1).height - height) <= 1)
+    all.slice(1).forEach((s, i) => assert.ok(all[i].top + all[i].height - s.top >= 80))
+    if (most === 20) assert.ok(all.every((s) => s.height * width <= 1_200_000))
+  }
 })
 
 test('Gemini gets the image and the key in the header, and its failures are told apart', async (t) => {

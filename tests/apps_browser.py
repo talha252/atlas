@@ -144,6 +144,26 @@ def converting(page, root, tag):
     assert page.evaluate("Object.keys(localStorage).filter((k) => k.startsWith('ya.cevir')).length") == 0
 
 
+def subscribed(page, root, tag):
+    """Inside a Claude artifact the app asks Claude through the page, without a key."""
+    page.add_init_script("""window.claude = { use: async () => Object.assign(async (input, options) => {
+      window.sent = { input, count: options.images.length, types: options.images.map((b) => b.type) }
+      if (!window.allowed) { window.allowed = true; throw { code: 'not_granted', message: 'no' } }
+      return { text: 'Here: ' + JSON.stringify({ lines: %s }), truncated: false }
+    }, { limits: async () => ({ images: { maxCount: 5 } }) }) }""" % json.dumps(LINES))
+    page.goto(root + "cevir/")
+    expect(page.locator(".key")).to_have_count(0)
+    shot(page, f"{tag}-cevir-subscription")
+    fits(page)
+    page.locator("input[data-from=gallery]").set_input_files(str(Path(__file__).resolve().parents[1] / "public/redhouse.webp"))
+    page.locator(".draft .main-button").click()
+    expect(page.locator("[role=alert]")).to_contain_text("aboneliğin")
+    page.locator(".draft .main-button").click()
+    expect(page.locator(".line")).to_have_count(2)
+    sent = page.evaluate("window.sent")
+    assert sent["count"] > 1 and set(sent["types"]) == {"image/jpeg"} and "overlap" in sent["input"], sent
+
+
 def settings(page, tag, name):
     tab(page, 2)
     shot(page, f"{tag}-{name}-settings")
@@ -401,7 +421,7 @@ if __name__ == "__main__":
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(executable_path=os.getenv("CHROME_BIN"))
             for tag, width, height in (("phone", 360, 740), ("desktop", 1366, 800)):
-                for app in (reading, learning, museum, converting, offline):
+                for app in (reading, learning, museum, converting, subscribed, offline):
                     phone = width < 600
                     with browser.new_context(viewport={"width": width, "height": height},
                                              is_mobile=phone, has_touch=phone) as context:

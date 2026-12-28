@@ -19,7 +19,7 @@ Each app does one thing and has its own page, name and icon. One main action is 
 
 `src/apps/shared.tsx` holds what they have in common: saved state, screens and transitions, settings, word details and the stone image. `public/sw.js` serves the copy each app keeps for offline use. Texts, readings and images come from the same `content/` and `public/` files as the full atlas, so a corrected reading reaches all of them. An app adds one `.tsx` and one `.css` file in `src/apps/`, a page folder and a manifest in `public/apps/`. The museum texts are in `content/gallery.json`. `npm run portable -- oku.html oku` exports one app as a single file.
 
-Yazı Çevir needs a Claude or Gemini API key, which the reader pastes into the app. The browser calls the model directly, so there is no server. The key and the pages stay in that browser: the key goes only to the chosen company, and a page image goes there when the reader taps **Bu sayfayı oku**. The prompt, the reply format and the model names are in `src/apps/ocr.ts`. Reading quality has not been measured yet, so check every page against its image.
+Yazı Çevir needs a Claude or Gemini API key, which the reader pastes into the app. The browser calls the model directly, so there is no server. The key and the pages stay in that browser: the key goes only to the chosen company, and a page image goes there when the reader taps **Bu sayfayı oku**. The prompt, the reply format and the model names are in `src/apps/ocr.ts`. Published as a Claude artifact, the same page asks Claude through the viewer's subscription instead, for testing without a key. Reading quality has not been measured yet, so check every page against its image.
 
 ## Read Anabasis
 
